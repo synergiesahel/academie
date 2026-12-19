@@ -12,6 +12,7 @@ import { dupLiv, kindOf, payables, pset } from "../documents/service.js";
 import { lateRequest, permMax } from "../quotidien/service.js";
 import { candStages } from "../talents/service.js";
 import { okUrl } from "../../ui/mail-links.js";
+import { peut } from "../../core/permissions.js";
 
 export function applies(e, grade) {
   return e.p === "Commun" || e.p === grade;
@@ -177,7 +178,7 @@ export function qc() {
       "Priorités de livraison",
     );
   }
-  if (S.canAdmin) {
+  if (peut("acces.lire")) {
     const A = Object.values(S.acces);
     push(
       "Consultants sans accès inscrit (adresse et rôle)",
@@ -268,7 +269,7 @@ export function qc() {
     S.leaves.filter((l) => permMax(l) && workDays(l.from, l.to) > permMax(l)).length,
     "Congés et absences",
   );
-  if (S.canAdmin) {
+  if (peut("rh")) {
     push(
       "Contrats échus sans décision",
       Object.values(S.rh).filter((k) => k.end && daysTo(k.end) < 0 && !k.decision).length,

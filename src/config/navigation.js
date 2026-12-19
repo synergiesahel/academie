@@ -5,6 +5,7 @@
  */
 /* ---------- Vues ---------- */
 export const VIEWS = [
+  ["Accueil", [["accueil", "Accueil"]]],
   [
     "Au quotidien",
     [
@@ -84,6 +85,7 @@ export const PERSO = [
  * Chaque module s'enregistre lui-même (vues et liaisons) dans core/registry.js.
  */
 export const GROUPES = {
+  Accueil: { id: "accueil", charger: () => import("../modules/accueil/index.js") },
   "Au quotidien": { id: "quotidien", charger: () => import("../modules/quotidien/index.js") },
   "Livraison et performance": { id: "performance", charger: () => import("../modules/performance/index.js") },
   Formation: { id: "formation", charger: () => import("../modules/formation/index.js") },
@@ -95,6 +97,7 @@ export const GROUPES = {
 
 /** Adresse de chaque rubrique, relative à la racine du site. */
 export const CHEMINS = {
+  accueil: "accueil",
   tableau: "tableau-de-bord",
   actions: "actions",
   presence: "presence",

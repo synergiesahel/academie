@@ -9,7 +9,7 @@ import { patchDoc, selfPatch } from "../../core/data.js";
 import { $ } from "../../core/dom.js";
 import { addDays, fr, monday, nowIso, todayIso, workDays } from "../../core/format.js";
 import { logAct, logVal } from "../../core/journal.js";
-import { canEditFor, meCid, myNom, myRole, uidOf } from "../../core/permissions.js";
+import { canEditFor, meCid, myNom, myRole, peut, uidOf } from "../../core/permissions.js";
 import { go, render } from "../../core/router.js";
 import { S } from "../../core/state.js";
 import { showDoc } from "../documents/generation.js";
@@ -26,7 +26,7 @@ async function savePresence(cid) {
   try {
     if (!canEditFor(cid)) throw 0;
     const u = uidOf(cid);
-    if (!S.canAdmin) {
+    if (!peut("equipe.ecrire")) {
       const full = {};
       JOURS.forEach((j) => (full[j] = days[j] || null));
       await selfPatch("suivi", { presence: { [S.week]: { days: full, at: nowIso() } } });
@@ -102,7 +102,7 @@ async function saveLeave() {
     urgence: $("#lU").checked,
     createdAt: new Date().toISOString(),
   };
-  if (!S.canAdmin) {
+  if (!peut("equipe.ecrire")) {
     if (L0.cid !== meCid()) {
       m.className = "err";
       m.textContent = "Vous ne pouvez déposer une demande que pour vous-même.";

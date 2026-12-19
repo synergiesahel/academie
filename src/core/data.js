@@ -5,7 +5,7 @@
  * (announce, collections demandes et suivi).
  */
 import { nowIso, todayIso } from "./format.js";
-import { meCid } from "./permissions.js";
+import { meCid, peut } from "./permissions.js";
 import { S } from "./state.js";
 
 const stripNull = (o) => {
@@ -113,7 +113,7 @@ export async function announce() {
     S.myEmail = me.email || "";
     S.myName = me.name || "";
     if (S.annu[S.uid]) {
-      if (S.annu[S.uid].cid && !S.canAdmin) {
+      if (S.annu[S.uid].cid && !peut("equipe.ecrire")) {
         const d = S.sv[S.uid];
         if (!d || d.vu !== todayIso()) await selfPatch("suivi", { vu: todayIso() });
       }

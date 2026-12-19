@@ -6,7 +6,7 @@ import { MOIS } from "../../config/constants.js";
 import { patchDoc, selfPatch } from "../../core/data.js";
 import { $ } from "../../core/dom.js";
 import { esc, fr, moisLab, shiftM, todayIso } from "../../core/format.js";
-import { canEditFor, uidOf } from "../../core/permissions.js";
+import { canEditFor, peut, uidOf } from "../../core/permissions.js";
 import { render } from "../../core/router.js";
 import { S } from "../../core/state.js";
 import { tile } from "../../ui/indicator-card.js";
@@ -19,7 +19,7 @@ function livMonths() {
   const s = (S.settings.start || todayIso()).slice(0, 7);
   return Array.from({ length: 12 }, (_, i) => shiftM(s, i));
 }
-function livState(L) {
+export function livState(L) {
   if (!L) return null;
   const ms = livMonths(),
     up = L.sens !== "baisse";
@@ -166,13 +166,13 @@ export function bindLivr() {
     try {
       if (!canEditFor(S.lsel)) throw 0;
       const u = uidOf(S.lsel);
-      if (!S.canAdmin || u) {
+      if (!peut("equipe.ecrire") || u) {
         livMonths().forEach((mm) => {
           if (!(mm in traj)) traj[mm] = null;
           if (!(mm in reel)) reel[mm] = null;
         });
       }
-      if (!S.canAdmin) await selfPatch("suivi", { livr: L });
+      if (!peut("equipe.ecrire")) await selfPatch("suivi", { livr: L });
       else if (u) await patchDoc("suivi/" + u, { livr: L }, { uid: u, cid: S.lsel });
       else await S.db.doc("livraison/" + S.lsel).set(L);
       m.className = "saved";

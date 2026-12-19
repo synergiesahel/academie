@@ -1,9 +1,12 @@
 /**
  * Configuration · rôles
- * Liste des 8 rôles, niveaux, rubriques réservées aux administrateurs ou à la
- * gérante, rubriques par rôle et sections attribuables personne par personne.
+ * Seule source de l'affichage selon le profil : liste des 8 rôles, droits
+ * d'affichage (capacités), rubriques par rôle, sections attribuables personne
+ * par personne, blocs de la page d'accueil et compteurs du menu.
+ * Les vues ne testent jamais un nom de rôle : elles appellent peut(),
+ * viewAllowed() ou teamView() (core/permissions.js), qui lisent ce fichier.
  * Ce filtrage ne concerne que l'affichage : les droits réels sont dans les
- * politiques RLS de Supabase.
+ * politiques RLS de Supabase (docs/DROITS.md).
  */
 /* ---------- Accès, rôles et sécurité ---------- */
 export const ROLES = [
@@ -33,21 +36,6 @@ export const ROLES = [
   ["Stagiaire", "Contributeur", "Son propre suivi et ses actions"],
 ];
 export const ROLE_LVL = Object.fromEntries(ROLES.map((r) => [r[0], r[1]]));
-export const ADMIN_ONLY_VIEWS = [
-    "renouvellement",
-    "validations",
-    "qualite",
-    "equipe",
-    "parametres",
-    "acces",
-    "recrutement",
-    "contrats",
-    "fins",
-    "attestations",
-    "registre",
-    "paie",
-  ],
-  OWNER_ONLY_VIEWS = ["journal"];
 const BASE_VIEWS = [
   "presence",
   "conges",
@@ -92,3 +80,123 @@ export const SECTIONS_DELEG = [
   ["feux", "Feux tricolores"],
   ["livraison", "Priorités de livraison"],
 ];
+
+/* ---------- Droits d'affichage (capacités) ---------- */
+const ADMIN = ["Gérante", "Direction", "RH et support"],
+  DIRIGEANTS = ["Gérante", "Direction"],
+  GERANTE = ["Gérante"];
+
+/**
+ * Chaque capacité et les rôles qui la détiennent. Les noms suivent docs/DROITS.md :
+ * « admin » regroupe Gérante, Direction et RH et support, « dirigeants » Gérante et Direction.
+ */
+export const CAPACITES = {
+  /* Saisir pour toute l'équipe : actions, présence, congés, fiches, évaluations, équipe, paramètres */
+  "equipe.ecrire": ADMIN,
+  /* Contrats, fins de contrat, renouvellements, documents, registre, paie, validations */
+  rh: ADMIN,
+  /* Recrutement (ouvert aussi par la section du même nom) */
+  recrutement: ADMIN,
+  /* Liste « À traiter » des administrateurs : contrats, fins, paie, recrutement */
+  "taches.admin": ADMIN,
+  /* Décider d'un renouvellement de contrat */
+  "renouvellements.decider": DIRIGEANTS,
+  /* Lire la page Accès et rôles */
+  "acces.lire": DIRIGEANTS,
+  /* Inscrire, changer un rôle ou une section, désactiver un accès */
+  "acces.gerer": GERANTE,
+  /* Signer et cacheter les documents, valider sa propre préparation de paie */
+  signer: GERANTE,
+  /* Lire le journal des actions */
+  journal: GERANTE,
+  /* Voir le bandeau « Mode simulation » */
+  simulation: GERANTE,
+  /* Décider du congé d'une personne qui n'a pas de manager actif */
+  "conges.sans-manager": GERANTE,
+};
+
+/** Capacités ouvertes par une section supplémentaire (en plus des rubriques du même nom). */
+export const CAPACITES_SECTIONS = { recrutement: ["recrutement"] };
+
+/** Rubriques visibles par toute personne reliée à une fiche consultant (sa fiche, ses actions). */
+export const VUES_PERSONNELLES = ["fiche", "actions"];
+
+/**
+ * Rubriques qui demandent une capacité en plus de figurer dans ROLE_VIEWS
+ * (ou dans les sections de la personne).
+ */
+export const VUES_CAPACITE = {
+  journal: "journal",
+  acces: "acces.lire",
+  recrutement: "recrutement",
+  renouvellement: "rh",
+  validations: "rh",
+  contrats: "rh",
+  fins: "rh",
+  attestations: "rh",
+  registre: "rh",
+  paie: "rh",
+  qualite: "equipe.ecrire",
+  equipe: "equipe.ecrire",
+  parametres: "equipe.ecrire",
+};
+
+/** Rôle supposé d'un compte administrateur dont la fiche d'accès n'est pas lisible. */
+export const ROLE_PAR_DEFAUT_ADMIN = "Direction";
+
+/** Le rôle détient-il la capacité ? */
+export function roleA(role, cap) {
+  return (CAPACITES[cap] || []).includes(role);
+}
+
+/* ---------- Page d'accueil ---------- */
+
+/**
+ * Blocs de la page d'accueil, dans l'ordre d'affichage. Les blocs « mes… » ne
+ * s'affichent que pour une personne reliée à une fiche consultant.
+ * Choix provisoires : le cahier des charges ne fixe pas l'accueil du Senior
+ * Associate (accueil d'un Associate, plus les priorités de livraison qu'il lit
+ * pour l'équipe) ni celui de RH et support (ses rubriques : à traiter, fins
+ * de contrat, paie).
+ */
+const MON_SUIVI = ["mesActions", "mesConges", "mesLivrables", "monParcours"];
+export const ACCUEIL = {
+  Gérante: [
+    "aTraiter",
+    "congesAValider",
+    "presences",
+    "livraisonEquipe",
+    "feux",
+    "qualite",
+    "evaluation",
+    "fins",
+    "acces",
+    "validations",
+    "paie",
+  ],
+  Direction: ["feux", "qualite", "evaluation", "fins"],
+  "RH et support": ["aTraiter", "fins", "paie"],
+  "Responsable de bureau": ["presences", "congesAValider", "livraisonEquipe"],
+  "Senior Associate": [...MON_SUIVI, "livraisonEquipe"],
+  Associate: MON_SUIVI,
+  "Implementation Associate": MON_SUIVI,
+  Stagiaire: MON_SUIVI,
+};
+/** Bloc ajouté à l'accueil de toute personne qui encadre quelqu'un, quel que soit son rôle. */
+export const BLOCS_ENCADRANT = ["congesAValider"];
+/** Accueil d'un compte sans rôle reconnu. */
+export const ACCUEIL_PAR_DEFAUT = MON_SUIVI;
+
+/* ---------- Compteurs du menu ---------- */
+
+/**
+ * Compteur de chaque rubrique du menu et capacité requise (null : tout le
+ * monde). Chaque compteur ne compte que ce que la personne connectée a à faire.
+ */
+export const COMPTEURS = {
+  accueil: { compte: "aFaire", capacite: null },
+  conges: { compte: "congesADecider", capacite: null },
+  actions: { compte: "mesActionsEnRetard", capacite: null },
+  acces: { compte: "connexionsARelier", capacite: "acces.gerer" },
+  paie: { compte: "paieDue", capacite: "rh" },
+};

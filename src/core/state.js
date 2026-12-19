@@ -14,7 +14,7 @@ export const S = {
   canWrite: null,
   canAdmin: false,
   live: false,
-  view: "tableau",
+  view: "accueil",
   sel: null,
   mod: "A06",
   track: "Associate",

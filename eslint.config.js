@@ -16,4 +16,9 @@ export default [
     files: ["scripts/**/*.mjs", "tests/**/*.js", "*.config.js"],
     languageOptions: { ecmaVersion: 2022, sourceType: "module", globals: { ...globals.node } },
   },
+  {
+    /* Banc de captures : Node, plus le code évalué dans la page du navigateur */
+    files: ["tests/profils/*.mjs"],
+    languageOptions: { ecmaVersion: 2022, sourceType: "module", globals: { ...globals.node, ...globals.browser } },
+  },
 ];

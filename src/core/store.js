@@ -7,6 +7,7 @@
  *
  * use("db" | "user" | "downloads") se résout une fois la session ouverte.
  */
+import { roleA } from "../config/roles.js";
 import { invalidArgument, permissionDenied } from "./errors.js";
 import { sb } from "./supabase.js";
 
@@ -78,10 +79,9 @@ const db = {
     doc: (id) => doc(c + "/" + id),
   }),
 };
-const ADMIN = ["Gérante", "Direction", "RH et support"];
 const user = {
-  canEdit: async () => ADMIN.includes(session.ROLE),
-  isOwner: async () => session.ROLE === "Gérante",
+  canEdit: async () => roleA(session.ROLE, "equipe.ecrire"),
+  isOwner: async () => roleA(session.ROLE, "signer"),
   can: async () => !!session.ROLE,
   me: async () => ({ id: session.ME.id, email: session.ME.email || "", name: session.NOM || session.ME.email || "" }),
 };

@@ -4,23 +4,22 @@
  * fin de contrat effective, bureau d'une personne.
  */
 import { PERMS } from "../../config/constants.js";
-import { addDays, daysTo, moisLab, todayIso } from "../../core/format.js";
-import { meCid } from "../../core/permissions.js";
+import { addDays, daysTo, moisLab, monday, todayIso } from "../../core/format.js";
+import { meCid, peut, uidOf } from "../../core/permissions.js";
 import { S } from "../../core/state.js";
 import { payables } from "../documents/service.js";
 import { qc } from "../performance/service.js";
 import { candCurrent, candFeu } from "../talents/service.js";
 
 export function todo() {
-  if (!(S.live && S.canAdmin)) return [];
+  if (!(S.live && peut("taches.admin"))) return [];
   const r = rhs(),
     m = todayIso().slice(0, 7),
     T = [],
     add = (lab, n, view, key, val, hint) => {
       if (n > 0) T.push({ lab, n, view, key, val, hint });
     };
-  const pend = S.leaves.filter((l) => leaveStatus(l) === "En attente");
-  add("Demandes de congé à décider", pend.length, "conges");
+  add("Demandes de congé à décider", congesADecider().length, "conges");
   const noK = S.team.filter((t) => !t.fictif && (!S.rh[t.id] || !S.rh[t.id].type));
   add(
     "Consultants sans fiche contractuelle",
@@ -99,7 +98,7 @@ export function todo() {
       .slice(0, 3)
       .join(", "),
   );
-  add("Demandes d'accès en attente", Object.values(S.demandes || {}).filter((d) => !S.annu[d.uid]).length, "acces");
+  if (peut("acces.gerer")) add("Demandes d'accès en attente", connexionsARelier().length, "acces");
   const q = qc().filter((x) => x.n > 0);
   add(
     "Anomalies au contrôle qualité",
@@ -113,6 +112,25 @@ export function todo() {
       .join(" ; "),
   );
   return T;
+}
+/** Demandes de congé en attente que la personne connectée peut décider. */
+export function congesADecider() {
+  return S.leaves.filter((l) => leaveStatus(l) === "En attente" && canDecideLeave(l));
+}
+/** Connexions de comptes qui ne sont reliés à aucune fiche d'accès active. */
+export function connexionsARelier() {
+  return Object.values(S.demandes || {}).filter((d) => !(S.annu[d.uid] && S.annu[d.uid].actif !== false));
+}
+/** Actions de la personne connectée, cette semaine, dont l'échéance est dépassée. */
+export function mesActionsEnRetard() {
+  const me = meCid(),
+    t = todayIso(),
+    wk = monday(t);
+  if (!me) return [];
+  return S.actions.filter(
+    (a) =>
+      a.cid === me && a.week === wk && a.echeance && a.echeance < t && a.statut !== "Terminé" && a.statut !== "Reporté",
+  );
 }
 export function lateRequest(l) {
   return (
@@ -133,11 +151,18 @@ export function managerOf(cid) {
   const t = S.team.find((x) => x.id === cid);
   return t ? S.team.find((x) => x.id === t.coach && x.id !== cid) || null : null;
 }
+/** Manager direct qui a un accès actif : lui seul décide des congés (docs/DROITS.md). */
+export function activeManagerOf(cid) {
+  const mg = managerOf(cid);
+  if (!mg) return null;
+  const inscrit = Object.values(S.acces || {}).some((a) => a.cid === mg.id && a.actif !== false);
+  return inscrit || uidOf(mg.id) ? mg : null;
+}
 export function canDecideLeave(l) {
   if (!S.live || S.canWrite === false) return false;
-  const mg = managerOf(l.cid);
+  const mg = activeManagerOf(l.cid);
   if (mg) return mg.id === meCid();
-  return !!S.canAdmin && l.cid !== meCid();
+  return peut("conges.sans-manager") && l.cid !== meCid();
 }
 export function leaveStatus(l) {
   const d = S.decisions[l.id];

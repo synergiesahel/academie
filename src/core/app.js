@@ -8,7 +8,7 @@
 import { DEFAULTS } from "../config/constants.js";
 import { pathOf, viewOfLocation } from "../config/navigation.js";
 import { announce, remerge } from "./data.js";
-import { meCid } from "./permissions.js";
+import { meCid, peut } from "./permissions.js";
 import { enterFx, render, rerender } from "./router.js";
 import { setSigImg } from "./signature.js";
 import { S } from "./state.js";
@@ -37,7 +37,7 @@ export function init() {
       S.uid = (me && me.id) || "";
       S.myEmail = (me && me.email) || "";
       S.me = S.uid ? S.annu[S.uid] || null : null;
-      if (!S.canAdmin && meCid()) S.sel = meCid();
+      if (!peut("equipe.ecrire") && meCid()) S.sel = meCid();
     } catch (e) {}
     remerge();
     rerender();

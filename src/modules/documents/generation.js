@@ -14,6 +14,7 @@ import { rhs } from "../quotidien/service.js";
 import { REGLEMENT } from "../references/data.js";
 import { ctLabel, org } from "../talents/service.js";
 import LOGO from "../../assets/logo-documents.png?inline"; /* logo des documents produits, intégré au fichier téléchargé */
+import { peut } from "../../core/permissions.js";
 
 /* ---------- Documents ---------- */
 function sigLA(o, Partie, c) {
@@ -145,7 +146,7 @@ export function genAttest(a) {
     fin = `La présente attestation est délivrée à l'intéressé${e} pour servir et valoir ce que de droit.`;
   }
   const ref = S.docRef,
-    sg = !!(a.signe && ref && SIGIMG && S.isOwner);
+    sg = !!(a.signe && ref && SIGIMG && peut("signer"));
   const body = `${titre(title.toUpperCase())}<p>${intro}</p>${who}${corps}${app}<p>${fin}</p>${signBlock(o, sg)}`;
   return {
     title: `${title} – ${a.nom || ""}${ref ? " – " + ref.replace(/\//g, "-") : ""}`,
@@ -271,7 +272,7 @@ async function registerDoc(meta) {
   });
   logAct(
     "registre",
-    `${ref} · ${REGT[meta.type] || meta.type} · ${meta.nom || ""}${meta.signe && S.isOwner ? " · signé" : ""}`,
+    `${ref} · ${REGT[meta.type] || meta.type} · ${meta.nom || ""}${meta.signe && peut("signer") ? " · signé" : ""}`,
     meta.cid,
   );
   return ref;

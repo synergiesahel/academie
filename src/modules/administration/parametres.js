@@ -9,10 +9,11 @@ import { logAct } from "../../core/journal.js";
 import { S } from "../../core/state.js";
 import { rhs } from "../quotidien/service.js";
 import { head } from "../../ui/page-header.js";
+import { peut } from "../../core/permissions.js";
 
 export function vParametres() {
   const st = S.settings,
-    ro = !S.live || !S.canAdmin;
+    ro = !S.live || !peut("equipe.ecrire");
   const inp = (id, v, type = "number", step = "any") =>
     `<input id="${id}" type="${type}" step="${step}" value="${esc(v)}" ${ro ? "disabled" : ""}>`;
   let h = head(

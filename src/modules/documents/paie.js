@@ -15,6 +15,7 @@ import { org } from "../talents/service.js";
 import { tile } from "../../ui/indicator-card.js";
 import { gmailLink, outlookLink } from "../../ui/mail-links.js";
 import { head, rhOnly } from "../../ui/page-header.js";
+import { peut } from "../../core/permissions.js";
 
 function paidLiv(cid, except) {
   const o = {};
@@ -178,7 +179,7 @@ function payMail(P) {
   return { to: c.email || "", su, body };
 }
 export function vPaie() {
-  if (!(S.live && S.canAdmin)) return rhOnly("Paie");
+  if (!(S.live && peut("rh"))) return rhOnly("Paie");
   const m = S.pmois || (S.pmois = todayIso().slice(0, 7)),
     st = pset(),
     L = payables(m);
@@ -248,7 +249,7 @@ export function vPaie() {
       <dt>Avance déjà versée</dt><dd>${n("pAv", P.avance)} FCFA</dd></dl></div>
       <div class="panel"><h3 style="margin-top:0">Calcul</h3><dl class="diag"><dt>${bul ? "Brut" : "Honoraires bruts"}</dt><dd>${fcfa(X.brut)}</dd>${X.D.map((d) => `<dt>${esc(d.lib)}</dt><dd>− ${fcfa(d.montant)}</dd>`).join("")}<dt><b>Net à payer</b></dt><dd><b>${fcfa(X.net)}</b></dd>${bul ? `<dt>Charges employeur</dt><dd>${fcfa(X.pat)}</dd>` : ""}</dl>
       <p class="small">Statut : <b>${esc(P.statut)}</b>${P.preparePar ? ` · préparé par ${esc(P.preparePar === S.uid ? "vous" : "un autre éditeur")}` : ""}${P.validePar ? ` · validé par ${esc(P.validePar === S.uid ? "vous" : "un autre éditeur")}` : ""}${P.ref ? ` · réf. ${esc(P.ref)}` : ""}${P.envoyeLe ? ` · envoyé le ${fr(P.envoyeLe)}` : ""}</p>
-      <div class="row"><button type="button" class="btn ghost" id="pSave">Enregistrer</button><button type="button" class="btn ghost" id="pVal" ${P.preparePar === S.uid && !S.isOwner ? 'disabled title="Double validation : une autre personne doit valider"' : ""}>Valider les montants</button><button type="button" class="btn" id="pGen" ${["Validé", "Produit", "Envoyé"].includes(P.statut) ? "" : "disabled"}>Produire le document</button><span class="small" id="pMsg"></span></div>
+      <div class="row"><button type="button" class="btn ghost" id="pSave">Enregistrer</button><button type="button" class="btn ghost" id="pVal" ${P.preparePar === S.uid && !peut("signer") ? 'disabled title="Double validation : une autre personne doit valider"' : ""}>Valider les montants</button><button type="button" class="btn" id="pGen" ${["Validé", "Produit", "Envoyé"].includes(P.statut) ? "" : "disabled"}>Produire le document</button><span class="small" id="pMsg"></span></div>
       ${
         P.ref
           ? (() => {
@@ -352,7 +353,7 @@ async function savePay(statut) {
     return false;
   }
   if (statut === "Validé") {
-    if (P.preparePar && P.preparePar === S.uid && !S.isOwner) {
+    if (P.preparePar && P.preparePar === S.uid && !peut("signer")) {
       m.className = "err";
       m.textContent = "Double validation : une autre personne que celle qui a préparé doit valider (ou la Gérante).";
       P.statut = "Brouillon";

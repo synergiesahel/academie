@@ -12,6 +12,7 @@ import { metrics } from "../performance/service.js";
 import { saveOrg } from "../talents/rh.js";
 import { org, orgForm } from "../talents/service.js";
 import { head, rhOnly } from "../../ui/page-header.js";
+import { peut } from "../../core/permissions.js";
 
 /* ---------- Attestations ---------- */
 const KTYPES = [
@@ -54,7 +55,7 @@ function attDefaults(cid, type) {
   return a;
 }
 export function vAttest() {
-  if (!(S.live && S.canAdmin)) return rhOnly("Attestations");
+  if (!(S.live && peut("rh"))) return rhOnly("Attestations");
   const a = S.att || (S.att = { type: "stage", civ: "M." }),
     f = (id, v, type = "text", extra = "") => `<input id="${id}" type="${type}" value="${esc(v ?? "")}" ${extra}>`;
   let h = head(
@@ -84,7 +85,7 @@ export function vAttest() {
    ${a.type === "formation" ? `<dt>Parcours</dt><dd>${f("aPar", a.parcours, "text")}</dd><dt>Bilan</dt><dd><textarea id="aBil">${esc(a.bilan || "")}</textarea><div class="small muted">calculé à partir du suivi de formation, modifiable</div></dd>` : ""}
    <dt>Appréciation</dt><dd><textarea id="aApp" placeholder="Facultatif. Phrase complète, par exemple : Durant cette période, M. X a fait preuve de…">${esc(a.appreciation || "")}</textarea></dd>
    <dt>Date de délivrance</dt><dd>${f("aDate", S.attDate || todayIso(), "date")}</dd>
-   <dt>Signature et cachet</dt><dd>${S.isOwner ? `<label class="row" style="gap:6px"><input type="checkbox" id="aSig" ${a.signe ? "checked" : ""}> apposer la signature et le cachet de la ${esc(org().qualite)}</label>` : `<span class="small">Réservés à la Gérante : le document est préparé et numéroté sans signature, elle le signe à la main ou depuis son compte.</span>`}<div class="small muted">La signature n'apparaît qu'une fois le document numéroté et inscrit au registre.</div></dd></dl>
+   <dt>Signature et cachet</dt><dd>${peut("signer") ? `<label class="row" style="gap:6px"><input type="checkbox" id="aSig" ${a.signe ? "checked" : ""}> apposer la signature et le cachet de la ${esc(org().qualite)}</label>` : `<span class="small">Réservés à la Gérante : le document est préparé et numéroté sans signature, elle le signe à la main ou depuis son compte.</span>`}<div class="small muted">La signature n'apparaît qu'une fois le document numéroté et inscrit au registre.</div></dd></dl>
    <div class="row"><button type="button" class="btn" id="aGen">Produire le document</button><span class="small" id="aMsg"></span></div></div>`;
   h += orgForm();
   return h + `<div id="docOut"></div>`;
