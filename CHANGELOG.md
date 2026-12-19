@@ -6,7 +6,7 @@ Aucun changement visuel ni fonctionnel attendu : les 157 écrans parcourus pour 
 
 ### Structure
 
-- Le fichier `index.html` de 878 Ko (2,25 Mo une fois déballé dans le navigateur) devient un projet Vite en modules ES : 71 fichiers JavaScript répartis entre `src/core`, `src/auth`, `src/config`, `src/ui`, `src/modules` (7 groupes de rubriques), `src/styles` et `src/assets`.
+- Le fichier `index.html` de 877 987 octets (2 254 190 octets une fois déballé dans le navigateur) devient un projet Vite en modules ES : 71 fichiers JavaScript répartis entre `src/core`, `src/auth`, `src/config`, `src/ui`, `src/modules` (7 groupes de rubriques), `src/styles` et `src/assets`.
 - Chaque groupe de rubriques est chargé à la première visite d'une de ses rubriques.
 - supabase-js est installé par npm (version 2.120.1 fixée) au lieu d'être chargé depuis jsDelivr ; il est toujours chargé après l'affichage de l'écran de connexion.
 - Le contenu statique (catalogue de 101 formations, 24 modules toolkit, plan de 62 étapes, 45 outils, 7 programmes, 145 articles du règlement intérieur) passe du script principal à des fichiers JSON chargés avec leur rubrique. Le démarrage n'utilise qu'un extrait du plan (`plan-index.json`, généré par `npm run data:plan`).
@@ -20,7 +20,7 @@ Aucun changement visuel ni fonctionnel attendu : les 157 écrans parcourus pour 
 
 - Retrait des 45 déclarations `@font-face` Inter et Sora embarquées en base64 (1,8 Mo), jamais utilisées.
 - Plus Jakarta Sans et Geist Mono sont servies depuis le site (WOFF2, jeux latin et latin étendu) au lieu de Google Fonts.
-- Logo du menu en WebP sans perte (3,3 Ko au lieu de 7,9 Ko en PNG base64), pixels identiques.
+- Logo du menu en WebP sans perte (3 256 octets au lieu de 7 889 en PNG), pixels identiques.
 - Le logo des documents produits reste intégré au fichier téléchargé : il est lu depuis `src/assets/logo-documents.png` à la construction.
 
 ### Code mort retiré
