@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Teste les droits de l'Académie dans un Postgres jetable, sans aucun accès à Supabase.
+# Usage : supabase/tests/lancer.sh   (variables facultatives : PGBIN, PORT)
+# 1. Schéma actuel de production (sans données) + données fictives : matrice « avant ».
+# 2. Migrations de supabase/migrations : matrice « apres », scénarios, comparaison aux droits attendus.
+# 3. Retour arrière (supabase/retour_arriere) : la matrice doit redevenir celle du départ.
+set -euo pipefail
+ICI="$(cd "$(dirname "$0")" && pwd)"; RACINE="$(cd "$ICI/../.." && pwd)"
+PGBIN="${PGBIN:-$(ls -d /usr/lib/postgresql/*/bin 2>/dev/null | sort -V | tail -1)}"
+PORT="${PORT:-55433}"
+TMP="$(mktemp -d)"; chmod 755 "$TMP"
+if [ "$(id -u)" = 0 ]; then chown postgres "$TMP"; EXEC="su postgres -s /bin/bash -c"; else EXEC="bash -c"; fi
+$EXEC "'$PGBIN/initdb' -D '$TMP/data' -A trust -U postgres >/dev/null && '$PGBIN/pg_ctl' -D '$TMP/data' -o '-k $TMP -p $PORT -c listen_addresses= -c wal_level=logical' -l '$TMP/log' start >/dev/null"
+trap "$EXEC \"'$PGBIN/pg_ctl' -D '$TMP/data' stop -m fast >/dev/null\"; rm -rf '$TMP'" EXIT
+Q() { psql -h "$TMP" -p "$PORT" -U postgres -d postgres -v ON_ERROR_STOP=1 -q "$@"; }
+
+Q -f "$ICI/environnement_local.sql"
+PGOPTIONS="-c check_function_bodies=off" Q -f "$RACINE/backup/2026-12-19/base/schema-academie.sql"
+Q -f "$ICI/donnees_fictives.sql" -f "$ICI/personas.sql" -f "$ICI/outils.sql"
+Q -v phase=avant -f "$ICI/test_droits.sql"
+
+for f in "$RACINE"/supabase/migrations/*.sql; do Q -f "$f" 2>&1 | grep -v "does not exist, skipping" || true; done
+Q -c "insert into academie.journal_acces (evenement, cible) values ('inscription', 'acces/exemple')"
+Q -v phase=apres -f "$ICI/test_droits.sql"
+Q -f "$ICI/scenarios.sql"
+Q -f "$ICI/verification.sql"
+
+Q -1 -f "$RACINE/supabase/retour_arriere/20261219_droits.sql"
+Q -c "alter table academie.docs disable trigger academie_touch; delete from academie.docs;" -f "$ICI/donnees_fictives.sql"
+Q -v phase=retour -f "$ICI/test_droits.sql"
+Q -f "$ICI/retour.sql"
