@@ -1,0 +1,259 @@
+/**
+ * Noyau · démarrage de l'application
+ * Lit la rubrique demandée dans l'adresse, affiche une première fois
+ * l'Académie (consultation seule tant que la session n'est pas ouverte),
+ * puis s'abonne aux collections une fois connecté. Chaque abonnement met à
+ * jour l'état S et déclenche un nouveau rendu.
+ */
+import { DEFAULTS } from "../config/constants.js";
+import { pathOf, viewOfLocation } from "../config/navigation.js";
+import { announce, remerge } from "./data.js";
+import { meCid } from "./permissions.js";
+import { enterFx, render, rerender } from "./router.js";
+import { setSigImg } from "./signature.js";
+import { S } from "./state.js";
+import { use } from "./store.js";
+
+export function init() {
+  const v = viewOfLocation();
+  if (v) {
+    S.view = v;
+    if (location.hash)
+      try {
+        history.replaceState(null, "", pathOf(v));
+      } catch (e) {}
+  }
+  render();
+  enterFx();
+  use("user").then(async (u) => {
+    if (!u) return;
+    S.user = u;
+    try {
+      S.canAdmin = await u.canEdit();
+      S.isOwner = await u.isOwner();
+      const w = await u.can("data.write");
+      S.canWrite = w;
+      const me = await u.me();
+      S.uid = (me && me.id) || "";
+      S.myEmail = (me && me.email) || "";
+      S.me = S.uid ? S.annu[S.uid] || null : null;
+      if (!S.canAdmin && meCid()) S.sel = meCid();
+    } catch (e) {}
+    remerge();
+    rerender();
+    announce();
+  });
+  use("db").then((db) => {
+    if (!db) return;
+    S.db = db;
+    S.live = true;
+    const rm = () => {
+      remerge();
+      rerender();
+    };
+    db.collection("livraison").onSnapshot(
+      (s) => {
+        const p = {};
+        s.docs.forEach((d) => (p[d.id] = d.data()));
+        S.raw.livr = p;
+        rm();
+      },
+      () => {},
+    );
+    db.collection("progress").onSnapshot(
+      (s) => {
+        const p = {};
+        s.docs.forEach((d) => (p[d.id] = d.data().items || {}));
+        S.raw.prog = p;
+        rm();
+      },
+      () => {},
+    );
+    db.collection("presence").onSnapshot(
+      (s) => {
+        const p = {};
+        s.docs.forEach((d) => (p[d.id] = d.data()));
+        S.raw.presence = p;
+        rm();
+      },
+      () => {},
+    );
+    db.collection("leaves").onSnapshot(
+      (s) => {
+        S.raw.leaves = s.docs.map((d) => ({ id: d.id, ...d.data() }));
+        rm();
+      },
+      () => {},
+    );
+    db.collection("leavedecisions").onSnapshot(
+      (s) => {
+        const p = {};
+        s.docs.forEach((d) => (p[d.id] = d.data()));
+        S.raw.decisions = p;
+        rm();
+      },
+      () => {},
+    );
+    db.collection("actions").onSnapshot(
+      (s) => {
+        S.raw.actions = s.docs.map((d) => ({ id: d.id, ...d.data() }));
+        rm();
+      },
+      () => {},
+    );
+    db.collection("suivi").onSnapshot(
+      (s) => {
+        const p = {};
+        s.docs.forEach((d) => (p[d.id] = d.data()));
+        S.sv = p;
+        rm();
+      },
+      () => {},
+    );
+    db.collection("perso").onSnapshot(
+      (s) => {
+        const p = {};
+        s.docs.forEach((d) => (p[d.id] = d.data()));
+        S.ps = p;
+        rm();
+      },
+      () => {},
+    );
+    db.collection("avis").onSnapshot(
+      (s) => {
+        const p = {};
+        s.docs.forEach((d) => (p[d.id] = d.data()));
+        S.av = p;
+        rm();
+      },
+      () => {},
+    );
+    db.doc("annuaire/main").onSnapshot(
+      (s) => {
+        S.annu = s.exists ? s.data().map || {} : {};
+        S.me = S.uid ? S.annu[S.uid] || null : null;
+        rm();
+        announce();
+      },
+      () => {},
+    );
+    db.collection("acces").onSnapshot(
+      (s) => {
+        const p = {};
+        s.docs.forEach((d) => (p[d.id] = d.data()));
+        S.acces = p;
+        rerender();
+      },
+      () => {},
+    );
+    db.collection("demandes").onSnapshot(
+      (s) => {
+        const p = {};
+        s.docs.forEach((d) => (p[d.id] = d.data()));
+        S.demandes = p;
+        rerender();
+      },
+      () => {},
+    );
+    db.collection("evaluations").onSnapshot(
+      (s) => {
+        const p = {};
+        s.docs.forEach((d) => (p[d.id] = d.data()));
+        S.evals = p;
+        if (S.view === "evaluation" && !S.dirty) rerender();
+      },
+      () => {},
+    );
+    db.collection("unaun").onSnapshot(
+      (s) => {
+        const p = {};
+        s.docs.forEach((d) => (p[d.id] = d.data()));
+        S.unaun = p;
+        if (S.view === "evaluation" && !S.dirty) rerender();
+      },
+      () => {},
+    );
+    db.collection("validations").onSnapshot(
+      (s) => {
+        const p = {};
+        s.docs.forEach((d) => (p[d.id] = d.data()));
+        S.valids = p;
+        if (S.view === "validations") rerender();
+      },
+      () => {},
+    );
+    db.collection("journal").onSnapshot(
+      (s) => {
+        const p = {};
+        s.docs.forEach((d) => (p[d.id] = d.data()));
+        S.journal = p;
+        if (S.view === "journal") rerender();
+      },
+      () => {},
+    );
+    db.doc("secure/signature").onSnapshot(
+      (s) => {
+        setSigImg((s.exists && s.data().img) || null);
+        rerender();
+      },
+      () => {},
+    );
+    db.collection("paie").onSnapshot(
+      (s) => {
+        const p = {};
+        s.docs.forEach((d) => (p[d.id] = d.data()));
+        S.paie = p;
+        rerender();
+      },
+      () => {},
+    );
+    db.collection("registre").onSnapshot(
+      (s) => {
+        S.registre = s.docs.map((d) => d.data());
+        rerender();
+      },
+      () => {},
+    );
+    db.collection("team").onSnapshot(
+      (s) => {
+        S.team = s.docs.map((d) => d.data()).sort((a, b) => String(a.id).localeCompare(String(b.id)));
+        remerge();
+        rerender();
+      },
+      () => {},
+    );
+    db.collection("recrut").onSnapshot(
+      (s) => {
+        const p = {};
+        s.docs.forEach((d) => (p[d.id] = { id: d.id, ...d.data() }));
+        S.cands = p;
+        rerender();
+      },
+      () => {},
+    );
+    db.collection("postes").onSnapshot(
+      (s) => {
+        S.postes = s.docs.map((d) => ({ id: d.id, ...d.data() }));
+        rerender();
+      },
+      () => {},
+    );
+    db.collection("rh").onSnapshot(
+      (s) => {
+        const p = {};
+        s.docs.forEach((d) => (p[d.id] = d.data()));
+        S.rh = p;
+        rerender();
+      },
+      () => {},
+    );
+    db.doc("settings/main").onSnapshot(
+      (s) => {
+        if (s.exists) S.settings = { ...DEFAULTS, ...s.data(), thr: { ...DEFAULTS.thr, ...(s.data().thr || {}) } };
+        rerender();
+      },
+      () => {},
+    );
+    rerender();
+  });
+}

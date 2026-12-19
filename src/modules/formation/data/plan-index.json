@@ -1,0 +1,876 @@
+{
+ "plan": [
+  {
+   "code": "F001",
+   "type": "Formation en ligne",
+   "n": 1,
+   "p": "Commun",
+   "m": 1,
+   "h": null
+  },
+  {
+   "code": "F002",
+   "type": "Formation en ligne",
+   "n": 2,
+   "p": "Commun",
+   "m": 1,
+   "h": null
+  },
+  {
+   "code": "F003",
+   "type": "Formation en ligne",
+   "n": 3,
+   "p": "Commun",
+   "m": 1,
+   "h": null
+  },
+  {
+   "code": "F006",
+   "type": "Formation en ligne",
+   "n": 6,
+   "p": "Commun",
+   "m": 1,
+   "h": null
+  },
+  {
+   "code": "F011",
+   "type": "Formation en ligne",
+   "n": 11,
+   "p": "Commun",
+   "m": 1,
+   "h": null
+  },
+  {
+   "code": "A01",
+   "type": "Module toolkit",
+   "n": null,
+   "p": "Associate",
+   "m": 1,
+   "h": 8
+  },
+  {
+   "code": "S01",
+   "type": "Module toolkit",
+   "n": null,
+   "p": "Senior Associate",
+   "m": 1,
+   "h": 8
+  },
+  {
+   "code": "F015",
+   "type": "Formation en ligne",
+   "n": 15,
+   "p": "Commun",
+   "m": 2,
+   "h": null
+  },
+  {
+   "code": "F016",
+   "type": "Formation en ligne",
+   "n": 16,
+   "p": "Commun",
+   "m": 2,
+   "h": null
+  },
+  {
+   "code": "F020",
+   "type": "Formation en ligne",
+   "n": 20,
+   "p": "Commun",
+   "m": 2,
+   "h": null
+  },
+  {
+   "code": "A02",
+   "type": "Module toolkit",
+   "n": null,
+   "p": "Associate",
+   "m": 2,
+   "h": 8
+  },
+  {
+   "code": "F023",
+   "type": "Formation en ligne",
+   "n": 23,
+   "p": "Senior Associate",
+   "m": 2,
+   "h": null
+  },
+  {
+   "code": "F024",
+   "type": "Formation en ligne",
+   "n": 24,
+   "p": "Senior Associate",
+   "m": 2,
+   "h": null
+  },
+  {
+   "code": "S02",
+   "type": "Module toolkit",
+   "n": null,
+   "p": "Senior Associate",
+   "m": 2,
+   "h": 8
+  },
+  {
+   "code": "F028",
+   "type": "Formation en ligne",
+   "n": 28,
+   "p": "Associate",
+   "m": 3,
+   "h": null
+  },
+  {
+   "code": "A03",
+   "type": "Module toolkit",
+   "n": null,
+   "p": "Associate",
+   "m": 3,
+   "h": 8
+  },
+  {
+   "code": "F050",
+   "type": "Formation en ligne",
+   "n": 50,
+   "p": "Senior Associate",
+   "m": 3,
+   "h": null
+  },
+  {
+   "code": "S03",
+   "type": "Module toolkit",
+   "n": null,
+   "p": "Senior Associate",
+   "m": 3,
+   "h": 8
+  },
+  {
+   "code": "F029",
+   "type": "Formation en ligne",
+   "n": 29,
+   "p": "Associate",
+   "m": 4,
+   "h": null
+  },
+  {
+   "code": "A04",
+   "type": "Module toolkit",
+   "n": null,
+   "p": "Associate",
+   "m": 4,
+   "h": 8
+  },
+  {
+   "code": "F005",
+   "type": "Formation en ligne",
+   "n": 5,
+   "p": "Senior Associate",
+   "m": 4,
+   "h": null
+  },
+  {
+   "code": "F007",
+   "type": "Formation en ligne",
+   "n": 7,
+   "p": "Senior Associate",
+   "m": 4,
+   "h": null
+  },
+  {
+   "code": "S04",
+   "type": "Module toolkit",
+   "n": null,
+   "p": "Senior Associate",
+   "m": 4,
+   "h": 8
+  },
+  {
+   "code": "F043",
+   "type": "Formation en ligne",
+   "n": 43,
+   "p": "Associate",
+   "m": 5,
+   "h": null
+  },
+  {
+   "code": "F046",
+   "type": "Formation en ligne",
+   "n": 46,
+   "p": "Associate",
+   "m": 5,
+   "h": null
+  },
+  {
+   "code": "A05",
+   "type": "Module toolkit",
+   "n": null,
+   "p": "Associate",
+   "m": 5,
+   "h": 8
+  },
+  {
+   "code": "F055",
+   "type": "Formation en ligne",
+   "n": 55,
+   "p": "Senior Associate",
+   "m": 5,
+   "h": null
+  },
+  {
+   "code": "S05",
+   "type": "Module toolkit",
+   "n": null,
+   "p": "Senior Associate",
+   "m": 5,
+   "h": 8
+  },
+  {
+   "code": "F057",
+   "type": "Formation en ligne",
+   "n": 57,
+   "p": "Associate",
+   "m": 6,
+   "h": null
+  },
+  {
+   "code": "A06",
+   "type": "Module toolkit",
+   "n": null,
+   "p": "Associate",
+   "m": 6,
+   "h": 8
+  },
+  {
+   "code": "F039",
+   "type": "Formation en ligne",
+   "n": 39,
+   "p": "Senior Associate",
+   "m": 6,
+   "h": null
+  },
+  {
+   "code": "S06",
+   "type": "Module toolkit",
+   "n": null,
+   "p": "Senior Associate",
+   "m": 6,
+   "h": 8
+  },
+  {
+   "code": "F010",
+   "type": "Formation en ligne",
+   "n": 10,
+   "p": "Associate",
+   "m": 7,
+   "h": null
+  },
+  {
+   "code": "F064",
+   "type": "Formation en ligne",
+   "n": 64,
+   "p": "Associate",
+   "m": 7,
+   "h": null
+  },
+  {
+   "code": "A07",
+   "type": "Module toolkit",
+   "n": null,
+   "p": "Associate",
+   "m": 7,
+   "h": 8
+  },
+  {
+   "code": "F049",
+   "type": "Formation en ligne",
+   "n": 49,
+   "p": "Senior Associate",
+   "m": 7,
+   "h": null
+  },
+  {
+   "code": "S07",
+   "type": "Module toolkit",
+   "n": null,
+   "p": "Senior Associate",
+   "m": 7,
+   "h": 8
+  },
+  {
+   "code": "F030",
+   "type": "Formation en ligne",
+   "n": 30,
+   "p": "Associate",
+   "m": 8,
+   "h": null
+  },
+  {
+   "code": "F032",
+   "type": "Formation en ligne",
+   "n": 32,
+   "p": "Associate",
+   "m": 8,
+   "h": null
+  },
+  {
+   "code": "A08",
+   "type": "Module toolkit",
+   "n": null,
+   "p": "Associate",
+   "m": 8,
+   "h": 8
+  },
+  {
+   "code": "F101",
+   "type": "Formation en ligne",
+   "n": 101,
+   "p": "Senior Associate",
+   "m": 8,
+   "h": null
+  },
+  {
+   "code": "S08",
+   "type": "Module toolkit",
+   "n": null,
+   "p": "Senior Associate",
+   "m": 8,
+   "h": 8
+  },
+  {
+   "code": "F031",
+   "type": "Formation en ligne",
+   "n": 31,
+   "p": "Associate",
+   "m": 9,
+   "h": null
+  },
+  {
+   "code": "F033",
+   "type": "Formation en ligne",
+   "n": 33,
+   "p": "Associate",
+   "m": 9,
+   "h": null
+  },
+  {
+   "code": "A09",
+   "type": "Module toolkit",
+   "n": null,
+   "p": "Associate",
+   "m": 9,
+   "h": 8
+  },
+  {
+   "code": "F040",
+   "type": "Formation en ligne",
+   "n": 40,
+   "p": "Senior Associate",
+   "m": 9,
+   "h": null
+  },
+  {
+   "code": "S09",
+   "type": "Module toolkit",
+   "n": null,
+   "p": "Senior Associate",
+   "m": 9,
+   "h": 4
+  },
+  {
+   "code": "F034",
+   "type": "Formation en ligne",
+   "n": 34,
+   "p": "Associate",
+   "m": 10,
+   "h": null
+  },
+  {
+   "code": "F035",
+   "type": "Formation en ligne",
+   "n": 35,
+   "p": "Associate",
+   "m": 10,
+   "h": null
+  },
+  {
+   "code": "A10",
+   "type": "Module toolkit",
+   "n": null,
+   "p": "Associate",
+   "m": 10,
+   "h": 6
+  },
+  {
+   "code": "F041",
+   "type": "Formation en ligne",
+   "n": 41,
+   "p": "Senior Associate",
+   "m": 10,
+   "h": null
+  },
+  {
+   "code": "S10",
+   "type": "Module toolkit",
+   "n": null,
+   "p": "Senior Associate",
+   "m": 10,
+   "h": 8
+  },
+  {
+   "code": "F036",
+   "type": "Formation en ligne",
+   "n": 36,
+   "p": "Associate",
+   "m": 11,
+   "h": null
+  },
+  {
+   "code": "A11",
+   "type": "Module toolkit",
+   "n": null,
+   "p": "Associate",
+   "m": 11,
+   "h": 8
+  },
+  {
+   "code": "F047",
+   "type": "Formation en ligne",
+   "n": 47,
+   "p": "Senior Associate",
+   "m": 11,
+   "h": null
+  },
+  {
+   "code": "S11",
+   "type": "Module toolkit",
+   "n": null,
+   "p": "Senior Associate",
+   "m": 11,
+   "h": 8
+  },
+  {
+   "code": "F044",
+   "type": "Formation en ligne",
+   "n": 44,
+   "p": "Associate",
+   "m": 12,
+   "h": null
+  },
+  {
+   "code": "F048",
+   "type": "Formation en ligne",
+   "n": 48,
+   "p": "Associate",
+   "m": 12,
+   "h": null
+  },
+  {
+   "code": "A12",
+   "type": "Module toolkit",
+   "n": null,
+   "p": "Associate",
+   "m": 12,
+   "h": 7
+  },
+  {
+   "code": "F056",
+   "type": "Formation en ligne",
+   "n": 56,
+   "p": "Senior Associate",
+   "m": 12,
+   "h": null
+  },
+  {
+   "code": "F090",
+   "type": "Formation en ligne",
+   "n": 90,
+   "p": "Senior Associate",
+   "m": 12,
+   "h": null
+  },
+  {
+   "code": "S12",
+   "type": "Module toolkit",
+   "n": null,
+   "p": "Senior Associate",
+   "m": 12,
+   "h": 5
+  }
+ ],
+ "cat": [
+  {
+   "n": 1,
+   "t": "Prévention de l'exploitation et des abus sexuels (PSEA)",
+   "h": 1.5,
+   "u": "https://agora.unicef.org/course/info.php?id=18166"
+  },
+  {
+   "n": 2,
+   "t": "Protection contre l'exploitation et les abus sexuels dans le secteur de l'aide",
+   "h": 2,
+   "u": "https://learning.unpartnerportal.org/course/view.php?id=10"
+  },
+  {
+   "n": 3,
+   "t": "Principes éthiques applicables à la recherche impliquant des personnes, cours de base",
+   "h": 1,
+   "u": "https://agora.unicef.org/course/info.php?id=72313"
+  },
+  {
+   "n": 5,
+   "t": "Fraud Awareness, édition partenaires de mise en œuvre",
+   "h": 1.5,
+   "u": "https://agora.unicef.org/course/info.php?id=24880"
+  },
+  {
+   "n": 6,
+   "t": "La lutte contre la corruption I : les connaissances de base",
+   "h": 1,
+   "u": "https://www.u4.no/courses/fondamentaux-de-la-lutte-contre-la-corruption-i-les-connaissances-de-base"
+  },
+  {
+   "n": 7,
+   "t": "Gérer les dilemmes éthiques et les cas de corruption de faible intensité",
+   "h": 1,
+   "u": "https://www.u4.no/courses/gerer-les-cas-de-manquement-a-l-ethique-et-de-petite-corruption"
+  },
+  {
+   "n": 10,
+   "t": "Sensibilisation à la responsabilité des données, Essentials",
+   "h": 0.5,
+   "u": "https://kayaconnect.org/course/info.php?id=10770"
+  },
+  {
+   "n": 11,
+   "t": "Certificat de sécurité et de sûreté personnelles",
+   "h": 2.5,
+   "u": "https://www.disasterready.org/certificate-safety-security"
+  },
+  {
+   "n": 15,
+   "t": "Claude 101",
+   "h": null,
+   "u": "https://anthropic.skilljar.com/"
+  },
+  {
+   "n": 16,
+   "t": "AI Fluency: Framework & Foundations",
+   "h": null,
+   "u": "https://anthropic.skilljar.com/"
+  },
+  {
+   "n": 20,
+   "t": "Objectif IA : initiez-vous à l'intelligence artificielle",
+   "h": 6,
+   "u": "https://openclassrooms.com/fr/courses/6417031-objectif-ia-initiez-vous-a-lintelligence-artificielle"
+  },
+  {
+   "n": 23,
+   "t": "Generative AI Overview for Project Managers",
+   "h": 1,
+   "u": "https://www.pmi.org/shop/p-/elearning/EL083"
+  },
+  {
+   "n": 24,
+   "t": "Talking to AI: Prompt Engineering for Project Managers",
+   "h": 1,
+   "u": "https://www.pmi.org/shop/p-/elearning/talking-to-ai-prompt-engineering-for-project-managers/el128"
+  },
+  {
+   "n": 28,
+   "t": "Exercez votre esprit critique",
+   "h": 6,
+   "u": "https://openclassrooms.com/fr/courses/6836021-exercez-votre-esprit-critique"
+  },
+  {
+   "n": 29,
+   "t": "The Pyramid Principle, Consulting Toolbox",
+   "h": null,
+   "u": "https://slideworks.io/resources/the-pyramid-principle-mckinsey-toolbox-with-examples"
+  },
+  {
+   "n": 30,
+   "t": "How McKinsey Consultants Make PowerPoint Presentations",
+   "h": null,
+   "u": "https://slideworks.io/resources/how-mckinsey-consultants-make-presentations"
+  },
+  {
+   "n": 31,
+   "t": "Chaîne Analyst Academy",
+   "h": null,
+   "u": "https://www.youtube.com/@AnalystAcademy"
+  },
+  {
+   "n": 32,
+   "t": "Améliorez l'impact de vos présentations",
+   "h": 6,
+   "u": "https://openclassrooms.com/fr/courses/4525336-realisez-des-rapports-statistiques-clairs-et-impactants"
+  },
+  {
+   "n": 33,
+   "t": "Réalisez un diaporama pour accompagner votre présentation",
+   "h": 6,
+   "u": "https://openclassrooms.com/fr/courses/5870121-realisez-des-documents-de-presentation"
+  },
+  {
+   "n": 34,
+   "t": "Prenez la parole en public",
+   "h": 6,
+   "u": "https://openclassrooms.com/fr/courses/4577696-prenez-la-parole-en-public"
+  },
+  {
+   "n": 35,
+   "t": "Rédigez des écrits professionnels",
+   "h": 4,
+   "u": "https://openclassrooms.com/fr/courses/4929676-redigez-des-ecrits-professionnels"
+  },
+  {
+   "n": 36,
+   "t": "Initiez-vous au Design Thinking",
+   "h": 8,
+   "u": "https://openclassrooms.com/fr/courses/7231661-initiez-vous-au-design-thinking"
+  },
+  {
+   "n": 39,
+   "t": "Animez un atelier de créativité",
+   "h": 6,
+   "u": "https://openclassrooms.com/fr/courses/4421146-animez-un-atelier-de-creativite"
+  },
+  {
+   "n": 40,
+   "t": "Gérez votre temps efficacement",
+   "h": 12,
+   "u": "https://openclassrooms.com/fr/courses/5944991-gerez-votre-temps-efficacement"
+  },
+  {
+   "n": 41,
+   "t": "Réussissez vos rendez-vous commerciaux",
+   "h": 6,
+   "u": "https://openclassrooms.com/fr/courses/6391716-reussissez-vos-rendez-vous-commerciaux"
+  },
+  {
+   "n": 43,
+   "t": "Kickoff",
+   "h": 0.75,
+   "u": "https://www.pmi.org/learning/free-online-courses"
+  },
+  {
+   "n": 44,
+   "t": "Passer d'une idée à un projet de développement",
+   "h": 8,
+   "u": "https://mooc-campus.afd.fr/enrol/synopsis/index.php?id=51"
+  },
+  {
+   "n": 46,
+   "t": "Introduction à la mise en œuvre et au pilotage de projets de développement",
+   "h": 3,
+   "u": "https://mooc-campus.afd.fr/enrol/synopsis/index.php?id=21"
+  },
+  {
+   "n": 47,
+   "t": "Concevoir et mettre en place un dispositif de suivi-évaluation",
+   "h": 2.5,
+   "u": "https://mooc-campus.afd.fr/enrol/synopsis/index.php?id=124"
+  },
+  {
+   "n": 48,
+   "t": "Connaître et convaincre les financeurs",
+   "h": 0.33,
+   "u": "https://mooc-campus.afd.fr/enrol/synopsis/index.php?id=72"
+  },
+  {
+   "n": 49,
+   "t": "Certificat sur les bases du MEAL",
+   "h": 4.5,
+   "u": "https://fr.disasterready.org/meal-certificate"
+  },
+  {
+   "n": 50,
+   "t": "Certificat sur les fondamentaux de la gestion de projet",
+   "h": 5,
+   "u": "https://fr.disasterready.org/free-certificate-project-management"
+  },
+  {
+   "n": 55,
+   "t": "Initiez-vous à la gestion de projet agile",
+   "h": 6,
+   "u": "https://openclassrooms.com/fr/courses/4507926-initiez-vous-a-la-gestion-de-projet-agile"
+  },
+  {
+   "n": 56,
+   "t": "Certificate in Grant Writing",
+   "h": 3,
+   "u": "https://www.nonprofitready.org/free-grant-writing-certificate"
+  },
+  {
+   "n": 57,
+   "t": "Maîtrisez les fondamentaux d'Excel",
+   "h": 6,
+   "u": "https://openclassrooms.com/fr/courses/7168336-maitrisez-les-fondamentaux-d-excel"
+  },
+  {
+   "n": 64,
+   "t": "Cours d'initiation à KoboToolbox",
+   "h": 3,
+   "u": "https://academy.kobotoolbox.org/courses/initiation"
+  },
+  {
+   "n": 90,
+   "t": "Éléments fondamentaux du Cadre environnemental et social",
+   "h": 8,
+   "u": "https://www.banquemondiale.org/fr/projects-operations/environmental-and-social-framework/brief/esf-training"
+  },
+  {
+   "n": 101,
+   "t": "Adaptive Leadership",
+   "h": null,
+   "u": "https://acumenacademy.org/course/adaptive-leadership/"
+  }
+ ],
+ "mods": {
+  "A01": {
+   "code": "A01",
+   "t": "Le métier de consultant et les standards du cabinet",
+   "track": "Associate",
+   "outils": "T35 Charte d'équipe ; T20 Registre RAID (lecture)"
+  },
+  "A02": {
+   "code": "A02",
+   "t": "Travailler avec l'IA dans une mission",
+   "track": "Associate",
+   "outils": "Gabarit de consigne ; journal d'usage de l'IA"
+  },
+  "A03": {
+   "code": "A03",
+   "t": "Définir le problème",
+   "track": "Associate",
+   "outils": "T01 Fiche de définition du problème ; T18 Matrice pouvoir/intérêt"
+  },
+  "A04": {
+   "code": "A04",
+   "t": "Décomposer et prioriser",
+   "track": "Associate",
+   "outils": "T02 Arbre de questions ; T03 Arbre d'hypothèses ; T04 Arbre des leviers ; T05 Matrice de priorisation ; T06 Réponse du jour 1"
+  },
+  "A05": {
+   "code": "A05",
+   "t": "Plan de travail et collecte qualitative",
+   "track": "Associate",
+   "outils": "T07 Plan de travail par hypothèse ; T08 Guide d'entretien et fiche de synthèse"
+  },
+  "A06": {
+   "code": "A06",
+   "t": "Analyse quantitative et modélisation",
+   "track": "Associate",
+   "outils": "T09 Analyse 80/20 ; T10 Estimation par ordres de grandeur ; T11 Vérification de vraisemblance ; T22 Analyse de sensibilité (initiation)"
+  },
+  "A07": {
+   "code": "A07",
+   "t": "Données d'enquête et contrôle qualité",
+   "track": "Associate",
+   "outils": "Gabarit XLSForm ; tableau de bord de collecte ; T11 Vérification de vraisemblance"
+  },
+  "A08": {
+   "code": "A08",
+   "t": "Synthèse et storyline",
+   "track": "Associate",
+   "outils": "T12 Pyramide et SCQA ; T13 Storyline et maquette fantôme"
+  },
+  "A09": {
+   "code": "A09",
+   "t": "Diapositives de niveau cabinet",
+   "track": "Associate",
+   "outils": "T14 Titre-message ; T15 Choix du graphique ; T26 Revue qualité en trois passes"
+  },
+  "A10": {
+   "code": "A10",
+   "t": "Rédiger et restituer",
+   "track": "Associate",
+   "outils": "T12 Pyramide et SCQA ; gabarit de note exécutive"
+  },
+  "A11": {
+   "code": "A11",
+   "t": "Conception centrée sur l'usager et théorie du changement",
+   "track": "Associate",
+   "outils": "T16 Théorie du changement ; T17 Cadre logique ; guide de terrain IDEO.org (catalogue N° 37)"
+  },
+  "A12": {
+   "code": "A12",
+   "t": "Offre technique et soutenance",
+   "track": "Associate",
+   "outils": "T07 Plan de travail ; T05 Matrice de priorisation ; gabarit d'offre du cabinet"
+  },
+  "S01": {
+   "code": "S01",
+   "t": "Prendre en charge une priorité de livraison",
+   "track": "Senior Associate",
+   "outils": "T38 Fiche priorité de livraison ; T35 Charte d'équipe ; T18 Matrice pouvoir/intérêt"
+  },
+  "S02": {
+   "code": "S02",
+   "t": "Comprendre le défi : chaîne de livraison et point de départ",
+   "track": "Senior Associate",
+   "outils": "T39 Analyse de la chaîne de livraison ; T11 Vérification de vraisemblance ; protocole IA d'équipe"
+  },
+  "S03": {
+   "code": "S03",
+   "t": "Cibles et trajectoires",
+   "track": "Senior Associate",
+   "outils": "T40 Trajectoire ; T04 Arbre des leviers ; T22 Analyse de sensibilité"
+  },
+  "S04": {
+   "code": "S04",
+   "t": "Plan de livraison et premortem",
+   "track": "Senior Associate",
+   "outils": "T19 Premortem ; T20 Registre RAID ; T21 Analyse de scénarios ; T23 Arbre de décision ; T07 Plan de travail par hypothèse"
+  },
+  "S05": {
+   "code": "S05",
+   "t": "Routines de livraison : point hebdomadaire, note mensuelle, revue de performance",
+   "track": "Senior Associate",
+   "outils": "T36 Tableau de pilotage hebdomadaire ; T20 Registre RAID ; T41 Note mensuelle de livraison ; T42 Revue de performance"
+  },
+  "S06": {
+   "code": "S06",
+   "t": "Résoudre les problèmes de livraison tôt",
+   "track": "Senior Associate",
+   "outils": "T45 Triage des problèmes ; T43 Revue de priorité ; T32 Cinq pourquoi ; T33 Diagramme d'Ishikawa ; T24 Équipe rouge"
+  },
+  "S07": {
+   "code": "S07",
+   "t": "Juger la probabilité de livraison et la qualité des preuves",
+   "track": "Senior Associate",
+   "outils": "T44 Cadre d'évaluation de la probabilité de livraison ; T26 Revue qualité en trois passes ; T11 Vérification de vraisemblance"
+  },
+  "S08": {
+   "code": "S08",
+   "t": "Faire livrer par l'équipe : feedback et coaching",
+   "track": "Senior Associate",
+   "outils": "T27 Feedback SBI ; T28 Coaching GROW ; T29 Matrice RACI"
+  },
+  "S09": {
+   "code": "S09",
+   "t": "Délégation et livraison sur le terrain",
+   "track": "Senior Associate",
+   "outils": "T29 Matrice RACI ; T36 Tableau de pilotage hebdomadaire"
+  },
+  "S10": {
+   "code": "S10",
+   "t": "Faire décider : revues avec les décideurs et comités",
+   "track": "Senior Associate",
+   "outils": "T30 Pré-alignement du comité de pilotage ; T18 Matrice pouvoir/intérêt ; T25 Journal des décisions et RAPID ; T42 Revue de performance"
+  },
+  "S11": {
+   "code": "S11",
+   "t": "Apprendre et rendre la livraison durable",
+   "track": "Senior Associate",
+   "outils": "T31 Revue après action ; T34 Rétrospective ; T37 Fiche de capitalisation"
+  },
+  "S12": {
+   "code": "S12",
+   "t": "Bilan de livraison et performance de l'équipe",
+   "track": "Senior Associate",
+   "outils": "T27 Feedback SBI ; T40 Trajectoire ; T44 Cadre d'évaluation de la probabilité de livraison"
+  }
+ }
+}

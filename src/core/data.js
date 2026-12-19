@@ -1,0 +1,126 @@
+/**
+ * Noyau · données partagées
+ * Écriture partielle d'un document (patchDoc, selfPatch), fusion des données
+ * de suivi personnelles dans l'état (remerge) et annonce de connexion
+ * (announce, collections demandes et suivi).
+ */
+import { nowIso, todayIso } from "./format.js";
+import { meCid } from "./permissions.js";
+import { S } from "./state.js";
+
+const stripNull = (o) => {
+  if (!o || typeof o !== "object") return o;
+  const r = {};
+  for (const [k, v] of Object.entries(o)) if (v !== null && v !== undefined) r[k] = v;
+  return r;
+};
+export async function patchDoc(path, patch, base) {
+  const ref = S.db.doc(path);
+  try {
+    await ref.update(patch);
+  } catch (e) {
+    if (e && e.code === "invalid_argument") {
+      const s = await ref.get();
+      if (s.exists) throw e;
+      await ref.set({ ...(base || {}), ...patch });
+    } else throw e;
+  }
+}
+export const selfPatch = (col, patch) => patchDoc(col + "/" + S.uid, patch, { uid: S.uid, cid: meCid() });
+/* Fusion des données partagées (saisies par la direction) et des espaces personnels (saisis par chaque consultant) */
+export function remerge() {
+  const R = S.raw,
+    M = S.annu || {},
+    cidOf = (u) => (M[u] && M[u].actif !== false ? M[u].cid : null),
+    newer = (a, b) => String((a && a.at) || "") >= String((b && b.at) || "");
+  const prog = JSON.parse(JSON.stringify(R.prog || {}));
+  for (const [u, d] of Object.entries(S.sv)) {
+    const cid = cidOf(u);
+    if (!cid) continue;
+    const P = (prog[cid] = prog[cid] || {});
+    for (const [code, it0] of Object.entries(d.prog || {})) {
+      const it = stripNull(it0),
+        base = P[code] || {};
+      delete it.n;
+      if (!base.at || newer(it, base)) {
+        const n = base.n,
+          nat = base.nat || base.at;
+        P[code] = { ...it };
+        if (n != null) {
+          P[code].n = n;
+          P[code].nat = nat;
+        }
+      }
+    }
+  }
+  for (const [u, d] of Object.entries(S.sv)) {
+    const me = cidOf(u);
+    if (!me) continue;
+    for (const [tc, codes] of Object.entries(d.notes || {})) {
+      const t = S.team.find((x) => x.id === tc);
+      if (!t || t.coach !== me) continue;
+      const P = (prog[tc] = prog[tc] || {});
+      for (const [code, x] of Object.entries(codes || {})) {
+        if (!x || x.n == null) continue;
+        const cur = P[code] || {};
+        if (!cur.nat || String(x.at) >= String(cur.nat)) P[code] = { ...cur, n: Number(x.n), nat: x.at, par: me };
+      }
+    }
+  }
+  S.prog = prog;
+  const pres = { ...(R.presence || {}) };
+  for (const [u, d] of Object.entries(S.sv)) {
+    const cid = cidOf(u);
+    if (!cid) continue;
+    for (const [w, v] of Object.entries(d.presence || {}))
+      pres[cid + "_" + w] = { cid, week: w, days: stripNull(v && v.days) };
+  }
+  S.presence = pres;
+  const acts = [...(R.actions || [])];
+  for (const [u, d] of Object.entries(S.sv)) {
+    const cid = cidOf(u);
+    if (!cid) continue;
+    for (const [id, a] of Object.entries(d.actions || {})) if (a) acts.push({ ...a, id, cid, _self: u });
+  }
+  S.actions = acts;
+  const livr = { ...(R.livr || {}) };
+  for (const [u, d] of Object.entries(S.sv)) {
+    const cid = cidOf(u);
+    if (cid && d.livr) livr[cid] = { ...d.livr, cid, traj: stripNull(d.livr.traj), reel: stripNull(d.livr.reel) };
+  }
+  S.livr = livr;
+  const leaves = [...(R.leaves || [])],
+    dec = { ...(R.decisions || {}) };
+  for (const [u, d] of Object.entries(S.ps)) {
+    const cid = cidOf(u);
+    if (!cid) continue;
+    for (const [id, l] of Object.entries(d.leaves || {}))
+      if (l) leaves.push({ ...l, id: "p-" + u + "-" + id, cid, _self: u, _lid: id });
+  }
+  for (const [u, d] of Object.entries(S.av))
+    for (const [id, x] of Object.entries(d.decisions || {})) if (x) dec["p-" + u + "-" + id] = x;
+  S.leaves = leaves;
+  S.decisions = dec;
+}
+export async function announce() {
+  /* Chaque visiteur reconnu est relié à son rôle ; un visiteur inconnu laisse une demande que la direction traite. */
+  if (!S.db || !S.user || S.announced) return;
+  S.announced = true;
+  try {
+    const me = await S.user.me();
+    S.uid = (me && me.id) || null;
+    if (!S.uid) return;
+    S.myEmail = me.email || "";
+    S.myName = me.name || "";
+    if (S.annu[S.uid]) {
+      if (S.annu[S.uid].cid && !S.canAdmin) {
+        const d = S.sv[S.uid];
+        if (!d || d.vu !== todayIso()) await selfPatch("suivi", { vu: todayIso() });
+      }
+      return;
+    }
+    const ref = S.db.doc("demandes/" + S.uid),
+      s = await ref.get();
+    if (!s.exists) await ref.set({ uid: S.uid, email: S.myEmail, name: S.myName, at: nowIso() });
+  } catch (e) {}
+}

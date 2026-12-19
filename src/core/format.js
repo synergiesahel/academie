@@ -1,0 +1,111 @@
+/**
+ * Noyau · formats
+ * Échappement HTML, nombres, pourcentages, dates (ISO et françaises), mois
+ * du parcours, jours ouvrés, montants en FCFA.
+ */
+import { MOIS } from "../config/constants.js";
+import { S } from "./state.js";
+
+export const esc = (v) =>
+  String(v ?? "").replace(
+    /[&<>"']/g,
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+  );
+export const pct = (x) => (x == null || isNaN(x) ? "–" : Math.round(x * 100) + " %");
+export const n1 = (x) => (x == null || isNaN(x) ? "–" : x.toFixed(1).replace(".", ","));
+export const n0 = (x) => (x == null || isNaN(x) ? "–" : String(Math.round(x)));
+export const iso = (d) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+export const fr = (s) => {
+  if (!s) return "–";
+  const [y, m, d] = s.split("-");
+  return `${d}/${m}/${y}`;
+};
+export const todayIso = () => iso(new Date());
+export function sit() {
+  return S.settings.situation || todayIso();
+}
+function monthStart(m) {
+  const [y, mo] = S.settings.start.split("-").map(Number);
+  return new Date(y, mo - 1 + m - 1, 1);
+}
+export function ech(m) {
+  const [y, mo] = S.settings.start.split("-").map(Number);
+  return iso(new Date(y, mo - 1 + m, 0));
+}
+export function monthLabel(m) {
+  const d = monthStart(m);
+  return `${MOIS[d.getMonth()]} ${d.getFullYear()}`;
+}
+export function cap() {
+  return S.settings.daysPerMonth * S.settings.hoursPerDay;
+}
+export const avg = (a) => {
+  const v = a.filter((x) => x != null && !isNaN(x));
+  return v.length ? v.reduce((p, q) => p + q, 0) / v.length : null;
+};
+export function monday(isoStr) {
+  const [y, m, d] = isoStr.split("-").map(Number);
+  const dt = new Date(y, m - 1, d);
+  const k = (dt.getDay() + 6) % 7;
+  dt.setDate(dt.getDate() - k);
+  return iso(dt);
+}
+export function addDays(isoStr, n) {
+  const [y, m, d] = isoStr.split("-").map(Number);
+  return iso(new Date(y, m - 1, d + n));
+}
+export function workDays(a, b) {
+  if (!a || !b || b < a) return 0;
+  let n = 0,
+    x = a;
+  while (x <= b) {
+    const [y, m, d] = x.split("-").map(Number);
+    const w = new Date(y, m - 1, d).getDay();
+    if (w !== 0) n++;
+    x = addDays(x, 1);
+  }
+  return n;
+} /* jours ouvrables : du lundi au samedi (RI, art. 16 et 17) */
+export function daysTo(isoStr) {
+  const [y, m, d] = isoStr.split("-").map(Number);
+  const [a, b, c] = todayIso().split("-").map(Number);
+  return Math.round((new Date(y, m - 1, d) - new Date(a, b - 1, c)) / 864e5);
+}
+export function longDate(s) {
+  if (!s) return "[À compléter]";
+  const [y, m, d] = s.split("-").map(Number);
+  return `${d === 1 ? "1er" : d} ${MOIS[m - 1]} ${y}`;
+}
+export const nowIso = () => new Date().toISOString();
+export const slug = (e) =>
+  String(e || "")
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "")
+    .slice(0, 180);
+export function addMonths(d, n) {
+  const [y, m] = String(d).split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1 + n + 1, 0)).toISOString().slice(0, 10);
+}
+/* ---------- Registre des documents ---------- */
+export const fcfa = (n) => {
+  const v = Math.round(Number(n) || 0);
+  return (v < 0 ? "-" : "") + String(Math.abs(v)).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " FCFA";
+};
+/* ---------- Paie ---------- */
+export const deM = (m) => (/^[aeiouéèâ]/i.test(moisLab(m)) ? "d’" + moisLab(m) : "de " + moisLab(m));
+export const moisLab = (m) => {
+  const [y, mo] = m.split("-").map(Number);
+  return `${MOIS[mo - 1]} ${y}`;
+};
+export const lastDay = (m) => {
+  const [y, mo] = m.split("-").map(Number);
+  return iso(new Date(y, mo, 0));
+};
+export const shiftM = (m, n) => {
+  const [y, mo] = m.split("-").map(Number);
+  return iso(new Date(y, mo - 1 + n, 1)).slice(0, 7);
+};
+export const prevMonth = (m) => shiftM(m, -1);
