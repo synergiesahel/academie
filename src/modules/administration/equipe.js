@@ -7,9 +7,10 @@ import { $ } from "../../core/dom.js";
 import { esc, todayIso } from "../../core/format.js";
 import { S } from "../../core/state.js";
 import { head } from "../../ui/page-header.js";
+import { peut } from "../../core/permissions.js";
 
 export function vEquipe() {
-  const ro = !S.live || !S.canAdmin;
+  const ro = !S.live || !peut("equipe.ecrire");
   let h = head(
     "Équipe",
     ro

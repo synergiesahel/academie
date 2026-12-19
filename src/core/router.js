@@ -9,7 +9,7 @@ import { CHEMINS, pathOf } from "../config/navigation.js";
 import { $ } from "./dom.js";
 import { messageChargementRubrique } from "./errors.js";
 import { deM, esc, fr, sit, todayIso } from "./format.js";
-import { homeView, meCid, roleNow, viewAllowed } from "./permissions.js";
+import { homeView, meCid, peut, roleNow, viewAllowed } from "./permissions.js";
 import { PLAN_INDEX } from "./plan-index.js";
 import { ORDRE_LIAISONS, loadView, registerBinder, runBinders, viewFn } from "./registry.js";
 import { S } from "./state.js";
@@ -39,14 +39,14 @@ export function go(v, sel) {
 }
 function banner() {
   let h = "";
-  if (S.settings.simulation && S.canAdmin)
+  if (S.settings.simulation && peut("simulation"))
     h += `<div class="banner">Mode simulation actif depuis le ${fr(S.settings.start)}.</div>`;
   {
     const n = paieDue();
     if (n && S.view !== "paie")
       h += `<div class="banner">Paie ${esc(deM(todayIso().slice(0, 7)))} : ${n} document(s) à traiter. <a href="${pathOf("paie")}" data-go="paie">Ouvrir</a></div>`;
   }
-  if (S.live && S.user && !S.canAdmin && S.uid !== null && !meCid())
+  if (S.live && S.user && !peut("equipe.ecrire") && S.uid !== null && !meCid())
     h += `<div class="banner">Compte non activé. Contactez la direction.</div>`;
   if (!S.live) h += `<div class="banner info">Consultation seule : les saisies ne sont pas enregistrées.</div>`;
   return h;
@@ -84,7 +84,14 @@ export function render() {
   renderNav();
   const vw = (() => {
     const vw = viewAllowed(S.view) ? S.view : homeView();
-    if (roleNow()) S.view = vw;
+    if (roleNow()) {
+      /* Rubrique interdite demandée par son adresse : l'adresse suit la rubrique affichée. */
+      if (vw !== S.view)
+        try {
+          history.replaceState(null, "", pathOf(vw));
+        } catch (e) {}
+      S.view = vw;
+    }
     return vw;
   })();
   const cle = CHEMINS[vw] ? vw : "tableau",

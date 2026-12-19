@@ -7,7 +7,7 @@ import { BUREAUX } from "../../config/constants.js";
 import { patchDoc, selfPatch } from "../../core/data.js";
 import { $ } from "../../core/dom.js";
 import { addDays, esc, fr, monday, pct, todayIso } from "../../core/format.js";
-import { canEditFor, meCid, scopeIds, teamView, uidOf } from "../../core/permissions.js";
+import { canEditFor, meCid, peut, scopeIds, teamView, uidOf } from "../../core/permissions.js";
 import { render } from "../../core/router.js";
 import { S } from "../../core/state.js";
 import { coachName, feu } from "../performance/service.js";
@@ -33,7 +33,7 @@ function mailBlock(a) {
 export function vActions() {
   if (!S.aweek) S.aweek = monday(todayIso());
   const RO0 = !S.live || S.canWrite === false,
-    ro = RO0 || !(S.canAdmin || meCid()),
+    ro = RO0 || !(peut("equipe.ecrire") || meCid()),
     t = todayIso();
   const tva = teamView("actions"),
     fb = tva ? S.afB || "" : "",
@@ -64,7 +64,7 @@ export function vActions() {
   if (!ro)
     h += `<h2>Nouvelle action</h2><div class="panel"><div class="row">
     <select id="naC">${S.team
-      .filter((c) => S.canAdmin || c.id === meCid())
+      .filter((c) => peut("equipe.ecrire") || c.id === meCid())
       .map((c) => `<option value="${esc(c.id)}">${esc(c.id)} · ${esc(c.nom)}</option>`)
       .join("")}</select>
     <input id="naT" placeholder="Action (verbe + résultat attendu)" style="min-width:260px;flex:1">
@@ -110,7 +110,7 @@ async function actWrite(a, tr) {
     if (!canEditFor(a.cid)) throw 0;
     const { _self, ...x } = a,
       u = _self || uidOf(a.cid);
-    if (!S.canAdmin) {
+    if (!peut("equipe.ecrire")) {
       const { id, cid, ...body } = x;
       await selfPatch("suivi", { actions: { [a.id]: body } });
     } else if (u) {

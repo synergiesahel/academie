@@ -9,6 +9,7 @@ import { effEnd, rhs } from "../quotidien/service.js";
 import { endFeu } from "./service.js";
 import { pill } from "../../ui/badge.js";
 import { head, rhOnly } from "../../ui/page-header.js";
+import { peut } from "../../core/permissions.js";
 
 const CHECK = [
   "Entretien de sortie réalisé",
@@ -21,7 +22,7 @@ const CHECK = [
   "Certificat de travail remis",
 ];
 export function vFins() {
-  if (!(S.live && S.canAdmin)) return rhOnly("Fins de contrat");
+  if (!(S.live && peut("rh"))) return rhOnly("Fins de contrat");
   const r = rhs();
   const L = S.team
     .map((t) => ({ t, k: S.rh[t.id] }))

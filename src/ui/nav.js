@@ -1,28 +1,42 @@
 /**
  * Interface · menu
- * Menu latéral : « Mon espace », groupes de rubriques visibles et compteurs.
+ * Menu latéral : accueil, « Mon espace », groupes de rubriques visibles et
+ * compteurs. Les rubriques et les compteurs affichés viennent de
+ * config/roles.js ; un groupe sans rubrique visible disparaît.
  */
 import { PERSO, VIEWS } from "../config/navigation.js";
+import { COMPTEURS, VUES_PERSONNELLES } from "../config/roles.js";
 import { $ } from "../core/dom.js";
-import { meCid, myReports, teamView, viewAllowed } from "../core/permissions.js";
+import { meCid, myReports, peut, teamView, viewAllowed } from "../core/permissions.js";
 import { go } from "../core/router.js";
 import { S } from "../core/state.js";
 import { paieDue } from "../modules/documents/service.js";
-import { leaveStatus, todo } from "../modules/quotidien/service.js";
+import { congesADecider, connexionsARelier, mesActionsEnRetard, todo } from "../modules/quotidien/service.js";
 
+/** Nombre d'éléments qui attendent la personne connectée, par compteur de COMPTEURS. */
+const COMPTES = {
+  congesADecider: () => congesADecider().length,
+  mesActionsEnRetard: () => mesActionsEnRetard().length,
+  connexionsARelier: () => connexionsARelier().length,
+  paieDue: () => paieDue(),
+  aFaire: () =>
+    (peut("taches.admin") ? todo().reduce((s, t) => s + t.n, 0) : congesADecider().length) +
+    mesActionsEnRetard().length,
+};
+export function compteur(k) {
+  const c = COMPTEURS[k];
+  if (!c || !S.live || (c.capacite && !peut(c.capacite))) return 0;
+  return COMPTES[c.compte]() || 0;
+}
 function navBadge(k) {
-  let n = 0;
-  if (k === "tableau") n = todo().reduce((s, t) => s + t.n, 0);
-  else if (k === "paie") n = paieDue();
-  else if (k === "conges" && S.canAdmin) n = S.leaves.filter((l) => leaveStatus(l) === "En attente").length;
-  else if (k === "acces" && S.canAdmin) n = Object.values(S.demandes).filter((d) => !S.annu[d.uid]).length;
-  return n ? ` <span class="pill Rouge">${n}</span>` : "";
+  const n = compteur(k);
+  return n ? ` <span class="pill Rouge" aria-label="${n} à traiter">${n}</span>` : "";
 }
 export function persoItems() {
   const me = meCid();
   if (!me) return [];
   const lead = teamView("tableau");
-  const P = PERSO.filter(([k]) => k === "fiche" || k === "actions" || (!lead && viewAllowed(k)));
+  const P = PERSO.filter(([k]) => VUES_PERSONNELLES.includes(k) || (!lead && viewAllowed(k)));
   if (!lead && myReports().length) P.splice(2, 0, ["equipe-moi", "Mon équipe"]);
   return P;
 }
@@ -44,9 +58,13 @@ export function renderNav() {
           `<button type="button" data-me="${k}" ${on(k) ? 'aria-current="page"' : ""}>${l}${lead ? "" : navBadge(k)}</button>`,
       ).join("")
     : "";
+  const accueil = viewAllowed("accueil")
+    ? `<button type="button" data-v="accueil" ${S.view === "accueil" ? 'aria-current="page"' : ""}>Accueil${navBadge("accueil")}</button>`
+    : "";
+  h = accueil + h;
   h += VIEWS.map(([g, items0]) => {
     const items = items0.filter(
-      ([k]) => !placed.has(k) && viewAllowed(k) && ((k !== "fiche" && k !== "actions") || teamView(k)),
+      ([k]) => k !== "accueil" && !placed.has(k) && viewAllowed(k) && (!VUES_PERSONNELLES.includes(k) || teamView(k)),
     );
     return items.length
       ? `<div class="navgroup">${g}</div>` +

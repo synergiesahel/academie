@@ -4,7 +4,7 @@
  */
 import { PERMS } from "../../config/constants.js";
 import { esc, fr, todayIso, workDays } from "../../core/format.js";
-import { meCid, scopeIds, teamView } from "../../core/permissions.js";
+import { meCid, peut, scopeIds, teamView } from "../../core/permissions.js";
 import { S } from "../../core/state.js";
 import { coachName } from "../performance/service.js";
 import { canDecideLeave, lateRequest, leaveStatus, managerOf, permMax, rhs } from "./service.js";
@@ -22,7 +22,7 @@ const LTYPES = [
 export function vConges() {
   const r = rhs(),
     ro = !S.live || S.canWrite === false,
-    adm = S.live && S.canAdmin;
+    adm = S.live && peut("equipe.ecrire");
   let h = head(
     "Congés et absences",
     "Le consultant dépose sa demande, la direction l'approuve ou la refuse. Les demandes approuvées apparaissent dans le planning de présence.",
@@ -30,7 +30,7 @@ export function vConges() {
   if (!ro && (adm || meCid()))
     h += `<div class="panel"><h3>Nouvelle demande</h3><div class="row">
    <select id="lC">${S.team
-     .filter((t) => S.canAdmin || t.id === meCid())
+     .filter((t) => peut("equipe.ecrire") || t.id === meCid())
      .map((t) => `<option value="${esc(t.id)}">${esc(t.id)} · ${esc(t.nom)}</option>`)
      .join("")}</select>
    <select id="lT">${LTYPES.map((t) => `<option>${t}</option>`).join("")}</select>

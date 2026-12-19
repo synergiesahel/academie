@@ -6,7 +6,7 @@
 import { $ } from "../../core/dom.js";
 import { addDays, addMonths, esc, fr, todayIso } from "../../core/format.js";
 import { logAct, logVal } from "../../core/journal.js";
-import { myNom, myRole } from "../../core/permissions.js";
+import { myNom, myRole, peut } from "../../core/permissions.js";
 import { render } from "../../core/router.js";
 import { S } from "../../core/state.js";
 import { ctShort } from "./service.js";
@@ -15,7 +15,7 @@ import { tile } from "../../ui/indicator-card.js";
 import { head, rhOnly } from "../../ui/page-header.js";
 
 function canRenew() {
-  return !!S.live && ["Gérante", "Direction"].includes(myRole());
+  return !!S.live && peut("renouvellements.decider");
 }
 const RN_OPTS = [
   ["cdd3", "CDD 3 mois"],
@@ -61,7 +61,7 @@ function rnLabel(k) {
       : `CDD ${k.renewMois || 6} mois`;
 }
 export function vRenouv() {
-  if (!(S.live && S.canAdmin)) return rhOnly("Renouvellements");
+  if (!(S.live && peut("rh"))) return rhOnly("Renouvellements");
   const ok = canRenew(),
     R = (S.rnSel = S.rnSel || {}),
     bulk = S.rnBulk || "cdd6";

@@ -5,6 +5,7 @@
 import { esc } from "../../core/format.js";
 import { S } from "../../core/state.js";
 import { head } from "../../ui/page-header.js";
+import { peut } from "../../core/permissions.js";
 
 /* ---------- Journal des actions sensibles ---------- */
 const JTYPES = {
@@ -18,7 +19,7 @@ const JTYPES = {
   export: "Export de la base",
 };
 export function vJournal() {
-  if (!(S.live && S.isOwner))
+  if (!(S.live && peut("journal")))
     return head("Journal des actions sensibles", "") + `<div class="panel empty">Réservé à la gérante.</div>`;
   const who = (u) => {
     const a = Object.values(S.acces).find((x) => x.uid === u);

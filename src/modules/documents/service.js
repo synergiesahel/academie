@@ -5,9 +5,10 @@
 import { lastDay, todayIso } from "../../core/format.js";
 import { S } from "../../core/state.js";
 import { effEnd } from "../quotidien/service.js";
+import { peut } from "../../core/permissions.js";
 
 export function paieDue() {
-  if (!(S.live && S.canAdmin)) return 0;
+  if (!(S.live && peut("rh"))) return 0;
   const st = pset(),
     d = Number(todayIso().slice(8));
   if (d < (Number(st.rappel) || 25)) return 0;

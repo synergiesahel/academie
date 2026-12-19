@@ -8,9 +8,10 @@ import { effEnd, rhs } from "../quotidien/service.js";
 import { CTYPES, REGIMES, ctLabel, endFeu, orgForm } from "./service.js";
 import { tile } from "../../ui/indicator-card.js";
 import { head, rhOnly } from "../../ui/page-header.js";
+import { peut } from "../../core/permissions.js";
 
 export function vContrats() {
-  if (!(S.live && S.canAdmin)) return rhOnly("Contrats");
+  if (!(S.live && peut("rh"))) return rhOnly("Contrats");
   const sel = S.csel && S.team.find((t) => t.id === S.csel) ? S.csel : (S.team[0] || {}).id;
   S.csel = sel;
   const c = S.team.find((t) => t.id === sel),

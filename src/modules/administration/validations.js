@@ -8,6 +8,7 @@ import { planLabel } from "../../core/plan.js";
 import { S } from "../../core/state.js";
 import { tile } from "../../ui/indicator-card.js";
 import { head, rhOnly } from "../../ui/page-header.js";
+import { peut } from "../../core/permissions.js";
 
 /* ---------- Renouvellements et validations ---------- */
 const VTYPES = {
@@ -18,7 +19,7 @@ const VTYPES = {
   evaluation: "Évaluation",
 };
 export function vValid() {
-  if (!(S.live && S.canAdmin)) return rhOnly("Validations");
+  if (!(S.live && peut("rh"))) return rhOnly("Validations");
   const E = [];
   for (const [u, d] of Object.entries(S.valids || {}))
     for (const [id, e] of Object.entries((d && d.e) || {})) if (e) E.push({ ...e, id, u });

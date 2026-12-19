@@ -7,7 +7,7 @@ import { patchDoc } from "../../core/data.js";
 import { $ } from "../../core/dom.js";
 import { esc, fr, nowIso, todayIso } from "../../core/format.js";
 import { logVal } from "../../core/journal.js";
-import { myCid, myNom } from "../../core/permissions.js";
+import { myCid, myNom, peut } from "../../core/permissions.js";
 import { render } from "../../core/router.js";
 import { S } from "../../core/state.js";
 import { coachName } from "./service.js";
@@ -43,6 +43,20 @@ const ECYCLES = {
   },
   "2027-06": { lab: "Juin 2027", steps: [], dev: true },
 };
+/** État du cycle d'évaluation en cours, pour la page d'accueil. */
+export function etatEvaluations(cy = "2026-12") {
+  const C = ECYCLES[cy],
+    E = evalsOf(cy),
+    t = todayIso(),
+    suivante = C.steps.find(([, d1, d2]) => (d2 || d1) >= t);
+  return {
+    lab: C.lab,
+    total: E.length,
+    parStatut: ESTAT.map((st) => [st, E.filter((e) => (e.statut || ESTAT[0]) === st).length]),
+    clos: E.filter((e) => e.statut === ESTAT[ESTAT.length - 1]).length,
+    suivante: suivante ? { lab: suivante[0], date: suivante[1] } : null,
+  };
+}
 function eGlob(n) {
   if (!n) return null;
   const v = EDOM.map(([k]) => Number(n[k] && n[k].n));
@@ -53,17 +67,17 @@ function evalsOf(cy) {
   return Object.values(S.evals || {}).filter((e) => e.cycle === cy);
 }
 function canEvalSelf(e) {
-  return !!S.live && (S.canAdmin || (myCid() && myCid() === e.cid));
+  return !!S.live && (peut("equipe.ecrire") || (myCid() && myCid() === e.cid));
 }
 function canEvalRev(e) {
-  return !!S.live && (S.canAdmin || (myCid() && myCid() === e.reviewer));
+  return !!S.live && (peut("equipe.ecrire") || (myCid() && myCid() === e.reviewer));
 }
 export function vEval() {
   const cy = S.ecy || "2026-12",
     C = ECYCLES[cy] || ECYCLES["2026-12"],
     me = myCid();
   let E = evalsOf(cy).sort((a, b) => String(a.cid).localeCompare(String(b.cid)));
-  const visible = E.filter((e) => S.canAdmin || e.cid === me || e.reviewer === me);
+  const visible = E.filter((e) => peut("equipe.ecrire") || e.cid === me || e.reviewer === me);
   let h = head(
     "Évaluation de la performance",
     "Deux fois par an, chaque personne fait le point avec son reviewer sur une seule fiche ; le comité de direction harmonise les notes et décide des suites. Chaque mois, un 1x1 de 30 minutes entretient le suivi.",
@@ -107,7 +121,7 @@ export function vEval() {
     S.esel = sel.id;
     h += evalForm(sel);
   }
-  if (S.canAdmin) {
+  if (peut("equipe.ecrire")) {
     h += `<h2>Tableau du comité</h2><p class="small muted">Chacun sort quand son propre cas est examiné. Toute note 1 ou 4 est justifiée par un fait.</p><div class="tw"><table><thead><tr><th>Personne</th><th class="num">Note auto</th><th class="num">Note retenue</th><th>Décision</th><th>Action prioritaire</th></tr></thead><tbody>${E.map(
       (e) => {
         const g1 = eGlob(e.recto && e.recto.notes),
@@ -127,7 +141,7 @@ export function vEval() {
 function evalForm(e) {
   const rs = !canEvalSelf(e) ? "disabled" : "",
     rv = !canEvalRev(e) ? "disabled" : "",
-    ra = !(S.live && S.canAdmin) ? "disabled" : "";
+    ra = !(S.live && peut("equipe.ecrire")) ? "disabled" : "";
   const R = e.recto || {},
     V = e.verso || {},
     K = e.comite || {},

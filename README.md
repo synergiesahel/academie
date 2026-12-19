@@ -58,16 +58,21 @@ Une rubrique a une adresse lisible, par exemple `/conges` ou `/administration/ac
 1. Créer la vue dans le dossier du groupe, par exemple `src/modules/talents/formations-internes.js`, avec un en-tête de commentaire, une fonction `vFormationsInternes()` qui renvoie le HTML de `#main` et, si la rubrique a des boutons ou des champs, une fonction de liaison `bindFormationsInternes()`.
 2. Dans `src/modules/talents/index.js`, enregistrer la vue avec `registerViews({ formationsInternes: vFormationsInternes })` et la liaison avec `registerBinder(rang, bindFormationsInternes)` ; ajouter le rang dans `ORDRE_LIAISONS` (`src/core/registry.js`).
 3. Dans `src/config/navigation.js`, ajouter `["formationsInternes", "Formations internes"]` au groupe voulu dans `VIEWS` et l'adresse dans `CHEMINS`.
-4. Dans `src/config/roles.js`, ajouter la clé aux rôles qui la voient (`ROLE_VIEWS`, `BASE_VIEWS` ou `ADMIN_ONLY_VIEWS`).
+4. Dans `src/config/roles.js`, ajouter la clé aux rôles qui la voient (`ROLE_VIEWS` ou `BASE_VIEWS`) et, si elle demande une capacité, à `VUES_CAPACITE`. Dans la vue, tester un droit avec `peut("capacité")` (`src/core/permissions.js`), jamais avec un nom de rôle.
 5. Vérifier que les politiques RLS de Supabase autorisent les lectures et écritures de la rubrique : le menu ne protège pas les données.
 6. Lancer `npm test` : il vérifie qu'aucune rubrique n'est oubliée dans le menu, les adresses ou les modules.
 
 ## Ajouter un rôle
 
-1. Ajouter le rôle à la liste `ROLES` et son niveau à `ROLE_LVL` dans `src/config/roles.js`, puis ses rubriques dans `ROLE_VIEWS`.
-2. S'il a des droits d'administration, l'ajouter à la liste `ADMIN` de `src/core/store.js`.
-3. Côté base, ajouter le rôle dans les fonctions et politiques RLS (`est_admin()` et la matrice des droits, voir `docs/DROITS.md` quand il existera). Sans cette étape, le rôle voit un menu mais la base refuse ses lectures.
-4. Inscrire une personne avec ce rôle depuis Administration, Accès et rôles.
+Tout l'affichage selon le profil se règle dans `src/config/roles.js` :
+
+1. Ajouter le rôle à `ROLES` (nom, niveau de partage, description), puis ses rubriques dans `ROLE_VIEWS`.
+2. Lui donner ses capacités dans `CAPACITES` (par exemple `equipe.ecrire` pour saisir pour toute l'équipe, `rh` pour les contrats et la paie).
+3. Choisir les blocs de sa page d'accueil dans `ACCUEIL` (blocs disponibles dans `src/modules/accueil/blocs.js`).
+4. Côté base, ajouter le rôle dans les fonctions et politiques RLS (`academie_prive.role()`, `est_admin()`, `voit_equipe()`, voir `docs/DROITS.md`). Sans cette étape, le rôle voit un menu mais la base refuse ses lectures.
+5. Lancer `npm test` (`tests/profils.test.js` vérifie qu'aucune vue ne teste un nom de rôle et que chaque rôle a son accueil), puis inscrire une personne avec ce rôle depuis Administration, Accès et rôles.
+
+Pour vérifier l'affichage de chaque rôle sans base, `tests/profils/captures.mjs` ouvre l'Académie construite avec des données entièrement fictives et une connexion simulée, et enregistre une capture de l'accueil et du menu par rôle (mode d'emploi en tête du fichier).
 
 ## Déploiement
 

@@ -1,5 +1,29 @@
 # Journal des modifications
 
+## 2.1.0 (affichage selon le profil, branche refonte/profils)
+
+### Pilotage par config/roles.js
+
+- `src/config/roles.js` devient la seule source des conditions de rôle : capacités (`CAPACITES`), rubriques par rôle et par capacité, blocs d'accueil (`ACCUEIL`) et compteurs du menu (`COMPTEURS`). Les vues appellent `peut()`, `viewAllowed()` ou `teamView()` (`src/core/permissions.js`) ; les 43 tests de `S.canAdmin`, `S.isOwner` ou d'un nom de rôle écrits dans les vues sont retirés.
+- Une rubrique interdite ouverte par son adresse renvoie vers l'accueil et l'adresse suit.
+
+### Accueil
+
+- Nouvelle rubrique Accueil (`/accueil`), page d'arrivée de tous les rôles, composée de blocs propres au rôle : suivi personnel pour Associate, Implementation Associate et Stagiaire ; présences, congés à valider et priorités de livraison pour la Responsable de bureau ; feux tricolores, contrôle qualité, évaluation et fins de contrat pour la Direction ; l'ensemble plus accès, validations et paie pour la Gérante. Toute personne qui encadre reçoit aussi le bloc des congés à valider.
+
+### Compteurs et droits de décision
+
+- Les compteurs du menu ne comptent que ce que la personne connectée doit traiter : congés qu'elle peut décider, ses actions en retard, connexions à relier (gérante seule), paie (RH et dirigeants).
+- La liste « À traiter » ne compte plus que les congés que la personne peut décider ; les demandes d'accès n'y figurent que pour la gérante.
+- Les boutons de décision sur un congé n'apparaissent qu'au manager direct, ou à la gérante quand la personne n'a pas de manager actif, comme le prévoit `docs/DROITS.md`.
+- Le bandeau « Mode simulation » n'est plus affiché qu'à la gérante.
+- Le contrôle « Consultants sans accès inscrit » n'est calculé que pour la Gérante et la Direction, seules à lire les fiches d'accès.
+
+### Accès et rôles
+
+- Annuaire en lecture : rôle et sections en badges, sans listes déroulantes. La gérante modifie une fiche dans un panneau latéral ouvert par personne (touche Échap pour le fermer) ; les listes des consultants, des rôles et des sections n'y sont construites qu'une fois.
+- La carte « Demandes à traiter » affiche une phrase (« 1 connexion à relier à une inscription ») à la place de l'état « Vert ».
+
 ## 2.0.0 (refonte de la structure, branche refonte/structure)
 
 Aucun changement visuel ni fonctionnel attendu : les 157 écrans parcourus pour les 8 rôles et 62 interactions donnent le même HTML qu'avant, sur la sauvegarde des données du 19 décembre 2026.

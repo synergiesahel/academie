@@ -10,9 +10,10 @@ import { S } from "../../core/state.js";
 import { REGT } from "./generation.js";
 import { tile } from "../../ui/indicator-card.js";
 import { head, rhOnly } from "../../ui/page-header.js";
+import { peut } from "../../core/permissions.js";
 
 export function vRegistre() {
-  if (!(S.live && S.canAdmin)) return rhOnly("Registre des documents");
+  if (!(S.live && peut("rh"))) return rhOnly("Registre des documents");
   const F = S.rfil,
     R = [...S.registre].sort((x, y) => String(y.ref).localeCompare(String(x.ref)));
   const ans = [...new Set(R.map((r) => String(r.ref).split("/")[2]).filter(Boolean))].sort().reverse();
