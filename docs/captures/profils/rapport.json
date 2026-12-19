@@ -88,9 +88,7 @@
         "constat": "1 sur 12 documents de paie envoyés pour décembre 2026."
       }
     ],
-    "bandeaux": [
-      "Mode simulation actif depuis le 01/07/2026."
-    ],
+    "bandeaux": ["Mode simulation actif depuis le 01/07/2026."],
     "acces": {
       "listesDeroulantesDansLeTableau": 1,
       "panneau": true,
@@ -99,9 +97,7 @@
     "documentsLus": 155,
     "documentsDuJeu": 155,
     "erreurs": [],
-    "ecritures": [
-      "demandes/00000000-0000-4000-8000-000000000001"
-    ]
+    "ecritures": ["demandes/00000000-0000-4000-8000-000000000001"]
   },
   "Direction": {
     "adresse": "/",
@@ -176,9 +172,7 @@
     "documentsLus": 155,
     "documentsDuJeu": 155,
     "erreurs": [],
-    "ecritures": [
-      "demandes/00000000-0000-4000-8000-000000000002"
-    ]
+    "ecritures": ["demandes/00000000-0000-4000-8000-000000000002"]
   },
   "Responsable de bureau": {
     "adresse": "/",
@@ -225,9 +219,7 @@
     "documentsLus": 99,
     "documentsDuJeu": 155,
     "erreurs": [],
-    "ecritures": [
-      "demandes/00000000-0000-4000-8000-000000000003"
-    ]
+    "ecritures": ["demandes/00000000-0000-4000-8000-000000000003"]
   },
   "RH et support": {
     "adresse": "/",
@@ -284,9 +276,7 @@
     "documentsLus": 143,
     "documentsDuJeu": 155,
     "erreurs": [],
-    "ecritures": [
-      "demandes/00000000-0000-4000-8000-000000000004"
-    ]
+    "ecritures": ["demandes/00000000-0000-4000-8000-000000000004"]
   },
   "Senior Associate": {
     "adresse": "/",
@@ -340,9 +330,7 @@
     "documentsLus": 39,
     "documentsDuJeu": 155,
     "erreurs": [],
-    "ecritures": [
-      "demandes/00000000-0000-4000-8000-000000000005"
-    ]
+    "ecritures": ["demandes/00000000-0000-4000-8000-000000000005"]
   },
   "Associate": {
     "adresse": "/",
@@ -391,9 +379,7 @@
     "documentsLus": 24,
     "documentsDuJeu": 155,
     "erreurs": [],
-    "ecritures": [
-      "demandes/00000000-0000-4000-8000-000000000006"
-    ]
+    "ecritures": ["demandes/00000000-0000-4000-8000-000000000006"]
   },
   "Implementation Associate": {
     "adresse": "/",
@@ -437,9 +423,7 @@
     "documentsLus": 12,
     "documentsDuJeu": 155,
     "erreurs": [],
-    "ecritures": [
-      "demandes/00000000-0000-4000-8000-000000000007"
-    ]
+    "ecritures": ["demandes/00000000-0000-4000-8000-000000000007"]
   },
   "Stagiaire": {
     "adresse": "/",
@@ -483,8 +467,6 @@
     "documentsLus": 14,
     "documentsDuJeu": 155,
     "erreurs": [],
-    "ecritures": [
-      "demandes/00000000-0000-4000-8000-000000000008"
-    ]
+    "ecritures": ["demandes/00000000-0000-4000-8000-000000000008"]
   }
 }
