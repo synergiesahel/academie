@@ -99,7 +99,7 @@ export function vAcces() {
             )
             .join(
               "",
-            )}</select></td><td><button type="button" class="btn ${m ? "" : "ghost"}" data-demok>${m ? "Activer (adresse reconnue)" : "Relier"}</button> <span class="small" data-demmsg></span></td></tr>`
+            )}</select></td><td><button type="button" class="btn ${m ? "" : "ghost"}" data-demok ${m ? 'title="Adresse reconnue"' : ""}>${m ? "Activer" : "Relier"}</button> <span class="small" data-demmsg></span></td></tr>`
         : `<td class="small">${m ? `${esc(m.email)} · ${badge(m.role)}` : '<span class="muted">aucune inscription reconnue</span>'}</td></tr>`
     }`;
           },
@@ -118,7 +118,7 @@ export function vAcces() {
   h += `<h2>Rôles</h2><div class="tw"><table><thead><tr><th>Rôle</th><th>Niveau de partage</th><th>Ce que le rôle permet</th></tr></thead><tbody>${ROLES.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td class="small">${r[2]}</td></tr>`).join("")}</tbody></table></div>`;
   h += `<h2>Signature et cachet</h2><div class="panel small">${own ? (SIGIMG ? "Image chargée depuis l'espace protégé de la base, lisible par la propriétaire seule. Elle n'est pas dans le code de la page." : "Aucune image de signature dans l'espace protégé.") : "Réservés à la propriétaire : vous préparez et numérotez les documents, la Gérante les signe."}</div>`;
   if (own)
-    h += `<h2>Sauvegarde</h2><div class="panel"><p class="small" style="margin-top:0">Télécharge toute la base dans un fichier. À faire chaque mois, et avant tout changement de compte propriétaire. Le fichier contient des salaires et des données de santé : rangez-le dans un dossier protégé.</p><div class="row"><button type="button" class="btn" id="expBtn">Exporter la base</button><span class="small" id="expMsg"></span></div></div>`;
+    h += `<h2>Sauvegarde</h2><div class="panel"><p class="small" style="margin-top:0">Télécharge toute la base dans un fichier. À faire chaque mois, et avant tout changement de compte propriétaire. Le fichier contient des salaires et des données de santé : rangez-le dans un dossier protégé.</p><div class="row"><button type="button" class="btn" id="expBtn" title="Télécharger toute la base">Exporter</button><span class="small" id="expMsg"></span></div></div>`;
   return h;
 }
 async function syncAnnu() {

@@ -39,7 +39,7 @@ export function vConges() {
    <label class="small">heures (absence courte) <input type="number" id="lH" min="0" step="0.5" style="width:80px"></label>
    <input id="lM" placeholder="Motif (sans détail médical)" style="min-width:220px">
    <label class="row small" style="gap:4px"><input type="checkbox" id="lU"> urgence (régularisation, art. 11)</label>
-   <button type="button" class="btn" id="lSave">Envoyer la demande</button><span class="small" id="lMsg"></span></div>
+   <button type="button" class="btn" id="lSave">Envoyer</button><span class="small" id="lMsg"></span></div>
    <p class="small muted" style="margin:8px 0 0">Règlement intérieur, art. 11 : permission ou autorisation d'absence demandée par écrit au moins 48 heures à l'avance, avec justificatifs ; arrêt maladie justifié par certificat médical sous 48 heures ; en urgence, information immédiate puis demande écrite au plus tard au retour. Les demandes sont visibles de l'équipe : n'indiquez jamais de diagnostic, le certificat se remet à la direction.</p></div>`;
   const tvc = adm || teamView("tableau"),
     scL = scopeIds(),

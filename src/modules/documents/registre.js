@@ -26,7 +26,7 @@ export function vRegistre() {
   let h = head(
     "Registre des documents",
     "Tous les documents numérotés : contrats, avenants, lettres, attestations, certificats, bulletins de paie et états d'honoraires. Chaque production reçoit une référence unique SS/RH/année/numéro.",
-    `<a class="btn ghost" href="${pathOf("attestations")}" data-go="attestations">Produire un document</a>`,
+    `<a class="btn ghost" href="${pathOf("attestations")}" data-go="attestations">Nouveau document</a>`,
   );
   h += `<div class="tiles">${tile("Documents numérotés", String(R.length), "", "tous types")}${tile("Personnes concernées", String(new Set(R.map((r) => r.cid || "x:" + r.nom)).size), "", "équipe et hors équipe")}${tile("Documents signés et cachetés", String(R.filter((r) => r.signe).length), "", "signature intégrée")}</div>`;
   const types = Object.keys(REGT).filter((k) => R.some((r) => r.type === k));
