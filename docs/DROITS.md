@@ -12,16 +12,16 @@ Les fonctions qui calculent ces droits sont dans le schéma `academie_prive`. L'
 
 ## Rôles
 
-| Rôle | Fiches d'accès au 19 décembre 2026 | Vue par défaut sur l'équipe |
-|---|---|---|
-| Gérante | 1 | toute l'Académie, seule à gérer les accès |
-| Direction | 1 | toute l'Académie, sans la gestion des accès |
-| Responsable de bureau | 1 | tableau de bord, actions, fiches, feux tricolores, priorités de livraison, présences |
-| RH et support | 0 | contrats, paie, documents, équipe, recrutement, plus tableau de bord, actions, fiches et feux tricolores |
-| Senior Associate | 0 | priorités de livraison |
-| Associate | 11 | ses propres données |
-| Implementation Associate | 0 | ses propres données |
-| Stagiaire | 0 | ses propres données |
+| Rôle                     | Fiches d'accès au 19 décembre 2026 | Vue par défaut sur l'équipe                                                                              |
+| ------------------------ | ---------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Gérante                  | 1                                  | toute l'Académie, seule à gérer les accès                                                                |
+| Direction                | 1                                  | toute l'Académie, sans la gestion des accès                                                              |
+| Responsable de bureau    | 1                                  | tableau de bord, actions, fiches, feux tricolores, priorités de livraison, présences                     |
+| RH et support            | 0                                  | contrats, paie, documents, équipe, recrutement, plus tableau de bord, actions, fiches et feux tricolores |
+| Senior Associate         | 0                                  | priorités de livraison                                                                                   |
+| Associate                | 11                                 | ses propres données                                                                                      |
+| Implementation Associate | 0                                  | ses propres données                                                                                      |
+| Stagiaire                | 0                                  | ses propres données                                                                                      |
 
 Les vues par défaut reprennent la liste `ROLE_VIEWS` de l'interface actuelle.
 
@@ -29,14 +29,14 @@ Les vues par défaut reprennent la liste `ROLE_VIEWS` de l'interface actuelle.
 
 La gérante peut attribuer six sections à une personne, en plus de son rôle. Chaque section ouvre la lecture des données de toute l'équipe pour la rubrique concernée.
 
-| Section | Code | Données ouvertes |
-|---|---|---|
-| Recrutement | `recrutement` | candidatures et postes (`recrut`, `postes`), en lecture et en écriture |
-| Tableau de bord | `tableau` | fiches équipe, actions, priorités de livraison, progression, suivis personnels |
-| Actions de l'équipe | `actions` | fiches équipe, actions, suivis personnels |
-| Fiches de l'équipe | `fiche` | fiches équipe, progression, suivis personnels |
-| Feux tricolores | `feux` | fiches équipe, progression, suivis personnels |
-| Priorités de livraison | `livraison` | fiches équipe, priorités de livraison, suivis personnels |
+| Section                | Code          | Données ouvertes                                                               |
+| ---------------------- | ------------- | ------------------------------------------------------------------------------ |
+| Recrutement            | `recrutement` | candidatures et postes (`recrut`, `postes`), en lecture et en écriture         |
+| Tableau de bord        | `tableau`     | fiches équipe, actions, priorités de livraison, progression, suivis personnels |
+| Actions de l'équipe    | `actions`     | fiches équipe, actions, suivis personnels                                      |
+| Fiches de l'équipe     | `fiche`       | fiches équipe, progression, suivis personnels                                  |
+| Feux tricolores        | `feux`        | fiches équipe, progression, suivis personnels                                  |
+| Priorités de livraison | `livraison`   | fiches équipe, priorités de livraison, suivis personnels                       |
 
 Aucune section n'ouvre les contrats (`rh`), la paie, le registre, la signature et le cachet, ni les congés des personnes que l'on n'encadre pas.
 
@@ -44,28 +44,28 @@ Aucune section n'ouvre les contrats (`rh`), la paie, le registre, la signature e
 
 Droits : aucun, lecture, écriture, validation. « Soi » signifie les données de la personne connectée. Les droits liés à l'encadrement (voir Principes) s'ajoutent à chaque colonne.
 
-| Rubrique | Gérante | Direction | RH et support | Responsable de bureau | Senior Associate | Associate, Implementation Associate, Stagiaire |
-|---|---|---|---|---|---|---|
-| Tableau de bord | lecture | lecture | lecture | lecture | aucun | aucun |
-| Actions de la semaine | écriture | écriture | écriture | lecture équipe, écriture soi | écriture soi | écriture soi |
-| Présence et télétravail | écriture | écriture | écriture | lecture équipe, écriture soi | écriture soi | écriture soi |
-| Congés et absences | écriture, validation des personnes sans manager | écriture, lecture | écriture, lecture | demande soi | demande soi | demande soi |
-| Priorités de livraison | écriture | écriture | écriture | lecture équipe, écriture soi | lecture équipe, écriture soi | écriture soi |
-| Fiche consultant | écriture | écriture | écriture | lecture équipe | lecture soi | lecture soi |
-| Feux tricolores | lecture | lecture | lecture | lecture | aucun | aucun |
-| Contrôle qualité | lecture | lecture | lecture | aucun | aucun | aucun |
-| Évaluation de la performance | écriture | écriture | écriture | écriture soi | écriture soi | écriture soi |
-| Formation (5 rubriques) | lecture, progression soi | lecture, progression soi | lecture, progression soi | lecture, progression soi | lecture, progression soi | lecture, progression soi |
-| Recrutement | écriture | écriture | écriture | aucun | aucun | aucun |
-| Contrats, fins de contrat, renouvellements | écriture | écriture | écriture | aucun | aucun | aucun |
-| Documents, registre, paie | écriture | écriture | écriture | aucun | aucun | aucun |
-| Signature et cachet | écriture | lecture | lecture | aucun | aucun | aucun |
-| Accès et rôles | écriture | lecture | aucun | aucun | aucun | aucun |
-| Validations | lecture | lecture | lecture | soi | soi | soi |
-| Journal des actions et journal des accès | lecture | aucun | aucun | aucun | aucun | aucun |
-| Équipe | écriture | écriture | écriture | lecture | lecture | lecture soi, manager et encadrés |
-| Paramètres | écriture | écriture | écriture | lecture | lecture | lecture |
-| Règlement intérieur, mode d'emploi | lecture | lecture | lecture | lecture | lecture | lecture |
+| Rubrique                                   | Gérante                                         | Direction                | RH et support            | Responsable de bureau        | Senior Associate             | Associate, Implementation Associate, Stagiaire |
+| ------------------------------------------ | ----------------------------------------------- | ------------------------ | ------------------------ | ---------------------------- | ---------------------------- | ---------------------------------------------- |
+| Tableau de bord                            | lecture                                         | lecture                  | lecture                  | lecture                      | aucun                        | aucun                                          |
+| Actions de la semaine                      | écriture                                        | écriture                 | écriture                 | lecture équipe, écriture soi | écriture soi                 | écriture soi                                   |
+| Présence et télétravail                    | écriture                                        | écriture                 | écriture                 | lecture équipe, écriture soi | écriture soi                 | écriture soi                                   |
+| Congés et absences                         | écriture, validation des personnes sans manager | écriture, lecture        | écriture, lecture        | demande soi                  | demande soi                  | demande soi                                    |
+| Priorités de livraison                     | écriture                                        | écriture                 | écriture                 | lecture équipe, écriture soi | lecture équipe, écriture soi | écriture soi                                   |
+| Fiche consultant                           | écriture                                        | écriture                 | écriture                 | lecture équipe               | lecture soi                  | lecture soi                                    |
+| Feux tricolores                            | lecture                                         | lecture                  | lecture                  | lecture                      | aucun                        | aucun                                          |
+| Contrôle qualité                           | lecture                                         | lecture                  | lecture                  | aucun                        | aucun                        | aucun                                          |
+| Évaluation de la performance               | écriture                                        | écriture                 | écriture                 | écriture soi                 | écriture soi                 | écriture soi                                   |
+| Formation (5 rubriques)                    | lecture, progression soi                        | lecture, progression soi | lecture, progression soi | lecture, progression soi     | lecture, progression soi     | lecture, progression soi                       |
+| Recrutement                                | écriture                                        | écriture                 | écriture                 | aucun                        | aucun                        | aucun                                          |
+| Contrats, fins de contrat, renouvellements | écriture                                        | écriture                 | écriture                 | aucun                        | aucun                        | aucun                                          |
+| Documents, registre, paie                  | écriture                                        | écriture                 | écriture                 | aucun                        | aucun                        | aucun                                          |
+| Signature et cachet                        | écriture                                        | lecture                  | lecture                  | aucun                        | aucun                        | aucun                                          |
+| Accès et rôles                             | écriture                                        | lecture                  | aucun                    | aucun                        | aucun                        | aucun                                          |
+| Validations                                | lecture                                         | lecture                  | lecture                  | soi                          | soi                          | soi                                            |
+| Journal des actions et journal des accès   | lecture                                         | aucun                    | aucun                    | aucun                        | aucun                        | aucun                                          |
+| Équipe                                     | écriture                                        | écriture                 | écriture                 | lecture                      | lecture                      | lecture soi, manager et encadrés               |
+| Paramètres                                 | écriture                                        | écriture                 | écriture                 | lecture                      | lecture                      | lecture                                        |
+| Règlement intérieur, mode d'emploi         | lecture                                         | lecture                  | lecture                  | lecture                      | lecture                      | lecture                                        |
 
 L'évaluation de la performance est aussi écrite par la personne désignée comme `reviewer` de l'évaluation. Le libellé « Contrat de prestation de services » reste proposé à côté du CDD et du CDI : il figure dans la liste `CTYPES` de l'interface, que ces migrations ne modifient pas, et aucune règle de la base ne limite les types de contrat.
 
@@ -73,29 +73,29 @@ L'évaluation de la performance est aussi écrite par la personne désignée com
 
 C'est la traduction exacte de `academie_prive.peut_lire`, `peut_ecrire` et `peut_supprimer`. « Admin » désigne Gérante, Direction et RH et support ; « dirigeants » désigne Gérante et Direction ; « encadrant » désigne le manager direct de la personne concernée.
 
-| Collection | Contenu | Lecture | Création et modification | Suppression |
-|---|---|---|---|---|
-| `acces` | fiches d'accès : rôle, sections, état | dirigeants ; chacun sa fiche | gérante | gérante |
-| `annuaire` | correspondance compte, consultant, rôle | toute personne qui a un rôle | gérante, et la base elle-même | gérante |
-| `demandes` | demandes de connexion | dirigeants ; chacun la sienne | chacun la sienne | gérante |
-| `settings` | paramètres, identité de l'employeur | toute personne qui a un rôle | admin | admin |
-| `team` | fiches équipe, adresses, manager | soi, son manager, ses encadrés, admin, sections tableau, actions, fiche, feux, livraison | admin | admin |
-| `actions` | actions partagées | soi, encadrant, dirigeants, sections actions et tableau | admin | admin |
-| `livraison` | priorités de livraison | soi, encadrant, dirigeants, sections livraison et tableau | admin | admin |
-| `progress` | progression de formation | soi, encadrant, admin, sections fiche, feux et tableau | admin | admin |
-| `presence` | planning de présence | soi, encadrant, admin, Responsable de bureau | admin | admin |
-| `suivi` | espace personnel : actions, présence, livraison, progression | soi, encadrant, admin, sections tableau, actions, fiche, feux et livraison | soi, admin | admin |
-| `leaves` | congés saisis par l'administration | soi, encadrant, admin | admin | admin |
-| `leavedecisions` | décisions sur ces congés | soi, encadrant, admin | encadrant ; gérante si la personne n'a pas de manager actif | admin |
-| `perso` | demandes de congé déposées par chacun | soi, encadrant, admin | soi | admin |
-| `avis` | décisions sur ces demandes | soi, encadrant, admin | encadrant ; gérante si la personne n'a pas de manager actif | admin |
-| `evaluations`, `unaun` | évaluations et entretiens individuels | admin, la personne évaluée, son reviewer | admin, la personne évaluée, son reviewer | admin |
-| `validations` | historique des validations de chacun | soi, admin | soi | personne |
-| `journal` | journal des actions sensibles de chacun | soi, gérante | soi | personne |
-| `rh`, `paie`, `registre`, `verrous` | contrats, paie, documents numérotés | admin | admin | admin |
-| `secure` | signature et cachet | admin | gérante | gérante |
-| `recrut`, `postes` | recrutement | admin, section recrutement | admin, section recrutement | admin |
-| toute autre collection | | admin | admin | admin |
+| Collection                          | Contenu                                                      | Lecture                                                                                  | Création et modification                                    | Suppression |
+| ----------------------------------- | ------------------------------------------------------------ | ---------------------------------------------------------------------------------------- | ----------------------------------------------------------- | ----------- |
+| `acces`                             | fiches d'accès : rôle, sections, état                        | dirigeants ; chacun sa fiche                                                             | gérante                                                     | gérante     |
+| `annuaire`                          | correspondance compte, consultant, rôle                      | toute personne qui a un rôle                                                             | gérante, et la base elle-même                               | gérante     |
+| `demandes`                          | demandes de connexion                                        | dirigeants ; chacun la sienne                                                            | chacun la sienne                                            | gérante     |
+| `settings`                          | paramètres, identité de l'employeur                          | toute personne qui a un rôle                                                             | admin                                                       | admin       |
+| `team`                              | fiches équipe, adresses, manager                             | soi, son manager, ses encadrés, admin, sections tableau, actions, fiche, feux, livraison | admin                                                       | admin       |
+| `actions`                           | actions partagées                                            | soi, encadrant, dirigeants, sections actions et tableau                                  | admin                                                       | admin       |
+| `livraison`                         | priorités de livraison                                       | soi, encadrant, dirigeants, sections livraison et tableau                                | admin                                                       | admin       |
+| `progress`                          | progression de formation                                     | soi, encadrant, admin, sections fiche, feux et tableau                                   | admin                                                       | admin       |
+| `presence`                          | planning de présence                                         | soi, encadrant, admin, Responsable de bureau                                             | admin                                                       | admin       |
+| `suivi`                             | espace personnel : actions, présence, livraison, progression | soi, encadrant, admin, sections tableau, actions, fiche, feux et livraison               | soi, admin                                                  | admin       |
+| `leaves`                            | congés saisis par l'administration                           | soi, encadrant, admin                                                                    | admin                                                       | admin       |
+| `leavedecisions`                    | décisions sur ces congés                                     | soi, encadrant, admin                                                                    | encadrant ; gérante si la personne n'a pas de manager actif | admin       |
+| `perso`                             | demandes de congé déposées par chacun                        | soi, encadrant, admin                                                                    | soi                                                         | admin       |
+| `avis`                              | décisions sur ces demandes                                   | soi, encadrant, admin                                                                    | encadrant ; gérante si la personne n'a pas de manager actif | admin       |
+| `evaluations`, `unaun`              | évaluations et entretiens individuels                        | admin, la personne évaluée, son reviewer                                                 | admin, la personne évaluée, son reviewer                    | admin       |
+| `validations`                       | historique des validations de chacun                         | soi, admin                                                                               | soi                                                         | personne    |
+| `journal`                           | journal des actions sensibles de chacun                      | soi, gérante                                                                             | soi                                                         | personne    |
+| `rh`, `paie`, `registre`, `verrous` | contrats, paie, documents numérotés                          | admin                                                                                    | admin                                                       | admin       |
+| `secure`                            | signature et cachet                                          | admin                                                                                    | gérante                                                     | gérante     |
+| `recrut`, `postes`                  | recrutement                                                  | admin, section recrutement                                                               | admin, section recrutement                                  | admin       |
+| toute autre collection              |                                                              | admin                                                                                    | admin                                                       | admin       |
 
 Personne ne valide son propre congé, sauf la gérante quand elle n'a pas de manager actif.
 
@@ -105,14 +105,14 @@ Seule la gérante inscrit une personne, change un rôle ou une section, désacti
 
 La table `academie.journal_acces` garde une ligne par événement, avec le compte qui agit, son adresse, la date, la fiche concernée et les valeurs avant et après :
 
-| Événement | Origine |
-|---|---|
-| `connexion` | ouverture de l'Académie par un compte inscrit (appel de `rattacher()`) |
-| `connexion_refusee` | ouverture par un compte connecté mais non inscrit ou désactivé |
-| `rattachement` | première connexion d'une personne inscrite, qui relie la fiche au compte |
-| `inscription`, `suppression` | création ou suppression d'une fiche d'accès |
-| `changement_role`, `changement_sections`, `changement_cid`, `changement_email`, `changement_compte` | modification d'une fiche d'accès |
-| `desactivation`, `reactivation` | changement de l'état d'une fiche |
+| Événement                                                                                           | Origine                                                                  |
+| --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| `connexion`                                                                                         | ouverture de l'Académie par un compte inscrit (appel de `rattacher()`)   |
+| `connexion_refusee`                                                                                 | ouverture par un compte connecté mais non inscrit ou désactivé           |
+| `rattachement`                                                                                      | première connexion d'une personne inscrite, qui relie la fiche au compte |
+| `inscription`, `suppression`                                                                        | création ou suppression d'une fiche d'accès                              |
+| `changement_role`, `changement_sections`, `changement_cid`, `changement_email`, `changement_compte` | modification d'une fiche d'accès                                         |
+| `desactivation`, `reactivation`                                                                     | changement de l'état d'une fiche                                         |
 
 Seule la gérante lit ce journal. Aucun compte ne peut y écrire, le modifier ou l'effacer par l'API : les lignes viennent des déclencheurs et de `rattacher()`.
 
