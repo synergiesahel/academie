@@ -4,7 +4,7 @@
 
 ### Pilotage par config/roles.js
 
-- `src/config/roles.js` devient la seule source des conditions de rôle : capacités (`CAPACITES`), rubriques par rôle et par capacité, blocs d'accueil (`ACCUEIL`) et compteurs du menu (`COMPTEURS`). Les vues appellent `peut()`, `viewAllowed()` ou `teamView()` (`src/core/permissions.js`) ; les 45 tests de `S.canAdmin`, `S.isOwner` ou d'un nom de rôle écrits dans les vues sont retirés.
+- `src/config/roles.js` devient la seule source des conditions de rôle : capacités (`CAPACITES`), rubriques par rôle et par capacité, blocs d'accueil (`ACCUEIL`) et compteurs du menu (`COMPTEURS`). Les vues appellent `peut()`, `viewAllowed()` ou `teamView()` (`src/core/permissions.js`) ; les 43 tests de `S.canAdmin`, `S.isOwner` ou d'un nom de rôle écrits dans les vues sont retirés.
 - Une rubrique interdite ouverte par son adresse renvoie vers l'accueil et l'adresse suit.
 
 ### Accueil
