@@ -1,0 +1,48 @@
+# Mise en production de academie.synergiesahel.org par GitHub Pages.
+# Déclenchement manuel uniquement, avec confirmation écrite. Prérequis à la mise
+# en ligne (tâche T6) : dans Settings > Pages, choisir la source « GitHub Actions ».
+# Seul le dossier dist est publié : ni les sources, ni AUDIT.md, ni backup/.
+name: Production
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: "Écrire PUBLIER pour mettre en ligne la branche main"
+        required: true
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: production
+  cancel-in-progress: false
+
+jobs:
+  construire:
+    if: github.ref == 'refs/heads/main' && inputs.confirmation == 'PUBLIER'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  publier:
+    needs: construire
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - id: deploiement
+        uses: actions/deploy-pages@v4

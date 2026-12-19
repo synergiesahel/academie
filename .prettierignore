@@ -1,0 +1,6 @@
+dist/
+node_modules/
+backup/
+AUDIT.md
+src/modules/**/data/*.json
+package-lock.json

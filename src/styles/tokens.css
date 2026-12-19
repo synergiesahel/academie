@@ -1,0 +1,41 @@
+/*
+ * Jetons de design de l'Académie : couleurs, polices, courbe d'animation.
+ * Valeurs effectives de la version du 9 décembre 2026 : le thème maison
+ * (ancien bloc ssa-theme) remplace les valeurs du thème d'origine.
+ * Toute nouvelle couleur ou police passe par ce fichier.
+ */
+:root {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --sunk: #eef1f5;
+  --ink: #14202e;
+  --muted: #4f5b69;
+  --line: #e3e7ec;
+  --line-strong: #0e2a47;
+  --terra: #c8321f;
+  --accent: #0e2a47;
+  --accent-ink: #ffffff;
+  --accent-soft: #fbecea;
+  --gold: #c8321f;
+  --gold-ink: #a82a1a;
+  --gold-soft: #f8eeec;
+  --rail: #0e2a47;
+  --rail-ink: #e3e7ec;
+  --rail-muted: #8fa0b4;
+  --rail-line: rgba(255, 255, 255, 0.1);
+  --ok: #2e8b57;
+  --ok-bg: #e2efe4;
+  --warn: #b65a1f;
+  --warn-bg: #f5e3d3;
+  --bad: #c8102e;
+  --bad-bg: #f6dddd;
+  --display: "Plus Jakarta Sans", system-ui, "Segoe UI", Arial, sans-serif;
+  --body: "Plus Jakarta Sans", system-ui, "Segoe UI", Arial, sans-serif;
+  --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --navy: #0e2a47;
+  --navy-2: #14324f;
+  --logo: #b18403;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --blk: var(--navy);
+  --photo: none;
+}

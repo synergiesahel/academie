@@ -1,0 +1,55 @@
+# Environnement de test (recette), distinct de la production.
+# Construit l'Académie avec .env.test (base /academie-recette/) à chaque envoi sur
+# une branche refonte/**, puis :
+#  - dépose toujours la page construite comme artefact « academie-recette » ;
+#  - la publie sur le site de recette si le secret RECETTE_DEPLOY_TOKEN existe
+#    (jeton avec droit d'écriture sur le dépôt synergiesahel/academie-recette,
+#    dont GitHub Pages sert la branche gh-pages). Voir README, « Déploiement ».
+# Ce flux ne touche jamais academie.synergiesahel.org.
+name: Recette
+
+on:
+  push:
+    branches: ["refonte/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: recette
+  cancel-in-progress: true
+
+jobs:
+  recette:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build:test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: academie-recette
+          path: dist
+          retention-days: 14
+      - name: Publier sur le site de recette
+        env:
+          JETON: ${{ secrets.RECETTE_DEPLOY_TOKEN }}
+          SOURCE: ${{ github.repository }}@${{ github.sha }}
+        run: |
+          if [ -z "$JETON" ]; then
+            echo "Secret RECETTE_DEPLOY_TOKEN absent : page construite disponible en artefact seulement." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          cd dist
+          git init -q -b gh-pages
+          git config user.name "recette-academie"
+          git config user.email "recette-academie@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Recette depuis $SOURCE"
+          git push -q --force "https://x-access-token:${JETON}@github.com/synergiesahel/academie-recette.git" gh-pages
+          echo "Recette publiée : https://synergiesahel.github.io/academie-recette/" >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,378 @@
+/**
+ * Documents et paie · génération des documents
+ * Gabarit HTML des attestations, contrats et bulletins, numérotation au
+ * registre, aperçu, copie et téléchargement.
+ */
+import { JLAB } from "../../config/constants.js";
+import { $ } from "../../core/dom.js";
+import { addDays, esc, fcfa, fr, iso, longDate, todayIso } from "../../core/format.js";
+import { logAct } from "../../core/journal.js";
+import { SIGIMG } from "../../core/signature.js";
+import { S } from "../../core/state.js";
+import { use } from "../../core/store.js";
+import { rhs } from "../quotidien/service.js";
+import { REGLEMENT } from "../references/data.js";
+import { ctLabel, org } from "../talents/service.js";
+import LOGO from "../../assets/logo-documents.png?inline"; /* logo des documents produits, intégré au fichier téléchargé */
+
+/* ---------- Documents ---------- */
+function sigLA(o, Partie, c) {
+  return `<table class="sig"><tr><td>Pour le Cabinet<br><br><i>« Lu et approuvé »</i><br><br><br><span class="sl"></span><b>${esc(o.representant)}</b><br>${esc(o.qualite)}</td><td>${Partie}<br><br><i>« Lu et approuvé »</i><br><br><br><span class="sl"></span><b>${esc(c.nom)}</b></td></tr></table>`;
+}
+function riHtml() {
+  let h = "",
+    list = null;
+  const close = () => {
+    if (list) {
+      h += `</${list}>`;
+      list = null;
+    }
+  };
+  for (const b of REGLEMENT) {
+    if (b.k === "li" || b.k === "ol") {
+      const t = b.k === "li" ? "ul" : "ol";
+      if (list !== t) {
+        close();
+        h += `<${t}>`;
+        list = t;
+      }
+      h += `<li>${esc(b.t)}</li>`;
+      continue;
+    }
+    close();
+    if (b.k === "titre") h += `<h2 style="font-size:13pt;margin-top:22px">${esc(b.t)}</h2>`;
+    else if (b.k === "art")
+      h += `<h3 style="font-size:12pt;margin:14px 0 4px">${b.n ? `Article ${esc(b.n)}. ` : ""}${esc(b.t)}</h3>`;
+    else if (b.k === "table")
+      h += `${b.title ? `<p><b>${esc(b.title)}</b></p>` : ""}<table style="border-collapse:collapse;width:100%;margin:6px 0">${b.head ? `<tr>${b.head.map((x) => `<th style="border:1px solid #888;padding:4px 6px;text-align:left">${esc(x)}</th>`).join("")}</tr>` : ""}${b.rows.map((r) => `<tr>${r.map((x) => `<td style="border:1px solid #888;padding:4px 6px">${esc(x)}</td>`).join("")}</tr>`).join("")}</table>`;
+    else h += `<p>${esc(b.t)}</p>`;
+  }
+  close();
+  return h;
+}
+const NAVY = "#1F3A5F",
+  GOLD = "#C9A04A";
+export function docShell(title, body, land = false) {
+  const o = org();
+  const foot =
+    [o.email, o.tel].filter(Boolean).map(esc).join(" &nbsp;·&nbsp; ") +
+    (o.siege ? `<br>Siège social : ${esc(o.siege)}` : "");
+  return `\x3c!doctype html>\x3chtml lang="fr">\x3chead><meta charset="utf-8"><title>${esc(title)}</title><style>
+@page{size:A4 ${land ? "landscape" : "portrait"};margin:12mm 14mm}
+*{box-sizing:border-box}
+body{font-family:Georgia,"Times New Roman",serif;font-size:11.5pt;line-height:1.6;color:#222;background:#fff;margin:0}
+.page{max-width:${land ? "1040px" : "760px"};margin:0 auto;padding:18px 10px}
+@media print{.land .page{max-width:none}}
+html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rn{height:2px;background:${NAVY}}.rg{height:3px;background:${GOLD}}.gap{height:14px}
+.logo{text-align:center;margin:20px 0 6px}.logo img{height:${land ? 78 : 70}px}
+h1{font-size:${land ? 19 : 17}pt;color:${NAVY};text-align:center;margin:18px 0 22px;letter-spacing:.3px}
+h1 .l{display:inline-block;width:46px;border-top:1px solid ${GOLD};vertical-align:middle;margin:0 10px}
+h2{font-size:12pt;color:${NAVY};margin:18px 0 4px}h3{color:${NAVY}}
+.c{text-align:center}.n{color:${NAVY};font-weight:bold}
+.who{text-align:center;margin:20px 0 16px}.who b{display:block;font-family:Arial,Helvetica,sans-serif;font-size:14pt;color:${NAVY}}.who i{font-family:Arial,Helvetica,sans-serif;font-size:10.5pt;color:#777}
+.fait{text-align:right;font-style:italic;margin:28px 30px 10px 0}
+.signer{margin-left:auto;width:44%;border-top:1px solid ${NAVY};padding-top:6px;text-align:center;font-family:Arial,Helvetica,sans-serif;font-size:10pt;color:#666;min-height:96px}
+.signer b{display:block;font-size:11.5pt;color:${NAVY}}
+.signer{position:relative}.signer img.sg{position:absolute;right:-4px;top:6px;height:104px;opacity:.95}
+.ref{font-family:Arial,Helvetica,sans-serif;font-size:8.5pt;color:#777;text-align:right;margin:-4px 0 0}
+table.sig{width:100%;margin-top:40px;border-collapse:collapse}table.sig td{width:50%;vertical-align:top;padding-right:20px}
+.sl{display:block;width:80%;border-top:1px solid ${NAVY};margin:40px 0 4px}
+table.pt{width:100%;border-collapse:collapse;margin:8px 0;font-size:10.5pt}table.pt th,table.pt td{border:1px solid #cfd6df;padding:4px 7px;text-align:left;vertical-align:top}table.pt th{background:#EEF2F7;color:${NAVY};font-family:Arial,Helvetica,sans-serif;font-size:9.5pt}table.pt .r{text-align:right;white-space:nowrap}table.pt tr.tot td{font-weight:bold;background:#FAF6EC}
+.net{border:2px solid ${NAVY};padding:8px 14px;margin:12px 0;display:flex;justify-content:space-between;font-family:Arial,Helvetica,sans-serif;font-size:13pt;color:${NAVY};font-weight:bold}
+.kv{width:100%;border-collapse:collapse;font-size:10pt;margin:6px 0 10px}.kv td{padding:2px 6px;vertical-align:top}.kv td.k{color:#777;font-family:Arial,Helvetica,sans-serif;font-size:9pt;width:22%}
+.note{font-family:Arial,Helvetica,sans-serif;font-size:9pt;color:#666;border:1px solid #ccc;padding:6px 10px}
+.foot{text-align:center;font-family:Arial,Helvetica,sans-serif;font-size:8.5pt;color:#777;margin:18px 0 12px;line-height:1.5}
+@media print{.page{padding:0}.pb{page-break-before:always}}
+${land ? `body{font-size:10.5pt;line-height:1.5}.logo{margin:12px 0 2px}.logo img{height:60px}h1{margin:10px 0 14px;font-size:17pt}.who{margin:12px 0 10px}.fait{margin:16px 30px 6px 0}.signer{min-height:112px}.foot{margin:8px 0 8px}p{margin:8px 0}` : ""}
+</style>\x3c/head>\x3cbody><div class="page"><div class="rn"></div><div class="gap"></div><div class="rg"></div>
+<div class="logo"><img src="${LOGO}" alt="Synergie Sahel"></div>
+${S.docRef ? `<p class="ref">Réf. : ${esc(S.docRef)}</p>` : ""}${body}
+${foot ? `<div class="foot">${foot}</div>` : ""}<div class="rg"></div><div class="gap"></div><div class="rn"></div></div>\x3c/body>\x3c/html>`;
+}
+export const titre = (t) => `<h1><span class="l"></span>${esc(t)}<span class="l"></span></h1>`;
+const NB = ["", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix", "onze", "douze"];
+function duree(a, b) {
+  if (!a || !b || b < a) return "";
+  const [y1, m1, d1] = a.split("-").map(Number),
+    [y2, m2, d2] = b.split("-").map(Number);
+  let mo = (y2 - y1) * 12 + (m2 - m1);
+  const endIfMonths = iso(new Date(y1, m1 - 1 + mo, d1 - 1));
+  if (mo >= 1 && endIfMonths === b) return mo <= 12 ? `${NB[mo]} (${String(mo).padStart(2, "0")}) mois` : `${mo} mois`;
+  const j = Math.round((new Date(y2, m2 - 1, d2) - new Date(y1, m1 - 1, d1)) / 864e5) + 1;
+  return `${j} jours`;
+}
+function signataire(o) {
+  const r = o.representant;
+  const art = /^(Mme|Madame)\b/.test(r) ? "La " : /^(M\.|Monsieur)\s/.test(r) ? "Le " : "";
+  return art
+    ? `${art}${esc(o.qualite)} du cabinet ${esc(o.nom)}`
+    : `${esc(r)}, ${esc(o.qualite)} du cabinet ${esc(o.nom)},`;
+}
+export function signBlock(o, signe) {
+  const today = todayIso();
+  return `<p class="fait">Fait à ${esc(o.ville)}, le ${longDate(S.attDate || today)}</p><div class="signer">${signe ? `<img class="sg" src="${SIGIMG}" alt="Signature et cachet">` : ""}<b>${esc(o.representant)}</b>${esc(o.qualite)}<br>${esc(o.nom)}</div>`;
+}
+/* Attestations et certificats (format paysage, charte du modèle) */
+export function genAttest(a) {
+  const o = org(),
+    fem = a.civ === "Mme",
+    NOM = `${a.civ} ${(a.nom || "[Nom]").toUpperCase()}`,
+    e = fem ? "e" : "";
+  const who = `<div class="who"><b>${esc(NOM)}</b>${a.fonction ? `<i>${esc(a.fonction)}</i>` : ""}</div>`;
+  const app = a.appreciation ? `<p>${esc(a.appreciation)}</p>` : "";
+  const cab = `<span class="n">${esc(o.nom)}</span>`;
+  let title, intro, corps, fin;
+  if (a.type === "stage") {
+    title = "Attestation de stage";
+    intro = `${signataire(o)} atteste par la présente que :`;
+    corps = `<p>a effectué un stage au sein du cabinet ${cab}${a.dept ? ` au département <span class="n">${esc(a.dept)}</span>` : ""}, pour une période de ${esc(a.duree || duree(a.start, a.end) || "[durée]")}, du ${longDate(a.start)} au ${longDate(a.end)}.</p>`;
+    fin = `La présente attestation est délivrée à l'intéressé${e} pour servir et valoir ce que de droit.`;
+  } else if (a.type === "travail") {
+    title = "Attestation de travail";
+    intro = `${signataire(o)} atteste par la présente que :`;
+    corps = `<p>est employé${e} au sein du cabinet ${cab} depuis le ${longDate(a.start)}${a.fonction ? ` en qualité de <span class="n">${esc(a.fonction)}</span>` : ""}${a.dept ? `, rattaché${e} au ${esc(a.dept)}` : ""}${a.contrat ? `, dans le cadre d'un ${esc(a.contrat.toLowerCase())}` : ""}${a.end ? `, en cours jusqu'au ${longDate(a.end)}` : ""}.</p>`;
+    fin = `La présente attestation est délivrée à l'intéressé${e}, sur sa demande, pour servir et valoir ce que de droit.`;
+  } else if (a.type === "certificat") {
+    title = "Certificat de travail";
+    intro = `${signataire(o)} certifie par la présente que :`;
+    corps = `<p>a été employé${e} au sein du cabinet ${cab} du ${longDate(a.start)} au ${longDate(a.end)}${a.fonction ? `, en qualité de <span class="n">${esc(a.fonction)}</span>` : ""}.</p><p>${esc(NOM)} quitte le cabinet libre de tout engagement.</p>`;
+    fin = `Le présent certificat est délivré pour servir et valoir ce que de droit.`;
+  } else {
+    title = "Attestation de formation";
+    intro = `${signataire(o)} atteste par la présente que :`;
+    corps = `<p>a suivi, du ${longDate(a.start)} au ${longDate(a.end)}, le parcours de formation interne <span class="n">${esc(a.parcours || "")}</span> de l'Académie ${esc(o.nom)}, à raison de deux jours par mois (formations en ligne et ateliers internes).</p>${a.bilan ? `<p>${esc(a.bilan)}</p>` : ""}`;
+    fin = `La présente attestation est délivrée à l'intéressé${e} pour servir et valoir ce que de droit.`;
+  }
+  const ref = S.docRef,
+    sg = !!(a.signe && ref && SIGIMG && S.isOwner);
+  const body = `${titre(title.toUpperCase())}<p>${intro}</p>${who}${corps}${app}<p>${fin}</p>${signBlock(o, sg)}`;
+  return {
+    title: `${title} – ${a.nom || ""}${ref ? " – " + ref.replace(/\//g, "-") : ""}`,
+    html: docShell(title, body, true),
+    body,
+    hint: ref
+      ? sg
+        ? `Document signé et cacheté, inscrit au registre sous la référence ${ref}.`
+        : `Document inscrit au registre sous la référence ${ref}. À signer à la main et à cacheter.`
+      : "",
+  };
+}
+const blank = (v) => (v != null && String(v).trim() !== "" ? esc(v) : "[À compléter]");
+function genDoc(kind, cid) {
+  const c = S.team.find((t) => t.id === cid),
+    k = S.rh[cid] || {},
+    o = org(),
+    r = rhs();
+  const pres = k.type === "Contrat de prestation de services",
+    partie = pres ? "le Prestataire" : "le Salarié",
+    Partie = pres ? "Le Prestataire" : "Le Salarié";
+  const ville = o.ville,
+    today = fr(todayIso());
+  const note = `<p class="note">Modèle généré par l'Académie Synergie Sahel. À faire valider par un conseil juridique avant signature : il ne remplace pas l'examen de la réglementation applicable.</p>`;
+  const entete = `<p><b>${esc(o.nom)}</b>, ${esc(o.forme)}, dont le siège est situé ${esc(o.adresse)}, représenté(e) par ${esc(o.representant)}, en qualité de ${esc(o.qualite)}, ci-après « le Cabinet »,</p><p class="c">d'une part, et</p><p><b>${esc(c.nom)}</b>, ci-après « ${partie} »,</p><p class="c">d'autre part,</p>`;
+  let title, body;
+  if (kind === "contrat") {
+    title = `${k.type || "Contrat"} – ${c.nom}`;
+    const regime = pres
+      ? "Le Prestataire organise librement ses moyens et son temps de travail pour exécuter les prestations. Il se rend disponible pour les réunions de cadrage et de restitution, ainsi que pour les missions de terrain convenues avec le Cabinet."
+      : k.regime === "Hybride"
+        ? `Le travail s'organise en mode hybride : ${blank(k.teleJours)} jour(s) de télétravail par semaine au plus, le reste en présentiel. ${r.teamDay ? `La présence est obligatoire le ${JLAB[r.teamDay].toLowerCase()}, jour d'équipe. ` : ""}Le planning hebdomadaire est déclaré sur l'Académie avant chaque lundi.`
+        : k.regime === "Télétravail"
+          ? "Le travail s'effectue principalement en télétravail. " +
+            partie.charAt(0).toUpperCase() +
+            partie.slice(1) +
+            " se rend disponible pour les réunions, ateliers de formation et missions de terrain fixés par le Cabinet."
+          : "Le travail s'effectue en présentiel dans les locaux du Cabinet, sous réserve des missions de terrain.";
+    body = `${note}${titre((k.type || "Contrat").toUpperCase())}<p class="c">Entre les soussignés</p>${entete}<p>Il a été convenu ce qui suit.</p>
+    <h2>Article 1. Objet et fonctions</h2><p>${Partie} est engagé(e) en qualité de <b>${blank(k.poste)}</b> au sein du pôle ${blank(c.pole)}. Il ou elle contribue aux missions confiées au Cabinet : cadrage, collecte et analyse, rédaction des livrables, restitution aux clients, selon les standards de qualité du Cabinet.</p>
+    <h2>Article 2. Durée</h2><p>Le présent contrat prend effet le ${blank(fr(k.start))}${k.end ? ` et prend fin le ${fr(k.end)}` : " pour une durée indéterminée"}.${k.essai ? ` Il comporte une période d'essai de ${esc(k.essai)} jours.` : ""}</p>
+    <h2>Article 3. Lieu et organisation du travail</h2><p>Le lieu de travail est fixé à ${blank(k.lieu)}. ${regime} Les missions de terrain sont organisées selon les règles de sécurité du Cabinet.</p>
+    <h2>Article 4. ${pres ? "Honoraires" : "Rémunération"}</h2>${k.modePaie === "Par livrable" ? `<p>${pres ? "Les honoraires sont dus" : "La rémunération est due"} par livrable, selon l'échéancier ci-dessous, pour un total de ${fcfa((k.livrables || []).reduce((s, l) => s + (Number(l.montant) || 0), 0))}.</p><table class="pt"><tr><th>Livrable</th><th>Échéance</th><th class="r">Montant</th></tr>${(k.livrables || []).map((l) => `<tr><td>${esc(l.lib)}</td><td>${l.echeance ? fr(l.echeance) : "–"}</td><td class="r">${fcfa(l.montant)}</td></tr>`).join("")}</table><p>Chaque montant est payé dans le mois qui suit la validation écrite du livrable par le Cabinet${pres ? ", sur présentation d'une facture, après déduction des retenues prévues par la réglementation fiscale en vigueur" : ", après déduction des cotisations et retenues prévues par la réglementation en vigueur"}. Un livrable non validé ne donne lieu à aucun paiement ; le Cabinet motive par écrit toute demande de reprise.</p>` : `<p>${pres ? "Les honoraires" : "La rémunération brute"} s'élève${pres ? "nt" : ""} à ${k.remuneration ? fcfa(k.remuneration) : "[À compléter] FCFA"} par ${esc(k.periode || "mois")}. ${pres ? "Ils sont payés chaque mois sur présentation d'une facture, après déduction des retenues prévues par la réglementation fiscale en vigueur." : "Elle est versée mensuellement, après déduction des cotisations et retenues prévues par la réglementation en vigueur."}</p>`}
+    <h2>Article 5. Obligations professionnelles</h2><p>${Partie} respecte le code de conduite du Cabinet, la confidentialité des informations des clients et des personnes enquêtées, les règles de protection des données personnelles, ainsi que les engagements de prévention de l'exploitation et des abus sexuels : tout soupçon est signalé sans délai par le canal prévu. Il ou elle déclare tout conflit d'intérêts et s'interdit tout acte de corruption ou de fraude.</p>
+    <h2>Article 6. Propriété des travaux</h2><p>Les livrables, données, outils et documents produits dans le cadre du présent contrat appartiennent au Cabinet ou à ses clients selon les termes des mandats concernés.</p>
+    <h2>Article 7. Formation</h2><p>${Partie} suit le parcours de formation interne correspondant à son grade (deux jours par mois) et remet les livrables attendus. Les résultats alimentent l'évaluation annuelle.</p>
+    <h2>Article 8. Fin du contrat</h2><p>Chaque partie peut mettre fin au contrat en respectant un préavis de ${blank(k.preavis)} jours, notifié par écrit, sauf faute grave. À la fin du contrat, ${partie} restitue le matériel, les documents et les accès du Cabinet et assure la passation des dossiers en cours.</p>
+    <h2>Article 9. Règlement intérieur</h2><p>${Partie} reconnaît avoir reçu le Règlement Intérieur de Synergie Sahel (édition 2026, révisée), en avoir pris connaissance et s'engage à le respecter${pres ? " pour toute activité exercée dans les locaux ou sur les sites d'intervention du Cabinet, conformément à son article 2" : ""}. Le Règlement Intérieur, joint en annexe, fait partie intégrante du présent contrat. Il est indissociable du Code de Bonne Conduite de Synergie Sahel.</p>
+    ${k.clauses ? `<h2>Article 10. Clauses particulières</h2><p>${esc(k.clauses).replace(/\n/g, "<br>")}</p>` : ""}
+    <h2>Article ${k.clauses ? 11 : 10}. Droit applicable</h2><p>Le présent contrat est soumis au droit tchadien. Les parties recherchent d'abord un règlement amiable de tout différend.</p>
+    <p>Fait à ${esc(ville)}, le ${today}, en deux exemplaires originaux. Chaque partie fait précéder sa signature de la mention manuscrite « Lu et approuvé ».</p>${sigLA(o, Partie, c)}
+    <div class="pb"></div>${titre("ANNEXE · RÈGLEMENT INTÉRIEUR")}<p class="c">Synergie Sahel · Édition 2026, révisée · annexé au contrat de ${esc(c.nom)}</p>${riHtml()}
+    <h2>Accusé de réception et acceptation du Règlement Intérieur</h2><p>Je soussigné(e), ${esc(c.nom)}, reconnais avoir reçu un exemplaire du Règlement Intérieur de Synergie Sahel (édition 2026, révisée), en avoir pris connaissance et m'engage à le respecter.</p><p>Fait à ${esc(ville)}, le ____________________</p><table class="sig"><tr><td></td><td>${Partie}<br><br><i>Mention manuscrite « Lu et approuvé »</i><br><br><br><span class="sl"></span><b>${esc(c.nom)}</b></td></tr></table>`;
+  } else if (kind === "notification") {
+    title = `Notification de fin de contrat – ${c.nom}`;
+    body = `${note}<p style="text-align:right">${esc(ville)}, le ${today}</p><p><b>${esc(c.nom)}</b></p><p><b>Objet : arrivée à terme de votre contrat</b></p><p>Madame, Monsieur,</p><p>Nous vous informons que votre ${esc((k.type || "contrat").toLowerCase())}, conclu le ${blank(fr(k.start))}, prendra fin le <b>${blank(fr(k.end))}</b> et ne sera pas renouvelé.</p><p>D'ici cette date, nous vous remercions d'assurer la passation de vos dossiers, de remettre votre fiche de capitalisation et de restituer le matériel et les accès du Cabinet. Un entretien de sortie vous sera proposé. Votre certificat de travail et votre solde de tout compte vous seront remis à la date de fin.</p><p>Nous vous remercions pour votre contribution aux missions du Cabinet.</p><p>Veuillez agréer, Madame, Monsieur, l'expression de nos salutations distinguées.</p><p>${esc(o.representant)}<br>${esc(o.qualite)}, ${esc(o.nom)}</p><p class="small">Reçu en main propre le ____________ Signature :</p>`;
+  } else if (kind === "avenant") {
+    title = `Avenant de renouvellement – ${c.nom}`;
+    body = `${note}${titre("AVENANT DE RENOUVELLEMENT")}<p class="c">Entre les soussignés</p>${entete}<h2>Article 1</h2><p>Le contrat conclu le ${blank(fr(k.start))}, dont le terme était fixé au ${blank(fr(k.end))}, ${k.renewForme === "CDI" ? `est transformé en contrat à durée indéterminée à compter du <b>${blank(fr(addDays(k.end, 1)))}</b>.` : k.renewType && k.renewType !== k.type ? `prend fin à son terme ; les parties concluent, à compter du <b>${blank(fr(addDays(k.end, 1)))}</b>, un ${esc(ctLabel(k.renewType).toLowerCase())} d'une durée de ${k.renewMois || 6} mois, jusqu'au <b>${blank(fr(k.renewedTo))}</b>.` : `est renouvelé pour une durée de ${k.renewMois || 6} mois, jusqu'au <b>${blank(fr(k.renewedTo))}</b>.`}</p><h2>Article 2</h2><p>Les autres clauses du contrat initial demeurent inchangées, de même que l'application du Règlement Intérieur de Synergie Sahel, annexé au contrat initial.</p><p>Fait à ${esc(ville)}, le ${today}, en deux exemplaires originaux. Chaque partie fait précéder sa signature de la mention manuscrite « Lu et approuvé ».</p>${sigLA(o, Partie, c)}`;
+  } else {
+    return genAttest({
+      type: "certificat",
+      civ: c.civ || "M.",
+      nom: c.nom,
+      fonction: k.poste || c.grade,
+      start: k.start,
+      end: k.end,
+    });
+  }
+  return { title, html: docShell(title, body), body };
+}
+export const REGT = {
+  contrat: "Contrat",
+  avenant: "Avenant de renouvellement",
+  notification: "Lettre de fin de contrat",
+  certificat: "Certificat de travail",
+  stage: "Attestation de stage",
+  travail: "Attestation de travail",
+  formation: "Attestation de formation",
+  offre: "Lettre d'offre",
+  bulletin: "Bulletin de paie",
+  honoraires: "État d'honoraires",
+};
+export function withRef(ref, fn) {
+  S.docRef = ref;
+  try {
+    return fn();
+  } finally {
+    S.docRef = null;
+  }
+}
+function nextRef(date) {
+  const yr = (date || todayIso()).slice(0, 4),
+    n = S.registre
+      .filter((r) => String(r.ref).includes("/" + yr + "/"))
+      .map((r) => Number(String(r.ref).split("/").pop()) || 0);
+  return `SS/RH/${yr}/${String((n.length ? Math.max(...n) : 0) + 1).padStart(3, "0")}`;
+}
+async function registerDoc(meta) {
+  const hold = S.uid || "t" + Math.random().toString(36).slice(2),
+    lock = S.db.doc("verrous/registre");
+  let ok = false;
+  for (let i = 0; i < 12 && !ok; i++) {
+    ok = (await lock.acquire({ holder: hold, ttlMs: 8000 })).acquired;
+    if (!ok) await new Promise((z) => setTimeout(z, 600));
+  }
+  if (!ok) throw { code: "busy" };
+  const snap = await S.db.collection("registre").get();
+  S.registre = snap.docs.map((d) => d.data());
+  const ref = nextRef(meta.date);
+  let par = S.uid || "";
+  await S.db.doc("registre/" + ref.replace(/\//g, "-")).set({
+    ref,
+    type: meta.type,
+    cid: meta.cid || "",
+    civ: meta.civ || "",
+    nom: meta.nom || "",
+    date: meta.date || todayIso(),
+    objet: meta.objet || "",
+    signe: !!meta.signe,
+    par,
+    createdAt: new Date().toISOString(),
+  });
+  logAct(
+    "registre",
+    `${ref} · ${REGT[meta.type] || meta.type} · ${meta.nom || ""}${meta.signe && S.isOwner ? " · signé" : ""}`,
+    meta.cid,
+  );
+  return ref;
+}
+export function produce(meta, build, after) {
+  showDocObj(build(), { meta, build, after });
+}
+export function showDoc(kind, cid) {
+  const c = S.team.find((t) => t.id === cid) || {};
+  produce({ type: kind, cid, nom: c.nom, civ: c.civ }, () => genDoc(kind, cid));
+}
+function holes(d) {
+  return ((d && d.body) || "").match(/\[(À compléter|NOM|durée)[^\]]*\]/g)?.length || 0;
+}
+export function showDocObj(d, job, ref) {
+  const out = $("#docOut");
+  if (!out) return;
+  S.lastDoc = d;
+  const draft = job && !ref;
+  out.innerHTML = `<h2>${esc(d.title)}</h2>${draft ? `<div class="banner">Aperçu non numéroté. Vérifiez le contenu, puis numérotez : le document reçoit sa référence et s'inscrit au registre de ${esc(job.meta.nom || "la personne")}.</div>` : d.hint ? `<div class="banner info">${esc(d.hint)}</div>` : ""}<div class="row" style="margin-bottom:10px">${draft && holes(d) ? `<div class="banner">Document incomplet : ${holes(d)} champ(s) « [À compléter] ». Complétez l'identité de l'employeur et la fiche concernée avant de numéroter.</div>` : ""}${draft ? `<button type="button" class="btn" id="dReg" ${holes(d) ? "disabled" : ""}>Numéroter et inscrire au registre</button>` : `<button type="button" class="btn" id="dSave">Télécharger (.html)</button><button type="button" class="btn ghost" id="dCopy">Copier le texte</button>`}<span class="small" id="dMsg"></span></div><p class="small muted" style="margin:0 0 8px">Pour un rendu fidèle à la charte, ouvrez le fichier dans le navigateur puis Imprimer, Enregistrer en PDF. Il s'ouvre aussi dans Word, avec une mise en page simplifiée.</p><iframe id="dFrame" title="Aperçu du document" sandbox="allow-same-origin" style="width:100%;max-width:1100px;height:640px;border:1px solid var(--line);border-radius:8px;background:#fff"></iframe>`;
+  const fr_ = $("#dFrame");
+  fr_.srcdoc = d.html;
+  fr_.onload = () => {
+    try {
+      fr_.style.height = fr_.contentDocument.documentElement.scrollHeight + 20 + "px";
+    } catch (e) {}
+  };
+  if (draft) {
+    $("#dReg").onclick = async () => {
+      const m = $("#dMsg");
+      $("#dReg").disabled = true;
+      let r;
+      try {
+        r = await registerDoc(job.meta);
+      } catch (e) {
+        m.className = "err";
+        m.textContent = "Inscription refusée : réservé à la direction.";
+        $("#dReg").disabled = false;
+        return;
+      }
+      try {
+        if (job.after) await job.after(r);
+      } catch (e) {}
+      showDocObj(withRef(r, job.build), job, r);
+    };
+    out.scrollIntoView();
+    return;
+  }
+  $("#dSave").onclick = async () => {
+    const m = $("#dMsg");
+    const dl = await use("downloads");
+    if (!dl) {
+      m.className = "err";
+      m.textContent = "Téléchargement indisponible ici : utilisez Copier.";
+      return;
+    }
+    try {
+      await dl.save({
+        filename: d.title.replace(/[^\p{L}\p{N} _-]/gu, "").replace(/\s+/g, "_") + ".html",
+        data: d.html,
+      });
+      m.className = "saved";
+      m.textContent = "Fichier enregistré.";
+    } catch (e) {
+      m.className = "err";
+      m.textContent =
+        e && e.code === "declined" ? "Téléchargement annulé." : "Téléchargement impossible : utilisez Copier.";
+    }
+  };
+  $("#dCopy").onclick = async () => {
+    const m = $("#dMsg");
+    let txt;
+    try {
+      txt = fr_.contentDocument.body.innerText;
+    } catch (e) {
+      const x = document.createElement("div");
+      x.innerHTML = d.body;
+      txt = x.textContent;
+    }
+    try {
+      await navigator.clipboard.writeText(txt);
+      m.className = "saved";
+      m.textContent = "Texte copié.";
+    } catch (e) {
+      m.className = "err";
+      m.textContent = "Copie refusée par le navigateur : utilisez le téléchargement.";
+    }
+  };
+  out.scrollIntoView();
+}
+
+/** Bouton « document suivant » sous un document produit. */
+export function bindDocumentSuivant() {
+  document.querySelectorAll("[data-nextdoc]").forEach(
+    (el) =>
+      (el.onclick = () => {
+        const [kind, cid] = el.dataset.nextdoc.split("|");
+        S.next = null;
+        showDoc(kind, cid);
+        const o = $("#docOut");
+        if (o) window.scrollTo(0, o.getBoundingClientRect().top + window.scrollY - 20);
+      }),
+  );
+}

@@ -1,0 +1,20 @@
+/**
+ * Références · mode d'emploi
+ * Mode d'emploi de l'Académie.
+ */
+import { pathOf } from "../../config/navigation.js";
+import { head } from "../../ui/page-header.js";
+
+export function vGuide() {
+  return (
+    head("Mode d'emploi", "Qui fait quoi dans l'académie.") +
+    `<div class="grid2">
+  <div class="panel"><h3>Consultant</h3><p>Chaque mois, suivre les formations en ligne (jour 1), puis l'atelier interne (jour 2). Dans <a href="${pathOf("fiche")}" data-go="fiche">Fiche consultant</a>, choisir son nom, passer chaque élément à « Terminé », saisir la date et indiquer si l'attestation est déposée.</p></div>
+  <div class="panel"><h3>Senior associate et coach</h3><p>Noter de 1 à 4 les livrables des ateliers avec la grille du toolkit. Lire le diagnostic automatique avant chaque entretien et fixer un plan de rattrapage pour tout feu rouge. Suivre son équipe dans le tableau « Par coach ».</p></div>
+  <div class="panel"><h3>Direction</h3><p>Tenir à jour l'équipe et les paramètres (dates, pondérations, seuils). Vérifier le contrôle qualité chaque mois et repérer les modules dont plus de 30 % des notes sont à 1 ou 2 : c'est le module qu'il faut revoir.</p></div>
+  <div class="panel"><h3>Ressources humaines</h3><p>La direction conduit les recrutements : voie directe, justifiée par écrit, ou processus normal avec test, entretiens et séance de problem solving. Chaque consultant déclare sa semaine (présentiel, télétravail, terrain) et dépose ses demandes de congé ou d'absence selon l'article 11 du règlement intérieur. La direction approuve, tient les fiches contractuelles, produit contrats, avenants, lettres de fin et certificats de travail, et suit les fins de contrat.</p></div>
+  <div class="panel"><h3>Actions de la semaine</h3><p>Chaque lundi, chaque consultant inscrit ses actions de la semaine, avec une échéance et les liens vers les documents de travail. Il met à jour le statut au fil de la semaine. Le vendredi, chaque responsable de bureau passe la liste en revue : ce qui n'est pas fini est reporté, ce qui est bloqué est traité. Une action peut porter un courriel prérempli, qui s'ouvre dans Gmail, Outlook ou la messagerie de l'appareil.</p></div>
+  <div class="panel"><h3>Accès</h3><p>Chaque consultant enregistre son propre suivi. La direction et les RH gèrent l'équipe, les paramètres et les documents. Les rôles se règlent dans <a href="${pathOf("acces")}" data-go="acces">Accès et rôles</a>.</p></div></div>
+  <h2>Sources</h2><p class="sub">Les modules s'inspirent des méthodes publiées en conseil et en management : Minto ; Rasiel, The McKinsey Way ; Conn et McLean, Bulletproof Problem Solving ; Klein, HBR 2007 ; Rogers et Blenko, HBR 2006 (RAPID) ; Zelazny ; Whitmore ; Grove. Aucun contenu propriétaire n'est reproduit.</p>`
+  );
+}

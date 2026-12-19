@@ -1,0 +1,84 @@
+/**
+ * Au quotidien · congés et absences
+ * Demandes, décisions du manager direct et jours approuvés dans l'année.
+ */
+import { PERMS } from "../../config/constants.js";
+import { esc, fr, todayIso, workDays } from "../../core/format.js";
+import { meCid, scopeIds, teamView } from "../../core/permissions.js";
+import { S } from "../../core/state.js";
+import { coachName } from "../performance/service.js";
+import { canDecideLeave, lateRequest, leaveStatus, managerOf, permMax, rhs } from "./service.js";
+import { pill } from "../../ui/badge.js";
+import { head } from "../../ui/page-header.js";
+
+const LTYPES = [
+  "Congé annuel",
+  "Permission exceptionnelle",
+  "Autorisation d'absence",
+  "Arrêt maladie",
+  "Congé maternité",
+  "Récupération",
+];
+export function vConges() {
+  const r = rhs(),
+    ro = !S.live || S.canWrite === false,
+    adm = S.live && S.canAdmin;
+  let h = head(
+    "Congés et absences",
+    "Le consultant dépose sa demande, la direction l'approuve ou la refuse. Les demandes approuvées apparaissent dans le planning de présence.",
+  );
+  if (!ro && (adm || meCid()))
+    h += `<div class="panel"><h3>Nouvelle demande</h3><div class="row">
+   <select id="lC">${S.team
+     .filter((t) => S.canAdmin || t.id === meCid())
+     .map((t) => `<option value="${esc(t.id)}">${esc(t.id)} · ${esc(t.nom)}</option>`)
+     .join("")}</select>
+   <select id="lT">${LTYPES.map((t) => `<option>${t}</option>`).join("")}</select>
+   <select id="lP" title="Motif de permission exceptionnelle (RI, art. 17)"><option value="">Motif de permission (art. 17)</option>${PERMS.map(([m, d]) => `<option value="${esc(m)}">${esc(m)} · ${d} j</option>`).join("")}</select>
+   <label class="small">du <input type="date" id="lF"></label><label class="small">au <input type="date" id="lTo"></label>
+   <label class="small">heures (absence courte) <input type="number" id="lH" min="0" step="0.5" style="width:80px"></label>
+   <input id="lM" placeholder="Motif (sans détail médical)" style="min-width:220px">
+   <label class="row small" style="gap:4px"><input type="checkbox" id="lU"> urgence (régularisation, art. 11)</label>
+   <button type="button" class="btn" id="lSave">Envoyer la demande</button><span class="small" id="lMsg"></span></div>
+   <p class="small muted" style="margin:8px 0 0">Règlement intérieur, art. 11 : permission ou autorisation d'absence demandée par écrit au moins 48 heures à l'avance, avec justificatifs ; arrêt maladie justifié par certificat médical sous 48 heures ; en urgence, information immédiate puis demande écrite au plus tard au retour. Les demandes sont visibles de l'équipe : n'indiquez jamais de diagnostic, le certificat se remet à la direction.</p></div>`;
+  const tvc = adm || teamView("tableau"),
+    scL = scopeIds(),
+    L = S.leaves
+      .filter((l) => tvc || scL.includes(l.cid))
+      .sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
+  h += `<h2>Demandes</h2>${
+    L.length
+      ? `<div class="tw"><table><thead><tr><th>Consultant</th><th>Type</th><th>Période</th><th class="num">Jours ouvrables</th><th>Motif</th><th>Statut</th><th>Validation</th></tr></thead><tbody>${L.map(
+          (l) => {
+            const st = leaveStatus(l),
+              d = S.decisions[l.id];
+            return `<tr data-leave="${esc(l.id)}"><td style="white-space:nowrap">${esc(coachName(l.cid))}</td><td>${esc(l.type)}${l.permission ? `<div class="small muted">${esc(l.permission)}</div>` : ""}${lateRequest(l) ? ' <span class="pill Orange">moins de 48 h (art. 11)</span>' : ""}${l.urgence ? ' <span class="pill Orange">urgence</span>' : ""}${permMax(l) && workDays(l.from, l.to) > permMax(l) ? ` <span class="pill Rouge">dépasse ${permMax(l)} j (art. 17)</span>` : ""}${l.type === "Arrêt maladie" ? (d && d.justificatif ? ' <span class="pill Vert">certificat reçu</span>' : ' <span class="pill Orange">certificat attendu</span>') : ""}</td><td>${fr(l.from)} au ${fr(l.to)}</td><td class="num">${l.heures ? esc(l.heures) + " h" : workDays(l.from, l.to)}</td><td class="small">${esc(l.motif || "")}</td>
+    <td>${pill(st === "Approuvée" ? "Vert" : st === "Refusée" ? "Rouge" : "Orange").replace(/>(Vert|Orange|Rouge)</, ">" + st + "<")}${d && d.comment ? `<div class="small muted">${esc(d.comment)}</div>` : ""}</td>
+    <td>${
+      canDecideLeave(l) && st === "En attente"
+        ? `<input data-lcom placeholder="commentaire" style="width:140px">${l.type === "Arrêt maladie" ? ' <label class="small"><input type="checkbox" data-ljus> certificat reçu</label>' : ""} <button type="button" class="btn ghost" data-ldec="Approuvée">Approuver</button> <button type="button" class="btn ghost" data-ldec="Refusée">Refuser</button> <span class="small" data-lmsg></span>`
+        : `<span class="small">${
+            d && d.par
+              ? esc(d.par) + (d.date ? " · " + fr(d.date) : "")
+              : (() => {
+                  const mg = managerOf(l.cid);
+                  return mg ? esc(mg.nom) : "Direction";
+                })()
+          }</span>`
+    }</td></tr>`;
+          },
+        ).join("")}</tbody></table></div>`
+      : `<div class="panel empty">Aucune demande pour l'instant. Utilisez le formulaire ci-dessus pour déposer la première.</div>`
+  }`;
+  const y = todayIso().slice(0, 4);
+  h += `<h2>Jours approuvés en ${y}</h2><div class="tw"><table><thead><tr><th>Consultant</th>${LTYPES.map((t) => `<th class="num">${t}</th>`).join("")}<th class="num">Solde congé annuel</th></tr></thead><tbody>${S.team
+    .filter((c) => tvc || c.id === meCid())
+    .map((c) => {
+      const A = S.leaves.filter((l) => l.cid === c.id && leaveStatus(l) === "Approuvée" && l.from.slice(0, 4) === y);
+      const by = (t) => A.filter((l) => l.type === t).reduce((s, l) => s + (l.heures ? 0 : workDays(l.from, l.to)), 0);
+      return `<tr><td><span class="tag">${esc(c.id)}</span> ${esc(c.nom)}</td>${LTYPES.map((t) => `<td class="num">${by(t) || ""}</td>`).join("")}<td class="num">${r.congeAnnuel ? r.congeAnnuel - by("Congé annuel") : "non paramétré"}</td></tr>`;
+    })
+    .join("")}</tbody></table></div>
+   <p class="small muted">Droit annuel : ${r.congeAnnuel} jours ouvrables (règlement intérieur, art. 16). Congé maternité : 14 semaines, dont 6 avant et 8 après l'accouchement (art. 18).</p>`;
+  return h;
+}

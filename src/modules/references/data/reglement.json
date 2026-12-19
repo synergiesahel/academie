@@ -1,0 +1,684 @@
+[
+ {
+  "k": "art",
+  "n": "",
+  "t": "Préambule"
+ },
+ {
+  "k": "p",
+  "t": "Le présent Règlement Intérieur (ci-après « le Règlement ») fixe, conformément aux dispositions du Code du travail de la République du Tchad et aux conventions collectives applicables, les règles relatives à l’organisation du travail, à la discipline collective, à l’hygiène, à la santé et à la sécurité au sein de Synergie Sahel (ci-après « la Structure »), ainsi qu’aux droits et obligations réciproques de l’employeur et du personnel. Il s’inscrit dans la continuité des engagements de Synergie Sahel envers ses partenaires techniques et financiers (notamment le Fonds International de Développement Agricole (FIDA), le Fonds Vert Climat, la Banque Mondiale et Expertise France) qui exigent un cadre opérationnel rigoureux, traçable et conforme aux standards internationaux. Le présent Règlement est complété par le Code de Bonne Conduite, qui en constitue le pendant éthique. Les deux textes sont indissociables et s’appliquent conjointement. Le Protocole de Sauvegarde (PSEAS) et la Politique Anti-harcèlement au travail (PAHS) en précisent l’application respectivement aux activités de terrain et aux faits de harcèlement."
+ },
+ {
+  "k": "titre",
+  "t": "Titre I. Dispositions générales"
+ },
+ {
+  "k": "art",
+  "n": "1",
+  "t": "Objet"
+ },
+ {
+  "k": "p",
+  "t": "Le Règlement a pour objet de fixer :"
+ },
+ {
+  "k": "li",
+  "t": "l’organisation du travail au sein de la Structure ;"
+ },
+ {
+  "k": "li",
+  "t": "la discipline collective et les règles de comportement professionnel ;"
+ },
+ {
+  "k": "li",
+  "t": "les normes d’hygiène, de santé et de sécurité au travail ;"
+ },
+ {
+  "k": "li",
+  "t": "les droits et obligations du personnel ;"
+ },
+ {
+  "k": "li",
+  "t": "les sanctions applicables en cas de manquement et la procédure y afférente."
+ },
+ {
+  "k": "art",
+  "n": "2",
+  "t": "Champ d’application"
+ },
+ {
+  "k": "p",
+  "t": "Le Règlement s’applique sans exception à l’ensemble du personnel de la Structure :"
+ },
+ {
+  "k": "li",
+  "t": "personnel permanent en contrat à durée indéterminée et personnel sous contrat à durée déterminée ;"
+ },
+ {
+  "k": "li",
+  "t": "stagiaires, alternants et apprenants en immersion ;"
+ },
+ {
+  "k": "li",
+  "t": "personnel mis à disposition, détaché ou en portage ;"
+ },
+ {
+  "k": "li",
+  "t": "consultants, prestataires et personnel temporaire intervenant dans les locaux ou sur les sites d’opérations, y compris les enquêteurs, superviseurs, chauffeurs et interprètes recrutés à la journée."
+ },
+ {
+  "k": "p",
+  "t": "Les visiteurs, partenaires institutionnels, bénéficiaires et tout tiers présent sur les sites de la Structure sont également tenus de respecter les dispositions essentielles, notamment en matière d’hygiène, de sécurité et de bonne conduite. Lorsque Synergie Sahel intervient au sein d’un groupement ou d’un consortium, le Règlement s’applique aux personnes que la Structure recrute, rémunère ou dirige, quelle que soit sa position dans le montage contractuel."
+ },
+ {
+  "k": "art",
+  "n": "3",
+  "t": "Affichage et opposabilité"
+ },
+ {
+  "k": "p",
+  "t": "Le Règlement est :"
+ },
+ {
+  "k": "li",
+  "t": "affiché en permanence et de manière visible au siège de N’Djaména et dans chaque centre opérationnel (Salamat, Chari Baguirmi et tout autre site d’intervention) ;"
+ },
+ {
+  "k": "li",
+  "t": "remis à chaque nouveau membre du personnel à la prise de fonction, contre accusé de réception versé au dossier individuel ;"
+ },
+ {
+  "k": "li",
+  "t": "consultable à tout moment auprès de la Direction des Ressources Humaines ou du référent RH désigné."
+ },
+ {
+  "k": "p",
+  "t": "Sont affichés au même emplacement la note de service constituant la Cellule de Sauvegarde et les coordonnées des canaux du Mécanisme de Gestion des Plaintes. L’ignorance du Règlement ne saurait être invoquée pour échapper à son application."
+ },
+ {
+  "k": "titre",
+  "t": "Titre II. Hygiène, santé et sécurité au travail"
+ },
+ {
+  "k": "art",
+  "n": "4",
+  "t": "Obligations générales"
+ },
+ {
+  "k": "p",
+  "t": "Chaque membre du personnel est tenu de :"
+ },
+ {
+  "k": "li",
+  "t": "veiller à sa propre santé et sécurité ainsi qu’à celles de ses collègues, des bénéficiaires et des tiers ;"
+ },
+ {
+  "k": "li",
+  "t": "respecter les consignes affichées et les instructions données par la hiérarchie ;"
+ },
+ {
+  "k": "li",
+  "t": "maintenir son poste de travail propre et ordonné, et veiller à la propreté des espaces communs ;"
+ },
+ {
+  "k": "li",
+  "t": "signaler immédiatement à la hiérarchie tout incident, accident ou situation à risque, même mineur."
+ },
+ {
+  "k": "art",
+  "n": "5",
+  "t": "Interdictions absolues"
+ },
+ {
+  "k": "p",
+  "t": "Sont strictement interdits dans les locaux et sur l’ensemble des sites d’intervention :"
+ },
+ {
+  "k": "li",
+  "t": "l’introduction et la consommation de boissons alcoolisées, sauf cocktail officiel autorisé par la Direction générale ;"
+ },
+ {
+  "k": "li",
+  "t": "la détention, la consommation ou la cession de stupéfiants et substances psychoactives ;"
+ },
+ {
+  "k": "li",
+  "t": "le tabagisme dans les espaces clos et les véhicules de service ;"
+ },
+ {
+  "k": "li",
+  "t": "l’introduction d’armes blanches ou à feu de quelque nature que ce soit ;"
+ },
+ {
+  "k": "li",
+  "t": "toute forme de violence physique, verbale ou psychologique."
+ },
+ {
+  "k": "art",
+  "n": "6",
+  "t": "Tenue et présentation"
+ },
+ {
+  "k": "p",
+  "t": "Le personnel adopte une tenue correcte, sobre, professionnelle et adaptée au contexte :"
+ },
+ {
+  "k": "li",
+  "t": "au siège : tenue de bureau ;"
+ },
+ {
+  "k": "li",
+  "t": "en mission terrain : tenue robuste et culturellement appropriée, port visible du badge d’identification et, le cas échéant, du polo ou gilet de visibilité Synergie Sahel ;"
+ },
+ {
+  "k": "li",
+  "t": "lors des événements officiels, restitutions auprès des autorités, partenaires et bailleurs : tenue formelle."
+ },
+ {
+  "k": "art",
+  "n": "7",
+  "t": "Accidents du travail et premiers secours"
+ },
+ {
+  "k": "p",
+  "t": "Tout accident, même bénin, doit être déclaré à la hiérarchie dans un délai maximum de vingt-quatre (24) heures. Un certificat médical initial est exigé pour les accidents donnant lieu à un arrêt de travail. Une trousse de premiers secours est disponible :"
+ },
+ {
+  "k": "li",
+  "t": "au siège, dans le local logistique et au secrétariat ;"
+ },
+ {
+  "k": "li",
+  "t": "dans chaque véhicule de mission ;"
+ },
+ {
+  "k": "li",
+  "t": "dans chaque centre d’incubation."
+ },
+ {
+  "k": "p",
+  "t": "Au moins un membre du personnel par site reçoit une formation de secouriste de base, renouvelée tous les deux (02) ans."
+ },
+ {
+  "k": "art",
+  "n": "8",
+  "t": "Sécurité en mission terrain"
+ },
+ {
+  "k": "p",
+  "t": "Les missions dans les zones d’intervention obéissent au protocole sécuritaire interne :"
+ },
+ {
+  "k": "li",
+  "t": "briefing de sécurité préalable obligatoire avant tout déplacement, incluant l’analyse des risques de la zone ;"
+ },
+ {
+  "k": "li",
+  "t": "communication régulière avec le siège selon le rythme défini, avec au minimum un contact le matin et un le soir ;"
+ },
+ {
+  "k": "li",
+  "t": "respect strict des couvre-feux locaux et des consignes émises par les autorités administratives et sécuritaires ;"
+ },
+ {
+  "k": "li",
+  "t": "interdiction formelle de circuler hors des plages horaires sécurisées sans autorisation expresse du responsable sécurité ou du chef de projet ;"
+ },
+ {
+  "k": "li",
+  "t": "port permanent des moyens d’identification et de communication mis à disposition, badge et téléphone de mission."
+ },
+ {
+  "k": "p",
+  "t": "Le briefing de sécurité est complété, avant tout déploiement, par le briefing de sauvegarde et par l’analyse de risque prévus par le Protocole de Sauvegarde."
+ },
+ {
+  "k": "titre",
+  "t": "Titre III. Organisation du travail"
+ },
+ {
+  "k": "art",
+  "n": "9",
+  "t": "Durée et horaires de travail"
+ },
+ {
+  "k": "p",
+  "t": "La durée hebdomadaire de travail effectif est de trente-neuf (39) heures, conformément au Code du travail de la République du Tchad. Elle est répartie comme suit :"
+ },
+ {
+  "k": "table",
+  "head": [
+   "Jours",
+   "Horaires",
+   "Pause",
+   "Durée quotidienne"
+  ],
+  "rows": [
+   [
+    "Du lundi au jeudi",
+    "08h00 – 17h00",
+    "12h30 – 13h30",
+    "8 heures"
+   ],
+   [
+    "Le vendredi",
+    "08h00 – 16h00",
+    "12h30 – 13h30",
+    "7 heures"
+   ],
+   [
+    "Le samedi",
+    "Non travaillé",
+    "–",
+    "–"
+   ],
+   [
+    "Total hebdomadaire",
+    "",
+    "",
+    "39 heures"
+   ]
+  ]
+ },
+ {
+  "k": "p",
+  "t": "Toute heure effectuée au-delà de cette durée constitue une heure supplémentaire et relève de l’article 12. Les horaires applicables en mission terrain peuvent être adaptés au rythme des activités et au contexte local, sous réserve d’un repos hebdomadaire effectif d’au moins vingt-quatre (24) heures consécutives et du respect des plafonds légaux de temps de travail. Les heures effectuées au-delà de trente-neuf heures en mission sont décomptées et traitées selon l’article 12 ; l’ordre de mission ne vaut pas autorisation permanente d’heures supplémentaires."
+ },
+ {
+  "k": "art",
+  "n": "10",
+  "t": "Enregistrement du temps de travail"
+ },
+ {
+  "k": "p",
+  "t": "Tout membre du personnel signe la feuille de présence, ou pointe électroniquement lorsque le dispositif existe, à l’arrivée et au départ, ainsi qu’au début et à la fin de la pause déjeuner. Le registre de présence totalise les heures effectuées par semaine et par mois. Un récapitulatif mensuel est établi par la Direction des Ressources Humaines, remis à chaque membre du personnel et signé contradictoirement. Ce récapitulatif fait apparaître les heures effectuées, les heures supplémentaires autorisées et leur mode de compensation. Un registre qui ne totalise pas les heures ne permet ni de vérifier le respect des plafonds légaux, ni d’établir les droits du personnel : la tenue du récapitulatif mensuel est une obligation de l’employeur et non une formalité. Les retards répétés non justifiés font l’objet d’un avertissement, conformément à l’échelle des sanctions prévue au Titre V."
+ },
+ {
+  "k": "art",
+  "n": "11",
+  "t": "Absences et autorisations"
+ },
+ {
+  "k": "p",
+  "t": "Toute absence doit faire l’objet d’une formalisation écrite selon les modalités suivantes :"
+ },
+ {
+  "k": "li",
+  "t": "pour les permissions exceptionnelles et toute autorisation d’absence non urgente : une demande écrite, motivée et accompagnée des justificatifs requis, adressée à la hiérarchie au moins quarante-huit (48) heures avant la date d’absence souhaitée ;"
+ },
+ {
+  "k": "li",
+  "t": "pour les arrêts maladie : justification par certificat médical transmis sous quarante-huit (48) heures à compter du premier jour d’absence ;"
+ },
+ {
+  "k": "li",
+  "t": "en cas d’urgence ou d’imprévu rendant impossible la demande préalable : information immédiate de la hiérarchie par tout moyen disponible, suivie obligatoirement d’une demande écrite régularisée dès que la situation le permet et au plus tard au retour de l’agent."
+ },
+ {
+  "k": "p",
+  "t": "Le caractère d’urgence ne dispense pas de la formalisation écrite. Toute absence non formalisée selon ces modalités est susceptible d’être qualifiée d’absence irrégulière et de donner lieu à une procédure disciplinaire."
+ },
+ {
+  "k": "art",
+  "n": "12",
+  "t": "Heures supplémentaires"
+ },
+ {
+  "k": "p",
+  "t": "Les heures supplémentaires sont effectuées à la demande expresse et écrite du supérieur hiérarchique, dans le respect des plafonds légaux. L’autorisation est préalable ; à titre exceptionnel, lorsque l’urgence l’a rendue impossible, elle est régularisée par écrit dans les quarante-huit heures. Elles donnent lieu, au choix de l’employeur et conformément à la loi, soit à une compensation en repos équivalent majoré, soit à une rémunération majorée selon le barème légal en vigueur. Le mode de compensation retenu est indiqué au récapitulatif mensuel prévu à l’article 10."
+ },
+ {
+  "k": "art",
+  "n": "13",
+  "t": "Missions et remboursement des dépenses"
+ },
+ {
+  "k": "p",
+  "t": "Les missions sont autorisées par un ordre de mission signé par le chef de projet ou la Direction. Le personnel en mission :"
+ },
+ {
+  "k": "li",
+  "t": "engage les dépenses nécessaires à la conduite de la mission (transport, hébergement, restauration et communications) dans les limites et le périmètre fixés par l’ordre de mission et les plafonds internes en vigueur ;"
+ },
+ {
+  "k": "li",
+  "t": "bénéficie du remboursement intégral de ces dépenses sur présentation des pièces justificatives originales, conformément à la procédure financière interne ;"
+ },
+ {
+  "k": "li",
+  "t": "produit un rapport de mission dans les cinq (05) jours ouvrables suivant son retour ;"
+ },
+ {
+  "k": "li",
+  "t": "présente, dans le même délai, un état détaillé des dépenses accompagné de l’ensemble des pièces justificatives originales ;"
+ },
+ {
+  "k": "li",
+  "t": "respecte les protocoles sécuritaires, le Code de Bonne Conduite et le Protocole de Sauvegarde tout au long de la mission."
+ },
+ {
+  "k": "table",
+  "title": "Plafonds journaliers de prise en charge",
+  "head": [
+   "Poste",
+   "Plafond"
+  ],
+  "rows": [
+   [
+    "Hébergement",
+    "20 000 francs CFA par nuitée"
+   ],
+   [
+    "Restauration",
+    "10 000 francs CFA par jour"
+   ]
+  ]
+ },
+ {
+  "k": "p",
+  "t": "Toute dépense engagée au-delà de ces plafonds, sans pièce justificative valable, ou en dehors du périmètre autorisé par l’ordre de mission, demeure à la charge personnelle de l’agent. Aucune avance ne fait l’objet d’un remboursement automatique : la totalité des dépenses est traitée selon le principe du remboursement sur justificatifs. Dérogation : politiques des bailleurs. Dans le cadre des activités exécutées sous financement d’un partenaire technique et financier, la politique de perdiem ou de prise en charge propre au bailleur concerné peut s’appliquer en lieu et place du présent régime, dès lors qu’elle est expressément prévue par la convention de financement, le manuel de procédures du projet ou la lettre de mission. Cette politique est notifiée par écrit au personnel concerné préalablement au départ en mission et prévaut, pour les seules activités du projet considéré, sur les plafonds internes ci-dessus."
+ },
+ {
+  "k": "art",
+  "n": "14",
+  "t": "Utilisation des biens et matériels"
+ },
+ {
+  "k": "p",
+  "t": "Les biens et matériels mis à disposition (ordinateurs, téléphones, véhicules, kits de collecte, équipements de terrain, mobilier) :"
+ },
+ {
+  "k": "li",
+  "t": "demeurent la propriété exclusive et inaliénable de Synergie Sahel ;"
+ },
+ {
+  "k": "li",
+  "t": "ne peuvent être utilisés à des fins personnelles, commerciales ou politiques ;"
+ },
+ {
+  "k": "li",
+  "t": "sont restitués à l’identique au terme de la mission ou du contrat."
+ },
+ {
+  "k": "p",
+  "t": "Toute perte, tout vol ou toute détérioration est déclaré sans délai à la hiérarchie et au responsable logistique, et peut faire l’objet d’une procédure disciplinaire en cas de négligence avérée."
+ },
+ {
+  "k": "art",
+  "n": "15",
+  "t": "Confidentialité et protection des données"
+ },
+ {
+  "k": "p",
+  "t": "Les données collectées et traitées dans le cadre des activités (informations relatives aux bénéficiaires, données de suivi-évaluation, formulaires de collecte, documents financiers, contrats, données stratégiques) sont strictement confidentielles. Leur diffusion à un tiers, quelle qu’en soit la nature ou le motif, est conditionnée à une autorisation écrite préalable de la Direction. L’obligation de confidentialité subsiste après la cessation des fonctions. Les données relatives à un signalement de sauvegarde obéissent à un régime distinct : elles sont conservées séparément des données de projet, chiffrées, sous la responsabilité exclusive de la Cellule de Sauvegarde, selon les modalités fixées par le Protocole de Sauvegarde. Elles ne peuvent être communiquées à la hiérarchie de la personne concernée."
+ },
+ {
+  "k": "titre",
+  "t": "Titre IV. Congés, permissions et repos"
+ },
+ {
+  "k": "art",
+  "n": "16",
+  "t": "Congés annuels"
+ },
+ {
+  "k": "p",
+  "t": "Le personnel bénéficie de vingt-quatre (24) jours ouvrables de congés annuels payés, conformément au Code du travail. Le calendrier de prise des congés est arrêté en concertation avec le supérieur hiérarchique, en tenant compte des impératifs opérationnels du projet et des nécessités de service."
+ },
+ {
+  "k": "art",
+  "n": "17",
+  "t": "Permissions exceptionnelles"
+ },
+ {
+  "k": "p",
+  "t": "Sont accordées sur justification les permissions exceptionnelles suivantes :"
+ },
+ {
+  "k": "table",
+  "head": [
+   "Motif",
+   "Durée"
+  ],
+  "rows": [
+   [
+    "Mariage du membre du personnel",
+    "4 jours ouvrables"
+   ],
+   [
+    "Mariage d’un descendant",
+    "2 jours ouvrables"
+   ],
+   [
+    "Décès du conjoint, d’un ascendant ou descendant en ligne directe",
+    "5 jours ouvrables"
+   ],
+   [
+    "Décès d’un autre membre de la famille proche",
+    "2 jours ouvrables"
+   ],
+   [
+    "Naissance d’un enfant (père)",
+    "1 jour ouvrable"
+   ],
+   [
+    "Déménagement",
+    "1 jour ouvrable"
+   ]
+  ]
+ },
+ {
+  "k": "p",
+  "t": "Les permissions exceptionnelles sont sollicitées selon les modalités fixées à l’article 11."
+ },
+ {
+  "k": "art",
+  "n": "18",
+  "t": "Congé maternité, paternité et allaitement"
+ },
+ {
+  "k": "p",
+  "t": "La femme enceinte bénéficie de quatorze (14) semaines de congé maternité, dont six (06) avant l’accouchement et huit (08) après, conformément au Code du travail. Pendant la période d’allaitement, et dans la limite de quinze (15) mois après la reprise du travail, la mère bénéficie d’une (01) heure quotidienne d’allaitement, prise en deux fractions ou regroupée selon convenance."
+ },
+ {
+  "k": "art",
+  "n": "19",
+  "t": "Repos hebdomadaire et jours fériés"
+ },
+ {
+  "k": "p",
+  "t": "Le repos hebdomadaire est de vingt-quatre (24) heures consécutives, en principe le dimanche. Les jours fériés légaux de la République du Tchad sont chômés et payés. Les missions ou activités terrain coïncidant avec un jour férié donnent lieu à compensation selon les modalités prévues par la législation et la procédure interne."
+ },
+ {
+  "k": "titre",
+  "t": "Titre V. Régime disciplinaire"
+ },
+ {
+  "k": "art",
+  "n": "20",
+  "t": "Manquements disciplinaires"
+ },
+ {
+  "k": "p",
+  "t": "Constituent notamment des manquements disciplinaires :"
+ },
+ {
+  "k": "li",
+  "t": "les retards et absences injustifiés ou non formalisés selon les règles de l’article 11 ;"
+ },
+ {
+  "k": "li",
+  "t": "la négligence dans l’exécution des tâches ou le manquement aux obligations de qualité et de délai ;"
+ },
+ {
+  "k": "li",
+  "t": "le non-respect des consignes de sécurité ;"
+ },
+ {
+  "k": "li",
+  "t": "l’usage abusif ou personnel des biens, matériels et ressources de la Structure ;"
+ },
+ {
+  "k": "li",
+  "t": "la divulgation d’informations confidentielles à des tiers non autorisés ;"
+ },
+ {
+  "k": "li",
+  "t": "les comportements contraires au Code de Bonne Conduite ;"
+ },
+ {
+  "k": "li",
+  "t": "toute violation des règles relatives à l’EAS/HS et à la protection contre l’exploitation et les abus sexuels ;"
+ },
+ {
+  "k": "li",
+  "t": "toute obstruction au Mécanisme de Gestion des Plaintes."
+ },
+ {
+  "k": "art",
+  "n": "21",
+  "t": "Échelle des sanctions"
+ },
+ {
+  "k": "p",
+  "t": "En fonction de la gravité du manquement, de sa récurrence et du contexte, peuvent être prononcées, dans l’ordre de gravité croissante :"
+ },
+ {
+  "k": "ol",
+  "t": "l’avertissement verbal ;"
+ },
+ {
+  "k": "ol",
+  "t": "l’avertissement écrit ;"
+ },
+ {
+  "k": "ol",
+  "t": "le blâme avec inscription au dossier individuel ;"
+ },
+ {
+  "k": "ol",
+  "t": "la mise à pied disciplinaire de un (01) à huit (08) jours sans solde ;"
+ },
+ {
+  "k": "ol",
+  "t": "le licenciement avec préavis ;"
+ },
+ {
+  "k": "ol",
+  "t": "le licenciement sans préavis pour faute lourde. Le choix de la sanction relève du pouvoir d’appréciation de l’employeur, dans le respect du principe de proportionnalité et des dispositions légales."
+ },
+ {
+  "k": "art",
+  "n": "22",
+  "t": "Procédure disciplinaire"
+ },
+ {
+  "k": "p",
+  "t": "Avant toute sanction à partir du blâme, le membre du personnel concerné est :"
+ },
+ {
+  "k": "li",
+  "t": "informé par écrit des faits qui lui sont reprochés ;"
+ },
+ {
+  "k": "li",
+  "t": "convoqué à un entretien préalable, la convocation étant remise en main propre contre décharge ou par tout moyen laissant trace, au moins cinq (05) jours ouvrables avant la date de l’entretien ;"
+ },
+ {
+  "k": "li",
+  "t": "autorisé, lors de l’entretien, à se faire assister par un collègue de son choix ou un délégué du personnel ;"
+ },
+ {
+  "k": "li",
+  "t": "notifié par écrit de la décision finale, motivée, dans un délai maximum de trente (30) jours calendaires à compter de l’entretien."
+ },
+ {
+  "k": "p",
+  "t": "Lorsque le manquement a fait l’objet d’une plainte au titre du Mécanisme de Gestion des Plaintes, la procédure disciplinaire s’articule avec les délais de l’article 10 du Code de Bonne Conduite : la décision définitive est notifiée dans les trente jours calendaires suivant la réception de la plainte, sauf circonstances exceptionnelles dûment motivées par écrit."
+ },
+ {
+  "k": "p",
+  "t": "L’examen des faits n’est jamais confié au supérieur hiérarchique de la personne ayant dénoncé lorsqu’il exerce une autorité sur l’une des personnes concernées ou qu’il est personnellement impliqué. Il est confié à une personne sans lien hiérarchique avec les intéressés, interne ou externe à la Structure."
+ },
+ {
+  "k": "art",
+  "n": "23",
+  "t": "Faute lourde"
+ },
+ {
+  "k": "p",
+  "t": "Sont notamment qualifiés de fautes lourdes, sans que cette liste soit exhaustive :"
+ },
+ {
+  "k": "li",
+  "t": "les actes de fraude, de détournement, de corruption ou toute infraction assimilée ;"
+ },
+ {
+  "k": "li",
+  "t": "les actes d’EAS/HS ainsi que tout manquement grave à la protection contre l’exploitation et les abus sexuels et à la protection de l’enfance ;"
+ },
+ {
+  "k": "li",
+  "t": "la révélation de secrets professionnels au préjudice de la Structure ou de ses partenaires ;"
+ },
+ {
+  "k": "li",
+  "t": "les voies de fait, l’ivresse manifeste sur le lieu de travail, la consommation ou la cession de stupéfiants ;"
+ },
+ {
+  "k": "li",
+  "t": "les absences prolongées injustifiées ;"
+ },
+ {
+  "k": "li",
+  "t": "toute obstruction caractérisée au Mécanisme de Gestion des Plaintes, ainsi que toute représaille à l’encontre d’un plaignant, d’un témoin ou d’une personne ayant coopéré à un examen ;"
+ },
+ {
+  "k": "li",
+  "t": "le harcèlement moral caractérisé et répété, qu’il soit vertical, horizontal ou ascendant."
+ },
+ {
+  "k": "p",
+  "t": "La faute lourde justifie le licenciement sans préavis ni indemnité, sans préjudice des poursuites pénales ou civiles applicables."
+ },
+ {
+  "k": "titre",
+  "t": "Titre VI. Dispositions finales"
+ },
+ {
+  "k": "art",
+  "n": "24",
+  "t": "Mécanisme de Gestion des Plaintes"
+ },
+ {
+  "k": "p",
+  "t": "Tout membre du personnel, prestataire, bénéficiaire ou tiers peut saisir le Mécanisme de Gestion des Plaintes de Synergie Sahel pour signaler de bonne foi une situation d’abus, de discrimination, de harcèlement, de fraude ou tout autre manquement. La confidentialité du plaignant et la protection contre toute forme de représailles sont garanties. Les quatre canaux (numéro vert, boîte à plaintes scellée, adresse électronique confidentielle et point focal sauvegarde-genre) sont institués par l’article 10 du Code de Bonne Conduite. Leurs coordonnées et l’identité des membres de la Cellule de Sauvegarde sont publiées par note de service et affichées conformément à l’article 3 du présent Règlement. Un accusé de réception est délivré dans les soixante-douze (72) heures ; l’enquête et la notification de la décision définitive interviennent dans un délai maximal de trente (30) jours calendaires à compter de la réception de la plainte, sauf circonstances exceptionnelles dûment motivées par écrit. Lorsque la Cellule de Sauvegarde est mise en cause, la plainte est adressée directement à la Direction générale ; lorsque la Direction générale est mise en cause, elle est adressée au bailleur ou au commanditaire du projet concerné, ou à un tiers indépendant désigné à cet effet."
+ },
+ {
+  "k": "art",
+  "n": "25",
+  "t": "Représentation du personnel"
+ },
+ {
+  "k": "p",
+  "t": "Les délégués du personnel, élus conformément à la loi, assurent la représentation collective des salariés auprès de la Direction. Ils sont consultés notamment sur les questions d’organisation du travail, de conditions d’emploi et sur toute modification du présent Règlement."
+ },
+ {
+  "k": "art",
+  "n": "26",
+  "t": "Modification du Règlement"
+ },
+ {
+  "k": "p",
+  "t": "Toute modification du Règlement fait l’objet d’une consultation des délégués du personnel et d’une diffusion à l’ensemble des salariés. Les modifications sont également déposées auprès de l’Inspection du Travail et des Lois Sociales territorialement compétentes."
+ },
+ {
+  "k": "art",
+  "n": "27",
+  "t": "Entrée en vigueur"
+ },
+ {
+  "k": "p",
+  "t": "Le présent Règlement entre en vigueur après consultation des représentants du personnel et dépôt auprès de l’Inspection du Travail. Sa date d’effet est précisée par décision de la Direction générale."
+ }
+]

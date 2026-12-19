@@ -1,0 +1,19 @@
+/**
+ * Point d'entrée de l'Académie Synergie Sahel
+ * Charge les styles, ouvre l'écran de connexion, affiche la rubrique
+ * demandée et active les effets du thème. Les rubriques sont chargées à la
+ * demande (config/navigation.js).
+ */
+import "./styles/fonts.css";
+import "./styles/tokens.css";
+import "./styles/base.css";
+import "./styles/theme.css";
+import "./auth/gate.css";
+
+import { startSession } from "./auth/session.js";
+import { init } from "./core/app.js";
+import { bootThemeEffects } from "./ui/theme-effects.js";
+
+startSession();
+init();
+bootThemeEffects();
