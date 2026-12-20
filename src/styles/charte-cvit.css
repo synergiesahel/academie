@@ -1,0 +1,530 @@
+/*
+ * Charte du C-VIT appliquée à l'Académie (refonte T5, décembre 2026).
+ * Référence : dépôt synergiesahel/cvit, REGLES-DESIGN.md et feuilles de style
+ * de index.html et tableau-de-bord/index.html.
+ * Règles reprises : fond blanc, aplats marine sans dégradé, rayon de 3 px au
+ * plus, aucune ombre portée, filets de 1 px, vermillon réservé aux alertes,
+ * chiffres en Geist Mono. Chargée en dernier : elle ne touche qu'à
+ * l'apparence, jamais au contenu ni aux comportements.
+ */
+
+/* ---------- Base ---------- */
+body {
+  font-size: 15px;
+  color: var(--ink);
+}
+::selection {
+  background: var(--palier-2);
+}
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+}
+h2 {
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: -0.015em;
+}
+h3 {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--trait-fort);
+  transition:
+    color 0.15s,
+    border-color 0.15s;
+}
+a:hover {
+  color: var(--marine);
+  border-bottom-color: var(--marine);
+}
+.eyebrow,
+.lbl {
+  color: var(--marine);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.sub,
+.muted {
+  color: var(--acier);
+}
+
+/* ---------- Menu latéral : barre blanche du C-VIT ---------- */
+nav.rail {
+  background: #fff;
+  color: var(--ink);
+  border-right: 1px solid var(--trait);
+}
+.brand {
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--trait);
+}
+.brand img {
+  width: 118px;
+  margin-left: -4px;
+}
+.brand span {
+  color: var(--marine);
+  font-family: var(--display);
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.brand small {
+  color: var(--acier);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  margin-top: 5px;
+}
+.navgroup {
+  color: var(--marine);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  margin: 22px 0 4px;
+}
+.navlist button {
+  color: var(--acier);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 7px 10px;
+  margin-left: -10px;
+  border-radius: var(--rayon);
+  box-shadow: none;
+}
+.navlist button:hover {
+  color: var(--ink);
+  background: var(--survol);
+}
+.navlist button[aria-current="page"] {
+  color: var(--marine);
+  font-weight: 700;
+  background: var(--teinte);
+  border-radius: var(--rayon);
+  box-shadow: none;
+}
+.navlist button:focus-visible {
+  outline: 2px solid var(--marine);
+  outline-offset: 1px;
+}
+.navlist .pill {
+  min-width: 20px;
+  justify-content: center;
+  padding: 1px 6px;
+  border-radius: var(--rayon);
+  background: var(--marine);
+  color: #fff;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+/* ---------- En-tête de page ---------- */
+.top {
+  margin: 0 0 24px;
+  padding: 8px 0 20px;
+  border-bottom: 1px solid var(--trait);
+}
+.top .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--marine);
+}
+.top .eyebrow::after {
+  content: "";
+  width: 36px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.5;
+}
+.top h1 {
+  font-weight: 800;
+  font-size: clamp(28px, 2.8vw, 36px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.meta,
+.accueil-profil {
+  color: var(--acier);
+  font-size: 14px;
+}
+
+/* Illustrations : cadre marine plein, sans arrondi ni ombre */
+.amb,
+.amb-q {
+  border-radius: 0;
+}
+.amb-q {
+  background: var(--marine);
+}
+
+/* ---------- Messages ---------- */
+/* Bandeau d'avertissement : aplat de palier clair, sans barre de couleur */
+.banner {
+  border: 1px solid var(--palier-2);
+  border-radius: var(--rayon);
+  background: var(--palier-3);
+  color: var(--ink);
+  padding: 11px 16px;
+}
+.banner.info {
+  border-color: var(--trait);
+  background: #fff;
+  color: var(--acier);
+}
+
+/* ---------- Blocs de l'accueil : cartes du tableau de bord C-VIT ---------- */
+.accueil-grille {
+  gap: 16px;
+}
+.bloc-accueil.panel,
+.bloc-accueil {
+  border: 1px solid var(--trait);
+  border-radius: var(--rayon);
+  padding: 20px 20px 18px;
+  background: #fff;
+}
+.bloc-accueil h2 {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 0 0 8px;
+}
+.bloc-accueil .constat {
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.5;
+}
+.liste-accueil li::marker {
+  color: var(--palier-1);
+}
+.bloc-accueil .bloc-lien {
+  padding-top: 12px;
+}
+.bloc-accueil .bloc-lien a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--marine);
+  font-weight: 600;
+  border-bottom: 0;
+}
+.bloc-accueil .bloc-lien a::after {
+  content: "→";
+  transition: transform 0.3s var(--ease);
+}
+.bloc-accueil .bloc-lien a:hover::after {
+  transform: translateX(3px);
+}
+
+/* ---------- Indicateurs ---------- */
+.tiles {
+  border: 0;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+}
+.tile,
+.tile:last-child {
+  margin: 0;
+  padding: 16px 18px;
+  border: 1px solid var(--trait);
+  border-radius: var(--rayon);
+  background: #fff;
+}
+.tile:hover {
+  border-color: var(--trait-fort);
+}
+.tile .k {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--acier);
+}
+.tile .v {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 30px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin: 10px 0 8px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Panneaux et tableaux ---------- */
+.panel {
+  border-top: 1px solid var(--trait-fort);
+}
+.mod[open] {
+  border-top: 1px solid var(--trait-fort);
+}
+.tw {
+  border-top: 0;
+}
+table {
+  font-size: 13.5px;
+}
+th,
+td {
+  padding: 9px 10px;
+}
+th {
+  background: #fff;
+  color: var(--acier);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  border-bottom: 1px solid var(--trait-fort);
+}
+td {
+  border-bottom: 1px solid var(--trait);
+}
+td.num {
+  font-family: var(--mono);
+  font-size: 13px;
+}
+tbody tr:hover td {
+  background: var(--survol);
+}
+tr.click:hover td {
+  background: var(--teinte);
+}
+
+/* ---------- Étiquettes d'état ---------- */
+.pill {
+  border-radius: var(--rayon);
+  padding: 2px 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.tag,
+.mod > summary .code {
+  font-family: var(--mono);
+  letter-spacing: 0;
+}
+.mod > summary .code {
+  color: var(--acier);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.mod > summary .t {
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+}
+.mod > summary:hover .t {
+  color: var(--marine);
+}
+
+/* ---------- Boutons et champs : .btn et .btn.pri du C-VIT ---------- */
+button.btn {
+  border-radius: var(--rayon);
+  border: 1px solid var(--marine);
+  background: var(--marine);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  padding: 9px 16px;
+}
+button.btn:hover {
+  opacity: 1;
+  background: var(--marine-fonce);
+  border-color: var(--marine-fonce);
+  color: #fff;
+}
+button.btn:active {
+  transform: none;
+}
+button.btn.ghost {
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--trait-fort);
+}
+button.btn.ghost:hover {
+  background: #fff;
+  color: var(--marine);
+  border-color: var(--marine);
+}
+select,
+input,
+textarea {
+  border: 1px solid var(--trait-fort);
+  border-radius: var(--rayon);
+  background: #fff;
+  color: var(--ink);
+  padding: 8px 10px;
+}
+select:hover,
+input:hover,
+textarea:hover {
+  border-color: var(--acier);
+}
+select:focus,
+input:focus,
+textarea:focus {
+  border-color: var(--marine);
+  outline: none;
+}
+button.btn:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--marine);
+  outline-offset: 2px;
+}
+select:disabled,
+input:disabled {
+  background: transparent;
+  border-color: transparent;
+}
+td button.btn,
+td .btn {
+  padding: 6px 11px;
+  font-size: 13px;
+}
+td select {
+  padding: 6px 8px;
+  font-size: 13.5px;
+}
+
+/* Barres de progression : piste teintée, remplissage marine */
+.bar {
+  height: 6px;
+  border-radius: var(--rayon);
+  background: var(--teinte);
+}
+.bar > i {
+  background: var(--marine);
+}
+.bar.over > i {
+  background: var(--alerte);
+}
+
+/* ---------- Pied de page et éléments flottants ---------- */
+.foot-sig {
+  border-top: 1px solid var(--trait);
+  color: var(--acier);
+}
+.foot-sig b {
+  color: var(--marine);
+  letter-spacing: 0.02em;
+}
+#ssaWipe i:nth-child(1) {
+  background: var(--palier-1);
+}
+#ssaTop {
+  border-color: var(--trait-fort);
+  border-radius: var(--rayon);
+}
+#staleChip {
+  box-shadow: none;
+  border: 1px solid var(--trait-fort);
+}
+.panneau-lateral {
+  box-shadow: none;
+  border-left: 1px solid var(--trait-fort);
+}
+
+/* ---------- Écran de connexion : aplat marine du C-VIT ---------- */
+#ssaGate {
+  background: var(--marine);
+}
+#ssaGate .box {
+  border: 0;
+  border-radius: var(--rayon);
+  box-shadow: none;
+}
+#ssaGate p,
+#ssaGate label,
+#ssaGate .lnk,
+#ssaOut {
+  color: var(--acier);
+}
+#ssaGate input {
+  border-color: var(--trait-fort);
+}
+#ssaGate input:focus {
+  outline: 2px solid var(--marine);
+  outline-offset: -1px;
+}
+#ssaGate button:not(.lnk):hover {
+  background: var(--marine-fonce);
+}
+
+/* ---------- Téléphone : barre blanche en haut, menu qui défile ---------- */
+@media (max-width: 860px) {
+  nav.rail {
+    border-right: 0;
+    border-bottom: 1px solid var(--trait);
+  }
+  body::before {
+    background: #fff;
+  }
+  .brand {
+    gap: 12px;
+    padding-bottom: 10px;
+  }
+  .brand img {
+    width: 56px;
+  }
+  .brand span {
+    font-size: 17px;
+  }
+  .navlist button {
+    margin: 0;
+    padding: 6px 10px;
+    border-bottom: 0;
+  }
+  /* Ancien en-tête photo : l'espace de 196 px réservé au-dessus du titre est retiré */
+  .top {
+    margin: 0 0 20px;
+    padding: 0 0 16px;
+  }
+  .top::before {
+    display: none;
+  }
+  .top h1 {
+    font-size: 28px;
+  }
+  .bloc-accueil.panel,
+  .bloc-accueil {
+    padding: 16px;
+  }
+  /* Recherche et filtres sur toute la largeur (le catalogue dépassait de 172 px) */
+  .row > input[type="search"],
+  .row > select {
+    flex: 1 1 100%;
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+@media print {
+  .bloc-accueil,
+  .tile {
+    border-color: var(--trait-fort);
+  }
+}
