@@ -4,7 +4,11 @@
  *   academie.synergiesahel.org.
  * - 404.html : copie de index.html, pour que GitHub Pages serve l'application
  *   sur une adresse de rubrique ouverte directement (/conges, /administration/acces).
+ * - CNAME : gardé pour la production seulement. Dans la construction de recette,
+ *   publiée par un autre dépôt, il réclamerait le domaine academie.synergiesahel.org.
  */
+import { rmSync } from "node:fs";
+import { join } from "node:path";
 import { defineConfig, loadEnv } from "vite";
 
 function pageIntrouvable() {
@@ -19,11 +23,21 @@ function pageIntrouvable() {
   };
 }
 
+function domaineProductionSeulement(mode) {
+  return {
+    name: "academie-cname",
+    apply: "build",
+    writeBundle(options) {
+      if (mode !== "production") rmSync(join(options.dir, "CNAME"), { force: true });
+    },
+  };
+}
+
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "VITE_");
   return {
     base: env.VITE_BASE || "/",
-    plugins: [pageIntrouvable()],
+    plugins: [pageIntrouvable(), domaineProductionSeulement(mode)],
     build: {
       outDir: "dist",
       target: "es2020",
