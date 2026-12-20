@@ -2,7 +2,7 @@
  * Signature de la gérante (migration supabase/migrations/20261220160000_signature_validation.sql) :
  * blocs signature des documents, remplacement à la validation, délégation en cours, documents en
  * attente. Les droits de la base sont testés dans Postgres par supabase/tests/lancer.sh
- * (cibles L21, L30 à L32, E12, E24 à E35, scénarios P01 à P22).
+ * (cibles L21, L30 à L33, E12, E24 à E38, scénarios P01 à P27).
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";

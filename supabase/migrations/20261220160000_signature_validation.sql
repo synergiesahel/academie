@@ -6,7 +6,8 @@
 --   academie.journal_signatures   une ligne par import, délégation, soumission, validation, renvoi
 -- Seule la gérante, ou la personne à qui elle a délégué sa signature (délégation en cours), valide.
 -- L'image n'est lisible que par la gérante, et par la personne déléguée si la gérante l'a permis.
--- Un document validé ne peut plus être modifié ni supprimé.
+-- Un document validé ne peut plus être modifié ni supprimé ; à la validation, seuls ses blocs signature
+-- changent, et la base en contrôle le contenu. Le chemin d'un document ne change jamais par l'API.
 -- Les règles des autres collections ne changent pas : les politiques appellent les fonctions
 -- lire_doc, ecrire_doc et supprimer_doc, qui traitent ces trois collections et renvoient
 -- les autres à peut_lire, peut_ecrire et peut_supprimer.
@@ -46,10 +47,14 @@ returns date language sql stable set search_path = '' as $$
   select (now() at time zone 'Africa/Ndjamena')::date
 $$;
 
+-- Date AAAA-MM-JJ, ou null si le texte n'est pas une date valide (une erreur ici bloquerait toute lecture).
 create or replace function academie_prive.en_date(t text)
-returns date language sql immutable set search_path = '' as $$
-  select case when t ~ '^\d{4}-\d{2}-\d{2}$' then t::date end
-$$;
+returns date language plpgsql immutable set search_path = '' as $$
+begin
+  if t !~ '^\d{4}-\d{2}-\d{2}$' then return null; end if;
+  return t::date;
+exception when others then return null;
+end $$;
 
 -- Délégation en cours du compte connecté (avec son chemin dans « _path »), ou null.
 -- En cours : non révoquée, entre sa date de début et sa date de fin incluses, fiche d'accès active.
@@ -94,8 +99,11 @@ begin
       return academie_prive.voit_image();
     when 'delegation' then
       return academie_prive.est_dirigeant() or p_data->>'uid' = (select auth.uid())::text;
-    else -- edites
-      return academie_prive.est_admin() or academie_prive.peut_signer();
+    else -- edites : la personne déléguée lit les documents en attente et ceux qu'elle a validés ou renvoyés
+      return academie_prive.est_admin()
+          or (academie_prive.peut_signer() and (p_data->>'statut' = 'attente'
+              or p_data->'validation'->>'uid' = (select auth.uid())::text
+              or p_data->'renvoi'->>'uid' = (select auth.uid())::text));
   end case;
 end $$;
 
@@ -153,6 +161,69 @@ create or replace function academie_prive.image_signature()
 returns text language sql stable security definer set search_path = '' as $$
   select nullif(d.data->>'img', '') from academie.docs d where d.path = 'secure/signature'
 $$;
+
+-- Blocs signature d'un document : « <!--sig:style--> … <!--/sig--> ». Le quantificateur paresseux
+-- placé en premier rend toute l'expression paresseuse (règle des expressions de Postgres).
+create or replace function academie_prive.sans_blocs(h text)
+returns text language sql immutable set search_path = '' as $$
+  select regexp_replace(coalesce(h, ''), '<!--sig:[a-z]{1,20}?-->.*?<!--/sig-->', '<!--sig-->', 'g')
+$$;
+
+create or replace function academie_prive.echapper(t text)
+returns text language sql immutable set search_path = '' as $$
+  select replace(replace(replace(replace(replace(coalesce(t, ''), '&', '&amp;'), '<', '&lt;'), '>', '&gt;'),
+                 '"', '&quot;'), '''', '&#39;')
+$$;
+
+-- Le document contient-il l'image de la signature, même écrite autrement (blancs, %20, casse) ?
+create or replace function academie_prive.contient_image(h text, img text)
+returns boolean language sql immutable set search_path = '' as $$
+  select img is not null and length(img) > 60 and position(
+    lower(substr(img, 23, 200)) in lower(regexp_replace(coalesce(h, ''), '\s|%20', '', 'g'))) > 0
+$$;
+
+-- Contrôle des blocs signature d'un document. p_img : image permise dans les blocs (null : aucune).
+-- Un bloc ne contient que du texte, les balises b, i, br, span (classes pd et sl) et, si permise,
+-- l'image de la signature ; pour une délégation, la mention, le nom et la fonction de la personne.
+create or replace function academie_prive.controler_blocs(h text, p_img text, p_mention text, p_nom text, p_fonction text)
+returns void language plpgsql immutable set search_path = '' as $$
+declare b text; t text; n int := 0;
+begin
+  for b in select (regexp_matches(coalesce(h, ''), '<!--sig:[a-z]{1,20}?-->(.*?)<!--/sig-->', 'g'))[1] loop
+    n := n + 1;
+    t := b;
+    if p_img is not null then
+      t := replace(t, '<img class="sg" src="' || p_img || '" alt="Signature">', '');
+    end if;
+    t := regexp_replace(t, '</?(b|i|br|span)( class="(pd|sl)")?>', '', 'g');
+    if position('<' in t) > 0 or t ~* 'data:' then
+      raise exception 'Bloc signature refusé : contenu non permis.' using errcode = 'check_violation';
+    end if;
+    if p_mention is not null and (position(p_mention in b) = 0 or position(p_nom in b) = 0
+                                  or position(p_fonction in b) = 0) then
+      raise exception 'Bloc signature refusé : la mention de la délégation, le nom ou la fonction manque.'
+        using errcode = 'check_violation';
+    end if;
+  end loop;
+  if n = 0 then
+    raise exception 'Document refusé : aucun bloc signature.' using errcode = 'check_violation';
+  end if;
+end $$;
+
+-- Le chemin d'un document ne change jamais par l'API : un changement de chemin contournerait
+-- les contrôles de la collection d'origine (document validé déplacé, journal effacé).
+create or replace function academie_prive.chemin_fixe()
+returns trigger language plpgsql security definer set search_path = '' as $$
+begin
+  if (select auth.uid()) is not null and new.path is distinct from old.path then
+    raise exception 'Le chemin d''un document ne se modifie pas.' using errcode = 'check_violation';
+  end if;
+  return new;
+end $$;
+
+drop trigger if exists academie_chemin_fixe on academie.docs;
+create trigger academie_chemin_fixe before update on academie.docs
+  for each row execute function academie_prive.chemin_fixe();
 
 create or replace function academie_prive.controler_signature()
 returns trigger language plpgsql security definer set search_path = '' as $$
@@ -226,6 +297,7 @@ begin
        or academie_prive.en_date(new.data->>'fin') < academie_prive.en_date(coalesce(nullif(new.data->>'debut', ''), academie_prive.aujourdhui()::text)) then
       raise exception 'Délégation refusée : date de fin manquante ou passée.' using errcode = 'check_violation';
     end if;
+    perform pg_advisory_xact_lock(hashtext('academie_delegation'));
     if exists (select 1 from academie.docs d where d.col = 'delegation' and coalesce(d.data->>'revoqueLe', '') = ''
                and academie_prive.en_date(d.data->>'fin') >= academie_prive.aujourdhui()) then
       raise exception 'Délégation refusée : une délégation est déjà en cours ou prévue. Révoquez-la d''abord.' using errcode = 'check_violation';
@@ -270,14 +342,19 @@ begin
     if s_new is distinct from 'attente' then
       raise exception 'Un document est soumis en attente de validation.' using errcode = 'check_violation';
     end if;
-    if img is not null and position(img in html) > 0 then
+    if academie_prive.contient_image(html, img) then
       raise exception 'L''image de la signature ne s''ajoute qu''à la validation.' using errcode = 'check_violation';
     end if;
+    perform academie_prive.controler_blocs(html, null, null, null, null);
     new.data := (new.data - 'validation' - 'renvoi' - 'prepare' - 'statut') || jsonb_build_object(
       'statut', 'attente',
       'prepare', jsonb_build_object('uid', u::text, 'nom', academie_prive.mon_nom(), 'at', maintenant));
     if tg_op = 'UPDATE' then
       -- Les données d'identification du document ne changent pas.
+      if (new.data ? 'type' and new.data->'type' is distinct from old.data->'type')
+         or (new.data ? 'cid' and new.data->'cid' is distinct from old.data->'cid') then
+        raise exception 'Document refusé : ce numéro appartient à un autre document.' using errcode = 'check_violation';
+      end if;
       new.data := new.data || jsonb_build_object('ref', old.data->'ref', 'type', old.data->'type',
         'cid', old.data->'cid', 'nom', old.data->'nom');
     end if;
@@ -306,9 +383,14 @@ begin
         'ref', old.data->>'ref', 'motif', new.data->'renvoi'->>'motif'));
       return new;
     end if;
-    if img is not null and position(img in html) > 0 and not academie_prive.voit_image() then
-      raise exception 'Image de la signature non autorisée pour cette délégation.' using errcode = 'insufficient_privilege';
+    -- Seuls les blocs signature changent ; leur contenu est contrôlé.
+    if academie_prive.sans_blocs(html) is distinct from academie_prive.sans_blocs(old.data->>'html') then
+      raise exception 'Validation refusée : le document ne se modifie pas à la validation.' using errcode = 'check_violation';
     end if;
+    perform academie_prive.controler_blocs(html,
+      case when academie_prive.voit_image() then img end,
+      case when dl is not null then 'Pour la gérante et par délégation' end,
+      academie_prive.echapper(dl->>'nom'), academie_prive.echapper(dl->>'fonction'));
     new.data := old.data || jsonb_build_object('statut', 'valide', 'html', html,
       'titre', coalesce(new.data->'titre', old.data->'titre'),
       'validation', jsonb_build_object(
@@ -318,7 +400,7 @@ begin
         'delegationId', coalesce(dl->>'_path', ''),
         'nom', case when dl is null then academie_prive.mon_nom() else dl->>'nom' end,
         'fonction', case when dl is null then 'Gérante' else dl->>'fonction' end,
-        'image', img is not null and position(img in html) > 0));
+        'image', academie_prive.contient_image(html, img)));
     perform academie_prive.noter_signature('document_valide', p, jsonb_build_object(
       'ref', old.data->>'ref', 'type', old.data->>'type', 'nom', old.data->>'nom',
       'delegation', dl is not null, 'image', new.data->'validation'->'image'));
@@ -335,6 +417,9 @@ create trigger academie_signature_controle before insert or update or delete on 
 
 -- Droits d'exécution : Supabase donne l'exécution des nouvelles fonctions à anon et authenticated ;
 -- seules les fonctions appelées par les politiques restent ouvertes aux comptes connectés.
+revoke execute on function academie_prive.sans_blocs(text), academie_prive.echapper(text),
+  academie_prive.contient_image(text, text), academie_prive.controler_blocs(text, text, text, text, text),
+  academie_prive.chemin_fixe() from public, anon, authenticated;
 revoke execute on function academie_prive.noter_signature(text, text, jsonb), academie_prive.aujourdhui(),
   academie_prive.en_date(text), academie_prive.ma_delegation(), academie_prive.peut_signer(),
   academie_prive.voit_image(), academie_prive.lire_doc(text, text, jsonb), academie_prive.ecrire_doc(text, text, jsonb),

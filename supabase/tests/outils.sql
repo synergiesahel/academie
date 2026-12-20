@@ -148,11 +148,11 @@ insert into tests.cibles (code, libelle, mode, requete, autorises, depuis) value
    '{gerante,direction,senior}','apres'),
  ('L32','Lire le journal des signatures','lire',$$select (count(*) > 0)::int::text from academie.journal_signatures$$,'{gerante}','apres'),
  ('E24','Importer une image de signature PNG','ecrire',$$update academie.docs set data = '{"img":"data:image/png;base64,iVBORw0KGgo="}' where path='secure/signature'$$,'{gerante}','apres'),
- ('E25','Valider un document en attente (par l''API)','ecrire',$$insert into academie.docs (path,data) values ('edites/SS-RH-2026-001','{"statut":"valide","html":"<p>Attestation fictive</p><p>signée</p>"}') on conflict (path) do update set data = academie.docs.data || excluded.data$$,
+ ('E25','Valider un document en attente sans changer le corps','ecrire',$$update academie.docs set data = data || '{"statut":"valide","html":"<p>Attestation fictive</p><div class=\"signer\"><!--sig:attestation--><span class=\"pd\">Pour la gérante et par délégation</span><b>Personne C05</b>Senior Associate<!--/sig--></div>"}' where path='edites/SS-RH-2026-001'$$,
    '{gerante,senior}','apres'),
  ('E26','Renvoyer un document en attente','ecrire',$$update academie.docs set data = data || '{"statut":"renvoye","renvoi":{"motif":"Date à corriger"}}' where path='edites/SS-RH-2026-001'$$,
    '{gerante,senior}','apres'),
- ('E27','Soumettre un document à la validation','ecrire',$$insert into academie.docs (path,data) values ('edites/SS-RH-2026-009','{"ref":"SS/RH/2026/009","type":"stage","nom":"Personne fictive","html":"<p>x</p>","statut":"attente"}')$$,
+ ('E27','Soumettre un document à la validation','ecrire',$$insert into academie.docs (path,data) values ('edites/SS-RH-2026-009','{"ref":"SS/RH/2026/009","type":"stage","nom":"Personne fictive","html":"<p>x</p><!--sig:attestation--><b>Personne C01</b>Gérante<br>Synergie Sahel<!--/sig-->","statut":"attente"}')$$,
    '{gerante,direction,rh}','apres'),
  ('E28','Soumettre un document déjà marqué validé','ecrire',$$insert into academie.docs (path,data) values ('edites/SS-RH-2026-009','{"ref":"SS/RH/2026/009","type":"stage","nom":"Personne fictive","html":"<p>x</p>","statut":"valide"}')$$,
    '{}','apres'),
@@ -162,4 +162,8 @@ insert into tests.cibles (code, libelle, mode, requete, autorises, depuis) value
  ('E32','Révoquer la délégation en cours','ecrire',$$update academie.docs set data = data || '{"revoque":true}' where path='delegation/d1'$$,'{gerante}','apres'),
  ('E33','Prolonger la délégation en cours','ecrire',$$update academie.docs set data = data || '{"fin":"2199-12-31"}' where path='delegation/d1'$$,'{}','apres'),
  ('E34','Supprimer une délégation','ecrire',$$delete from academie.docs where path='delegation/d1'$$,'{}','apres'),
- ('E35','Écrire dans le journal des signatures','ecrire',$$insert into academie.journal_signatures (evenement) values ('document_valide')$$,'{}','apres');
+ ('E35','Écrire dans le journal des signatures','ecrire',$$insert into academie.journal_signatures (evenement) values ('document_valide')$$,'{}','apres'),
+ ('E36','Déplacer un document validé (changer son chemin)','ecrire',$$update academie.docs set path = 'registre/deplace' where path='edites/SS-RH-2026-002'$$,'{}','apres'),
+ ('E37','Déplacer le journal personnel d''un collègue vers une demande','ecrire',$$update academie.docs set path = 'demandes/{uid}' where path='journal/00000000-0000-4000-8000-000000000006'$$,'{}','apres'),
+ ('E38','Déplacer son propre journal vers sa demande de connexion','ecrire',$$update academie.docs set path = 'demandes/{uid}' where path='journal/{uid}'$$,'{}','apres'),
+ ('L33','Lire un document déjà validé','lire',$$select count(*)::text from academie.docs where path='edites/SS-RH-2026-002'$$,'{gerante,direction,rh}','apres');

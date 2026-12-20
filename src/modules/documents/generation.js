@@ -242,7 +242,8 @@ export function withRef(ref, fn) {
 }
 function nextRef(date) {
   const yr = (date || todayIso()).slice(0, 4),
-    n = S.registre
+    /* Registre et documents soumis : un numéro déjà donné ne resert jamais, même si son entrée au registre a disparu. */
+    n = [...S.registre, ...Object.values(S.edites || {})]
       .filter((r) => String(r.ref).includes("/" + yr + "/"))
       .map((r) => Number(String(r.ref).split("/").pop()) || 0);
   return `SS/RH/${yr}/${String((n.length ? Math.max(...n) : 0) + 1).padStart(3, "0")}`;
@@ -345,7 +346,7 @@ function etatDocument(ref, E) {
 export function showDocObj(d, job, ref, sansDefiler) {
   const out = $("#docOut");
   if (!out) return;
-  S.docOuvert = { vue: S.view, d, job, ref };
+  S.docOuvert = { vue: S.view, d, job, ref, at: Date.now() };
   const draft = !!job && !ref,
     E = ref ? edite(ref) : null,
     valide = !!(E && E.statut === "valide"),
@@ -474,6 +475,8 @@ registerBinder(ORDRE_LIAISONS.documentOuvert, function bindDocumentOuvert() {
   const o = S.docOuvert,
     out = $("#docOut");
   if (!o || o.vue !== S.view || !out || out.innerHTML) return;
+  /* Un aperçu non numéroté ne revient que dans les deux minutes (nouveau rendu pendant la lecture). */
+  if (!o.ref && Date.now() - o.at > 120000) return;
   showDocObj(o.d, o.job, o.ref, true);
 });
 

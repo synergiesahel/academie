@@ -1,6 +1,6 @@
 -- Retour arrière de 20261220160000_signature_validation.sql : les politiques de academie.docs
 -- appellent de nouveau peut_lire, peut_ecrire et peut_supprimer, le déclencheur de contrôle et les
--- fonctions de la signature sont retirés. La table journal_signatures et ses lignes sont gardées,
+-- fonctions de la signature sont retirés, ainsi que le déclencheur qui fixe le chemin des documents. La table journal_signatures et ses lignes sont gardées,
 -- lisibles par la gérante seulement. Les documents secure, delegation et edites restent en place et
 -- redeviennent lisibles et modifiables par l'administration (Gérante, Direction, RH et support),
 -- comme avant la migration ; un document validé redevient modifiable.
@@ -21,6 +21,12 @@ create policy "droits suppression" on academie.docs for delete to authenticated
   using (academie_prive.peut_supprimer(col));
 
 drop trigger if exists academie_signature_controle on academie.docs;
+drop trigger if exists academie_chemin_fixe on academie.docs;
+drop function if exists academie_prive.chemin_fixe();
+drop function if exists academie_prive.controler_blocs(text, text, text, text, text);
+drop function if exists academie_prive.contient_image(text, text);
+drop function if exists academie_prive.echapper(text);
+drop function if exists academie_prive.sans_blocs(text);
 drop function if exists academie_prive.controler_signature();
 drop function if exists academie_prive.image_signature();
 drop function if exists academie_prive.mon_nom();

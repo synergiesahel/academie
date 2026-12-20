@@ -202,10 +202,24 @@ async function preparerImage(file) {
   throw new Error("taille");
 }
 
-async function relire(path) {
-  if (!sb()) return null;
-  const { data } = await sb().schema("academie").from("docs").select("path,data").eq("path", path).maybeSingle();
-  return data ? data.data : null;
+/**
+ * Validation ou renvoi : simple mise à jour (pas d'insertion), que la base contrôle et complète
+ * (qui valide, quand, par délégation ou non). Renvoie le document tel que la base l'a enregistré.
+ */
+async function ecrireEdite(id, data) {
+  if (!sb()) {
+    await S.db.doc("edites/" + id).set(data);
+    return null;
+  }
+  const { data: r, error } = await sb()
+    .schema("academie")
+    .from("docs")
+    .update({ data })
+    .eq("path", "edites/" + id)
+    .select("data")
+    .maybeSingle();
+  if (error || !r) throw error || new Error("refus");
+  return r.data;
 }
 async function chargerJournal() {
   if (!sb()) return;
@@ -252,7 +266,8 @@ export function bindSignature() {
         return;
       }
       try {
-        await S.db.doc("edites/" + S.sigSel).set({ ...sel, statut: "renvoye", renvoi: { motif } });
+        const x = await ecrireEdite(S.sigSel, { ...sel, statut: "renvoye", renvoi: { motif } });
+        if (x) S.edites = { ...S.edites, [S.sigSel]: x };
         logAct("signature", `${sel.ref} · renvoyé · ${motif}`, sel.cid);
         S.sigSel = null;
         render();
@@ -275,8 +290,7 @@ export function bindSignature() {
       m.textContent = "Validation…";
       const id = S.sigSel;
       try {
-        await S.db.doc("edites/" + id).set({ ...sel, statut: "valide", html: apposer(sel.html, org(), vv) });
-        const x = await relire("edites/" + id);
+        const x = await ecrireEdite(id, { ...sel, statut: "valide", html: apposer(sel.html, org(), vv) });
         if (x) S.edites = { ...S.edites, [id]: x };
         logAct("signature", `${sel.ref} · validé${vv.delegation ? " par délégation" : ""}`, sel.cid);
         S.sigSel = null;

@@ -213,6 +213,9 @@ export function init() {
         const p = {};
         s.docs.forEach((d) => (p[d.id] = d.data()));
         S.delegations = p;
+        /* Fin de délégation : la personne ne garde en mémoire ni l'image ni les documents qu'elle ne lit plus. */
+        if (!peut("documents.valider")) setSigImg(null);
+        if (!peut("documents.valider") && !peut("rh")) S.edites = {};
         rerender();
       },
       () => {},
