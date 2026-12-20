@@ -119,7 +119,7 @@ export function signBlock(o, signe) {
 export function genAttest(a) {
   const o = org(),
     fem = a.civ === "Mme",
-    NOM = `${a.civ} ${(a.nom || manque("nom de la personne")).toUpperCase()}`,
+    NOM = `${a.civ} ${a.nom ? a.nom.toUpperCase() : manque("nom de la personne")}`,
     e = fem ? "e" : "";
   const who = `<div class="who"><b>${esc(NOM)}</b>${a.fonction ? `<i>${esc(a.fonction)}</i>` : ""}</div>`;
   const app = a.appreciation ? `<p>${esc(a.appreciation)}</p>` : "";
@@ -290,7 +290,8 @@ export function produce(meta, build, after) {
   if (manquent.length) return showManques(d, manquent);
   showDocObj(d, { meta, build, after });
 }
-function showManques(d, manquent) {
+/** Remplace l'aperçu par la liste des informations manquantes (document non produit). */
+export function showManques(d, manquent) {
   const out = $("#docOut");
   if (!out) return;
   S.lastDoc = null;

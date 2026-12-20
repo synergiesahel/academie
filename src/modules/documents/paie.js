@@ -4,7 +4,7 @@
  * Écrit dans paie, settings et journal.
  */
 import { $ } from "../../core/dom.js";
-import { departementDe, manque } from "../../core/cabinet.js";
+import { champsManquants, departementDe, manque } from "../../core/cabinet.js";
 import {
   dateDoc,
   daysTo,
@@ -22,7 +22,7 @@ import {
 import { logAct } from "../../core/journal.js";
 import { render } from "../../core/router.js";
 import { S } from "../../core/state.js";
-import { docShell, produce, showDocObj, signBlock, titre, withRef } from "./generation.js";
+import { docShell, produce, showDocObj, showManques, signBlock, titre, withRef } from "./generation.js";
 import { kindOf, payables, pset } from "./service.js";
 import { effEnd } from "../quotidien/service.js";
 import { org } from "../talents/service.js";
@@ -168,7 +168,7 @@ function genPay(P) {
   ].join("");
   const body = `${titre(title.toUpperCase())}<p class="c" style="margin-top:-12px">Période : ${esc(moisLab(P.mois))}, du 1<sup>er</sup> au ${dateDoc(lastDay(P.mois))}</p>
   <table class="kv"><tr><td class="k">Employeur</td><td><b>${esc(o.nom)}</b><br>${esc(o.forme)}<br>${esc(o.adresse)}</td><td class="k">${bul ? "Salarié" : "Prestataire"}</td><td><b>${esc(c.civ || "")} ${esc(c.nom || "")}</b><br>Matricule ${esc(P.cid)} · ${esc(k.poste || c.grade || "")}<br>${esc(departementDe(c.bureau))}</td></tr>
-  <tr><td class="k">Contrat</td><td>${esc(k.type || "")}<br>depuis le ${k.start ? fr(k.start) : "–"}</td><td class="k">${bul ? "N° CNPS" : "NIF"}</td><td>${k.immat ? esc(k.immat) : manque(bul ? "numéro CNPS (fiche contractuelle)" : "NIF (fiche contractuelle)")}<br>Paiement ${P.mode === "Par livrable" ? "par livrable" : "mensuel"}</td></tr></table>
+  <tr><td class="k">Contrat</td><td>${k.type ? esc(k.type) : manque("type de contrat (fiche contractuelle)")}<br>depuis le ${k.start ? fr(k.start) : manque("date de début (fiche contractuelle)")}</td><td class="k">${bul ? "N° CNPS" : "NIF"}</td><td>${k.immat ? esc(k.immat) : manque(bul ? "numéro CNPS (fiche contractuelle)" : "NIF (fiche contractuelle)")}<br>Paiement ${P.mode === "Par livrable" ? "par livrable" : "mensuel"}</td></tr></table>
   <table class="pt"><tr><th>Rubrique</th><th class="r">Base</th><th class="r">Taux</th><th class="r">À payer</th><th class="r">À retenir</th>${bul ? '<th class="r">Part employeur</th>' : ""}</tr>${rows}
   <tr class="tot"><td>Totaux</td><td></td><td></td><td class="r">${fcfa(X.brut)}</td><td class="r">${fcfa(X.ret)}</td>${bul ? `<td class="r">${fcfa(X.pat)}</td>` : ""}</tr></table>
   <div class="net"><span>NET À PAYER</span><span>${fcfa(X.net)}</span></div>
@@ -477,8 +477,12 @@ export function bindPaie() {
   const pd = $("#pDoc");
   if (pd)
     pd.onclick = () => {
-      const P = S.pdraft;
-      showDocObj(withRef(P.ref, () => genPay(P)));
+      const P = S.pdraft,
+        d = withRef(P.ref, () => genPay(P)),
+        manquent = champsManquants(d.body);
+      /* Un bulletin déjà numéroté ne se rouvre pas avec des trous (identité effacée depuis, par exemple). */
+      if (manquent.length) showManques(d, manquent);
+      else showDocObj(d);
     };
   const ps = $("#pSent");
   if (ps)

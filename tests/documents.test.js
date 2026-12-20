@@ -63,7 +63,9 @@ test("département : le domaine du bureau, pas l'intitulé du poste du responsab
   assert.equal(departementDe("Responsable des programmes"), "Programmes");
   assert.equal(departementDe("Responsable des programmes numériques"), "Programmes numériques");
   assert.equal(departementDe("Responsable support"), "Support");
-  assert.equal(departementDe("Bureau de la Gérante"), "Bureau de la Gérante");
+  assert.equal(departementDe("Bureau de la Gérante"), "Gérance");
+  assert.equal(departementDe("Responsable de l'administration"), "Administration");
+  assert.equal(departementDe("Autre bureau"), "Autre bureau");
   assert.equal(departementDe(""), "");
 });
 

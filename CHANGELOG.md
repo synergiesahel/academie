@@ -4,9 +4,9 @@
 
 - Identité du cabinet : un champ vide d'« Identité de l'employeur » est repris de l'Académie quand elle le connaît. Raison sociale « Synergie Sahel », ville de signature « N'Djamena », signataire : la personne active au rôle de gérante, avec sa civilité et son nom de la fiche Équipe, en qualité de « Gérante ». Une valeur saisie prime toujours ; le signataire saisi n'est jamais complété par celui de l'Académie. Les champs vides du formulaire affichent en grisé la valeur reprise (`src/core/cabinet.js`).
 - Blocage : une information manquante devient une marque « [À compléter : libellé] ». Tant qu'il en reste une, le document n'est pas produit : la liste des informations à compléter remplace l'aperçu, avec un bouton qui ouvre l'identité de l'employeur. Couvre attestations, certificats, contrats, avenants, lettres de fin de contrat, lettres d'offre, bulletins et états d'honoraires.
-- Département : les bureaux portent le titre de leur responsable ; le document cite le domaine (« Stratégie et partenariats », « Programmes ») et non l'intitulé d'un poste. Même correction sur le bulletin de paie et pour le pôle du contrat quand la fiche Équipe n'en donne pas.
+- Département : les bureaux portent le titre de leur responsable ; le document cite le domaine (« Stratégie et partenariats », « Programmes », « Gérance » pour le bureau de la gérante) et non l'intitulé d'un poste. Même correction sur le bulletin de paie et pour le pôle du contrat quand la fiche Équipe n'en donne pas.
 - Dates : « 1<sup>er</sup> » en exposant dans les documents ; durée d'un stage en mois entiers quand les dates tombent juste (du 1er juillet au 31 décembre : six mois, et non 184 jours).
-- Dates vides des contrats, avenants et lettres : elles affichaient « – » sans bloquer, elles bloquent désormais.
+- Dates vides des contrats, avenants, lettres et bulletins, type de contrat du bulletin : ils affichaient « – » ou rien sans bloquer, ils bloquent désormais. Un bulletin déjà numéroté rouvert avec une information devenue manquante affiche la liste au lieu du document.
 - Tests : `tests/documents.test.js`.
 
 ## 2.2.0 (menu latéral et priorités de livraison)

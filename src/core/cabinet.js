@@ -35,13 +35,13 @@ const rempli = (v) => v != null && String(v).trim() !== "";
  * l'annuaire ou dans la liste des accès, avec sa civilité et son nom de la fiche Équipe.
  */
 export function signataireParDefaut({ annu = {}, acces = {}, team = [] } = {}) {
-  const actif = (x) => x && x.actif !== false && x.actif !== "false";
+  const actif = (x) => x && ![false, "false", 0, "0"].includes(x.actif);
   const entree = [...Object.values(annu || {}), ...Object.values(acces || {})].find(
     (x) => actif(x) && x.role === ROLE_SIGNATAIRE && x.cid,
   );
   if (!entree) return null;
   const t = (team || []).find((x) => x.id === entree.cid);
-  const nom = (t && t.nom) || entree.nom;
+  const nom = t && rempli(t.nom) ? t.nom : entree.nom;
   if (!rempli(nom)) return null;
   const civ = (t && t.civ) || "";
   return { cid: entree.cid, representant: `${civ ? civ + " " : ""}${String(nom).trim()}`, qualite: ROLE_SIGNATAIRE };
@@ -80,7 +80,8 @@ export function identiteCabinet(enregistree, contexte) {
 export function departementDe(bureau) {
   const b = String(bureau || "").trim();
   if (!b) return "";
-  const m = b.match(/^Responsable\s+(?:(?:des|du|de la|de)\s+|de l['’])?(.+)$/i);
+  if (b === "Bureau de la Gérante") return "Gérance";
+  const m = b.match(/^Responsable\s+(?:de l['’]\s*|(?:des|du|de la|de)\s+)?(.+)$/i);
   if (!m) return b;
   const s = m[1].trim();
   return s.charAt(0).toUpperCase() + s.slice(1);
