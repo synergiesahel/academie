@@ -298,6 +298,34 @@ function construire() {
       },
     },
   });
+  /* Journal des actions sensibles : chacun écrit dans le sien, la gérante lit tout */
+  put(`journal/${uidDe("C01")}`, {
+    e: {
+      j1: {
+        at: jour(-1) + "T16:40:00Z",
+        type: "paie",
+        detail: `Décembre 2026 · envoyé le ${jour(-1).split("-").reverse().join("/")}`,
+        cid: "C01",
+      },
+      j2: {
+        at: jour(-2) + "T09:15:00Z",
+        type: "acces",
+        detail: "Inscription achta.demo@exemple.org · Associate",
+        cid: "C11",
+      },
+      j3: { at: jour(-2) + "T08:05:00Z", type: "conge", detail: "Approuvée · Congé annuel", cid: "C05" },
+    },
+  });
+  put(`journal/${uidDe("C04")}`, {
+    e: {
+      j4: {
+        at: jour(-4) + "T11:20:00Z",
+        type: "contrat",
+        detail: "Fiche contractuelle · Contrat à durée déterminée · 2026-07-01 au 2027-06-30",
+        cid: "C09",
+      },
+    },
+  });
   return D;
 }
 

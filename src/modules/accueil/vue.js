@@ -9,8 +9,9 @@ import { pathOf, VIEWS } from "../../config/navigation.js";
 import { ACCUEIL, ACCUEIL_PAR_DEFAUT, BLOCS_ENCADRANT } from "../../config/roles.js";
 import { esc, fr, sit } from "../../core/format.js";
 import { myNom, myReports, roleNow, viewAllowed } from "../../core/permissions.js";
-import { head } from "../../ui/page-header.js";
+import { ambiance, head } from "../../ui/page-header.js";
 import { BLOCS } from "./blocs.js";
+import { rendrePilotage } from "./pilotage.js";
 
 const LIBELLE = Object.fromEntries(VIEWS.flatMap(([, it]) => it));
 
@@ -43,11 +44,15 @@ export function vAccueil() {
     .map((k) => [k, BLOCS[k] ? BLOCS[k]() : null])
     .filter(([, b]) => b);
   const nom = myNom(),
-    role = roleNow();
-  let h = head("Accueil");
+    role = roleNow(),
+    pilotage = rendrePilotage(viewAllowed);
+  /* La citation du jour passe sous la partie haute : ce qui attend la personne vient en premier. */
+  let h = head(esc(pilotage.salut), "", "", true);
   h += `<p class="accueil-profil">${esc(nom)}${role ? ` · ${esc(role)}` : ""} · situation au ${fr(sit())}</p>`;
+  h += pilotage.html;
+  h += `<div class="accueil-citation">${ambiance()}</div>`;
   h += blocs.length
-    ? `<div class="accueil-grille">${blocs.map(([k, b], i) => rendreBloc(k, b, i)).join("")}</div>`
+    ? `<h2 class="accueil-suivi">Le détail par sujet</h2><div class="accueil-grille">${blocs.map(([k, b], i) => rendreBloc(k, b, i)).join("")}</div>`
     : `<div class="panel empty">Votre compte n'est relié à aucune fiche consultant : demandez à la gérante de compléter votre inscription.</div>`;
   return h;
 }

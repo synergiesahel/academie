@@ -28,7 +28,7 @@ const EDOM = [
 const ESCALE = { 1: "À améliorer", 2: "Conforme", 3: "Fort", 4: "Très fort" };
 const EDEC = ["Maintien", "Promotion", "Plan d'amélioration", "Prime"];
 const ESTAT = ["Fiche à remplir", "Fiche remise", "1x1 d'évaluation fait", "Examiné en comité", "Clos et signé"];
-const ECYCLES = {
+export const ECYCLES = {
   "2026-12": {
     lab: "Décembre 2026",
     steps: [

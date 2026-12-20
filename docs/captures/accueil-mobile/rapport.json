@@ -1,0 +1,741 @@
+{
+  "Gérante": {
+    "adresse": "/",
+    "menu": [
+      "Accueil 13",
+      "# Mon espace",
+      "Ma fiche",
+      "Mes actions",
+      "# Au quotidien",
+      "Tableau de bord",
+      "Actions de la semaine 1",
+      "Présence et télétravail",
+      "Congés et absences 1",
+      "# Livraison et performance",
+      "Priorités de livraison",
+      "Fiche consultant",
+      "Feux tricolores",
+      "Contrôle qualité",
+      "Évaluation de la performance",
+      "# Formation",
+      "Parcours mois par mois",
+      "Toolkits",
+      "Bibliothèque d'outils",
+      "Formations en ligne",
+      "Programmes externes",
+      "# Talents et contrats",
+      "Recrutement",
+      "Contrats",
+      "Fins de contrat",
+      "Renouvellements",
+      "# Documents et paie",
+      "Documents",
+      "Registre",
+      "Paie",
+      "# Administration",
+      "Accès et rôles 1",
+      "Validations",
+      "Journal des actions",
+      "Équipe",
+      "Paramètres",
+      "# Références",
+      "Règlement intérieur",
+      "Mode d'emploi"
+    ],
+    "blocs": [
+      {
+        "titre": "Congés à valider",
+        "constat": "1 demande de congé attend votre décision."
+      },
+      {
+        "titre": "Présences",
+        "constat": "Lundi 21/12/2026 : 7 au bureau, 3 en télétravail, 1 en mission, 1 en congé ou absent."
+      },
+      {
+        "titre": "Priorités de livraison de l'équipe",
+        "constat": "1 priorité sur la trajectoire, 1 en retard, 2 non définies sur 4 senior associates."
+      },
+      {
+        "titre": "Feux tricolores",
+        "constat": "11 au vert, 1 à l'orange, 0 au rouge sur 12 consultants."
+      },
+      {
+        "titre": "Contrôle qualité",
+        "constat": "8 contrôles signalent une anomalie."
+      },
+      {
+        "titre": "Évaluation de la performance",
+        "constat": "0 sur 12 évaluations closes pour le cycle Décembre 2026 ; prochaine étape : comité le 21/12/2026."
+      },
+      {
+        "titre": "Fins de contrat",
+        "constat": "2 contrats arrivent à terme dans les 90 jours sans décision."
+      },
+      {
+        "titre": "Accès et rôles",
+        "constat": "1 connexion à relier à une inscription ; 11 accès actifs, 1 personne inscrite sans première connexion."
+      },
+      {
+        "titre": "Validations",
+        "constat": "2 validations enregistrées en décembre 2026, 2 au total."
+      },
+      {
+        "titre": "Paie",
+        "constat": "1 sur 12 documents de paie envoyés pour décembre 2026."
+      }
+    ],
+    "bandeaux": [
+      "Mode simulation actif depuis le 01/07/2026."
+    ],
+    "titre": "Bonjour, Hawa",
+    "resume": "Dimanche 20 décembre 2026 · 13 éléments à traiter, dont 4 en retard.",
+    "compteurs": [
+      "À traiter9dont 4 décisions à prendre",
+      "En retard4date limite dépassée",
+      "7 prochains jours0échéances à venir",
+      "Faites2depuis lundi"
+    ],
+    "priorites": [
+      "2 livrables des mois précédents à terminerF028, A04 · en retard, prévu le 30 sept.Ouvrir",
+      "Remettre ma fiche d'évaluationCycle décembre 2026 · en retard, prévu le 11 déc.Ouvrir",
+      "Mener le 1x1 d'évaluation de Idriss DémoSa fiche est remise · en retard, prévu le 18 déc.Ouvrir",
+      "Préparer l'atelier du moisAction de la semaine, en cours · en retard, prévu le 19 déc.Ouvrir",
+      "2 livrables du mois 6 à terminerF057, A06 · pour le 31 déc.Ouvrir",
+      "Décider de la fin de contrat de Abakar DémoAucune décision de renouvellement · pour le 13 janv.Traiter"
+    ],
+    "echeances": [
+      "En retard2 livrables des mois précédents à terminer ; Remettre ma fiche d'évaluation ; Mener le 1x1 d'évaluation de Idriss Démo ; 1 de plus",
+      "21 déc.Évaluation : comité",
+      "22 déc.Évaluation : 1x1 de retour",
+      "24 déc.Évaluation : clôture",
+      "25 déc.Rappel de paie de décembre 2026",
+      "31 déc.2 livrables du mois 6 à terminer ; Échéance des livrables du mois 6"
+    ],
+    "activite": [
+      "19 déc. · 17 h 40Vous · paie : Décembre 2026 · envoyé le 19/12/2026",
+      "18 déc. · 11 h 00Vous · livrable de Youssouf Démo : A04, note 3",
+      "18 déc. · 10 h 15Vous · accès : Inscription achta.demo@exemple.org · Associate",
+      "17 déc. · 11 h 00Salma Démo · décision de congé de Abakar Démo : Congé annuel, approuvée",
+      "16 déc. · 12 h 20Youssouf Démo · contrat : Fiche contractuelle · Contrat à durée déterminée · 01/07/2026 au 30/06/2027",
+      "30 nov. · 11 h 00Vous · livrable F043 terminé"
+    ],
+    "attentes": [
+      "Youssouf Démo : sa fiche d'évaluation à remettre",
+      "Zara Démo : sa fiche d'évaluation à remettre",
+      "Ousmane Démo : sa fiche d'évaluation à remettre",
+      "Nafissa Démo : 1x1 d'évaluation de Salma Démo",
+      "Nafissa Démo : 1x1 d'évaluation de Moussa Démo"
+    ],
+    "acces": {
+      "listesDeroulantesDansLeTableau": 1,
+      "panneau": true,
+      "demandesATraiter": "Demandes à traiter1connexion à relier à une inscription"
+    },
+    "documentsLus": 157,
+    "documentsDuJeu": 157,
+    "erreurs": [],
+    "ecritures": []
+  },
+  "Direction": {
+    "adresse": "/",
+    "menu": [
+      "Accueil 11",
+      "# Mon espace",
+      "Ma fiche",
+      "Mes actions",
+      "# Au quotidien",
+      "Tableau de bord",
+      "Actions de la semaine 2",
+      "Présence et télétravail",
+      "Congés et absences",
+      "# Livraison et performance",
+      "Priorités de livraison",
+      "Fiche consultant",
+      "Feux tricolores",
+      "Contrôle qualité",
+      "Évaluation de la performance",
+      "# Formation",
+      "Parcours mois par mois",
+      "Toolkits",
+      "Bibliothèque d'outils",
+      "Formations en ligne",
+      "Programmes externes",
+      "# Talents et contrats",
+      "Recrutement",
+      "Contrats",
+      "Fins de contrat",
+      "Renouvellements",
+      "# Documents et paie",
+      "Documents",
+      "Registre",
+      "Paie",
+      "# Administration",
+      "Accès et rôles",
+      "Validations",
+      "Équipe",
+      "Paramètres",
+      "# Références",
+      "Règlement intérieur",
+      "Mode d'emploi"
+    ],
+    "blocs": [
+      {
+        "titre": "Feux tricolores",
+        "constat": "11 au vert, 1 à l'orange, 0 au rouge sur 12 consultants."
+      },
+      {
+        "titre": "Contrôle qualité",
+        "constat": "8 contrôles signalent une anomalie."
+      },
+      {
+        "titre": "Évaluation de la performance",
+        "constat": "0 sur 12 évaluations closes pour le cycle Décembre 2026 ; prochaine étape : comité le 21/12/2026."
+      },
+      {
+        "titre": "Fins de contrat",
+        "constat": "2 contrats arrivent à terme dans les 90 jours sans décision."
+      },
+      {
+        "titre": "Congés à valider",
+        "constat": "Aucune demande de congé n'attend votre décision."
+      }
+    ],
+    "bandeaux": [],
+    "titre": "Bonjour, Idriss",
+    "resume": "Dimanche 20 décembre 2026 · 11 éléments à traiter, dont 3 en retard, 1 échéance dans les 7 jours.",
+    "compteurs": [
+      "À traiter8dont 2 décisions à prendre",
+      "En retard3date limite dépassée",
+      "7 prochains jours1échéances à venir",
+      "Faites0depuis lundi"
+    ],
+    "priorites": [
+      "6 livrables des mois précédents à terminerF015, F016, F020, F023… · en retard, prévu le 31 aoûtOuvrir",
+      "Relire le rapport de missionAction de la semaine, en cours · en retard, prévu le 18 déc.Ouvrir",
+      "Préparer l'atelier du moisAction de la semaine, à faire · en retard, prévu le 19 déc.Ouvrir",
+      "Mettre à jour le tableau de suiviAction de la semaine, bloqué · aujourd'huiOuvrir",
+      "2 livrables du mois 6 à terminerF039, S06 · pour le 31 déc.Ouvrir",
+      "Décider de la fin de contrat de Abakar DémoAucune décision de renouvellement · pour le 13 janv.Traiter"
+    ],
+    "echeances": [
+      "En retard6 livrables des mois précédents à terminer ; Relire le rapport de mission ; Préparer l'atelier du mois",
+      "Aujourd'huiMettre à jour le tableau de suivi",
+      "21 déc.Évaluation : comité",
+      "22 déc.Évaluation : 1x1 de retour",
+      "24 déc.Évaluation : clôture",
+      "25 déc.Rappel de paie de décembre 2026"
+    ],
+    "activite": [
+      "18 déc. · 11 h 00Hawa Démo · livrable de Youssouf Démo : A04, note 3",
+      "17 déc. · 11 h 00Salma Démo · décision de congé de Abakar Démo : Congé annuel, approuvée",
+      "30 nov. · 11 h 00Vous · livrable F055 terminé",
+      "30 nov. · 11 h 00Vous · livrable S05 terminé",
+      "30 nov. · 11 h 00Nafissa Démo · livrable F055 terminé",
+      "30 nov. · 11 h 00Nafissa Démo · livrable S05 terminé"
+    ],
+    "attentes": [
+      "Hawa Démo : sa fiche d'évaluation à remettre",
+      "Youssouf Démo : sa fiche d'évaluation à remettre",
+      "Zara Démo : sa fiche d'évaluation à remettre",
+      "Ousmane Démo : sa fiche d'évaluation à remettre",
+      "Hawa Démo : votre 1x1 d'évaluation"
+    ],
+    "acces": {
+      "listesDeroulantesDansLeTableau": 0,
+      "panneau": false,
+      "demandesATraiter": "Demandes à traiter1connexion à relier à une inscription"
+    },
+    "documentsLus": 155,
+    "documentsDuJeu": 157,
+    "erreurs": [],
+    "ecritures": []
+  },
+  "Responsable de bureau": {
+    "adresse": "/",
+    "menu": [
+      "Accueil 8",
+      "# Mon espace",
+      "Ma fiche",
+      "Mes actions",
+      "# Au quotidien",
+      "Tableau de bord",
+      "Actions de la semaine 2",
+      "Présence et télétravail",
+      "Congés et absences 1",
+      "# Livraison et performance",
+      "Priorités de livraison",
+      "Fiche consultant",
+      "Feux tricolores",
+      "Évaluation de la performance",
+      "# Formation",
+      "Parcours mois par mois",
+      "Toolkits",
+      "Bibliothèque d'outils",
+      "Formations en ligne",
+      "Programmes externes",
+      "# Références",
+      "Règlement intérieur",
+      "Mode d'emploi"
+    ],
+    "blocs": [
+      {
+        "titre": "Présences",
+        "constat": "Lundi 21/12/2026 : 7 au bureau, 3 en télétravail, 1 en mission, 1 en congé ou absent."
+      },
+      {
+        "titre": "Congés à valider",
+        "constat": "1 demande de congé attend votre décision."
+      },
+      {
+        "titre": "Priorités de livraison de l'équipe",
+        "constat": "1 priorité sur la trajectoire, 1 en retard, 2 non définies sur 4 senior associates."
+      }
+    ],
+    "bandeaux": [],
+    "titre": "Bonjour, Nafissa",
+    "resume": "Dimanche 20 décembre 2026 · 8 éléments à traiter, dont 5 en retard, 1 échéance dans les 7 jours.",
+    "compteurs": [
+      "À traiter3dont 1 décision à prendre",
+      "En retard5date limite dépassée",
+      "7 prochains jours1échéances à venir",
+      "Faites1depuis lundi"
+    ],
+    "priorites": [
+      "6 livrables des mois précédents à terminerF001, F002, F003, F006… · en retard, prévu le 31 juil.Ouvrir",
+      "Mener le 1x1 d'évaluation de Moussa DémoSa fiche est remise · en retard, prévu le 18 déc.Ouvrir",
+      "Mener le 1x1 d'évaluation de Salma DémoSa fiche est remise · en retard, prévu le 18 déc.Ouvrir",
+      "Relire le rapport de missionAction de la semaine, à faire · en retard, prévu le 18 déc.Ouvrir",
+      "Préparer l'atelier du moisAction de la semaine, bloqué · en retard, prévu le 19 déc.Ouvrir",
+      "Envoyer la note au partenaireAction de la semaine, en cours · pour le 21 déc.Ouvrir"
+    ],
+    "echeances": [
+      "En retard6 livrables des mois précédents à terminer ; Mener le 1x1 d'évaluation de Moussa Démo ; Mener le 1x1 d'évaluation de Salma Démo ; 2 de plus",
+      "21 déc.Envoyer la note au partenaire ; Évaluation : comité",
+      "22 déc.Évaluation : 1x1 de retour",
+      "24 déc.Évaluation : clôture",
+      "31 déc.2 livrables du mois 6 à terminer ; Échéance des livrables du mois 6"
+    ],
+    "activite": [
+      "30 nov. · 11 h 00Vous · livrable F055 terminé",
+      "30 nov. · 11 h 00Vous · livrable S05 terminé",
+      "30 nov. · 11 h 00Salma Démo · livrable F055 terminé",
+      "30 nov. · 11 h 00Salma Démo · livrable S05 terminé",
+      "30 nov. · 11 h 00Moussa Démo · livrable F043 terminé",
+      "30 nov. · 11 h 00Moussa Démo · livrable F046 terminé"
+    ],
+    "attentes": [],
+    "documentsLus": 99,
+    "documentsDuJeu": 157,
+    "erreurs": [],
+    "ecritures": [
+      "suivi/00000000-0000-4000-8000-000000000003"
+    ]
+  },
+  "RH et support": {
+    "adresse": "/",
+    "menu": [
+      "Accueil 10",
+      "# Mon espace",
+      "Ma fiche",
+      "Mes actions",
+      "# Au quotidien",
+      "Tableau de bord",
+      "Actions de la semaine 1",
+      "Présence et télétravail",
+      "Congés et absences",
+      "# Livraison et performance",
+      "Fiche consultant",
+      "Feux tricolores",
+      "Contrôle qualité",
+      "Évaluation de la performance",
+      "# Formation",
+      "Parcours mois par mois",
+      "Toolkits",
+      "Bibliothèque d'outils",
+      "Formations en ligne",
+      "Programmes externes",
+      "# Talents et contrats",
+      "Recrutement",
+      "Contrats",
+      "Fins de contrat",
+      "# Documents et paie",
+      "Documents",
+      "Registre",
+      "Paie",
+      "# Administration",
+      "Équipe",
+      "# Références",
+      "Règlement intérieur",
+      "Mode d'emploi"
+    ],
+    "blocs": [
+      {
+        "titre": "Fins de contrat",
+        "constat": "2 contrats arrivent à terme dans les 90 jours sans décision."
+      },
+      {
+        "titre": "Paie",
+        "constat": "1 sur 12 documents de paie envoyés pour décembre 2026."
+      }
+    ],
+    "bandeaux": [],
+    "titre": "Bonjour, Youssouf",
+    "resume": "Dimanche 20 décembre 2026 · 10 éléments à traiter, dont 3 en retard.",
+    "compteurs": [
+      "À traiter7dont 2 décisions à prendre",
+      "En retard3date limite dépassée",
+      "7 prochains jours0échéances à venir",
+      "Faites1depuis lundi"
+    ],
+    "priorites": [
+      "Livrable A01 : Le métier de consultant et les standards du cabinetMois 1 du parcours · en retard, prévu le 31 juil.Ouvrir",
+      "Remettre ma fiche d'évaluationCycle décembre 2026 · en retard, prévu le 11 déc.Ouvrir",
+      "Relire le rapport de missionAction de la semaine, bloqué · en retard, prévu le 18 déc.Ouvrir",
+      "2 livrables du mois 6 à terminerF057, A06 · pour le 31 déc.Ouvrir",
+      "Décider de la fin de contrat de Abakar DémoAucune décision de renouvellement · pour le 13 janv.Traiter",
+      "Décider de la fin de contrat de Achta DémoAucune décision de renouvellement · pour le 28 févr.Traiter"
+    ],
+    "echeances": [
+      "En retardLivrable A01 : Le métier de consultant et les standards du cabinet ; Remettre ma fiche d'évaluation ; Relire le rapport de mission",
+      "21 déc.Évaluation : comité",
+      "22 déc.Évaluation : 1x1 de retour",
+      "24 déc.Évaluation : clôture",
+      "25 déc.Rappel de paie de décembre 2026",
+      "31 déc.2 livrables du mois 6 à terminer ; Échéance des livrables du mois 6"
+    ],
+    "activite": [
+      "18 déc. · 11 h 00Hawa Démo · livrable de Youssouf Démo : A04, note 3",
+      "17 déc. · 11 h 00Salma Démo · décision de congé de Abakar Démo : Congé annuel, approuvée",
+      "16 déc. · 12 h 20Vous · contrat : Fiche contractuelle · Contrat à durée déterminée · 01/07/2026 au 30/06/2027",
+      "30 nov. · 11 h 00Vous · livrable F043 terminé",
+      "30 nov. · 11 h 00Vous · livrable F046 terminé",
+      "30 nov. · 11 h 00Vous · livrable A05 terminé"
+    ],
+    "attentes": [
+      "Hawa Démo : sa fiche d'évaluation à remettre",
+      "Zara Démo : sa fiche d'évaluation à remettre",
+      "Ousmane Démo : sa fiche d'évaluation à remettre",
+      "Hawa Démo : 1x1 d'évaluation de Idriss Démo",
+      "Nafissa Démo : 1x1 d'évaluation de Salma Démo"
+    ],
+    "documentsLus": 144,
+    "documentsDuJeu": 157,
+    "erreurs": [],
+    "ecritures": []
+  },
+  "Senior Associate": {
+    "adresse": "/",
+    "menu": [
+      "Accueil 4",
+      "# Mon espace",
+      "Ma fiche",
+      "Mes actions 1",
+      "Mon équipe",
+      "Mes congés 1",
+      "Présence et télétravail",
+      "Mon évaluation",
+      "Ma priorité de livraison",
+      "# Formation",
+      "Parcours mois par mois",
+      "Toolkits",
+      "Bibliothèque d'outils",
+      "Formations en ligne",
+      "Programmes externes",
+      "# Références",
+      "Règlement intérieur",
+      "Mode d'emploi"
+    ],
+    "blocs": [
+      {
+        "titre": "Mes actions de la semaine",
+        "constat": "1 sur 3 actions terminées cette semaine, 1 en retard."
+      },
+      {
+        "titre": "Mes congés",
+        "constat": "20 jours de congé annuel restants en 2026."
+      },
+      {
+        "titre": "Mes livrables",
+        "constat": "0 sur 2 livrables terminés pour le mois 6 (échéance 31/12/2026)."
+      },
+      {
+        "titre": "Mon parcours de formation",
+        "constat": "56 % du parcours terminé : 19 étapes sur 34."
+      },
+      {
+        "titre": "Priorités de livraison de l'équipe",
+        "constat": "1 priorité sur la trajectoire, 1 en retard, 2 non définies sur 4 senior associates."
+      },
+      {
+        "titre": "Congés à valider",
+        "constat": "1 demande de congé attend votre décision."
+      }
+    ],
+    "bandeaux": [],
+    "titre": "Bonjour, Salma",
+    "resume": "Dimanche 20 décembre 2026 · 4 éléments à traiter, dont 1 en retard, 1 échéance dans les 7 jours.",
+    "compteurs": [
+      "À traiter3dont 1 décision à prendre",
+      "En retard1date limite dépassée",
+      "7 prochains jours1échéances à venir",
+      "Faites2depuis lundi"
+    ],
+    "priorites": [
+      "Préparer l'atelier du moisAction de la semaine, en cours · en retard, prévu le 19 déc.Ouvrir",
+      "Mettre à jour le tableau de suiviAction de la semaine, à faire · aujourd'huiOuvrir",
+      "Décider du congé de Abakar DémoCongé annuel, du 29 déc. au 2 janv. · pour le 28 déc.Traiter",
+      "2 livrables du mois 6 à terminerF039, S06 · pour le 31 déc.Ouvrir"
+    ],
+    "echeances": [
+      "En retardPréparer l'atelier du mois",
+      "Aujourd'huiMettre à jour le tableau de suivi",
+      "21 déc.Évaluation : comité",
+      "22 déc.Évaluation : 1x1 de retour",
+      "24 déc.Évaluation : clôture",
+      "28 déc.Décider du congé de Abakar Démo"
+    ],
+    "activite": [
+      "17 déc. · 11 h 00Vous · décision de congé de Abakar Démo : Congé annuel, approuvée",
+      "30 nov. · 11 h 00Vous · livrable F055 terminé",
+      "30 nov. · 11 h 00Vous · livrable S05 terminé",
+      "30 nov. · 11 h 00Abakar Démo · livrable A05 terminé"
+    ],
+    "attentes": [
+      "Nafissa Démo : votre 1x1 d'évaluation"
+    ],
+    "documentsLus": 39,
+    "documentsDuJeu": 157,
+    "erreurs": [],
+    "ecritures": [
+      "suivi/00000000-0000-4000-8000-000000000005"
+    ]
+  },
+  "Associate": {
+    "adresse": "/",
+    "menu": [
+      "Accueil 6",
+      "# Mon espace",
+      "Ma fiche",
+      "Mes actions 2",
+      "Mon équipe",
+      "Mes congés 1",
+      "Présence et télétravail",
+      "Mon évaluation",
+      "# Formation",
+      "Parcours mois par mois",
+      "Toolkits",
+      "Bibliothèque d'outils",
+      "Formations en ligne",
+      "Programmes externes",
+      "# Références",
+      "Règlement intérieur",
+      "Mode d'emploi"
+    ],
+    "blocs": [
+      {
+        "titre": "Mes actions de la semaine",
+        "constat": "1 sur 4 actions terminées cette semaine, 2 en retard."
+      },
+      {
+        "titre": "Mes congés",
+        "constat": "19 jours de congé annuel restants en 2026, 1 demande en attente de décision."
+      },
+      {
+        "titre": "Mes livrables",
+        "constat": "0 sur 2 livrables terminés pour le mois 6 (échéance 31/12/2026), 2 livrables en retard des mois précédents."
+      },
+      {
+        "titre": "Mon parcours de formation",
+        "constat": "42 % du parcours terminé : 15 étapes sur 36."
+      },
+      {
+        "titre": "Congés à valider",
+        "constat": "1 demande de congé attend votre décision."
+      }
+    ],
+    "bandeaux": [],
+    "titre": "Bonjour, Abakar",
+    "resume": "Dimanche 20 décembre 2026 · 6 éléments à traiter, dont 3 en retard, 2 échéances dans les 7 jours.",
+    "compteurs": [
+      "À traiter3dont 1 décision à prendre",
+      "En retard3date limite dépassée",
+      "7 prochains jours2échéances à venir",
+      "Faites1depuis lundi"
+    ],
+    "priorites": [
+      "2 livrables des mois précédents à terminerF043, F046 · en retard, prévu le 30 nov.Ouvrir",
+      "Relire le rapport de missionAction de la semaine, en cours · en retard, prévu le 18 déc.Ouvrir",
+      "Préparer l'atelier du moisAction de la semaine, à faire · en retard, prévu le 19 déc.Ouvrir",
+      "Mettre à jour le tableau de suiviAction de la semaine, bloqué · aujourd'huiOuvrir",
+      "Décider du congé de Zara DémoAutorisation d'absence, le 24 déc. · pour le 23 déc.Traiter",
+      "2 livrables du mois 6 à terminerF057, A06 · pour le 31 déc.Ouvrir"
+    ],
+    "echeances": [
+      "En retard2 livrables des mois précédents à terminer ; Relire le rapport de mission ; Préparer l'atelier du mois",
+      "Aujourd'huiMettre à jour le tableau de suivi",
+      "21 déc.Évaluation : comité",
+      "22 déc.Évaluation : 1x1 de retour",
+      "23 déc.Décider du congé de Zara Démo",
+      "24 déc.Évaluation : clôture"
+    ],
+    "activite": [
+      "30 nov. · 11 h 00Vous · livrable A05 terminé"
+    ],
+    "attentes": [
+      "Zara Démo : sa fiche d'évaluation à remettre",
+      "Salma Démo : décision sur votre congé annuel du 29 déc."
+    ],
+    "documentsLus": 24,
+    "documentsDuJeu": 157,
+    "erreurs": [],
+    "ecritures": [
+      "suivi/00000000-0000-4000-8000-000000000006"
+    ]
+  },
+  "Implementation Associate": {
+    "adresse": "/",
+    "menu": [
+      "Accueil 3",
+      "# Mon espace",
+      "Ma fiche",
+      "Mes actions 2",
+      "Mes congés",
+      "Présence et télétravail",
+      "Mon évaluation",
+      "# Formation",
+      "Parcours mois par mois",
+      "Toolkits",
+      "Bibliothèque d'outils",
+      "Formations en ligne",
+      "Programmes externes",
+      "# Références",
+      "Règlement intérieur",
+      "Mode d'emploi"
+    ],
+    "blocs": [
+      {
+        "titre": "Mes actions de la semaine",
+        "constat": "0 sur 2 actions terminées cette semaine, 2 en retard."
+      },
+      {
+        "titre": "Mes congés",
+        "constat": "24 jours de congé annuel restants en 2026, 1 demande en attente de décision."
+      },
+      {
+        "titre": "Mes livrables",
+        "constat": "Aucun livrable prévu au mois 6 pour le grade Implementation Associate."
+      },
+      {
+        "titre": "Mon parcours de formation",
+        "constat": "100 % du parcours terminé : 8 étapes sur 8."
+      }
+    ],
+    "bandeaux": [],
+    "titre": "Bonjour, Zara",
+    "resume": "Dimanche 20 décembre 2026 · 3 éléments à traiter, dont 3 en retard.",
+    "compteurs": [
+      "À traiter0rien d'autre en attente",
+      "En retard3date limite dépassée",
+      "7 prochains jours0échéances à venir",
+      "Faites0depuis lundi"
+    ],
+    "priorites": [
+      "Remettre ma fiche d'évaluationCycle décembre 2026 · en retard, prévu le 11 déc.Ouvrir",
+      "Relire le rapport de missionAction de la semaine, à faire · en retard, prévu le 18 déc.Ouvrir",
+      "Préparer l'atelier du moisAction de la semaine, bloqué · en retard, prévu le 19 déc.Ouvrir"
+    ],
+    "echeances": [
+      "En retardRemettre ma fiche d'évaluation ; Relire le rapport de mission ; Préparer l'atelier du mois",
+      "21 déc.Évaluation : comité",
+      "22 déc.Évaluation : 1x1 de retour",
+      "24 déc.Évaluation : clôture",
+      "31 déc.Échéance des livrables du mois 6"
+    ],
+    "activite": [],
+    "attentes": [
+      "Abakar Démo : décision sur votre autorisation d'absence du 24 déc."
+    ],
+    "documentsLus": 12,
+    "documentsDuJeu": 157,
+    "erreurs": [],
+    "ecritures": [
+      "suivi/00000000-0000-4000-8000-000000000007"
+    ]
+  },
+  "Stagiaire": {
+    "adresse": "/",
+    "menu": [
+      "Accueil 4",
+      "# Mon espace",
+      "Ma fiche",
+      "Mes actions 1",
+      "Mes congés",
+      "Présence et télétravail",
+      "Mon évaluation",
+      "# Formation",
+      "Parcours mois par mois",
+      "Toolkits",
+      "Bibliothèque d'outils",
+      "Formations en ligne",
+      "Programmes externes",
+      "# Références",
+      "Règlement intérieur",
+      "Mode d'emploi"
+    ],
+    "blocs": [
+      {
+        "titre": "Mes actions de la semaine",
+        "constat": "1 sur 3 actions terminées cette semaine, 1 en retard."
+      },
+      {
+        "titre": "Mes congés",
+        "constat": "24 jours de congé annuel restants en 2026."
+      },
+      {
+        "titre": "Mes livrables",
+        "constat": "0 sur 2 livrables terminés pour le mois 6 (échéance 31/12/2026), 2 livrables en retard des mois précédents."
+      },
+      {
+        "titre": "Mon parcours de formation",
+        "constat": "42 % du parcours terminé : 15 étapes sur 36."
+      }
+    ],
+    "bandeaux": [],
+    "titre": "Bonjour, Moussa",
+    "resume": "Dimanche 20 décembre 2026 · 4 éléments à traiter, dont 2 en retard, 1 échéance dans les 7 jours.",
+    "compteurs": [
+      "À traiter2votre action est attendue",
+      "En retard2date limite dépassée",
+      "7 prochains jours1échéances à venir",
+      "Faites1depuis lundi"
+    ],
+    "priorites": [
+      "2 livrables des mois précédents à terminerF028, A04 · en retard, prévu le 30 sept.Ouvrir",
+      "Relire le rapport de missionAction de la semaine, bloqué · en retard, prévu le 18 déc.Ouvrir",
+      "Mettre à jour le tableau de suiviAction de la semaine, en cours · aujourd'huiOuvrir",
+      "2 livrables du mois 6 à terminerF057, A06 · pour le 31 déc.Ouvrir"
+    ],
+    "echeances": [
+      "En retard2 livrables des mois précédents à terminer ; Relire le rapport de mission",
+      "Aujourd'huiMettre à jour le tableau de suivi",
+      "21 déc.Évaluation : comité",
+      "22 déc.Évaluation : 1x1 de retour",
+      "24 déc.Évaluation : clôture",
+      "31 déc.2 livrables du mois 6 à terminer ; Échéance des livrables du mois 6"
+    ],
+    "activite": [
+      "30 nov. · 11 h 00Vous · livrable F043 terminé",
+      "30 nov. · 11 h 00Vous · livrable F046 terminé",
+      "30 nov. · 11 h 00Vous · livrable A05 terminé"
+    ],
+    "attentes": [
+      "Nafissa Démo : votre 1x1 d'évaluation"
+    ],
+    "documentsLus": 14,
+    "documentsDuJeu": 157,
+    "erreurs": [],
+    "ecritures": [
+      "suivi/00000000-0000-4000-8000-000000000008"
+    ]
+  }
+}
