@@ -118,3 +118,23 @@ insert into tests.cibles (code, libelle, mode, requete, autorises) values
 insert into tests.cibles (code, libelle, mode, requete, autorises, depuis) values
  ('L24','Lire le journal des accès','lire',$$select (count(*) > 0)::int::text from academie.journal_acces$$,'{gerante}','apres'),
  ('E20','Écrire dans le journal des accès','ecrire',$$insert into academie.journal_acces (evenement) values ('connexion')$$,'{}','apres');
+
+-- Notes du manager sur la progression (migration 20261220010000). Les cibles s'exécutent aussi avant,
+-- pour le rapport ; notes/C07_C06 n'existe qu'après la reprise des notes rangées dans le suivi de C06.
+insert into tests.cibles (code, libelle, mode, requete, autorises) values
+ ('L25','Lire les notes de son manager (C05 sur C06)','lire',$$select count(*)::text from academie.docs where path='notes/C06_C05'$$,
+   '{gerante,direction,resp_bureau,rh,senior,associate,assoc_sections}'),
+ ('L26','Lire les notes reprises du suivi (C06 sur C07)','lire',$$select count(*)::text from academie.docs where path='notes/C07_C06'$$,
+   '{gerante,direction,resp_bureau,rh,associate,impl,assoc_sections}'),
+ ('L27','Lire les notes de la Responsable de bureau sur le stagiaire','lire',$$select count(*)::text from academie.docs where path='notes/C08_C03'$$,
+   '{gerante,direction,resp_bureau,rh,stagiaire,assoc_sections}'),
+ ('L28','Lire les notes d''un ancien manager (C10 sur C06)','lire',$$select count(*)::text from academie.docs where path='notes/C06_C10'$$,
+   '{gerante,direction,resp_bureau,rh,assoc_sections}'),
+ ('L29','Lire le suivi personnel de son manager','lire',$$select count(*)::text from academie.docs where path='suivi/00000000-0000-4000-8000-000000000005'$$,
+   '{gerante,direction,resp_bureau,rh,senior,assoc_sections}'),
+ ('E21','Noter un livrable de C07 (encadré par C06)','ecrire',$$insert into academie.docs (path,data) values ('notes/C07_{cid}','{"cid":"C07","coach":"{cid}","items":{"M03":{"n":4}}}') on conflict (path) do update set data = academie.docs.data || excluded.data$$,
+   '{associate}'),
+ ('E22','Modifier les notes de C05 sur C06','ecrire',$$update academie.docs set data = data || '{"items":{"M01":{"n":4}}}' where path='notes/C06_C05'$$,
+   '{senior}'),
+ ('E23','Écrire une note au nom du manager C05','ecrire',$$insert into academie.docs (path,data) values ('notes/{cid}_C05','{"cid":"{cid}","coach":"C05","items":{"M01":{"n":4}}}') on conflict (path) do update set data = academie.docs.data || excluded.data$$,
+   '{}');

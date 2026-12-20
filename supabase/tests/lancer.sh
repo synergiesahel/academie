@@ -3,7 +3,8 @@
 # Usage : supabase/tests/lancer.sh   (variables facultatives : PGBIN, PORT)
 # 1. Schéma actuel de production (sans données) + données fictives : matrice « avant ».
 # 2. Migrations de supabase/migrations : matrice « apres », scénarios, comparaison aux droits attendus.
-# 3. Retour arrière (supabase/retour_arriere) : la matrice doit redevenir celle du départ.
+# 3. Retour arrière des notes du manager : fonctions de droits identiques à celles du 19 décembre.
+# 4. Retour arrière complet (supabase/retour_arriere/20261219_droits.sql) : la matrice doit redevenir celle du départ.
 set -euo pipefail
 ICI="$(cd "$(dirname "$0")" && pwd)"; RACINE="$(cd "$ICI/../.." && pwd)"
 PGBIN="${PGBIN:-$(ls -d /usr/lib/postgresql/*/bin 2>/dev/null | sort -V | tail -1)}"
@@ -19,11 +20,20 @@ PGOPTIONS="-c check_function_bodies=off" Q -f "$RACINE/backup/2026-12-19/base/sc
 Q -f "$ICI/donnees_fictives.sql" -f "$ICI/personas.sql" -f "$ICI/outils.sql"
 Q -v phase=avant -f "$ICI/test_droits.sql"
 
-for f in "$RACINE"/supabase/migrations/*.sql; do Q -f "$f" 2>&1 | grep -v "does not exist, skipping" || true; done
+for f in "$RACINE"/supabase/migrations/*.sql; do
+  # Relevé des fonctions de droits avant la migration des notes, pour contrôler son retour arrière.
+  case "$(basename "$f")" in 20261220010000_*)
+    Q -c "create table tests.defs_t3 as select p.proname, md5(pg_get_functiondef(p.oid)) h from pg_proc p where p.pronamespace = 'academie_prive'::regnamespace";;
+  esac
+  Q -f "$f" 2>&1 | grep -v "does not exist, skipping" || true
+done
 Q -c "insert into academie.journal_acces (evenement, cible) values ('inscription', 'acces/exemple')"
 Q -v phase=apres -f "$ICI/test_droits.sql"
 Q -f "$ICI/scenarios.sql"
 Q -f "$ICI/verification.sql"
+
+Q -1 -f "$RACINE/supabase/retour_arriere/20261220_notes_manager.sql"
+Q -f "$ICI/retour_notes.sql"
 
 Q -1 -f "$RACINE/supabase/retour_arriere/20261219_droits.sql"
 Q -c "alter table academie.docs disable trigger academie_touch; delete from academie.docs;" -f "$ICI/donnees_fictives.sql"

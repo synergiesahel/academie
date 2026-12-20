@@ -40,3 +40,18 @@ insert into tests.scenarios values ('S17','Une connexion ordinaire est notée au
   (select tests.agir('associate', 'select academie.rattacher()') ||
    '' || '') );
 update tests.scenarios set obtenu = (select count(*)::text from academie.journal_acces where evenement = 'connexion' and acteur_email = 'associate@exemple.test') where code = 'S17';
+
+-- Notes du manager (migration 20261220010000).
+insert into tests.scenarios values ('S18','Reprise : la note de C06 sur C07 rangée dans son suivi est copiée','3',
+  (select data->'items'->'M02'->>'n' from academie.docs where path = 'notes/C07_C06'));
+insert into tests.scenarios values ('S19','Pas de reprise pour une personne que C06 n''encadre pas (C10)','0',
+  (select count(*)::text from academie.docs where path = 'notes/C10_C06'));
+insert into tests.scenarios values ('S20','La note reste aussi dans le suivi du manager','3',
+  (select data->'notes'->'C07'->'M02'->>'n' from academie.docs where path = 'suivi/00000000-0000-4000-8000-000000000006'));
+insert into tests.scenarios values ('S21','Changement de manager de C06 (C05 vers C02) par la gérante','ok',
+  tests.agir('gerante', $$update academie.docs set data = data || '{"coach":"C02"}' where path='team/C06' returning 'ok'$$));
+insert into tests.scenarios values ('S22','C06 ne lit plus les notes de son ancien manager C05','0',
+  tests.agir('associate', $$select count(*)::text from academie.docs where path='notes/C06_C05'$$));
+insert into tests.scenarios values ('S23','C05 ne lit plus ni ne modifie les notes de C06','0 refusé',
+  tests.agir('senior', $$select count(*)::text from academie.docs where path='notes/C06_C05'$$) || ' ' ||
+  tests.essai('senior', 'ecrire', $$update academie.docs set data = data || '{"items":{}}' where path='notes/C06_C05'$$));

@@ -2,12 +2,13 @@
  * Livraison et performance · fiche consultant
  * Dossier RH, indicateurs, diagnostic, livrables à reprendre et saisie
  * mensuelle d'une personne. Écrit dans
- * progress et suivi.
+ * progress, suivi et notes (notes du manager sur ses encadrés).
  */
 import { $ } from "../../core/dom.js";
 import { render } from "../../core/router.js";
 import { STATUTS } from "../../config/constants.js";
-import { selfPatch } from "../../core/data.js";
+import { patchDoc, selfPatch } from "../../core/data.js";
+import { cheminNotes } from "../../core/notes.js";
 import {
   avg,
   ech,
@@ -229,7 +230,12 @@ async function saveRow(k) {
       const { n, ...own } = r;
       await selfPatch("suivi", { prog: { [code]: { ...full, ...own, at } } });
     } else if (isCoachOf(cid)) {
-      await selfPatch("suivi", { notes: { [cid]: { [code]: r.n != null ? { n: r.n, at } : null } } });
+      const coach = meCid();
+      await patchDoc(
+        cheminNotes(cid, coach),
+        { items: { [code]: r.n != null ? { n: r.n, at } : null } },
+        { cid, coach },
+      );
     } else throw { code: "forbidden" };
     msg.className = "saved";
     msg.textContent = "Enregistré";
