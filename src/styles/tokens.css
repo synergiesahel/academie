@@ -1,0 +1,68 @@
+/*
+ * Jetons de design de l'Académie : couleurs, polices, courbe d'animation.
+ * Depuis la refonte T5 (décembre 2026), la palette est celle du C-VIT
+ * (dépôt synergiesahel/cvit, REGLES-DESIGN.md) : marine #0E2A47, paliers
+ * #3D5878, #C9D3DF, #EBEFF4, encre #14202E, acier #4F5B69, vermillon
+ * #C8321F réservé aux alertes. Toute nouvelle couleur ou police passe par
+ * ce fichier. Les noms hérités (gold, terra, rail) sont gardés parce que des
+ * modules les lisent encore ; leur valeur suit la palette du C-VIT.
+ */
+:root {
+  /* Palette du C-VIT */
+  --marine: #0e2a47;
+  --marine-fonce: #0a1e33;
+  --palier-1: #3d5878;
+  --palier-2: #c9d3df;
+  --palier-3: #ebeff4;
+  --teinte: #eef1f5;
+  --survol: #f4f6f9;
+  --encre: #14202e;
+  --acier: #4f5b69;
+  --trait: #e3e7ec;
+  --trait-fort: #cbd2da;
+  --alerte: #c8321f;
+
+  /* Rôles */
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --sunk: var(--teinte);
+  --ink: var(--encre);
+  --muted: var(--acier);
+  --line: var(--trait);
+  --line-strong: var(--trait-fort);
+  --accent: var(--marine);
+  --accent-ink: #ffffff;
+  --accent-soft: var(--palier-3);
+
+  /* Noms hérités : mise en valeur ramenée au marine, le vermillon n'est plus
+     employé que pour les alertes (--alerte, --bad). */
+  --terra: var(--marine);
+  --gold: var(--palier-1);
+  --gold-ink: var(--marine);
+  --gold-soft: var(--teinte);
+  --rail: #ffffff;
+  --rail-ink: var(--acier);
+  --rail-muted: var(--marine);
+  --rail-line: var(--trait);
+  --navy: var(--marine);
+  --navy-2: var(--marine-fonce);
+  --logo: var(--marine);
+  --blk: var(--marine);
+
+  /* États (contraste du texte sur son fond : 4,5 au moins) */
+  --ok: #2b7549;
+  --ok-bg: #ebf3ee;
+  --warn: #8a5414;
+  --warn-bg: #fbf3e8;
+  --bad: var(--alerte);
+  --bad-bg: #fcedeb;
+
+  /* Typographie */
+  --display: "Plus Jakarta Sans", system-ui, "Segoe UI", Arial, sans-serif;
+  --body: "Plus Jakarta Sans", system-ui, "Segoe UI", Arial, sans-serif;
+  --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --rayon: 3px;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --photo: none;
+}

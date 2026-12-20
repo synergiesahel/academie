@@ -1,0 +1,314 @@
+/*
+ * Accueil : partie haute (modules/accueil/pilotage.js), décembre 2026.
+ * Mêmes règles que charte-cvit.css : fond blanc, filets de 1 px, rayon de
+ * 3 px au plus, aucune ombre ni dégradé, chiffres en Geist Mono, vermillon
+ * réservé à ce qui est en retard.
+ */
+.pilotage {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.accueil-resume {
+  margin: -4px 0 0;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 15px;
+}
+.pilotage h2,
+.accueil-suivi {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+.accueil-suivi {
+  margin: 0 0 12px;
+}
+.pilotage .panel {
+  border: 1px solid var(--trait);
+  border-radius: var(--rayon);
+  background: #fff;
+  padding: 18px 20px;
+  margin: 0;
+}
+.titre-ligne {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-bottom: 12px;
+}
+.titre-ligne p {
+  margin: 0;
+}
+
+/* Citation du jour : sous la partie haute (theme.css remonte .amb-q quand elle est fille directe de main) */
+.accueil-citation {
+  margin: 0 0 28px;
+}
+
+/* ---------- Compteurs ---------- */
+.compteurs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.compteur {
+  border: 1px solid var(--trait);
+  border-radius: var(--rayon);
+  background: #fff;
+  padding: 14px 16px;
+}
+.compteur p {
+  margin: 0;
+}
+.compteur .k {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--acier);
+}
+.compteur .v {
+  font-family: var(--mono);
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--marine);
+  margin: 4px 0 2px;
+}
+.compteur .h {
+  font-size: 13px;
+  color: var(--acier);
+}
+.compteur.alerte {
+  border-color: var(--alerte);
+}
+.compteur.alerte .v,
+.compteur.alerte .k {
+  color: var(--alerte);
+}
+
+/* ---------- Bande des 14 jours ---------- */
+.bande {
+  display: grid;
+  grid-template-columns: repeat(15, minmax(34px, 1fr));
+  gap: 4px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+.bande .jour {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid var(--trait);
+  border-radius: var(--rayon);
+  padding: 6px 2px;
+  min-height: 52px;
+  background: #fff;
+}
+.bande .jour.weekend {
+  background: var(--survol);
+}
+.bande .j {
+  font-size: 11.5px;
+  color: var(--acier);
+  white-space: nowrap;
+}
+.bande .n {
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--marine);
+  min-height: 18px;
+}
+.bande .jour.repere {
+  border-color: var(--palier-2);
+  background: var(--palier-3);
+}
+.bande .jour.plein {
+  border-color: var(--marine);
+  background: var(--marine);
+}
+.bande .jour.plein .j,
+.bande .jour.plein .n {
+  color: #fff;
+}
+.bande .jour.retard.plein {
+  border-color: var(--alerte);
+  background: var(--alerte);
+}
+.bande .jour.auj {
+  outline: 2px solid var(--marine);
+  outline-offset: 1px;
+}
+.liste-echeances {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.liste-echeances li {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 12px;
+  font-size: 14px;
+}
+.liste-echeances .date {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--marine);
+}
+.liste-echeances .date.retard {
+  color: var(--alerte);
+}
+
+.legende {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.legende .pastille {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  border: 1px solid var(--palier-2);
+  background: var(--palier-3);
+}
+.legende .pastille.plein {
+  border-color: var(--marine);
+  background: var(--marine);
+}
+.legende .pastille.repere {
+  margin-left: 10px;
+}
+
+/* ---------- À traiter en priorité ---------- */
+.liste-priorites {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.liste-priorites li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-top: 1px solid var(--trait);
+}
+.liste-priorites li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.liste-priorites .quoi {
+  min-width: 0;
+}
+.liste-priorites .titre {
+  margin: 0 0 2px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.liste-priorites .quoi p {
+  margin: 0;
+}
+.liste-priorites li.en-retard .titre::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  background: var(--alerte);
+  vertical-align: 1px;
+}
+.liste-priorites a {
+  flex: none;
+  color: var(--marine);
+  font-weight: 600;
+  border: 1px solid var(--trait-fort);
+  border-radius: var(--rayon);
+  padding: 5px 12px;
+}
+.liste-priorites a:hover {
+  border-color: var(--marine);
+}
+.echeance {
+  white-space: nowrap;
+}
+.echeance.proche {
+  color: var(--marine);
+  font-weight: 600;
+}
+.echeance.retard {
+  color: var(--alerte);
+  font-weight: 600;
+}
+
+/* ---------- Activité et attentes ---------- */
+.pilotage-bas {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 16px;
+}
+.pilotage-bas h2 {
+  margin-bottom: 12px;
+}
+.liste-activite,
+.liste-attentes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+}
+.liste-activite li {
+  display: grid;
+  grid-template-columns: 128px 1fr;
+  gap: 12px;
+}
+.liste-activite .quand {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--acier);
+  white-space: nowrap;
+}
+.liste-attentes li {
+  padding-left: 12px;
+  border-left: 2px solid var(--palier-2);
+}
+
+@media (max-width: 900px) {
+  .pilotage-bas {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 700px) {
+  .compteurs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .compteur .v {
+    font-size: 26px;
+  }
+  .pilotage .panel {
+    padding: 16px;
+  }
+  .liste-echeances li,
+  .liste-activite li {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .liste-priorites li {
+    align-items: flex-start;
+  }
+}
+@media print {
+  .compteur,
+  .pilotage .panel,
+  .bande .jour {
+    border-color: var(--trait-fort);
+  }
+}

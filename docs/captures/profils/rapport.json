@@ -1,0 +1,472 @@
+{
+  "Gérante": {
+    "adresse": "/",
+    "menu": [
+      "Accueil 24",
+      "# Mon espace",
+      "Ma fiche",
+      "Mes actions",
+      "# Au quotidien",
+      "Tableau de bord",
+      "Actions 1",
+      "Présence",
+      "Congés 1",
+      "# Livraison et performance",
+      "Livraison",
+      "Fiche consultant",
+      "Feux tricolores",
+      "Contrôle qualité",
+      "Évaluation",
+      "# Formation",
+      "Parcours",
+      "Toolkits",
+      "Bibliothèque d'outils",
+      "Formations en ligne",
+      "Programmes externes",
+      "# Talents et contrats",
+      "Recrutement",
+      "Contrats",
+      "Fins de contrat",
+      "Renouvellements",
+      "# Documents et paie",
+      "Documents",
+      "Registre",
+      "Paie",
+      "# Administration",
+      "Accès 1",
+      "Validations",
+      "Journal",
+      "Équipe",
+      "Paramètres",
+      "# Références",
+      "Règlement intérieur",
+      "Mode d'emploi"
+    ],
+    "blocs": [
+      {
+        "titre": "À traiter",
+        "constat": "23 éléments attendent une action de votre part."
+      },
+      {
+        "titre": "Congés à valider",
+        "constat": "1 demande de congé attend votre décision."
+      },
+      {
+        "titre": "Présences",
+        "constat": "Lundi 21/12/2026 : 7 au bureau, 3 en télétravail, 1 en mission, 1 en congé ou absent."
+      },
+      {
+        "titre": "Priorités de livraison de l'équipe",
+        "constat": "1 priorité sur la trajectoire, 1 en retard, 2 non définies sur 4 senior associates."
+      },
+      {
+        "titre": "Feux tricolores",
+        "constat": "11 au vert, 1 à l'orange, 0 au rouge sur 12 consultants."
+      },
+      {
+        "titre": "Contrôle qualité",
+        "constat": "8 contrôles signalent une anomalie."
+      },
+      {
+        "titre": "Évaluation de la performance",
+        "constat": "0 sur 12 évaluations closes pour le cycle Décembre 2026 ; prochaine étape : comité le 21/12/2026."
+      },
+      {
+        "titre": "Fins de contrat",
+        "constat": "2 contrats arrivent à terme dans les 90 jours sans décision."
+      },
+      {
+        "titre": "Accès et rôles",
+        "constat": "1 connexion à relier à une inscription ; 11 accès actifs, 1 personne inscrite sans première connexion."
+      },
+      {
+        "titre": "Validations",
+        "constat": "2 validations enregistrées en décembre 2026, 2 au total."
+      },
+      {
+        "titre": "Paie",
+        "constat": "1 sur 12 documents de paie envoyés pour décembre 2026."
+      }
+    ],
+    "bandeaux": ["Mode simulation actif depuis le 01/07/2026."],
+    "acces": {
+      "listesDeroulantesDansLeTableau": 1,
+      "panneau": true,
+      "demandesATraiter": "Demandes à traiter1connexion à relier à une inscription"
+    },
+    "documentsLus": 155,
+    "documentsDuJeu": 155,
+    "erreurs": [],
+    "ecritures": ["demandes/00000000-0000-4000-8000-000000000001"]
+  },
+  "Direction": {
+    "adresse": "/",
+    "menu": [
+      "Accueil 23",
+      "# Mon espace",
+      "Ma fiche",
+      "Mes actions",
+      "# Au quotidien",
+      "Tableau de bord",
+      "Actions 2",
+      "Présence",
+      "Congés",
+      "# Livraison et performance",
+      "Livraison",
+      "Fiche consultant",
+      "Feux tricolores",
+      "Contrôle qualité",
+      "Évaluation",
+      "# Formation",
+      "Parcours",
+      "Toolkits",
+      "Bibliothèque d'outils",
+      "Formations en ligne",
+      "Programmes externes",
+      "# Talents et contrats",
+      "Recrutement",
+      "Contrats",
+      "Fins de contrat",
+      "Renouvellements",
+      "# Documents et paie",
+      "Documents",
+      "Registre",
+      "Paie",
+      "# Administration",
+      "Accès",
+      "Validations",
+      "Équipe",
+      "Paramètres",
+      "# Références",
+      "Règlement intérieur",
+      "Mode d'emploi"
+    ],
+    "blocs": [
+      {
+        "titre": "Feux tricolores",
+        "constat": "11 au vert, 1 à l'orange, 0 au rouge sur 12 consultants."
+      },
+      {
+        "titre": "Contrôle qualité",
+        "constat": "8 contrôles signalent une anomalie."
+      },
+      {
+        "titre": "Évaluation de la performance",
+        "constat": "0 sur 12 évaluations closes pour le cycle Décembre 2026 ; prochaine étape : comité le 21/12/2026."
+      },
+      {
+        "titre": "Fins de contrat",
+        "constat": "2 contrats arrivent à terme dans les 90 jours sans décision."
+      },
+      {
+        "titre": "Congés à valider",
+        "constat": "Aucune demande de congé n'attend votre décision."
+      }
+    ],
+    "bandeaux": [],
+    "acces": {
+      "listesDeroulantesDansLeTableau": 0,
+      "panneau": false,
+      "demandesATraiter": "Demandes à traiter1connexion à relier à une inscription"
+    },
+    "documentsLus": 155,
+    "documentsDuJeu": 155,
+    "erreurs": [],
+    "ecritures": ["demandes/00000000-0000-4000-8000-000000000002"]
+  },
+  "Responsable de bureau": {
+    "adresse": "/",
+    "menu": [
+      "Accueil 3",
+      "# Mon espace",
+      "Ma fiche",
+      "Mes actions",
+      "# Au quotidien",
+      "Tableau de bord",
+      "Actions 2",
+      "Présence",
+      "Congés 1",
+      "# Livraison et performance",
+      "Livraison",
+      "Fiche consultant",
+      "Feux tricolores",
+      "Évaluation",
+      "# Formation",
+      "Parcours",
+      "Toolkits",
+      "Bibliothèque d'outils",
+      "Formations en ligne",
+      "Programmes externes",
+      "# Références",
+      "Règlement intérieur",
+      "Mode d'emploi"
+    ],
+    "blocs": [
+      {
+        "titre": "Présences",
+        "constat": "Lundi 21/12/2026 : 7 au bureau, 3 en télétravail, 1 en mission, 1 en congé ou absent."
+      },
+      {
+        "titre": "Congés à valider",
+        "constat": "1 demande de congé attend votre décision."
+      },
+      {
+        "titre": "Priorités de livraison de l'équipe",
+        "constat": "1 priorité sur la trajectoire, 1 en retard, 2 non définies sur 4 senior associates."
+      }
+    ],
+    "bandeaux": [],
+    "documentsLus": 99,
+    "documentsDuJeu": 155,
+    "erreurs": [],
+    "ecritures": ["demandes/00000000-0000-4000-8000-000000000003"]
+  },
+  "RH et support": {
+    "adresse": "/",
+    "menu": [
+      "Accueil 21",
+      "# Mon espace",
+      "Ma fiche",
+      "Mes actions",
+      "# Au quotidien",
+      "Tableau de bord",
+      "Actions 1",
+      "Présence",
+      "Congés",
+      "# Livraison et performance",
+      "Fiche consultant",
+      "Feux tricolores",
+      "Contrôle qualité",
+      "Évaluation",
+      "# Formation",
+      "Parcours",
+      "Toolkits",
+      "Bibliothèque d'outils",
+      "Formations en ligne",
+      "Programmes externes",
+      "# Talents et contrats",
+      "Recrutement",
+      "Contrats",
+      "Fins de contrat",
+      "# Documents et paie",
+      "Documents",
+      "Registre",
+      "Paie",
+      "# Administration",
+      "Équipe",
+      "# Références",
+      "Règlement intérieur",
+      "Mode d'emploi"
+    ],
+    "blocs": [
+      {
+        "titre": "À traiter",
+        "constat": "20 éléments attendent une action de votre part."
+      },
+      {
+        "titre": "Fins de contrat",
+        "constat": "2 contrats arrivent à terme dans les 90 jours sans décision."
+      },
+      {
+        "titre": "Paie",
+        "constat": "1 sur 12 documents de paie envoyés pour décembre 2026."
+      }
+    ],
+    "bandeaux": [],
+    "documentsLus": 143,
+    "documentsDuJeu": 155,
+    "erreurs": [],
+    "ecritures": ["demandes/00000000-0000-4000-8000-000000000004"]
+  },
+  "Senior Associate": {
+    "adresse": "/",
+    "menu": [
+      "Accueil 2",
+      "# Mon espace",
+      "Ma fiche",
+      "Mes actions 1",
+      "Mon équipe",
+      "Mes congés 1",
+      "Ma présence",
+      "Mon évaluation",
+      "Ma livraison",
+      "# Formation",
+      "Parcours",
+      "Toolkits",
+      "Bibliothèque d'outils",
+      "Formations en ligne",
+      "Programmes externes",
+      "# Références",
+      "Règlement intérieur",
+      "Mode d'emploi"
+    ],
+    "blocs": [
+      {
+        "titre": "Mes actions de la semaine",
+        "constat": "1 sur 3 actions terminées cette semaine, 1 en retard."
+      },
+      {
+        "titre": "Mes congés",
+        "constat": "20 jours de congé annuel restants en 2026."
+      },
+      {
+        "titre": "Mes livrables",
+        "constat": "0 sur 2 livrables terminés pour le mois 6 (échéance 31/12/2026)."
+      },
+      {
+        "titre": "Mon parcours de formation",
+        "constat": "56 % du parcours terminé : 19 étapes sur 34."
+      },
+      {
+        "titre": "Priorités de livraison de l'équipe",
+        "constat": "1 priorité sur la trajectoire, 1 en retard, 2 non définies sur 4 senior associates."
+      },
+      {
+        "titre": "Congés à valider",
+        "constat": "1 demande de congé attend votre décision."
+      }
+    ],
+    "bandeaux": [],
+    "documentsLus": 39,
+    "documentsDuJeu": 155,
+    "erreurs": [],
+    "ecritures": ["demandes/00000000-0000-4000-8000-000000000005"]
+  },
+  "Associate": {
+    "adresse": "/",
+    "menu": [
+      "Accueil 3",
+      "# Mon espace",
+      "Ma fiche",
+      "Mes actions 2",
+      "Mon équipe",
+      "Mes congés 1",
+      "Ma présence",
+      "Mon évaluation",
+      "# Formation",
+      "Parcours",
+      "Toolkits",
+      "Bibliothèque d'outils",
+      "Formations en ligne",
+      "Programmes externes",
+      "# Références",
+      "Règlement intérieur",
+      "Mode d'emploi"
+    ],
+    "blocs": [
+      {
+        "titre": "Mes actions de la semaine",
+        "constat": "1 sur 4 actions terminées cette semaine, 2 en retard."
+      },
+      {
+        "titre": "Mes congés",
+        "constat": "19 jours de congé annuel restants en 2026, 1 demande en attente de décision."
+      },
+      {
+        "titre": "Mes livrables",
+        "constat": "0 sur 2 livrables terminés pour le mois 6 (échéance 31/12/2026), 2 livrables en retard des mois précédents."
+      },
+      {
+        "titre": "Mon parcours de formation",
+        "constat": "42 % du parcours terminé : 15 étapes sur 36."
+      },
+      {
+        "titre": "Congés à valider",
+        "constat": "1 demande de congé attend votre décision."
+      }
+    ],
+    "bandeaux": [],
+    "documentsLus": 24,
+    "documentsDuJeu": 155,
+    "erreurs": [],
+    "ecritures": ["demandes/00000000-0000-4000-8000-000000000006"]
+  },
+  "Implementation Associate": {
+    "adresse": "/",
+    "menu": [
+      "Accueil 2",
+      "# Mon espace",
+      "Ma fiche",
+      "Mes actions 2",
+      "Mes congés",
+      "Ma présence",
+      "Mon évaluation",
+      "# Formation",
+      "Parcours",
+      "Toolkits",
+      "Bibliothèque d'outils",
+      "Formations en ligne",
+      "Programmes externes",
+      "# Références",
+      "Règlement intérieur",
+      "Mode d'emploi"
+    ],
+    "blocs": [
+      {
+        "titre": "Mes actions de la semaine",
+        "constat": "0 sur 2 actions terminées cette semaine, 2 en retard."
+      },
+      {
+        "titre": "Mes congés",
+        "constat": "24 jours de congé annuel restants en 2026, 1 demande en attente de décision."
+      },
+      {
+        "titre": "Mes livrables",
+        "constat": "Aucun livrable prévu au mois 6 pour le grade Implementation Associate."
+      },
+      {
+        "titre": "Mon parcours de formation",
+        "constat": "100 % du parcours terminé : 8 étapes sur 8."
+      }
+    ],
+    "bandeaux": [],
+    "documentsLus": 12,
+    "documentsDuJeu": 155,
+    "erreurs": [],
+    "ecritures": ["demandes/00000000-0000-4000-8000-000000000007"]
+  },
+  "Stagiaire": {
+    "adresse": "/",
+    "menu": [
+      "Accueil 1",
+      "# Mon espace",
+      "Ma fiche",
+      "Mes actions 1",
+      "Mes congés",
+      "Ma présence",
+      "Mon évaluation",
+      "# Formation",
+      "Parcours",
+      "Toolkits",
+      "Bibliothèque d'outils",
+      "Formations en ligne",
+      "Programmes externes",
+      "# Références",
+      "Règlement intérieur",
+      "Mode d'emploi"
+    ],
+    "blocs": [
+      {
+        "titre": "Mes actions de la semaine",
+        "constat": "1 sur 3 actions terminées cette semaine, 1 en retard."
+      },
+      {
+        "titre": "Mes congés",
+        "constat": "24 jours de congé annuel restants en 2026."
+      },
+      {
+        "titre": "Mes livrables",
+        "constat": "0 sur 2 livrables terminés pour le mois 6 (échéance 31/12/2026), 2 livrables en retard des mois précédents."
+      },
+      {
+        "titre": "Mon parcours de formation",
+        "constat": "42 % du parcours terminé : 15 étapes sur 36."
+      }
+    ],
+    "bandeaux": [],
+    "documentsLus": 14,
+    "documentsDuJeu": 155,
+    "erreurs": [],
+    "ecritures": ["demandes/00000000-0000-4000-8000-000000000008"]
+  }
+}
