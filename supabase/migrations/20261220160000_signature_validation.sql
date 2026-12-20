@@ -102,7 +102,8 @@ begin
     else -- edites : la personne déléguée lit les documents en attente et ceux qu'elle a validés ou renvoyés
       return academie_prive.est_admin()
           or (academie_prive.peut_signer() and (p_data->>'statut' = 'attente'
-              or p_data->'validation'->>'uid' = (select auth.uid())::text
+              or (p_data->'validation'->>'uid' = (select auth.uid())::text
+                  and (not coalesce((p_data->'validation'->>'image')::boolean, false) or academie_prive.voit_image()))
               or p_data->'renvoi'->>'uid' = (select auth.uid())::text));
   end case;
 end $$;
@@ -162,11 +163,13 @@ returns text language sql stable security definer set search_path = '' as $$
   select nullif(d.data->>'img', '') from academie.docs d where d.path = 'secure/signature'
 $$;
 
--- Blocs signature d'un document : « <!--sig:style--> … <!--/sig--> ». Le quantificateur paresseux
--- placé en premier rend toute l'expression paresseuse (règle des expressions de Postgres).
+-- Blocs signature d'un document : « <!--sig:style--> … <!--/sig--> », style attestation, contrat
+-- ou lettre (mêmes repères que src/core/signature.js). Le quantificateur paresseux {1,1}? placé en
+-- premier rend toute l'expression paresseuse (règle des expressions de Postgres) : chaque bloc
+-- s'arrête au premier repère de fin.
 create or replace function academie_prive.sans_blocs(h text)
 returns text language sql immutable set search_path = '' as $$
-  select regexp_replace(coalesce(h, ''), '<!--sig:[a-z]{1,20}?-->.*?<!--/sig-->', '<!--sig-->', 'g')
+  select regexp_replace(coalesce(h, ''), '<!--sig:(attestation|contrat|lettre){1,1}?-->.*?<!--/sig-->', '<!--sig-->', 'g')
 $$;
 
 create or replace function academie_prive.echapper(t text)
@@ -175,23 +178,65 @@ returns text language sql immutable set search_path = '' as $$
                  '"', '&quot;'), '''', '&#39;')
 $$;
 
--- Le document contient-il l'image de la signature, même écrite autrement (blancs, %20, casse) ?
-create or replace function academie_prive.contient_image(h text, img text)
-returns boolean language sql immutable set search_path = '' as $$
-  select img is not null and length(img) > 60 and position(
-    lower(substr(img, 23, 200)) in lower(regexp_replace(coalesce(h, ''), '\s|%20', '', 'g'))) > 0
+-- Texte réduit aux caractères du base64, après décodage des écritures de « + » et « / » et retrait
+-- des entités et des codes « % » : une image coupée par des blancs, &#10; ou %0A y redevient continue.
+create or replace function academie_prive.base64_seul(h text)
+returns text language sql immutable set search_path = '' as $$
+  select regexp_replace(regexp_replace(regexp_replace(regexp_replace(coalesce(h, ''),
+    '%2[bB]|&#43;|&#[xX]0*2[bB];|&plus;', '+', 'g'),
+    '%2[fF]|&#47;|&#[xX]0*2[fF];|&sol;', '/', 'g'),
+    '&#[0-9]+;|&#[xX][0-9a-fA-F]+;|&[a-zA-Z]+;|%[0-9a-fA-F]{2}', '', 'g'),
+    '[^A-Za-z0-9+/]', '', 'g')
 $$;
 
--- Contrôle des blocs signature d'un document. p_img : image permise dans les blocs (null : aucune).
--- Un bloc ne contient que du texte, les balises b, i, br, span (classes pd et sl) et, si permise,
--- l'image de la signature ; pour une délégation, la mention, le nom et la fonction de la personne.
-create or replace function academie_prive.controler_blocs(h text, p_img text, p_mention text, p_nom text, p_fonction text)
+-- Le document contient-il l'image de la signature, même écrite autrement ?
+create or replace function academie_prive.contient_image(h text, img text)
+returns boolean language sql immutable set search_path = '' as $$
+  select img is not null and length(img) > 140 and position(
+    substr(academie_prive.base64_seul(substr(img, 23)), 21, 120) in academie_prive.base64_seul(h)) > 0
+$$;
+
+-- Bloc signature attendu d'une validation par délégation, identique à contenuSignature()
+-- (src/core/signature.js) : mention, image si permise, nom et fonction échappés.
+create or replace function academie_prive.bloc_delegation(p_style text, p_nom text, p_fonction text, p_img text)
+returns text language sql immutable set search_path = '' as $$
+  select case p_style
+    when 'contrat' then
+      'Pour le Cabinet<br><br><i>« Lu et approuvé »</i><br><span class="pd">Pour la gérante et par délégation</span><br>'
+      || coalesce('<img class="sg" src="' || p_img || '" alt="Signature">', '<br><br>')
+      || '<span class="sl"></span><b>' || academie_prive.echapper(p_nom) || '</b><br>' || academie_prive.echapper(p_fonction)
+    when 'lettre' then
+      '<span class="pd">Pour la gérante et par délégation</span><br>'
+      || coalesce('<img class="sg" src="' || p_img || '" alt="Signature"><br>', '')
+      || academie_prive.echapper(p_nom) || '<br>' || academie_prive.echapper(p_fonction)
+    else
+      '<span class="pd">Pour la gérante et par délégation</span>'
+      || coalesce('<img class="sg" src="' || p_img || '" alt="Signature">', '')
+      || '<b>' || academie_prive.echapper(p_nom) || '</b>' || academie_prive.echapper(p_fonction)
+  end
+$$;
+
+-- Contrôle des blocs signature d'un document.
+-- p_img : image permise dans les blocs (null : aucune). p_dl : délégation de la personne qui valide.
+-- Sans délégation (soumission, validation par la gérante) : un bloc ne contient que du texte, les
+-- balises b, i, br, span (classes pd et sl) et l'image permise. Par délégation : chaque bloc est
+-- exactement celui que produit l'interface, avec ou sans l'image permise.
+-- Dans tous les cas : au moins un bloc, et aucun repère « <!--sig » hors d'un bloc reconnu.
+create or replace function academie_prive.controler_blocs(h text, p_img text, p_dl jsonb)
 returns void language plpgsql immutable set search_path = '' as $$
-declare b text; t text; n int := 0;
+declare m text[]; t text; n int := 0;
 begin
-  for b in select (regexp_matches(coalesce(h, ''), '<!--sig:[a-z]{1,20}?-->(.*?)<!--/sig-->', 'g'))[1] loop
+  for m in select regexp_matches(coalesce(h, ''), '<!--sig:(attestation|contrat|lettre){1,1}?-->(.*?)<!--/sig-->', 'g') loop
     n := n + 1;
-    t := b;
+    if p_dl is not null then
+      if m[2] is distinct from academie_prive.bloc_delegation(m[1], p_dl->>'nom', p_dl->>'fonction', null)
+         and (p_img is null or m[2] is distinct from academie_prive.bloc_delegation(m[1], p_dl->>'nom', p_dl->>'fonction', p_img)) then
+        raise exception 'Bloc signature refusé : il doit porter la mention de la délégation, le nom et la fonction de la personne déléguée, et rien d''autre.'
+          using errcode = 'check_violation';
+      end if;
+      continue;
+    end if;
+    t := m[2];
     if p_img is not null then
       t := replace(t, '<img class="sg" src="' || p_img || '" alt="Signature">', '');
     end if;
@@ -199,14 +244,12 @@ begin
     if position('<' in t) > 0 or t ~* 'data:' then
       raise exception 'Bloc signature refusé : contenu non permis.' using errcode = 'check_violation';
     end if;
-    if p_mention is not null and (position(p_mention in b) = 0 or position(p_nom in b) = 0
-                                  or position(p_fonction in b) = 0) then
-      raise exception 'Bloc signature refusé : la mention de la délégation, le nom ou la fonction manque.'
-        using errcode = 'check_violation';
-    end if;
   end loop;
   if n = 0 then
     raise exception 'Document refusé : aucun bloc signature.' using errcode = 'check_violation';
+  end if;
+  if position('<!--sig' in regexp_replace(coalesce(h, ''), '<!--sig:(attestation|contrat|lettre){1,1}?-->.*?<!--/sig-->', '', 'g')) > 0 then
+    raise exception 'Document refusé : repère de signature hors d''un bloc.' using errcode = 'check_violation';
   end if;
 end $$;
 
@@ -241,8 +284,11 @@ begin
   if u is null then return case when tg_op = 'DELETE' then old else new end; end if;
   -- Écriture par l'API (upsert) : l'insertion d'un chemin qui existe déjà devient une modification,
   -- contrôlée par le déclencheur de la modification.
-  if tg_op = 'INSERT' and exists (select 1 from academie.docs d where d.path = new.path) then
-    return new;
+  -- La ligne existante est verrouillée : une suppression concurrente ne peut pas faire passer
+  -- cette insertion sans contrôle.
+  if tg_op = 'INSERT' then
+    perform 1 from academie.docs d where d.path = new.path for update;
+    if found then return new; end if;
   end if;
 
   -- Image de la signature
@@ -345,7 +391,12 @@ begin
     if academie_prive.contient_image(html, img) then
       raise exception 'L''image de la signature ne s''ajoute qu''à la validation.' using errcode = 'check_violation';
     end if;
-    perform academie_prive.controler_blocs(html, null, null, null, null);
+    perform academie_prive.controler_blocs(html, null, null);
+    -- Un numéro déjà soumis ne resert pas pour un autre document, même après suppression.
+    if tg_op = 'INSERT' and exists (select 1 from academie.journal_signatures j
+                                    where j.cible = p and j.evenement = 'document_soumis') then
+      raise exception 'Document refusé : ce numéro a déjà servi.' using errcode = 'check_violation';
+    end if;
     new.data := (new.data - 'validation' - 'renvoi' - 'prepare' - 'statut') || jsonb_build_object(
       'statut', 'attente',
       'prepare', jsonb_build_object('uid', u::text, 'nom', academie_prive.mon_nom(), 'at', maintenant));
@@ -387,12 +438,9 @@ begin
     if academie_prive.sans_blocs(html) is distinct from academie_prive.sans_blocs(old.data->>'html') then
       raise exception 'Validation refusée : le document ne se modifie pas à la validation.' using errcode = 'check_violation';
     end if;
-    perform academie_prive.controler_blocs(html,
-      case when academie_prive.voit_image() then img end,
-      case when dl is not null then 'Pour la gérante et par délégation' end,
-      academie_prive.echapper(dl->>'nom'), academie_prive.echapper(dl->>'fonction'));
+    perform academie_prive.controler_blocs(html, case when academie_prive.voit_image() then img end, dl);
     new.data := old.data || jsonb_build_object('statut', 'valide', 'html', html,
-      'titre', coalesce(new.data->'titre', old.data->'titre'),
+      'titre', old.data->'titre',
       'validation', jsonb_build_object(
         'uid', u::text,
         'at', maintenant,
@@ -418,7 +466,8 @@ create trigger academie_signature_controle before insert or update or delete on 
 -- Droits d'exécution : Supabase donne l'exécution des nouvelles fonctions à anon et authenticated ;
 -- seules les fonctions appelées par les politiques restent ouvertes aux comptes connectés.
 revoke execute on function academie_prive.sans_blocs(text), academie_prive.echapper(text),
-  academie_prive.contient_image(text, text), academie_prive.controler_blocs(text, text, text, text, text),
+  academie_prive.base64_seul(text), academie_prive.bloc_delegation(text, text, text, text),
+  academie_prive.contient_image(text, text), academie_prive.controler_blocs(text, text, jsonb),
   academie_prive.chemin_fixe() from public, anon, authenticated;
 revoke execute on function academie_prive.noter_signature(text, text, jsonb), academie_prive.aujourdhui(),
   academie_prive.en_date(text), academie_prive.ma_delegation(), academie_prive.peut_signer(),

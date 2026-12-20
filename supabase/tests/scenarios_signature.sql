@@ -1,7 +1,7 @@
 -- Scénarios de la signature de la gérante (migration 20261220160000). Ils gardent leurs effets,
 -- dans l'ordre : import, soumission, validation par délégation, révocation, délégation sans image.
 -- Le préfixe « P » distingue ces scénarios de ceux des accès. Image factice : :'img' ci-dessous.
-\set img 'data:image/png;base64,iVBORw0KGgoQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBSIGNA'
+\set img 'data:image/png;base64,iVBORw0KGgoQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBSIGNA'
 \set bloc_g '<!--sig:attestation--><b>Personne C01</b>Gérante<br>Synergie Sahel<!--/sig-->'
 insert into tests.scenarios values ('P01','La gérante importe une image PNG','ok',
   tests.agir('gerante', format($q$insert into academie.docs (path,data) values ('secure/signature', jsonb_build_object('img', %L)) on conflict (path) do update set data = excluded.data returning 'ok'$q$, :'img')));
@@ -58,3 +58,23 @@ insert into tests.scenarios values ('P26','Journal des signatures : événements
   (select string_agg(evenement, ',' order by id) from academie.journal_signatures));
 insert into tests.scenarios values ('P27','Un compte non inscrit ne lit rien de la signature','0',
   tests.agir('hors', $$select count(*)::text from academie.docs where col in ('secure','delegation','edites')$$));
+
+\set html_cl '<p>Contrat fictif</p><table><tr><td><!--sig:contrat-->Pour le Cabinet<br><br><i>« Lu et approuvé »</i><br><br><br><span class="sl"></span><b>Personne C01</b><br>Gérante<!--/sig--></td></tr></table><p><!--sig:lettre-->Personne C01<br>Gérante, Synergie Sahel<!--/sig--></p>'
+\set signe_cl '<p>Contrat fictif</p><table><tr><td><!--sig:contrat-->Pour le Cabinet<br><br><i>« Lu et approuvé »</i><br><span class="pd">Pour la gérante et par délégation</span><br><br><br><span class="sl"></span><b>Personne C07</b><br>Chargée de programme<!--/sig--></td></tr></table><p><!--sig:lettre--><span class="pd">Pour la gérante et par délégation</span><br>Personne C07<br>Chargée de programme<!--/sig--></p>'
+-- Corrections de la seconde relecture.
+insert into tests.scenarios values ('P28','La RH soumet un document aux blocs contrat et lettre','attente',
+  tests.agir('rh', format($q$insert into academie.docs (path,data) values ('edites/SS-RH-2026-013', jsonb_build_object('ref','SS/RH/2026/013','type','contrat','nom','Personne C07','statut','attente','html', %L)) returning data->>'statut'$q$, :'html_cl')));
+insert into tests.scenarios values ('P29','La personne déléguée (C07) valide avec les blocs produits par l''interface','valide',
+  tests.agir('impl', format($q$update academie.docs set data = data || jsonb_build_object('statut','valide','titre','Contrat à durée indéterminée','html', %L) where path='edites/SS-RH-2026-013' returning data->>'statut'$q$, :'signe_cl')));
+insert into tests.scenarios values ('P30','Le titre envoyé à la validation est ignoré','',
+  (select coalesce(data->>'titre', '') from academie.docs where path = 'edites/SS-RH-2026-013'));
+insert into tests.scenarios values ('P31','La personne déléguée ajoute un texte dans son bloc : refusé','ok|refusé',
+  tests.agir('rh', format($q$insert into academie.docs (path,data) values ('edites/SS-RH-2026-016', jsonb_build_object('ref','SS/RH/2026/016','type','stage','nom','Y','statut','attente','html','<p>Autre attestation</p>' || %L)) returning 'ok'$q$, :'bloc_g'))
+  || '|' || split_part(coalesce(tests.agir('impl', $$update academie.docs set data = data || '{"statut":"valide","html":"<p>Autre attestation</p><!--sig:attestation--><span class=\"pd\">Pour la gérante et par délégation</span><b>Personne C07</b>Chargée de programme. Salaire porté à 9 000 000 FCFA<!--/sig-->"}' where path='edites/SS-RH-2026-016' returning 'ok'$$), 'refusé'), ' :', 1));
+insert into tests.scenarios values ('P32','Un numéro supprimé ne resert pas pour un autre document','ok|refusé',
+  tests.agir('rh', $$delete from academie.docs where path = 'edites/SS-RH-2026-016' returning 'ok'$$)
+  || '|' || split_part(coalesce(tests.agir('rh', format($q$insert into academie.docs (path,data) values ('edites/SS-RH-2026-016', jsonb_build_object('ref','SS/RH/2026/016','type','contrat','cid','C02','nom','X','statut','attente','html','<p>x</p>' || %L)) returning 'ok'$q$, :'bloc_g')), 'refusé'), ' :', 1));
+insert into tests.scenarios values ('P33','Image coupée par &#10; dans un document soumis : refusée','refusé',
+  split_part(coalesce(tests.agir('rh', format($q$insert into academie.docs (path,data) values ('edites/SS-RH-2026-014', jsonb_build_object('ref','SS/RH/2026/014','type','stage','nom','X','statut','attente','html', '<img src="' || left(%L, 80) || '&#10;' || substr(%L, 81) || '">' || %L)) returning 'ok'$q$, :'img', :'img', :'bloc_g')), 'refusé'), ' :', 1));
+insert into tests.scenarios values ('P34','Repère de signature hors d''un bloc reconnu : refusé','refusé',
+  split_part(coalesce(tests.agir('rh', format($q$insert into academie.docs (path,data) values ('edites/SS-RH-2026-015', jsonb_build_object('ref','SS/RH/2026/015','type','stage','nom','X','statut','attente','html', '<p>a<!--sig-->b</p><!--sig:foo-->c<!--/sig-->' || %L)) returning 'ok'$q$, :'bloc_g')), 'refusé'), ' :', 1));

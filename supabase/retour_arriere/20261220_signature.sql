@@ -23,7 +23,9 @@ create policy "droits suppression" on academie.docs for delete to authenticated
 drop trigger if exists academie_signature_controle on academie.docs;
 drop trigger if exists academie_chemin_fixe on academie.docs;
 drop function if exists academie_prive.chemin_fixe();
-drop function if exists academie_prive.controler_blocs(text, text, text, text, text);
+drop function if exists academie_prive.controler_blocs(text, text, jsonb);
+drop function if exists academie_prive.bloc_delegation(text, text, text, text);
+drop function if exists academie_prive.base64_seul(text);
 drop function if exists academie_prive.contient_image(text, text);
 drop function if exists academie_prive.echapper(text);
 drop function if exists academie_prive.sans_blocs(text);
