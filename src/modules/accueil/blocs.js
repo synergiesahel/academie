@@ -26,7 +26,7 @@ import { PLAN } from "../../core/plan.js";
 import { S } from "../../core/state.js";
 import { kindOf, payables } from "../documents/service.js";
 import { etatEvaluations } from "../performance/evaluation.js";
-import { livState } from "../performance/livraison.js";
+import { livState, porteursLivraison } from "../performance/livraison.js";
 import { allMetrics, applies, coachName, metrics, qc, theme } from "../performance/service.js";
 import {
   approvedLeaveOn,
@@ -195,7 +195,7 @@ export const BLOCS = {
     };
   },
   livraisonEquipe() {
-    const seniors = S.team.filter((t) => t.grade === "Senior Associate"),
+    const seniors = porteursLivraison().map((p) => p.t),
       st = seniors.map((t) => ({ t, L: S.livr[t.id], s: livState(S.livr[t.id]) })),
       sur = st.filter((x) => x.s && x.s.on === true).length,
       hors = st.filter((x) => x.s && x.s.on === false).length,
@@ -203,8 +203,8 @@ export const BLOCS = {
     return {
       titre: "Priorités de livraison de l'équipe",
       constat: seniors.length
-        ? `${pl(sur, "priorité sur la trajectoire", "priorités sur la trajectoire")}, ${hors} en retard, ${sans} non définie${sans > 1 ? "s" : ""} sur ${pl(seniors.length, "senior associate", "senior associates")}.`
-        : "Aucun senior associate dans l'équipe visible.",
+        ? `${pl(sur, "priorité sur la trajectoire", "priorités sur la trajectoire")}, ${hors} en retard, ${sans} non définie${sans > 1 ? "s" : ""} sur ${pl(seniors.length, "porteur", "porteurs")} (direction et senior associates).`
+        : "Aucun membre de la direction ni senior associate dans l'équipe visible.",
       lignes: st.map(
         ({ t, L, s }) =>
           `${esc(t.nom)} : ${L && L.priorite ? esc(L.priorite) : '<span class="muted">priorité non définie</span>'}${s && s.on != null ? " " + etiquette(s.on ? "sur la trajectoire" : "en retard", s.on ? "Vert" : "Rouge") : ""}`,
