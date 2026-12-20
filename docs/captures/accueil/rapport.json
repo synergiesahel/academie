@@ -84,9 +84,7 @@
         "constat": "1 sur 12 documents de paie envoyés pour décembre 2026."
       }
     ],
-    "bandeaux": [
-      "Mode simulation actif depuis le 01/07/2026."
-    ],
+    "bandeaux": ["Mode simulation actif depuis le 01/07/2026."],
     "titre": "Bonjour, Hawa",
     "resume": "Dimanche 20 décembre 2026 · 13 éléments à traiter, dont 4 en retard.",
     "compteurs": [
@@ -327,9 +325,7 @@
     "documentsLus": 99,
     "documentsDuJeu": 157,
     "erreurs": [],
-    "ecritures": [
-      "suivi/00000000-0000-4000-8000-000000000003"
-    ]
+    "ecritures": ["suivi/00000000-0000-4000-8000-000000000003"]
   },
   "RH et support": {
     "adresse": "/",
@@ -500,15 +496,11 @@
       "30 nov. · 11 h 00Vous · livrable S05 terminé",
       "30 nov. · 11 h 00Abakar Démo · livrable A05 terminé"
     ],
-    "attentes": [
-      "Nafissa Démo : votre 1x1 d'évaluation"
-    ],
+    "attentes": ["Nafissa Démo : votre 1x1 d'évaluation"],
     "documentsLus": 39,
     "documentsDuJeu": 157,
     "erreurs": [],
-    "ecritures": [
-      "suivi/00000000-0000-4000-8000-000000000005"
-    ]
+    "ecritures": ["suivi/00000000-0000-4000-8000-000000000005"]
   },
   "Associate": {
     "adresse": "/",
@@ -578,9 +570,7 @@
       "23 déc.Décider du congé de Zara Démo",
       "24 déc.Évaluation : clôture"
     ],
-    "activite": [
-      "30 nov. · 11 h 00Vous · livrable A05 terminé"
-    ],
+    "activite": ["30 nov. · 11 h 00Vous · livrable A05 terminé"],
     "attentes": [
       "Zara Démo : sa fiche d'évaluation à remettre",
       "Salma Démo : décision sur votre congé annuel du 29 déc."
@@ -588,9 +578,7 @@
     "documentsLus": 24,
     "documentsDuJeu": 157,
     "erreurs": [],
-    "ecritures": [
-      "suivi/00000000-0000-4000-8000-000000000006"
-    ]
+    "ecritures": ["suivi/00000000-0000-4000-8000-000000000006"]
   },
   "Implementation Associate": {
     "adresse": "/",
@@ -652,15 +640,11 @@
       "31 déc.Échéance des livrables du mois 6"
     ],
     "activite": [],
-    "attentes": [
-      "Abakar Démo : décision sur votre autorisation d'absence du 24 déc."
-    ],
+    "attentes": ["Abakar Démo : décision sur votre autorisation d'absence du 24 déc."],
     "documentsLus": 12,
     "documentsDuJeu": 157,
     "erreurs": [],
-    "ecritures": [
-      "suivi/00000000-0000-4000-8000-000000000007"
-    ]
+    "ecritures": ["suivi/00000000-0000-4000-8000-000000000007"]
   },
   "Stagiaire": {
     "adresse": "/",
@@ -728,14 +712,10 @@
       "30 nov. · 11 h 00Vous · livrable F046 terminé",
       "30 nov. · 11 h 00Vous · livrable A05 terminé"
     ],
-    "attentes": [
-      "Nafissa Démo : votre 1x1 d'évaluation"
-    ],
+    "attentes": ["Nafissa Démo : votre 1x1 d'évaluation"],
     "documentsLus": 14,
     "documentsDuJeu": 157,
     "erreurs": [],
-    "ecritures": [
-      "suivi/00000000-0000-4000-8000-000000000008"
-    ]
+    "ecritures": ["suivi/00000000-0000-4000-8000-000000000008"]
   }
 }
