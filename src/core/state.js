@@ -30,6 +30,11 @@ export const S = {
   actions: [],
   aweek: null,
   registre: [],
+  /** Documents numérotés (collection edites) et délégations de signature (collection delegation). */
+  edites: {},
+  delegations: {},
+  /** Document ouvert dans la rubrique Signature. */
+  sigSel: null,
   paie: {},
   pmois: null,
   psel: null,

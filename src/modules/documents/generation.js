@@ -8,7 +8,8 @@ import { $ } from "../../core/dom.js";
 import { champsManquants, departementDe, manque, moisEntiers } from "../../core/cabinet.js";
 import { addDays, dateDoc, esc, fcfa, fr, todayIso } from "../../core/format.js";
 import { logAct } from "../../core/journal.js";
-import { SIGIMG } from "../../core/signature.js";
+import { ORDRE_LIAISONS, registerBinder } from "../../core/registry.js";
+import { aUnBloc, blocSignature, edite, idEdite } from "../../core/signature.js";
 import { S } from "../../core/state.js";
 import { use } from "../../core/store.js";
 import { rhs } from "../quotidien/service.js";
@@ -16,10 +17,11 @@ import { REGLEMENT } from "../references/data.js";
 import { ctLabel, org } from "../talents/service.js";
 import LOGO from "../../assets/logo-documents.png?inline"; /* logo des documents produits, intégré au fichier téléchargé */
 import { peut } from "../../core/permissions.js";
+import { pathOf } from "../../config/navigation.js";
 
 /* ---------- Documents ---------- */
 function sigLA(o, Partie, c) {
-  return `<table class="sig"><tr><td>Pour le Cabinet<br><br><i>« Lu et approuvé »</i><br><br><br><span class="sl"></span><b>${esc(o.representant)}</b><br>${esc(o.qualite)}</td><td>${Partie}<br><br><i>« Lu et approuvé »</i><br><br><br><span class="sl"></span><b>${esc(c.nom)}</b></td></tr></table>`;
+  return `<table class="sig"><tr><td>${blocSignature(o, "contrat")}</td><td>${Partie}<br><br><i>« Lu et approuvé »</i><br><br><br><span class="sl"></span><b>${esc(c.nom)}</b></td></tr></table>`;
 }
 function riHtml() {
   let h = "",
@@ -78,6 +80,7 @@ sup{font-size:.62em;line-height:0;vertical-align:.55em}
 .signer{margin-left:auto;width:44%;border-top:1px solid ${NAVY};padding-top:6px;text-align:center;font-family:Arial,Helvetica,sans-serif;font-size:10pt;color:#666;min-height:96px}
 .signer b{display:block;font-size:11.5pt;color:${NAVY}}
 .signer{position:relative}.signer img.sg{position:absolute;right:-4px;top:6px;height:104px;opacity:.95}
+img.sg{display:block;height:80px;margin:6px 0}.pd{display:block;font-style:italic;color:#444;margin-bottom:4px}
 .ref{font-family:Arial,Helvetica,sans-serif;font-size:8.5pt;color:#777;text-align:right;margin:-4px 0 0}
 table.sig{width:100%;margin-top:40px;border-collapse:collapse}table.sig td{width:50%;vertical-align:top;padding-right:20px}
 .sl{display:block;width:80%;border-top:1px solid ${NAVY};margin:40px 0 4px}
@@ -111,9 +114,10 @@ function signataire(o) {
     ? `${art}${esc(o.qualite)} du cabinet ${esc(o.nom)}`
     : `${esc(r)}, ${esc(o.qualite)} du cabinet ${esc(o.nom)},`;
 }
-export function signBlock(o, signe) {
+/** Lieu, date et bloc signature. Le bloc reste sans signature jusqu'à la validation (core/signature.js). */
+export function signBlock(o) {
   const today = todayIso();
-  return `<p class="fait">Fait à ${esc(o.ville)}, le ${dateDoc(S.attDate || today)}</p><div class="signer">${signe ? `<img class="sg" src="${SIGIMG}" alt="Signature et cachet">` : ""}<b>${esc(o.representant)}</b>${esc(o.qualite)}<br>${esc(o.nom)}</div>`;
+  return `<p class="fait">Fait à ${esc(o.ville)}, le ${dateDoc(S.attDate || today)}</p><div class="signer">${blocSignature(o)}</div>`;
 }
 /* Attestations et certificats (format paysage, charte du modèle) */
 export function genAttest(a) {
@@ -146,18 +150,13 @@ export function genAttest(a) {
     corps = `<p>a suivi, du ${dateDoc(a.start, "date de début")} au ${dateDoc(a.end, "date de fin")}, le parcours de formation interne <span class="n">${esc(a.parcours || manque("parcours"))}</span> de l'Académie ${esc(o.nom)}, à raison de deux jours par mois (formations en ligne et ateliers internes).</p>${a.bilan ? `<p>${esc(a.bilan)}</p>` : ""}`;
     fin = `La présente attestation est délivrée à l'intéressé${e} pour servir et valoir ce que de droit.`;
   }
-  const ref = S.docRef,
-    sg = !!(a.signe && ref && SIGIMG && peut("signer"));
-  const body = `${titre(title.toUpperCase())}<p>${intro}</p>${who}${corps}${app}<p>${fin}</p>${signBlock(o, sg)}`;
+  const ref = S.docRef;
+  const body = `${titre(title.toUpperCase())}<p>${intro}</p>${who}${corps}${app}<p>${fin}</p>${signBlock(o)}`;
   return {
     title: `${title} – ${a.nom || ""}${ref ? " – " + ref.replace(/\//g, "-") : ""}`,
     html: docShell(title, body, true),
     body,
-    hint: ref
-      ? sg
-        ? `Document signé et cacheté, inscrit au registre sous la référence ${ref}.`
-        : `Document inscrit au registre sous la référence ${ref}. À signer à la main et à cacheter.`
-      : "",
+    hint: "",
   };
 }
 /* Champ d'une fiche : sa valeur, ou une marque « À compléter » qui bloque la production du document. */
@@ -205,7 +204,7 @@ function genDoc(kind, cid) {
     <h2>Accusé de réception et acceptation du Règlement Intérieur</h2><p>Je soussigné(e), ${esc(c.nom)}, reconnais avoir reçu un exemplaire du Règlement Intérieur de Synergie Sahel (édition 2026, révisée), en avoir pris connaissance et m'engage à le respecter.</p><p>Fait à ${esc(ville)}, le ____________________</p><table class="sig"><tr><td></td><td>${Partie}<br><br><i>Mention manuscrite « Lu et approuvé »</i><br><br><br><span class="sl"></span><b>${esc(c.nom)}</b></td></tr></table>`;
   } else if (kind === "notification") {
     title = `Notification de fin de contrat – ${c.nom}`;
-    body = `${note}<p style="text-align:right">${esc(ville)}, le ${today}</p><p><b>${esc(c.nom)}</b></p><p><b>Objet : arrivée à terme de votre contrat</b></p><p>Madame, Monsieur,</p><p>Nous vous informons que votre ${esc((k.type || "contrat").toLowerCase())}, conclu le ${blankDate(k.start, "date de début (fiche contractuelle)")}, prendra fin le <b>${blankDate(k.end, "date de fin (fiche contractuelle)")}</b> et ne sera pas renouvelé.</p><p>D'ici cette date, nous vous remercions d'assurer la passation de vos dossiers, de remettre votre fiche de capitalisation et de restituer le matériel et les accès du Cabinet. Un entretien de sortie vous sera proposé. Votre certificat de travail et votre solde de tout compte vous seront remis à la date de fin.</p><p>Nous vous remercions pour votre contribution aux missions du Cabinet.</p><p>Veuillez agréer, Madame, Monsieur, l'expression de nos salutations distinguées.</p><p>${esc(o.representant)}<br>${esc(o.qualite)}, ${esc(o.nom)}</p><p class="small">Reçu en main propre le ____________ Signature :</p>`;
+    body = `${note}<p style="text-align:right">${esc(ville)}, le ${today}</p><p><b>${esc(c.nom)}</b></p><p><b>Objet : arrivée à terme de votre contrat</b></p><p>Madame, Monsieur,</p><p>Nous vous informons que votre ${esc((k.type || "contrat").toLowerCase())}, conclu le ${blankDate(k.start, "date de début (fiche contractuelle)")}, prendra fin le <b>${blankDate(k.end, "date de fin (fiche contractuelle)")}</b> et ne sera pas renouvelé.</p><p>D'ici cette date, nous vous remercions d'assurer la passation de vos dossiers, de remettre votre fiche de capitalisation et de restituer le matériel et les accès du Cabinet. Un entretien de sortie vous sera proposé. Votre certificat de travail et votre solde de tout compte vous seront remis à la date de fin.</p><p>Nous vous remercions pour votre contribution aux missions du Cabinet.</p><p>Veuillez agréer, Madame, Monsieur, l'expression de nos salutations distinguées.</p><p>${blocSignature(o, "lettre")}</p><p class="small">Reçu en main propre le ____________ Signature :</p>`;
   } else if (kind === "avenant") {
     title = `Avenant de renouvellement – ${c.nom}`;
     body = `${note}${titre("AVENANT DE RENOUVELLEMENT")}<p class="c">Entre les soussignés</p>${entete}<h2>Article 1</h2><p>Le contrat conclu le ${blankDate(k.start, "date de début (fiche contractuelle)")}, dont le terme était fixé au ${blankDate(k.end, "date de fin (fiche contractuelle)")}, ${k.renewForme === "CDI" ? `est transformé en contrat à durée indéterminée à compter du <b>${blankDate(k.end && addDays(k.end, 1), "date de fin (fiche contractuelle)")}</b>.` : k.renewType && k.renewType !== k.type ? `prend fin à son terme ; les parties concluent, à compter du <b>${blankDate(k.end && addDays(k.end, 1), "date de fin (fiche contractuelle)")}</b>, un ${esc(ctLabel(k.renewType).toLowerCase())} d'une durée de ${k.renewMois || 6} mois, jusqu'au <b>${blankDate(k.renewedTo, "date de fin du renouvellement")}</b>.` : `est renouvelé pour une durée de ${k.renewMois || 6} mois, jusqu'au <b>${blankDate(k.renewedTo, "date de fin du renouvellement")}</b>.`}</p><h2>Article 2</h2><p>Les autres clauses du contrat initial demeurent inchangées, de même que l'application du Règlement Intérieur de Synergie Sahel, annexé au contrat initial.</p><p>Fait à ${esc(ville)}, le ${today}, en deux exemplaires originaux. Chaque partie fait précéder sa signature de la mention manuscrite « Lu et approuvé ».</p>${sigLA(o, Partie, c)}`;
@@ -269,15 +268,11 @@ async function registerDoc(meta) {
     nom: meta.nom || "",
     date: meta.date || todayIso(),
     objet: meta.objet || "",
-    signe: !!meta.signe,
+    signe: false /* la signature vient de la validation (collection edites) */,
     par,
     createdAt: new Date().toISOString(),
   });
-  logAct(
-    "registre",
-    `${ref} · ${REGT[meta.type] || meta.type} · ${meta.nom || ""}${meta.signe && peut("signer") ? " · signé" : ""}`,
-    meta.cid,
-  );
+  logAct("registre", `${ref} · ${REGT[meta.type] || meta.type} · ${meta.nom || ""} · soumis à la validation`, meta.cid);
   return ref;
 }
 /**
@@ -316,18 +311,75 @@ export function showDoc(kind, cid) {
 function holes(d) {
   return ((d && d.body) || "").match(/\[(À compléter|NOM|durée)[^\]]*\]/g)?.length || 0;
 }
-export function showDocObj(d, job, ref) {
+/** Soumet un document numéroté à la validation : il entre dans la collection edites, en attente. */
+async function soumettre(ref, d, meta) {
+  if (!aUnBloc(d.html)) throw { code: "sans-bloc" };
+  await S.db.doc("edites/" + idEdite(ref)).set({
+    ref,
+    type: meta.type,
+    cid: meta.cid || "",
+    nom: meta.nom || "",
+    titre: d.title,
+    html: d.html,
+    statut: "attente",
+  });
+}
+const quand = (iso) => (iso ? dateDoc(String(iso).slice(0, 10)) : "");
+/** Phrase sur l'état d'un document numéroté. */
+function etatDocument(ref, E) {
+  if (!E) return `Document numéroté sous la référence ${ref}, pas encore soumis à la validation de la gérante.`;
+  if (E.statut === "valide") {
+    const v = E.validation || {};
+    return `Document validé le ${quand(v.at)} par ${v.nom || "la gérante"}${v.delegation ? ", pour la gérante et par délégation" : ""}. Référence ${ref}.`;
+  }
+  if (E.statut === "renvoye") {
+    const r = E.renvoi || {};
+    return `Document renvoyé le ${quand(r.at)} par ${r.nom || "la gérante"}${r.motif ? ` : ${r.motif}` : ""}. Corrigez la fiche puis soumettez-le de nouveau.`;
+  }
+  return `Document numéroté sous la référence ${ref}, en attente de la validation de la gérante. Il pourra être téléchargé une fois validé.`;
+}
+/**
+ * Affiche un document dans #docOut. Sans référence : aperçu, puis numérotation et soumission.
+ * Avec une référence : état de sa validation ; téléchargement et copie seulement une fois validé.
+ */
+export function showDocObj(d, job, ref, sansDefiler) {
   const out = $("#docOut");
   if (!out) return;
-  S.lastDoc = d;
-  const draft = job && !ref;
-  out.innerHTML = `<h2>${esc(d.title)}</h2>${draft ? `<div class="banner">Aperçu non numéroté. Vérifiez le contenu, puis numérotez : le document reçoit sa référence et s'inscrit au registre de ${esc(job.meta.nom || "la personne")}.</div>` : d.hint ? `<div class="banner info">${esc(d.hint)}</div>` : ""}<div class="row" style="margin-bottom:10px">${draft && holes(d) ? `<div class="banner">Document incomplet : ${holes(d)} champ(s) « [À compléter] ». Complétez l'identité de l'employeur et la fiche concernée avant de numéroter.</div>` : ""}${draft ? `<button type="button" class="btn" id="dReg" ${holes(d) ? "disabled" : ""}>Numéroter et inscrire au registre</button>` : `<button type="button" class="btn" id="dSave">Télécharger (.html)</button><button type="button" class="btn ghost" id="dCopy">Copier le texte</button>`}<span class="small" id="dMsg"></span></div><p class="small muted" style="margin:0 0 8px">Pour un rendu fidèle à la charte, ouvrez le fichier dans le navigateur puis Imprimer, Enregistrer en PDF. Il s'ouvre aussi dans Word, avec une mise en page simplifiée.</p><iframe id="dFrame" title="Aperçu du document" sandbox="allow-same-origin" style="width:100%;max-width:1100px;height:640px;border:1px solid var(--line);border-radius:8px;background:#fff"></iframe>`;
+  S.docOuvert = { vue: S.view, d, job, ref };
+  const draft = !!job && !ref,
+    E = ref ? edite(ref) : null,
+    valide = !!(E && E.statut === "valide"),
+    vu = E ? { ...d, html: E.html, title: E.titre || d.title } : d;
+  S.lastDoc = vu;
+  let barre;
+  if (draft)
+    barre = `${holes(d) ? `<div class="banner">Document incomplet : ${holes(d)} champ(s) « [À compléter] ». Complétez l'identité de l'employeur et la fiche concernée avant de numéroter.</div>` : ""}<button type="button" class="btn" id="dReg" ${holes(d) ? "disabled" : ""}>Numéroter et soumettre à la validation</button>`;
+  else if (valide)
+    barre = `<button type="button" class="btn" id="dSave">Télécharger (.html)</button><button type="button" class="btn ghost" id="dCopy">Copier le texte</button>`;
+  else if (ref && job && (!E || E.statut === "renvoye"))
+    barre = `<button type="button" class="btn" id="dResub">Soumettre ${E ? "de nouveau " : ""}à la validation</button>`;
+  else if (E && E.statut === "attente" && peut("documents.valider"))
+    barre = `<a class="btn" href="${pathOf("signature")}" data-go="signature">Valider ce document</a>`;
+  else barre = "";
+  const info = draft
+    ? `Aperçu non numéroté. Vérifiez le contenu, puis numérotez : le document reçoit sa référence, s'inscrit au registre de ${esc(job.meta.nom || "la personne")} et attend la validation de la gérante, ou de la personne à qui elle a délégué sa signature.`
+    : ref
+      ? esc(etatDocument(ref, E))
+      : "Aperçu.";
+  out.innerHTML = `<h2>${esc(vu.title)}</h2><div class="banner ${valide ? "info" : ""}">${info}</div>${d.hint && (valide || draft) ? `<div class="banner info">${esc(d.hint)}</div>` : ""}<div class="row" style="margin-bottom:10px">${barre}<span class="small" id="dMsg"></span></div>${valide ? `<p class="small muted" style="margin:0 0 8px">Pour un rendu fidèle à la charte, ouvrez le fichier dans le navigateur puis Imprimer, Enregistrer en PDF. Il s'ouvre aussi dans Word, avec une mise en page simplifiée.</p>` : ""}<iframe id="dFrame" title="Aperçu du document" sandbox="allow-same-origin" style="width:100%;max-width:1100px;height:640px;border:1px solid var(--line);border-radius:8px;background:#fff"></iframe>`;
   const fr_ = $("#dFrame");
-  fr_.srcdoc = d.html;
+  fr_.srcdoc = vu.html;
   fr_.onload = () => {
     try {
       fr_.style.height = fr_.contentDocument.documentElement.scrollHeight + 20 + "px";
     } catch (e) {}
+  };
+  const echec = (m, e) => {
+    m.className = "err";
+    m.textContent =
+      e && e.code === "sans-bloc"
+        ? "Ce document n'a pas de bloc signature : il ne peut pas être soumis."
+        : "Soumission refusée : réservée à l'administration.";
   };
   if (draft) {
     $("#dReg").onclick = async () => {
@@ -345,11 +397,36 @@ export function showDocObj(d, job, ref) {
       try {
         if (job.after) await job.after(r);
       } catch (e) {}
+      try {
+        await soumettre(r, withRef(r, job.build), job.meta);
+      } catch (e) {
+        showDocObj(withRef(r, job.build), job, r);
+        echec($("#dMsg"), e);
+        return;
+      }
       showDocObj(withRef(r, job.build), job, r);
     };
-    out.scrollIntoView();
+    if (!sansDefiler) out.scrollIntoView();
     return;
   }
+  const rs = $("#dResub");
+  if (rs)
+    rs.onclick = async () => {
+      const m = $("#dMsg");
+      rs.disabled = true;
+      try {
+        await soumettre(ref, withRef(ref, job.build), job.meta);
+        showDocObj(withRef(ref, job.build), job, ref, true);
+      } catch (e) {
+        echec(m, e);
+        rs.disabled = false;
+      }
+    };
+  if (!valide) {
+    if (!sansDefiler) out.scrollIntoView();
+    return;
+  }
+  d = vu;
   $("#dSave").onclick = async () => {
     const m = $("#dMsg");
     const dl = await use("downloads");
@@ -390,8 +467,15 @@ export function showDocObj(d, job, ref) {
       m.textContent = "Copie refusée par le navigateur : utilisez le téléchargement.";
     }
   };
-  out.scrollIntoView();
+  if (!sansDefiler) out.scrollIntoView();
 }
+/* Après un nouveau rendu de la rubrique, le document ouvert reste affiché avec son état à jour. */
+registerBinder(ORDRE_LIAISONS.documentOuvert, function bindDocumentOuvert() {
+  const o = S.docOuvert,
+    out = $("#docOut");
+  if (!o || o.vue !== S.view || !out || out.innerHTML) return;
+  showDocObj(o.d, o.job, o.ref, true);
+});
 
 /** Bouton « document suivant » sous un document produit. */
 export function bindDocumentSuivant() {

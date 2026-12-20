@@ -28,9 +28,15 @@ for f in "$RACINE"/supabase/migrations/*.sql; do
   Q -f "$f" 2>&1 | grep -v "does not exist, skipping" || true
 done
 Q -c "insert into academie.journal_acces (evenement, cible) values ('inscription', 'acces/exemple')"
+Q -f "$ICI/donnees_signature.sql"
 Q -v phase=apres -f "$ICI/test_droits.sql"
 Q -f "$ICI/scenarios.sql"
+Q -f "$ICI/scenarios_signature.sql"
 Q -f "$ICI/verification.sql"
+
+# Retour arrière de la signature : politiques sur peut_lire, peut_ecrire, peut_supprimer, fonctions retirées.
+Q -1 -f "$RACINE/supabase/retour_arriere/20261220_signature.sql"
+Q -f "$ICI/retour_signature.sql"
 
 Q -1 -f "$RACINE/supabase/retour_arriere/20261220_notes_manager.sql"
 Q -f "$ICI/retour_notes.sql"

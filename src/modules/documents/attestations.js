@@ -11,7 +11,7 @@ import { S } from "../../core/state.js";
 import { genAttest, produce, showDoc } from "./generation.js";
 import { metrics } from "../performance/service.js";
 import { saveOrg } from "../talents/rh.js";
-import { org, orgForm } from "../talents/service.js";
+import { orgForm } from "../talents/service.js";
 import { head, rhOnly } from "../../ui/page-header.js";
 import { peut } from "../../core/permissions.js";
 
@@ -86,7 +86,7 @@ export function vAttest() {
    ${a.type === "formation" ? `<dt>Parcours</dt><dd>${f("aPar", a.parcours, "text")}</dd><dt>Bilan</dt><dd><textarea id="aBil">${esc(a.bilan || "")}</textarea><div class="small muted">calculé à partir du suivi de formation, modifiable</div></dd>` : ""}
    <dt>Appréciation</dt><dd><textarea id="aApp" placeholder="Facultatif. Phrase complète, par exemple : Durant cette période, M. X a fait preuve de…">${esc(a.appreciation || "")}</textarea></dd>
    <dt>Date de délivrance</dt><dd>${f("aDate", S.attDate || todayIso(), "date")}</dd>
-   <dt>Signature et cachet</dt><dd>${peut("signer") ? `<label class="row" style="gap:6px"><input type="checkbox" id="aSig" ${a.signe ? "checked" : ""}> apposer la signature et le cachet de la ${esc(org().qualite)}</label>` : `<span class="small">Réservés à la Gérante : le document est préparé et numéroté sans signature, elle le signe à la main ou depuis son compte.</span>`}<div class="small muted">La signature n'apparaît qu'une fois le document numéroté et inscrit au registre.</div></dd></dl>
+   <dt>Signature</dt><dd><span class="small">Une fois numéroté, le document attend la validation de la gérante, ou de la personne à qui elle a délégué sa signature. La signature n'apparaît qu'après cette validation, et le document ne se télécharge qu'ensuite.</span></dd></dl>
    <div class="row"><button type="button" class="btn" id="aGen">Produire le document</button><span class="small" id="aMsg"></span></div></div>`;
   h += orgForm();
   return h + `<div id="docOut"></div>`;
@@ -109,7 +109,6 @@ function readAtt() {
     duree: g("aDur"),
     appreciation: g("aApp"),
   };
-  a.signe = !!($("#aSig") && $("#aSig").checked);
   if ($("#aCtr")) a.contrat = g("aCtr");
   if ($("#aPar")) a.parcours = g("aPar");
   if ($("#aBil")) a.bilan = g("aBil");
@@ -168,7 +167,6 @@ export function bindAtt() {
           civ: a.civ,
           nom: a.nom,
           date: S.attDate,
-          signe: a.signe,
           objet: a.cid ? "" : "Saisie libre",
         },
         () => genAttest(a),

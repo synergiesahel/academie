@@ -9,9 +9,11 @@ import {
   ROLE_PAR_DEFAUT_ADMIN,
   ROLE_VIEWS,
   VUES_CAPACITE,
+  VUES_CAPACITE_SEULE,
   VUES_PERSONNELLES,
   roleA,
 } from "../config/roles.js";
+import { maDelegation } from "./signature.js";
 import { S } from "./state.js";
 import { session } from "./store.js";
 
@@ -52,10 +54,12 @@ export function teamView(k) {
 /** La personne connectée détient-elle la capacité (par son rôle ou une section) ? */
 export function peut(cap) {
   if (roleA(roleNow(), cap)) return true;
+  if (cap === "documents.valider" && maDelegation()) return true;
   return mySections().some((s) => (CAPACITES_SECTIONS[s] || []).includes(cap));
 }
 export function viewAllowed(k) {
   if (k === "accueil") return !!roleNow() || !!meCid();
+  if (VUES_CAPACITE_SEULE.includes(k)) return peut(VUES_CAPACITE[k]);
   if (VUES_CAPACITE[k]) return peut(VUES_CAPACITE[k]) && teamView(k);
   if (VUES_PERSONNELLES.includes(k) && meCid()) return true;
   return teamView(k);

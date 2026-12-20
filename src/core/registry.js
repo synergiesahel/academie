@@ -29,6 +29,7 @@ export function registerBinder(rang, fn) {
 export const ORDRE_LIAISONS = {
   navigation: 10,
   documentSuivant: 20,
+  documentOuvert: 25,
   preparerPaie: 30,
   moduleToolkit: 40,
   pisteToolkit: 50,
@@ -44,6 +45,7 @@ export const ORDRE_LIAISONS = {
   actions: 160,
   attestations: 170,
   registre: 180,
+  signature: 185,
   paie: 190,
   livraison: 200,
   acces: 210,

@@ -1,11 +1,96 @@
 /**
- * Noyau · signature et cachet
- * Image chargée depuis le document secure/signature, lisible par les
- * éditeurs seulement ; utilisée par les documents signés et la page Accès.
+ * Noyau · signature de la gérante
+ * Image de la signature (secure/signature), délégations (collection
+ * delegation), documents numérotés et leur validation (collection edites).
+ * La base décide de ce que chacun lit et écrit (docs/DROITS.md) : l'image
+ * n'arrive qu'à la gérante, et à la personne déléguée si la délégation le permet.
+ *
+ * Un document produit porte un bloc signature entre deux repères
+ * « <!--sig:style--> » et « <!--/sig--> ». Tant qu'il attend sa validation,
+ * le bloc montre le nom et la fonction de la gérante, sans image. À la
+ * validation, le bloc est remplacé par celui de la personne qui valide :
+ * la gérante (avec l'image si elle l'a importée), ou la personne déléguée
+ * (« Pour la gérante et par délégation », avec l'image si la gérante l'a permis).
  */
-export let SIGIMG = null; /* chargée depuis secure/signature, lisible par les éditeurs seulement */
+import { esc, todayIso } from "./format.js";
+import { S } from "./state.js";
+
+export let SIGIMG = null; /* lisible par la gérante, et par la personne déléguée si permis */
 
 /** Met à jour l'image (abonnement au document secure/signature). */
 export function setSigImg(v) {
   SIGIMG = v;
+}
+
+/** Chemin du document édité d'une référence : edites/SS-RH-2026-001. */
+export const idEdite = (ref) => String(ref || "").replace(/\//g, "-");
+/** Document édité d'une référence, ou null. */
+export const edite = (ref) => (ref && (S.edites || {})[idEdite(ref)]) || null;
+
+const enCours = (d, t = todayIso()) => d && !d.revoqueLe && d.debut <= t && d.fin >= t;
+/** Délégation en cours ou prévue (non révoquée, pas encore terminée), la plus récente. */
+export function delegationActive() {
+  const t = todayIso();
+  return (
+    Object.entries(S.delegations || {})
+      .map(([id, d]) => ({ id, ...d }))
+      .filter((d) => !d.revoqueLe && d.fin >= t)
+      .sort((a, b) => String(b.creeLe).localeCompare(String(a.creeLe)))[0] || null
+  );
+}
+/** Délégation en cours de la personne connectée, ou null. */
+export function maDelegation() {
+  const d = delegationActive();
+  return d && d.uid === S.uid && enCours(d) ? d : null;
+}
+export const estEnCours = enCours;
+
+/** Documents qui attendent la validation, du plus ancien au plus récent. */
+export function documentsEnAttente() {
+  return Object.values(S.edites || {})
+    .filter((e) => e.statut === "attente")
+    .sort((a, b) => String((a.prepare || {}).at).localeCompare(String((b.prepare || {}).at)));
+}
+
+/* ---------- Blocs signature ---------- */
+const MENTION = "Pour la gérante et par délégation";
+
+/**
+ * Contenu du bloc signature. o : identité de l'employeur (org()).
+ * v : null (en attente) ou { delegation, nom, fonction, image } (validé).
+ * style : « attestation » (bloc à droite), « contrat » (colonne du Cabinet), « lettre ».
+ */
+export function contenuSignature(o, v, style) {
+  const deleg = !!(v && v.delegation),
+    img = v && v.image ? `<img class="sg" src="${v.image}" alt="Signature">` : "",
+    nom = deleg ? v.nom : o.representant,
+    fonction = deleg ? v.fonction : o.qualite,
+    mention = deleg ? `<span class="pd">${MENTION}</span>` : "";
+  if (style === "contrat")
+    return `Pour le Cabinet<br><br><i>« Lu et approuvé »</i>${mention ? `<br>${mention}` : ""}<br>${img || "<br><br>"}<span class="sl"></span><b>${esc(nom)}</b><br>${esc(fonction)}`;
+  if (style === "lettre")
+    return `${mention ? `${mention}<br>` : ""}${img ? `${img}<br>` : ""}${esc(nom)}<br>${esc(fonction)}${deleg ? "" : `, ${esc(o.nom)}`}`;
+  return `${mention}${img}<b>${esc(nom)}</b>${esc(fonction)}${deleg ? "" : `<br>${esc(o.nom)}`}`;
+}
+/** Bloc signature d'un document produit, avec ses repères. */
+export function blocSignature(o, style = "attestation", v = null) {
+  return `<!--sig:${style}-->${contenuSignature(o, v, style)}<!--/sig-->`;
+}
+const REPERES = /<!--sig:(attestation|contrat|lettre)-->[\s\S]*?<!--\/sig-->/g;
+/** Le document contient-il au moins un bloc signature ? */
+export const aUnBloc = (html) => new RegExp(REPERES.source).test(String(html || ""));
+/** Remplace chaque bloc signature du document par celui de la personne qui valide. */
+export function apposer(html, o, v) {
+  return String(html).replace(REPERES, (_, style) => blocSignature(o, style, v));
+}
+
+/**
+ * Ce que la personne connectée apposerait en validant : null si elle ne peut
+ * pas valider. gerante : vrai pour la gérante (peut("signer")).
+ */
+export function maValidation(gerante) {
+  if (gerante) return { delegation: false, image: SIGIMG || null };
+  const d = maDelegation();
+  if (!d) return null;
+  return { delegation: true, nom: d.nom, fonction: d.fonction, image: d.image && SIGIMG ? SIGIMG : null };
 }

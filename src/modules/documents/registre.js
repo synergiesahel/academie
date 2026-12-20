@@ -7,11 +7,21 @@ import { $ } from "../../core/dom.js";
 import { esc, fr } from "../../core/format.js";
 import { render } from "../../core/router.js";
 import { S } from "../../core/state.js";
-import { REGT } from "./generation.js";
+import { REGT, showDocObj } from "./generation.js";
+import { edite } from "../../core/signature.js";
 import { tile } from "../../ui/indicator-card.js";
 import { head, rhOnly } from "../../ui/page-header.js";
 import { peut } from "../../core/permissions.js";
 
+/** État de validation d'un document numéroté (collection edites). */
+function etat(ref) {
+  const E = edite(ref);
+  if (!E) return '<span class="small muted">non soumis</span>';
+  if (E.statut === "valide")
+    return `<span class="pill Vert">validé</span>${E.validation && E.validation.delegation ? ' <span class="small muted">par délégation</span>' : ""}`;
+  if (E.statut === "renvoye") return '<span class="pill Rouge">renvoyé</span>';
+  return '<span class="pill Orange">en attente</span>';
+}
 export function vRegistre() {
   if (!(S.live && peut("rh"))) return rhOnly("Registre des documents");
   const F = S.rfil,
@@ -28,7 +38,7 @@ export function vRegistre() {
     "Tous les documents numérotés : contrats, avenants, lettres, attestations, certificats, bulletins de paie et états d'honoraires. Chaque production reçoit une référence unique SS/RH/année/numéro.",
     `<a class="btn ghost" href="${pathOf("attestations")}" data-go="attestations">Produire un document</a>`,
   );
-  h += `<div class="tiles">${tile("Documents numérotés", String(R.length), "", "tous types")}${tile("Personnes concernées", String(new Set(R.map((r) => r.cid || "x:" + r.nom)).size), "", "équipe et hors équipe")}${tile("Documents signés et cachetés", String(R.filter((r) => r.signe).length), "", "signature intégrée")}</div>`;
+  h += `<div class="tiles">${tile("Documents numérotés", String(R.length), "", "tous types")}${tile("Personnes concernées", String(new Set(R.map((r) => r.cid || "x:" + r.nom)).size), "", "équipe et hors équipe")}${tile("Documents validés", String(R.filter((r) => (edite(r.ref) || {}).statut === "valide").length), "", "signés par la gérante ou par délégation")}${tile("En attente de validation", String(R.filter((r) => (edite(r.ref) || {}).statut === "attente").length), "", "à valider avant téléchargement")}</div>`;
   const types = Object.keys(REGT).filter((k) => R.some((r) => r.type === k));
   h += `<h2>Par consultant</h2><div class="tw"><table><thead><tr><th>Consultant</th><th class="num">Total</th>${types.map((k) => `<th class="num">${esc(REGT[k])}</th>`).join("")}<th>Dernier document</th></tr></thead><tbody>${S.team
     .map((t) => {
@@ -43,19 +53,26 @@ export function vRegistre() {
      .join("")}</select></label>
    <label class="small">Année <select id="rfA"><option value="">toutes</option>${ans.map((a) => `<option ${F.an === a ? "selected" : ""}>${a}</option>`).join("")}</select></label><span class="small muted">${L.length} document(s)</span></div>`;
   h += L.length
-    ? `<div class="tw"><table><thead><tr><th>Référence</th><th>Document</th><th>Bénéficiaire</th><th>Objet</th><th>Date du document</th><th>Signé</th><th>Numéroté le</th></tr></thead><tbody>${L.slice(
+    ? `<div class="tw"><table><thead><tr><th>Référence</th><th>Document</th><th>Bénéficiaire</th><th>Objet</th><th>Date du document</th><th>Validation</th><th>Numéroté le</th><th></th></tr></thead><tbody>${L.slice(
         0,
         300,
       )
         .map(
           (r) =>
-            `<tr><td><span class="tag">${esc(r.ref)}</span></td><td>${esc(REGT[r.type] || r.type)}</td><td>${r.cid ? `<span class="tag">${esc(r.cid)}</span> ` : ""}${esc(r.civ || "")} ${esc(r.nom || "")}</td><td class="small">${esc(r.objet || "")}</td><td>${fr(r.date)}</td><td>${r.signe ? '<span class="pill Vert">oui</span>' : ""}</td><td class="small">${esc((r.createdAt || "").slice(0, 10).split("-").reverse().join("/"))}</td></tr>`,
+            `<tr><td><span class="tag">${esc(r.ref)}</span></td><td>${esc(REGT[r.type] || r.type)}</td><td>${r.cid ? `<span class="tag">${esc(r.cid)}</span> ` : ""}${esc(r.civ || "")} ${esc(r.nom || "")}</td><td class="small">${esc(r.objet || "")}</td><td>${fr(r.date)}</td><td>${etat(r.ref)}</td><td class="small">${esc((r.createdAt || "").slice(0, 10).split("-").reverse().join("/"))}</td><td>${edite(r.ref) ? `<button type="button" class="btn ghost" data-ropen="${esc(r.ref)}">Ouvrir</button>` : ""}</td></tr>`,
         )
         .join("")}</tbody></table></div>`
     : `<div class="panel empty">Aucun document pour ces critères.</div>`;
-  return h;
+  return h + `<div id="docOut"></div>`;
 }
 export function bindReg() {
+  document.querySelectorAll("[data-ropen]").forEach(
+    (el) =>
+      (el.onclick = () => {
+        const E = edite(el.dataset.ropen);
+        if (E) showDocObj({ title: E.titre || E.ref, html: E.html, body: "" }, null, E.ref);
+      }),
+  );
   document.querySelectorAll("[data-rcid]").forEach(
     (el) =>
       (el.onclick = () => {

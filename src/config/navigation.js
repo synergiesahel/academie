@@ -49,6 +49,7 @@ export const VIEWS = [
     [
       ["attestations", "Documents"],
       ["registre", "Registre"],
+      ["signature", "Signature"],
       ["paie", "Paie"],
     ],
   ],
@@ -118,6 +119,7 @@ export const CHEMINS = {
   renouvellement: "talents/renouvellements",
   attestations: "documents/attestations",
   registre: "documents/registre",
+  signature: "documents/signature",
   paie: "documents/paie",
   acces: "administration/acces",
   validations: "administration/validations",

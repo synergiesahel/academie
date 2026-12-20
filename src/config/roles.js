@@ -13,9 +13,9 @@ export const ROLES = [
   [
     "Gérante",
     "Propriétaire",
-    "Seule à signer et cacheter, gère les accès et les rôles, lit le journal, sauvegarde la base",
+    "Valide et signe les documents, peut déléguer sa signature, gère les accès et les rôles, lit le journal, sauvegarde la base",
   ],
-  ["Direction", "Éditeur", "Toutes les pages, documents signés, paie, administration"],
+  ["Direction", "Éditeur", "Toutes les pages, documents, paie, administration"],
   ["RH et support", "Éditeur", "Ressources humaines, documents, paie, registre"],
   ["Responsable de bureau", "Contributeur", "Son propre suivi ; vue sur les actions et priorités de son bureau"],
   [
@@ -105,8 +105,11 @@ export const CAPACITES = {
   "acces.lire": DIRIGEANTS,
   /* Inscrire, changer un rôle ou une section, désactiver un accès */
   "acces.gerer": GERANTE,
-  /* Signer et cacheter les documents, valider sa propre préparation de paie */
+  /* Importer l'image de sa signature, déléguer sa signature, valider sa propre préparation de paie */
   signer: GERANTE,
+  /* Valider et signer les documents numérotés : la gérante, et la personne à qui elle a délégué
+     sa signature tant que la délégation est en cours (ajoutée par peut(), core/permissions.js) */
+  "documents.valider": GERANTE,
   /* Lire le journal des actions */
   journal: GERANTE,
   /* Voir le bandeau « Mode simulation » */
@@ -136,10 +139,17 @@ export const VUES_CAPACITE = {
   attestations: "rh",
   registre: "rh",
   paie: "rh",
+  signature: "documents.valider",
   qualite: "equipe.ecrire",
   equipe: "equipe.ecrire",
   parametres: "equipe.ecrire",
 };
+
+/**
+ * Rubriques ouvertes par leur seule capacité, quel que soit le rôle : la personne déléguée
+ * pour signer peut avoir un rôle qui ne voit pas les documents (Associate, par exemple).
+ */
+export const VUES_CAPACITE_SEULE = ["signature"];
 
 /** Rôle supposé d'un compte administrateur dont la fiche d'accès n'est pas lisible. */
 export const ROLE_PAR_DEFAUT_ADMIN = "Direction";
@@ -202,4 +212,5 @@ export const COMPTEURS = {
   actions: { compte: "mesActionsEnRetard", capacite: null },
   acces: { compte: "connexionsARelier", capacite: "acces.gerer" },
   paie: { compte: "paieDue", capacite: "rh" },
+  signature: { compte: "documentsAValider", capacite: "documents.valider" },
 };

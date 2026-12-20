@@ -9,6 +9,7 @@ import { COMPTEURS, VUES_PERSONNELLES } from "../config/roles.js";
 import { $ } from "../core/dom.js";
 import { meCid, myReports, peut, teamView, viewAllowed } from "../core/permissions.js";
 import { go } from "../core/router.js";
+import { documentsEnAttente } from "../core/signature.js";
 import { S } from "../core/state.js";
 import { paieDue } from "../modules/documents/service.js";
 import { elementsATraiter } from "../modules/accueil/pilotage.js";
@@ -20,6 +21,7 @@ const COMPTES = {
   mesActionsEnRetard: () => mesActionsEnRetard().length,
   connexionsARelier: () => connexionsARelier().length,
   paieDue: () => paieDue(),
+  documentsAValider: () => documentsEnAttente().length,
   /* Même total que la liste « À traiter en priorité » de l'accueil (modules/accueil/pilotage.js). */
   aFaire: () => elementsATraiter().filter((e) => viewAllowed(e.vue)).length,
 };

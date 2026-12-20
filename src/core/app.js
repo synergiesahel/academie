@@ -208,6 +208,24 @@ export function init() {
       },
       () => {},
     );
+    db.collection("delegation").onSnapshot(
+      (s) => {
+        const p = {};
+        s.docs.forEach((d) => (p[d.id] = d.data()));
+        S.delegations = p;
+        rerender();
+      },
+      () => {},
+    );
+    db.collection("edites").onSnapshot(
+      (s) => {
+        const p = {};
+        s.docs.forEach((d) => (p[d.id] = d.data()));
+        S.edites = p;
+        rerender();
+      },
+      () => {},
+    );
     db.collection("paie").onSnapshot(
       (s) => {
         const p = {};
