@@ -17,17 +17,18 @@ La connexion depuis le poste local demande un compte inscrit dans l'Académie. L
 
 ## Commandes
 
-| Commande             | Effet                                                                                     |
-| -------------------- | ----------------------------------------------------------------------------------------- |
-| `npm run dev`        | Serveur de développement avec rechargement à chaud                                        |
-| `npm run build`      | Construction de production dans `dist/` (vérifie d'abord l'index du plan de formation)    |
-| `npm run build:test` | Construction de recette, publiée sous `/academie-recette/`                                |
-| `npm run preview`    | Sert `dist/` en local                                                                     |
-| `npm run lint`       | ESLint                                                                                    |
-| `npm run format`     | Prettier sur tout le dépôt                                                                |
-| `npm test`           | Tests de cohérence (menu, adresses, modules, plan de formation, absence de clé secrète)   |
-| `npm run mesure`     | Poids chargé à l'ouverture, après `npm run build`                                         |
-| `npm run data:plan`  | Régénère `src/modules/formation/data/plan-index.json` après une modification du catalogue |
+| Commande                                | Effet                                                                                      |
+| --------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `npm run dev`                           | Serveur de développement avec rechargement à chaud                                         |
+| `npm run build`                         | Construction de production dans `dist/` (vérifie d'abord l'index du plan de formation)     |
+| `npm run build:test`                    | Construction de recette, publiée sous `/academie-recette/`                                 |
+| `npm run preview`                       | Sert `dist/` en local                                                                      |
+| `npm run lint`                          | ESLint                                                                                     |
+| `npm run format`                        | Prettier sur tout le dépôt                                                                 |
+| `npm test`                              | Tests de cohérence (menu, adresses, modules, plan de formation, absence de clé secrète)    |
+| `npm run mesure`                        | Poids chargé à l'ouverture, après `npm run build`                                          |
+| `node scripts/verifier-publication.mjs` | Contrôle du dossier `dist` avant publication (`--recette` pour la construction de recette) |
+| `npm run data:plan`                     | Régénère `src/modules/formation/data/plan-index.json` après une modification du catalogue  |
 
 ## Structure
 
@@ -89,7 +90,9 @@ Trois flux GitHub Actions sont dans `.github/workflows/`.
 
 Tant qu'aucun projet ni branche Supabase de test n'existe, la recette lit et écrit dans la même base que la production (`.env.test`).
 
-`production.yml` publie `academie.synergiesahel.org`. Il ne se lance qu'à la main, depuis `main`, en écrivant PUBLIER. Il ne fonctionne qu'après le passage de la source de GitHub Pages à « GitHub Actions » (Settings > Pages), prévu à la mise en ligne. Jusque-là, GitHub Pages publie le contenu brut de la branche `main` : la refonte ne doit donc pas être fusionnée dans `main` avant ce changement. Les branches de la refonte se fusionnent dans `refonte/integration`.
+`production.yml` publie `academie.synergiesahel.org`. Il ne se lance qu'à la main, avec trois actions : `essai` (construction et contrôles, sans publication), `publier` (depuis `main`, en écrivant PUBLIER) et `ancienne-page` (retour à la page du 9 décembre 2026, depuis `main`, en écrivant PUBLIER). Les publications ne fonctionnent qu'après le passage de la source de GitHub Pages à « GitHub Actions » (Settings > Pages), prévu à la mise en ligne. Jusque-là, GitHub Pages publie le contenu brut de la branche `main` : la refonte ne doit donc pas être fusionnée dans `main` avant ce changement. Les branches de la refonte se fusionnent dans `refonte/integration`.
+
+Chaque construction est contrôlée par `scripts/verifier-publication.mjs` avant d'être publiée (aucun fichier source, d'audit ou de sauvegarde, chemins et domaine conformes). Le plan de recette, le mode d'emploi de la publication, l'ordre des migrations et la check-list de mise en ligne sont dans `docs/mise-en-ligne/`.
 
 ## Données et sécurité
 
