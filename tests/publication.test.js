@@ -36,3 +36,8 @@ test("la page publiée est contrôlée avant envoi", () => {
   assert.match(production, /node scripts\/verifier-publication\.mjs\n/);
   assert.match(lire(".github/workflows/recette.yml"), /verifier-publication\.mjs --recette/);
 });
+
+test("le contrôle de la page servie tourne après chaque publication", () => {
+  const bloc = production.slice(production.indexOf("\n  controler:")).split("\n    runs-on")[0];
+  assert.match(bloc, /if: always\(\) && needs\.publier\.result == 'success'/);
+});

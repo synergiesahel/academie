@@ -86,6 +86,8 @@ jobs:
 
   controler:
     needs: publier
+    # always() : sans lui, le job serait sauté, car l'une des deux constructions l'est toujours.
+    if: always() && needs.publier.result == 'success'
     runs-on: ubuntu-latest
     steps:
       - name: Contrôler la page servie
