@@ -143,6 +143,8 @@ export const VUES_CAPACITE = {
 
 /** Rôle supposé d'un compte administrateur dont la fiche d'accès n'est pas lisible. */
 export const ROLE_PAR_DEFAUT_ADMIN = "Direction";
+/** Rôle de la personne qui signe les documents édités par défaut (core/cabinet.js). */
+export const ROLE_SIGNATAIRE = "Gérante";
 
 /** Le rôle détient-il la capacité ? */
 export function roleA(role, cap) {

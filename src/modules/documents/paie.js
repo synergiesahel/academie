@@ -4,7 +4,21 @@
  * Écrit dans paie, settings et journal.
  */
 import { $ } from "../../core/dom.js";
-import { daysTo, deM, esc, fcfa, fr, lastDay, longDate, moisLab, nowIso, shiftM, todayIso } from "../../core/format.js";
+import { departementDe, manque } from "../../core/cabinet.js";
+import {
+  dateDoc,
+  daysTo,
+  deM,
+  esc,
+  fcfa,
+  fr,
+  lastDay,
+  longDate,
+  moisLab,
+  nowIso,
+  shiftM,
+  todayIso,
+} from "../../core/format.js";
 import { logAct } from "../../core/journal.js";
 import { render } from "../../core/router.js";
 import { S } from "../../core/state.js";
@@ -152,16 +166,16 @@ function genPay(P) {
         `<tr><td>${esc(d.lib)}</td><td class="r">${esc(d.base)}</td><td class="r">${esc(d.taux)}</td><td></td><td class="r">${fcfa(d.montant)}</td>${bul ? `<td class="r">${d.pat != null ? fcfa(d.pat) : ""}</td>` : ""}</tr>`,
     ),
   ].join("");
-  const body = `${titre(title.toUpperCase())}<p class="c" style="margin-top:-12px">Période : ${esc(moisLab(P.mois))}, du 1er au ${longDate(lastDay(P.mois))}</p>
-  <table class="kv"><tr><td class="k">Employeur</td><td><b>${esc(o.nom)}</b><br>${esc(o.forme)}<br>${esc(o.adresse)}</td><td class="k">${bul ? "Salarié" : "Prestataire"}</td><td><b>${esc(c.civ || "")} ${esc(c.nom || "")}</b><br>Matricule ${esc(P.cid)} · ${esc(k.poste || c.grade || "")}<br>${esc(c.bureau || "")}</td></tr>
-  <tr><td class="k">Contrat</td><td>${esc(k.type || "")}<br>depuis le ${k.start ? fr(k.start) : "–"}</td><td class="k">${bul ? "N° CNPS" : "NIF"}</td><td>${esc(k.immat || "[À compléter]")}<br>Paiement ${P.mode === "Par livrable" ? "par livrable" : "mensuel"}</td></tr></table>
+  const body = `${titre(title.toUpperCase())}<p class="c" style="margin-top:-12px">Période : ${esc(moisLab(P.mois))}, du 1<sup>er</sup> au ${dateDoc(lastDay(P.mois))}</p>
+  <table class="kv"><tr><td class="k">Employeur</td><td><b>${esc(o.nom)}</b><br>${esc(o.forme)}<br>${esc(o.adresse)}</td><td class="k">${bul ? "Salarié" : "Prestataire"}</td><td><b>${esc(c.civ || "")} ${esc(c.nom || "")}</b><br>Matricule ${esc(P.cid)} · ${esc(k.poste || c.grade || "")}<br>${esc(departementDe(c.bureau))}</td></tr>
+  <tr><td class="k">Contrat</td><td>${esc(k.type || "")}<br>depuis le ${k.start ? fr(k.start) : "–"}</td><td class="k">${bul ? "N° CNPS" : "NIF"}</td><td>${k.immat ? esc(k.immat) : manque(bul ? "numéro CNPS (fiche contractuelle)" : "NIF (fiche contractuelle)")}<br>Paiement ${P.mode === "Par livrable" ? "par livrable" : "mensuel"}</td></tr></table>
   <table class="pt"><tr><th>Rubrique</th><th class="r">Base</th><th class="r">Taux</th><th class="r">À payer</th><th class="r">À retenir</th>${bul ? '<th class="r">Part employeur</th>' : ""}</tr>${rows}
   <tr class="tot"><td>Totaux</td><td></td><td></td><td class="r">${fcfa(X.brut)}</td><td class="r">${fcfa(X.ret)}</td>${bul ? `<td class="r">${fcfa(X.pat)}</td>` : ""}</tr></table>
   <div class="net"><span>NET À PAYER</span><span>${fcfa(X.net)}</span></div>
   <table class="kv"><tr><td class="k">${bul ? "Salaire brut" : "Honoraires bruts"}</td><td>${fcfa(X.brut)}</td>${bul ? `<td class="k">Net imposable</td><td>${fcfa(X.netImp)}</td>` : `<td class="k">Montant soumis à retenue</td><td>${fcfa(X.soumis)}</td>`}</tr>
   <tr><td class="k">Cumul brut ${P.mois.slice(0, 4)}</td><td>${fcfa(cu.brut)}</td><td class="k">Cumul net ${P.mois.slice(0, 4)}</td><td>${fcfa(cu.net)}</td></tr>
-  <tr><td class="k">Mode de versement</td><td colspan="3">${esc(st.versement || "[À compléter]")}</td></tr></table>
-  <p class="small" style="font-size:9pt;color:#666">Toute réclamation sur ce document est à adresser à la direction avant le ${longDate(shiftM(P.mois, 1) + "-" + String(st.reclamation || 5).padStart(2, "0"))}. Conservez ce document.</p>
+  <tr><td class="k">Mode de versement</td><td colspan="3">${st.versement ? esc(st.versement) : manque("mode de versement (paramètres de paie)")}</td></tr></table>
+  <p class="small" style="font-size:9pt;color:#666">Toute réclamation sur ce document est à adresser à la direction avant le ${dateDoc(shiftM(P.mois, 1) + "-" + String(st.reclamation || 5).padStart(2, "0"))}. Conservez ce document.</p>
   ${signBlock(o, false)}`;
   return {
     title: `${title} ${moisLab(P.mois)} – ${c.nom || P.cid}`,

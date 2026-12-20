@@ -4,6 +4,7 @@
  */
 import { pathOf } from "../../config/navigation.js";
 import { $ } from "../../core/dom.js";
+import { departementDe } from "../../core/cabinet.js";
 import { esc, sit, todayIso } from "../../core/format.js";
 import { render } from "../../core/router.js";
 import { S } from "../../core/state.js";
@@ -39,7 +40,7 @@ function attDefaults(cid, type) {
       civ: c.civ || "M.",
       nom: c.nom,
       fonction: k.poste || c.grade,
-      dept: c.bureau || "",
+      dept: departementDe(c.bureau),
       start: k.start || "",
       end: k.end || "",
       contrat: k.type || "",

@@ -1,0 +1,114 @@
+/**
+ * Noyau · identité du cabinet dans les documents édités
+ * Les documents (attestations, contrats, avenants, lettres, bulletins) lisent
+ * l'identité enregistrée dans « Identité de l'employeur ». Un champ laissé vide
+ * est repris de l'Académie quand elle le connaît : raison sociale et ville du
+ * cabinet, signataire (la personne au rôle de gérante, avec sa civilité et son
+ * nom de la fiche Équipe). Un champ qu'aucune source ne donne devient une marque
+ * « [À compléter : libellé] », et un document qui en contient une ne peut pas
+ * être produit (champsManquants).
+ * Module sans état : les données sont passées en paramètre, ce qui permet de le
+ * tester hors du navigateur (tests/documents.test.js).
+ */
+import { ROLE_SIGNATAIRE } from "../config/roles.js";
+
+/** Valeurs connues du cabinet, utilisées quand l'identité enregistrée ne les donne pas. */
+export const CABINET = { nom: "Synergie Sahel", ville: "N'Djamena" };
+
+/** Libellés des champs, tels qu'ils apparaissent dans le message de blocage. */
+export const LIBELLES_ORG = {
+  nom: "raison sociale du cabinet",
+  forme: "forme et immatriculation du cabinet",
+  adresse: "adresse du cabinet",
+  representant: "nom du signataire",
+  qualite: "fonction du signataire",
+  ville: "ville de signature",
+};
+
+const MARQUE = "À compléter";
+/** Marque d'un champ manquant, avec son libellé. */
+export const manque = (libelle) => `[${MARQUE} : ${libelle}]`;
+const rempli = (v) => v != null && String(v).trim() !== "";
+
+/**
+ * Signataire par défaut : la personne active au rôle de gérante, lue dans
+ * l'annuaire ou dans la liste des accès, avec sa civilité et son nom de la fiche Équipe.
+ */
+export function signataireParDefaut({ annu = {}, acces = {}, team = [] } = {}) {
+  const actif = (x) => x && x.actif !== false && x.actif !== "false";
+  const entree = [...Object.values(annu || {}), ...Object.values(acces || {})].find(
+    (x) => actif(x) && x.role === ROLE_SIGNATAIRE && x.cid,
+  );
+  if (!entree) return null;
+  const t = (team || []).find((x) => x.id === entree.cid);
+  const nom = (t && t.nom) || entree.nom;
+  if (!rempli(nom)) return null;
+  const civ = (t && t.civ) || "";
+  return { cid: entree.cid, representant: `${civ ? civ + " " : ""}${String(nom).trim()}`, qualite: ROLE_SIGNATAIRE };
+}
+
+/**
+ * Identité du cabinet pour les documents. L'identité enregistrée prime ; le
+ * signataire enregistré n'est complété par celui de l'Académie que si son nom
+ * et sa fonction sont vides tous les deux, pour ne jamais mélanger deux personnes.
+ */
+export function identiteCabinet(enregistree, contexte) {
+  const o = enregistree || {},
+    v = (k) => (rempli(o[k]) ? String(o[k]).trim() : "");
+  const sig = !v("representant") && !v("qualite") ? signataireParDefaut(contexte) : null;
+  const val = {
+    nom: v("nom") || CABINET.nom,
+    forme: v("forme"),
+    adresse: v("adresse"),
+    representant: v("representant") || (sig ? sig.representant : ""),
+    qualite: v("qualite") || (sig ? sig.qualite : ""),
+    ville: v("ville") || CABINET.ville,
+  };
+  const r = {};
+  for (const k of Object.keys(LIBELLES_ORG)) r[k] = val[k] || manque(LIBELLES_ORG[k]);
+  r.email = v("email");
+  r.tel = v("tel");
+  r.siege = v("siege");
+  return r;
+}
+
+/**
+ * Département d'une personne pour les documents. Les bureaux de l'Académie
+ * portent le titre de leur responsable (« Responsable des programmes ») : le
+ * document cite le domaine du bureau (« Programmes »), pas l'intitulé d'un poste.
+ */
+export function departementDe(bureau) {
+  const b = String(bureau || "").trim();
+  if (!b) return "";
+  const m = b.match(/^Responsable\s+(?:(?:des|du|de la|de)\s+|de l['’])?(.+)$/i);
+  if (!m) return b;
+  const s = m[1].trim();
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
+/** Libellés des champs manquants d'un document produit (sans doublon, dans l'ordre). */
+export function champsManquants(html) {
+  const re = new RegExp(`\\[${MARQUE}(?: : ([^\\]]+))?\\]`, "g");
+  const vus = [];
+  for (const m of String(html || "").matchAll(re)) {
+    const lib = (m[1] || "champ sans libellé").replace(/&#39;/g, "'").replace(/&amp;/g, "&").trim();
+    if (!vus.includes(lib)) vus.push(lib);
+  }
+  return vus;
+}
+
+/** Nombre de mois entiers entre deux dates ISO incluses (1er juillet au 31 décembre : 6), sinon null. */
+export function moisEntiers(debut, fin) {
+  if (!debut || !fin || fin < debut) return null;
+  const [y1, m1, d1] = debut.split("-").map(Number),
+    [y2, m2, d2] = fin.split("-").map(Number);
+  const lendemain = new Date(Date.UTC(y2, m2 - 1, d2 + 1));
+  for (const n of [(y2 - y1) * 12 + (m2 - m1), (y2 - y1) * 12 + (m2 - m1) + 1]) {
+    if (n < 1) continue;
+    const borne = new Date(Date.UTC(y1, m1 - 1 + n, d1));
+    /* Le jour de départ n'existe pas dans le mois d'arrivée (31 janvier + 1 mois) : on n'arrondit pas. */
+    if (borne.getUTCDate() !== d1) continue;
+    if (borne.getTime() === lendemain.getTime()) return n;
+  }
+  return null;
+}
