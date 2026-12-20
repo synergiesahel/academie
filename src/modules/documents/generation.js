@@ -5,7 +5,8 @@
  */
 import { JLAB } from "../../config/constants.js";
 import { $ } from "../../core/dom.js";
-import { addDays, esc, fcfa, fr, iso, longDate, todayIso } from "../../core/format.js";
+import { champsManquants, departementDe, manque, moisEntiers } from "../../core/cabinet.js";
+import { addDays, dateDoc, esc, fcfa, fr, todayIso } from "../../core/format.js";
 import { logAct } from "../../core/journal.js";
 import { SIGIMG } from "../../core/signature.js";
 import { S } from "../../core/state.js";
@@ -70,6 +71,7 @@ html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 h1{font-size:${land ? 19 : 17}pt;color:${NAVY};text-align:center;margin:18px 0 22px;letter-spacing:.3px}
 h1 .l{display:inline-block;width:46px;border-top:1px solid ${GOLD};vertical-align:middle;margin:0 10px}
 h2{font-size:12pt;color:${NAVY};margin:18px 0 4px}h3{color:${NAVY}}
+sup{font-size:.62em;line-height:0;vertical-align:.55em}
 .c{text-align:center}.n{color:${NAVY};font-weight:bold}
 .who{text-align:center;margin:20px 0 16px}.who b{display:block;font-family:Arial,Helvetica,sans-serif;font-size:14pt;color:${NAVY}}.who i{font-family:Arial,Helvetica,sans-serif;font-size:10.5pt;color:#777}
 .fait{text-align:right;font-style:italic;margin:28px 30px 10px 0}
@@ -95,12 +97,11 @@ export const titre = (t) => `<h1><span class="l"></span>${esc(t)}<span class="l"
 const NB = ["", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix", "onze", "douze"];
 function duree(a, b) {
   if (!a || !b || b < a) return "";
+  const mo = moisEntiers(a, b);
+  if (mo) return mo <= 12 ? `${NB[mo]} (${String(mo).padStart(2, "0")}) mois` : `${mo} mois`;
   const [y1, m1, d1] = a.split("-").map(Number),
     [y2, m2, d2] = b.split("-").map(Number);
-  let mo = (y2 - y1) * 12 + (m2 - m1);
-  const endIfMonths = iso(new Date(y1, m1 - 1 + mo, d1 - 1));
-  if (mo >= 1 && endIfMonths === b) return mo <= 12 ? `${NB[mo]} (${String(mo).padStart(2, "0")}) mois` : `${mo} mois`;
-  const j = Math.round((new Date(y2, m2 - 1, d2) - new Date(y1, m1 - 1, d1)) / 864e5) + 1;
+  const j = Math.round((Date.UTC(y2, m2 - 1, d2) - Date.UTC(y1, m1 - 1, d1)) / 864e5) + 1;
   return `${j} jours`;
 }
 function signataire(o) {
@@ -112,13 +113,13 @@ function signataire(o) {
 }
 export function signBlock(o, signe) {
   const today = todayIso();
-  return `<p class="fait">Fait à ${esc(o.ville)}, le ${longDate(S.attDate || today)}</p><div class="signer">${signe ? `<img class="sg" src="${SIGIMG}" alt="Signature et cachet">` : ""}<b>${esc(o.representant)}</b>${esc(o.qualite)}<br>${esc(o.nom)}</div>`;
+  return `<p class="fait">Fait à ${esc(o.ville)}, le ${dateDoc(S.attDate || today)}</p><div class="signer">${signe ? `<img class="sg" src="${SIGIMG}" alt="Signature et cachet">` : ""}<b>${esc(o.representant)}</b>${esc(o.qualite)}<br>${esc(o.nom)}</div>`;
 }
 /* Attestations et certificats (format paysage, charte du modèle) */
 export function genAttest(a) {
   const o = org(),
     fem = a.civ === "Mme",
-    NOM = `${a.civ} ${(a.nom || "[Nom]").toUpperCase()}`,
+    NOM = `${a.civ} ${a.nom ? a.nom.toUpperCase() : manque("nom de la personne")}`,
     e = fem ? "e" : "";
   const who = `<div class="who"><b>${esc(NOM)}</b>${a.fonction ? `<i>${esc(a.fonction)}</i>` : ""}</div>`;
   const app = a.appreciation ? `<p>${esc(a.appreciation)}</p>` : "";
@@ -127,22 +128,22 @@ export function genAttest(a) {
   if (a.type === "stage") {
     title = "Attestation de stage";
     intro = `${signataire(o)} atteste par la présente que :`;
-    corps = `<p>a effectué un stage au sein du cabinet ${cab}${a.dept ? ` au département <span class="n">${esc(a.dept)}</span>` : ""}, pour une période de ${esc(a.duree || duree(a.start, a.end) || "[durée]")}, du ${longDate(a.start)} au ${longDate(a.end)}.</p>`;
+    corps = `<p>a effectué un stage au sein du cabinet ${cab}${a.dept ? ` au département <span class="n">${esc(a.dept)}</span>` : ""}, pour une période de ${esc(a.duree || duree(a.start, a.end) || manque("durée du stage"))}, du ${dateDoc(a.start, "date de début")} au ${dateDoc(a.end, "date de fin")}.</p>`;
     fin = `La présente attestation est délivrée à l'intéressé${e} pour servir et valoir ce que de droit.`;
   } else if (a.type === "travail") {
     title = "Attestation de travail";
     intro = `${signataire(o)} atteste par la présente que :`;
-    corps = `<p>est employé${e} au sein du cabinet ${cab} depuis le ${longDate(a.start)}${a.fonction ? ` en qualité de <span class="n">${esc(a.fonction)}</span>` : ""}${a.dept ? `, rattaché${e} au ${esc(a.dept)}` : ""}${a.contrat ? `, dans le cadre d'un ${esc(a.contrat.toLowerCase())}` : ""}${a.end ? `, en cours jusqu'au ${longDate(a.end)}` : ""}.</p>`;
+    corps = `<p>est employé${e} au sein du cabinet ${cab} depuis le ${dateDoc(a.start, "date d'entrée")}${a.fonction ? ` en qualité de <span class="n">${esc(a.fonction)}</span>` : ""}${a.dept ? `, rattaché${e} au département ${esc(a.dept)}` : ""}${a.contrat ? `, dans le cadre d'un ${esc(a.contrat.toLowerCase())}` : ""}${a.end ? `, en cours jusqu'au ${dateDoc(a.end)}` : ""}.</p>`;
     fin = `La présente attestation est délivrée à l'intéressé${e}, sur sa demande, pour servir et valoir ce que de droit.`;
   } else if (a.type === "certificat") {
     title = "Certificat de travail";
     intro = `${signataire(o)} certifie par la présente que :`;
-    corps = `<p>a été employé${e} au sein du cabinet ${cab} du ${longDate(a.start)} au ${longDate(a.end)}${a.fonction ? `, en qualité de <span class="n">${esc(a.fonction)}</span>` : ""}.</p><p>${esc(NOM)} quitte le cabinet libre de tout engagement.</p>`;
+    corps = `<p>a été employé${e} au sein du cabinet ${cab} du ${dateDoc(a.start, "date d'entrée")} au ${dateDoc(a.end, "date de sortie")}${a.fonction ? `, en qualité de <span class="n">${esc(a.fonction)}</span>` : ""}.</p><p>${esc(NOM)} quitte le cabinet libre de tout engagement.</p>`;
     fin = `Le présent certificat est délivré pour servir et valoir ce que de droit.`;
   } else {
     title = "Attestation de formation";
     intro = `${signataire(o)} atteste par la présente que :`;
-    corps = `<p>a suivi, du ${longDate(a.start)} au ${longDate(a.end)}, le parcours de formation interne <span class="n">${esc(a.parcours || "")}</span> de l'Académie ${esc(o.nom)}, à raison de deux jours par mois (formations en ligne et ateliers internes).</p>${a.bilan ? `<p>${esc(a.bilan)}</p>` : ""}`;
+    corps = `<p>a suivi, du ${dateDoc(a.start, "date de début")} au ${dateDoc(a.end, "date de fin")}, le parcours de formation interne <span class="n">${esc(a.parcours || manque("parcours"))}</span> de l'Académie ${esc(o.nom)}, à raison de deux jours par mois (formations en ligne et ateliers internes).</p>${a.bilan ? `<p>${esc(a.bilan)}</p>` : ""}`;
     fin = `La présente attestation est délivrée à l'intéressé${e} pour servir et valoir ce que de droit.`;
   }
   const ref = S.docRef,
@@ -159,7 +160,9 @@ export function genAttest(a) {
       : "",
   };
 }
-const blank = (v) => (v != null && String(v).trim() !== "" ? esc(v) : "[À compléter]");
+/* Champ d'une fiche : sa valeur, ou une marque « À compléter » qui bloque la production du document. */
+const blank = (v, lib) => (v != null && String(v).trim() !== "" ? esc(v) : manque(lib));
+const blankDate = (v, lib) => (v ? fr(v) : manque(lib));
 function genDoc(kind, cid) {
   const c = S.team.find((t) => t.id === cid),
     k = S.rh[cid] || {},
@@ -178,7 +181,7 @@ function genDoc(kind, cid) {
     const regime = pres
       ? "Le Prestataire organise librement ses moyens et son temps de travail pour exécuter les prestations. Il se rend disponible pour les réunions de cadrage et de restitution, ainsi que pour les missions de terrain convenues avec le Cabinet."
       : k.regime === "Hybride"
-        ? `Le travail s'organise en mode hybride : ${blank(k.teleJours)} jour(s) de télétravail par semaine au plus, le reste en présentiel. ${r.teamDay ? `La présence est obligatoire le ${JLAB[r.teamDay].toLowerCase()}, jour d'équipe. ` : ""}Le planning hebdomadaire est déclaré sur l'Académie avant chaque lundi.`
+        ? `Le travail s'organise en mode hybride : ${blank(k.teleJours, "jours de télétravail (fiche contractuelle)")} jour(s) de télétravail par semaine au plus, le reste en présentiel. ${r.teamDay ? `La présence est obligatoire le ${JLAB[r.teamDay].toLowerCase()}, jour d'équipe. ` : ""}Le planning hebdomadaire est déclaré sur l'Académie avant chaque lundi.`
         : k.regime === "Télétravail"
           ? "Le travail s'effectue principalement en télétravail. " +
             partie.charAt(0).toUpperCase() +
@@ -186,14 +189,14 @@ function genDoc(kind, cid) {
             " se rend disponible pour les réunions, ateliers de formation et missions de terrain fixés par le Cabinet."
           : "Le travail s'effectue en présentiel dans les locaux du Cabinet, sous réserve des missions de terrain.";
     body = `${note}${titre((k.type || "Contrat").toUpperCase())}<p class="c">Entre les soussignés</p>${entete}<p>Il a été convenu ce qui suit.</p>
-    <h2>Article 1. Objet et fonctions</h2><p>${Partie} est engagé(e) en qualité de <b>${blank(k.poste)}</b> au sein du pôle ${blank(c.pole)}. Il ou elle contribue aux missions confiées au Cabinet : cadrage, collecte et analyse, rédaction des livrables, restitution aux clients, selon les standards de qualité du Cabinet.</p>
-    <h2>Article 2. Durée</h2><p>Le présent contrat prend effet le ${blank(fr(k.start))}${k.end ? ` et prend fin le ${fr(k.end)}` : " pour une durée indéterminée"}.${k.essai ? ` Il comporte une période d'essai de ${esc(k.essai)} jours.` : ""}</p>
-    <h2>Article 3. Lieu et organisation du travail</h2><p>Le lieu de travail est fixé à ${blank(k.lieu)}. ${regime} Les missions de terrain sont organisées selon les règles de sécurité du Cabinet.</p>
-    <h2>Article 4. ${pres ? "Honoraires" : "Rémunération"}</h2>${k.modePaie === "Par livrable" ? `<p>${pres ? "Les honoraires sont dus" : "La rémunération est due"} par livrable, selon l'échéancier ci-dessous, pour un total de ${fcfa((k.livrables || []).reduce((s, l) => s + (Number(l.montant) || 0), 0))}.</p><table class="pt"><tr><th>Livrable</th><th>Échéance</th><th class="r">Montant</th></tr>${(k.livrables || []).map((l) => `<tr><td>${esc(l.lib)}</td><td>${l.echeance ? fr(l.echeance) : "–"}</td><td class="r">${fcfa(l.montant)}</td></tr>`).join("")}</table><p>Chaque montant est payé dans le mois qui suit la validation écrite du livrable par le Cabinet${pres ? ", sur présentation d'une facture, après déduction des retenues prévues par la réglementation fiscale en vigueur" : ", après déduction des cotisations et retenues prévues par la réglementation en vigueur"}. Un livrable non validé ne donne lieu à aucun paiement ; le Cabinet motive par écrit toute demande de reprise.</p>` : `<p>${pres ? "Les honoraires" : "La rémunération brute"} s'élève${pres ? "nt" : ""} à ${k.remuneration ? fcfa(k.remuneration) : "[À compléter] FCFA"} par ${esc(k.periode || "mois")}. ${pres ? "Ils sont payés chaque mois sur présentation d'une facture, après déduction des retenues prévues par la réglementation fiscale en vigueur." : "Elle est versée mensuellement, après déduction des cotisations et retenues prévues par la réglementation en vigueur."}</p>`}
+    <h2>Article 1. Objet et fonctions</h2><p>${Partie} est engagé(e) en qualité de <b>${blank(k.poste, "poste (fiche contractuelle)")}</b> au sein du pôle ${blank(c.pole || departementDe(c.bureau), "pôle (fiche Équipe)")}. Il ou elle contribue aux missions confiées au Cabinet : cadrage, collecte et analyse, rédaction des livrables, restitution aux clients, selon les standards de qualité du Cabinet.</p>
+    <h2>Article 2. Durée</h2><p>Le présent contrat prend effet le ${blankDate(k.start, "date de début (fiche contractuelle)")}${k.end ? ` et prend fin le ${fr(k.end)}` : " pour une durée indéterminée"}.${k.essai ? ` Il comporte une période d'essai de ${esc(k.essai)} jours.` : ""}</p>
+    <h2>Article 3. Lieu et organisation du travail</h2><p>Le lieu de travail est fixé à ${blank(k.lieu, "lieu de travail (fiche contractuelle)")}. ${regime} Les missions de terrain sont organisées selon les règles de sécurité du Cabinet.</p>
+    <h2>Article 4. ${pres ? "Honoraires" : "Rémunération"}</h2>${k.modePaie === "Par livrable" ? `<p>${pres ? "Les honoraires sont dus" : "La rémunération est due"} par livrable, selon l'échéancier ci-dessous, pour un total de ${fcfa((k.livrables || []).reduce((s, l) => s + (Number(l.montant) || 0), 0))}.</p><table class="pt"><tr><th>Livrable</th><th>Échéance</th><th class="r">Montant</th></tr>${(k.livrables || []).map((l) => `<tr><td>${esc(l.lib)}</td><td>${l.echeance ? fr(l.echeance) : "–"}</td><td class="r">${fcfa(l.montant)}</td></tr>`).join("")}</table><p>Chaque montant est payé dans le mois qui suit la validation écrite du livrable par le Cabinet${pres ? ", sur présentation d'une facture, après déduction des retenues prévues par la réglementation fiscale en vigueur" : ", après déduction des cotisations et retenues prévues par la réglementation en vigueur"}. Un livrable non validé ne donne lieu à aucun paiement ; le Cabinet motive par écrit toute demande de reprise.</p>` : `<p>${pres ? "Les honoraires" : "La rémunération brute"} s'élève${pres ? "nt" : ""} à ${k.remuneration ? fcfa(k.remuneration) : manque("rémunération (fiche contractuelle)")} par ${esc(k.periode || "mois")}. ${pres ? "Ils sont payés chaque mois sur présentation d'une facture, après déduction des retenues prévues par la réglementation fiscale en vigueur." : "Elle est versée mensuellement, après déduction des cotisations et retenues prévues par la réglementation en vigueur."}</p>`}
     <h2>Article 5. Obligations professionnelles</h2><p>${Partie} respecte le code de conduite du Cabinet, la confidentialité des informations des clients et des personnes enquêtées, les règles de protection des données personnelles, ainsi que les engagements de prévention de l'exploitation et des abus sexuels : tout soupçon est signalé sans délai par le canal prévu. Il ou elle déclare tout conflit d'intérêts et s'interdit tout acte de corruption ou de fraude.</p>
     <h2>Article 6. Propriété des travaux</h2><p>Les livrables, données, outils et documents produits dans le cadre du présent contrat appartiennent au Cabinet ou à ses clients selon les termes des mandats concernés.</p>
     <h2>Article 7. Formation</h2><p>${Partie} suit le parcours de formation interne correspondant à son grade (deux jours par mois) et remet les livrables attendus. Les résultats alimentent l'évaluation annuelle.</p>
-    <h2>Article 8. Fin du contrat</h2><p>Chaque partie peut mettre fin au contrat en respectant un préavis de ${blank(k.preavis)} jours, notifié par écrit, sauf faute grave. À la fin du contrat, ${partie} restitue le matériel, les documents et les accès du Cabinet et assure la passation des dossiers en cours.</p>
+    <h2>Article 8. Fin du contrat</h2><p>Chaque partie peut mettre fin au contrat en respectant un préavis de ${blank(k.preavis, "préavis (fiche contractuelle)")} jours, notifié par écrit, sauf faute grave. À la fin du contrat, ${partie} restitue le matériel, les documents et les accès du Cabinet et assure la passation des dossiers en cours.</p>
     <h2>Article 9. Règlement intérieur</h2><p>${Partie} reconnaît avoir reçu le Règlement Intérieur de Synergie Sahel (édition 2026, révisée), en avoir pris connaissance et s'engage à le respecter${pres ? " pour toute activité exercée dans les locaux ou sur les sites d'intervention du Cabinet, conformément à son article 2" : ""}. Le Règlement Intérieur, joint en annexe, fait partie intégrante du présent contrat. Il est indissociable du Code de Bonne Conduite de Synergie Sahel.</p>
     ${k.clauses ? `<h2>Article 10. Clauses particulières</h2><p>${esc(k.clauses).replace(/\n/g, "<br>")}</p>` : ""}
     <h2>Article ${k.clauses ? 11 : 10}. Droit applicable</h2><p>Le présent contrat est soumis au droit tchadien. Les parties recherchent d'abord un règlement amiable de tout différend.</p>
@@ -202,10 +205,10 @@ function genDoc(kind, cid) {
     <h2>Accusé de réception et acceptation du Règlement Intérieur</h2><p>Je soussigné(e), ${esc(c.nom)}, reconnais avoir reçu un exemplaire du Règlement Intérieur de Synergie Sahel (édition 2026, révisée), en avoir pris connaissance et m'engage à le respecter.</p><p>Fait à ${esc(ville)}, le ____________________</p><table class="sig"><tr><td></td><td>${Partie}<br><br><i>Mention manuscrite « Lu et approuvé »</i><br><br><br><span class="sl"></span><b>${esc(c.nom)}</b></td></tr></table>`;
   } else if (kind === "notification") {
     title = `Notification de fin de contrat – ${c.nom}`;
-    body = `${note}<p style="text-align:right">${esc(ville)}, le ${today}</p><p><b>${esc(c.nom)}</b></p><p><b>Objet : arrivée à terme de votre contrat</b></p><p>Madame, Monsieur,</p><p>Nous vous informons que votre ${esc((k.type || "contrat").toLowerCase())}, conclu le ${blank(fr(k.start))}, prendra fin le <b>${blank(fr(k.end))}</b> et ne sera pas renouvelé.</p><p>D'ici cette date, nous vous remercions d'assurer la passation de vos dossiers, de remettre votre fiche de capitalisation et de restituer le matériel et les accès du Cabinet. Un entretien de sortie vous sera proposé. Votre certificat de travail et votre solde de tout compte vous seront remis à la date de fin.</p><p>Nous vous remercions pour votre contribution aux missions du Cabinet.</p><p>Veuillez agréer, Madame, Monsieur, l'expression de nos salutations distinguées.</p><p>${esc(o.representant)}<br>${esc(o.qualite)}, ${esc(o.nom)}</p><p class="small">Reçu en main propre le ____________ Signature :</p>`;
+    body = `${note}<p style="text-align:right">${esc(ville)}, le ${today}</p><p><b>${esc(c.nom)}</b></p><p><b>Objet : arrivée à terme de votre contrat</b></p><p>Madame, Monsieur,</p><p>Nous vous informons que votre ${esc((k.type || "contrat").toLowerCase())}, conclu le ${blankDate(k.start, "date de début (fiche contractuelle)")}, prendra fin le <b>${blankDate(k.end, "date de fin (fiche contractuelle)")}</b> et ne sera pas renouvelé.</p><p>D'ici cette date, nous vous remercions d'assurer la passation de vos dossiers, de remettre votre fiche de capitalisation et de restituer le matériel et les accès du Cabinet. Un entretien de sortie vous sera proposé. Votre certificat de travail et votre solde de tout compte vous seront remis à la date de fin.</p><p>Nous vous remercions pour votre contribution aux missions du Cabinet.</p><p>Veuillez agréer, Madame, Monsieur, l'expression de nos salutations distinguées.</p><p>${esc(o.representant)}<br>${esc(o.qualite)}, ${esc(o.nom)}</p><p class="small">Reçu en main propre le ____________ Signature :</p>`;
   } else if (kind === "avenant") {
     title = `Avenant de renouvellement – ${c.nom}`;
-    body = `${note}${titre("AVENANT DE RENOUVELLEMENT")}<p class="c">Entre les soussignés</p>${entete}<h2>Article 1</h2><p>Le contrat conclu le ${blank(fr(k.start))}, dont le terme était fixé au ${blank(fr(k.end))}, ${k.renewForme === "CDI" ? `est transformé en contrat à durée indéterminée à compter du <b>${blank(fr(addDays(k.end, 1)))}</b>.` : k.renewType && k.renewType !== k.type ? `prend fin à son terme ; les parties concluent, à compter du <b>${blank(fr(addDays(k.end, 1)))}</b>, un ${esc(ctLabel(k.renewType).toLowerCase())} d'une durée de ${k.renewMois || 6} mois, jusqu'au <b>${blank(fr(k.renewedTo))}</b>.` : `est renouvelé pour une durée de ${k.renewMois || 6} mois, jusqu'au <b>${blank(fr(k.renewedTo))}</b>.`}</p><h2>Article 2</h2><p>Les autres clauses du contrat initial demeurent inchangées, de même que l'application du Règlement Intérieur de Synergie Sahel, annexé au contrat initial.</p><p>Fait à ${esc(ville)}, le ${today}, en deux exemplaires originaux. Chaque partie fait précéder sa signature de la mention manuscrite « Lu et approuvé ».</p>${sigLA(o, Partie, c)}`;
+    body = `${note}${titre("AVENANT DE RENOUVELLEMENT")}<p class="c">Entre les soussignés</p>${entete}<h2>Article 1</h2><p>Le contrat conclu le ${blankDate(k.start, "date de début (fiche contractuelle)")}, dont le terme était fixé au ${blankDate(k.end, "date de fin (fiche contractuelle)")}, ${k.renewForme === "CDI" ? `est transformé en contrat à durée indéterminée à compter du <b>${blankDate(k.end && addDays(k.end, 1), "date de fin (fiche contractuelle)")}</b>.` : k.renewType && k.renewType !== k.type ? `prend fin à son terme ; les parties concluent, à compter du <b>${blankDate(k.end && addDays(k.end, 1), "date de fin (fiche contractuelle)")}</b>, un ${esc(ctLabel(k.renewType).toLowerCase())} d'une durée de ${k.renewMois || 6} mois, jusqu'au <b>${blankDate(k.renewedTo, "date de fin du renouvellement")}</b>.` : `est renouvelé pour une durée de ${k.renewMois || 6} mois, jusqu'au <b>${blankDate(k.renewedTo, "date de fin du renouvellement")}</b>.`}</p><h2>Article 2</h2><p>Les autres clauses du contrat initial demeurent inchangées, de même que l'application du Règlement Intérieur de Synergie Sahel, annexé au contrat initial.</p><p>Fait à ${esc(ville)}, le ${today}, en deux exemplaires originaux. Chaque partie fait précéder sa signature de la mention manuscrite « Lu et approuvé ».</p>${sigLA(o, Partie, c)}`;
   } else {
     return genAttest({
       type: "certificat",
@@ -277,8 +280,34 @@ async function registerDoc(meta) {
   );
   return ref;
 }
+/**
+ * Produit l'aperçu d'un document. Tant qu'une information obligatoire manque,
+ * aucun aperçu n'est affiché : la liste des champs à compléter le remplace.
+ */
 export function produce(meta, build, after) {
-  showDocObj(build(), { meta, build, after });
+  const d = build(),
+    manquent = champsManquants(d.body);
+  if (manquent.length) return showManques(d, manquent);
+  showDocObj(d, { meta, build, after });
+}
+/** Remplace l'aperçu par la liste des informations manquantes (document non produit). */
+export function showManques(d, manquent) {
+  const out = $("#docOut");
+  if (!out) return;
+  S.lastDoc = null;
+  const ident = !!document.getElementById("orgIdent"),
+    cabinet = manquent.some((l) => /cabinet|signataire|ville de signature/.test(l));
+  out.innerHTML = `<h2>${esc(d.title)}</h2><div class="banner" role="alert"><div><p style="margin:0 0 6px"><b>Document non produit : ${manquent.length === 1 ? "une information manque" : `${manquent.length} informations manquent`}.</b></p><ul style="margin:0 0 6px 18px;padding:0">${manquent.map((l) => `<li>${esc(l.charAt(0).toUpperCase() + l.slice(1))}</li>`).join("")}</ul><p style="margin:0">${cabinet ? `Les informations du cabinet se saisissent dans « Identité de l'employeur dans les documents »${ident ? ", plus bas sur cette page" : ", sur la page Documents ou Contrats"}. ` : ""}Les autres se complètent dans le formulaire ci-dessus ou dans la fiche de la personne (Équipe, Contrats).</p></div></div>${cabinet && ident ? `<div class="row" style="margin-bottom:10px"><button type="button" class="btn ghost" id="dIdent">Compléter l'identité</button></div>` : ""}`;
+  const b = $("#dIdent");
+  if (b)
+    b.onclick = () => {
+      const det = document.getElementById("orgIdent");
+      det.open = true;
+      det.scrollIntoView();
+      const champ = det.querySelector("input");
+      if (champ) champ.focus();
+    };
+  out.scrollIntoView();
 }
 export function showDoc(kind, cid) {
   const c = S.team.find((t) => t.id === cid) || {};

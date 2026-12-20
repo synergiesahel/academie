@@ -72,10 +72,15 @@ export function daysTo(isoStr) {
   const [a, b, c] = todayIso().split("-").map(Number);
   return Math.round((new Date(y, m - 1, d) - new Date(a, b - 1, c)) / 864e5);
 }
-export function longDate(s) {
-  if (!s) return "[À compléter]";
+/** Date en toutes lettres (« 1er juillet 2026 »), pour un texte brut comme un courriel. */
+export function longDate(s, libelle = "date") {
+  if (!s) return `[À compléter : ${libelle}]`;
   const [y, m, d] = s.split("-").map(Number);
   return `${d === 1 ? "1er" : d} ${MOIS[m - 1]} ${y}`;
+}
+/** Date en toutes lettres pour un document HTML, avec l'ordinal en exposant (« 1<sup>er</sup> juillet 2026 »). */
+export function dateDoc(s, libelle = "date") {
+  return longDate(s, libelle).replace(/^1er /, "1<sup>er</sup> ");
 }
 export const nowIso = () => new Date().toISOString();
 export const slug = (e) =>

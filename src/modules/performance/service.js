@@ -3,14 +3,15 @@
  * Indicateurs de progression (metrics, allMetrics), feux, contrôle qualité
  * (qc), charge mensuelle et coach de chaque personne.
  */
-import { BUREAUX, COMPS, GRADES, ORGF, STATUTS } from "../../config/constants.js";
+import { BUREAUX, COMPS, GRADES, STATUTS } from "../../config/constants.js";
 import { ROLE_LVL } from "../../config/roles.js";
 import { addDays, cap, daysTo, ech, moisLab, prevMonth, sit, todayIso, workDays } from "../../core/format.js";
+import { champsManquants } from "../../core/cabinet.js";
 import { PLAN, PLANBY } from "../../core/plan.js";
 import { S } from "../../core/state.js";
 import { dupLiv, kindOf, payables, pset } from "../documents/service.js";
 import { lateRequest, permMax } from "../quotidien/service.js";
-import { candStages } from "../talents/service.js";
+import { candStages, org } from "../talents/service.js";
 import { okUrl } from "../../ui/mail-links.js";
 import { peut } from "../../core/permissions.js";
 
@@ -327,7 +328,7 @@ export function qc() {
     );
     push(
       "Identité de l'employeur incomplète dans les documents",
-      ORGF.slice(0, 6).filter(([x]) => !String((S.settings.org || {})[x] || "").trim()).length ? 1 : 0,
+      champsManquants(Object.values(org()).join(" ")).length ? 1 : 0,
       "Contrats, identité de l'employeur",
     );
     push(
