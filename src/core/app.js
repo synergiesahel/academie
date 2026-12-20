@@ -101,6 +101,15 @@ export function init() {
       },
       () => {},
     );
+    db.collection("notes").onSnapshot(
+      (s) => {
+        const p = {};
+        s.docs.forEach((d) => (p[d.id] = d.data()));
+        S.raw.notes = p;
+        rm();
+      },
+      () => {},
+    );
     db.collection("suivi").onSnapshot(
       (s) => {
         const p = {};

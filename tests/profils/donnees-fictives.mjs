@@ -5,7 +5,7 @@
  *
  * lisible() reproduit en JavaScript academie_prive.peut_lire
  * (supabase/migrations/20261219140000_droits_fonctions.sql) pour simuler ce
- * que la base renvoie à chaque rôle.
+ * que la base renvoie à chaque rôle (tests/notes-manager.test.js s'en sert aussi).
  */
 import { readFileSync } from "node:fs";
 
@@ -374,6 +374,17 @@ function lecteur(D, uid, email) {
           manager(cidDeUid(rid)) ||
           ["tableau", "actions", "fiche", "feux", "livraison"].some(voit)
         );
+      case "notes": {
+        const c = v.cid || null;
+        return (
+          (!!c && c === cid && v.coach === (team(c) || {}).coach && rid === c + "_" + v.coach) ||
+          (v.coach === cid && manager(c)) ||
+          admin ||
+          voit("fiche") ||
+          voit("feux") ||
+          voit("tableau")
+        );
+      }
       case "evaluations":
       case "unaun":
         return admin || (v.cid || rid) === cid || v.reviewer === cid;
@@ -388,6 +399,15 @@ function lecteur(D, uid, email) {
         return admin;
     }
   };
+}
+
+/** Jeu complet (sans filtre) et lecteur d'un rôle, pour les tests de droits. */
+export function donneesFictives() {
+  return construire();
+}
+export function lecteurFictif(D, role) {
+  const p = PERSONNES.find((x) => x[5] === role);
+  return { peutLire: lecteur(D, uidDe(p[0]), mailDe(p[1])), cid: p[0] };
 }
 
 /** Documents lisibles par le titulaire fictif du rôle, et son compte. */

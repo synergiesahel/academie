@@ -1,10 +1,12 @@
 /**
  * Noyau · données partagées
  * Écriture partielle d'un document (patchDoc, selfPatch), fusion des données
- * de suivi personnelles dans l'état (remerge) et annonce de connexion
+ * de suivi personnelles et des notes des managers dans l'état (remerge)
+ * et annonce de connexion
  * (announce, collections demandes et suivi).
  */
 import { nowIso, todayIso } from "./format.js";
+import { fusionnerNotes } from "./notes.js";
 import { meCid, peut } from "./permissions.js";
 import { S } from "./state.js";
 
@@ -53,21 +55,14 @@ export function remerge() {
       }
     }
   }
+  /* Notes du manager : collection notes, et anciennes notes rangées dans son suivi. */
+  const sources = Object.values(R.notes || {});
   for (const [u, d] of Object.entries(S.sv)) {
     const me = cidOf(u);
     if (!me) continue;
-    for (const [tc, codes] of Object.entries(d.notes || {})) {
-      const t = S.team.find((x) => x.id === tc);
-      if (!t || t.coach !== me) continue;
-      const P = (prog[tc] = prog[tc] || {});
-      for (const [code, x] of Object.entries(codes || {})) {
-        if (!x || x.n == null) continue;
-        const cur = P[code] || {};
-        if (!cur.nat || String(x.at) >= String(cur.nat)) P[code] = { ...cur, n: Number(x.n), nat: x.at, par: me };
-      }
-    }
+    for (const [tc, codes] of Object.entries(d.notes || {})) sources.push({ cid: tc, coach: me, items: codes });
   }
-  S.prog = prog;
+  S.prog = fusionnerNotes(prog, S.team, sources);
   const pres = { ...(R.presence || {}) };
   for (const [u, d] of Object.entries(S.sv)) {
     const cid = cidOf(u);

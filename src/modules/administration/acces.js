@@ -285,6 +285,7 @@ const EXPORT_COLS = [
   "registre",
   "paie",
   "suivi",
+  "notes",
   "perso",
   "avis",
   "annuaire",
