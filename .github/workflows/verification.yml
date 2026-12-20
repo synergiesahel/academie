@@ -23,4 +23,7 @@ jobs:
       - run: npm run format:check
       - run: npm test
       - run: npm run build
+      - run: node scripts/verifier-publication.mjs
       - run: npm run mesure
+      - run: npm run build:test
+      - run: node scripts/verifier-publication.mjs --recette

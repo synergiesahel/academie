@@ -1,15 +1,27 @@
 # Mise en production de academie.synergiesahel.org par GitHub Pages.
-# Déclenchement manuel uniquement, avec confirmation écrite. Prérequis à la mise
-# en ligne (tâche T6) : dans Settings > Pages, choisir la source « GitHub Actions ».
-# Seul le dossier dist est publié : ni les sources, ni AUDIT.md, ni backup/.
+# Déclenchement manuel uniquement. Trois actions :
+#  - essai : construit et contrôle la page de production, sans rien publier (toute branche) ;
+#  - publier : construit la branche main et la publie (écrire PUBLIER) ;
+#  - ancienne-page : republie la page du 9 décembre 2026 (commit 0a61b91), à partir de
+#    l'archive vérifiée de backup/2026-12-19 (écrire PUBLIER). Sert de retour arrière.
+# Les deux publications ne fonctionnent qu'après le passage de la source de GitHub Pages
+# à « GitHub Actions » (Settings > Pages) et seulement depuis main.
+# Seul le dossier construit est publié : ni les sources, ni AUDIT.md, ni backup/.
+# Mode d'emploi : docs/mise-en-ligne/2-publication.md.
 name: Production
 
 on:
   workflow_dispatch:
     inputs:
+      action:
+        description: "essai (aucune publication), publier ou ancienne-page"
+        type: choice
+        options: [essai, publier, ancienne-page]
+        default: essai
       confirmation:
-        description: "Écrire PUBLIER pour mettre en ligne la branche main"
-        required: true
+        description: "Pour publier ou ancienne-page : écrire PUBLIER"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -20,9 +32,12 @@ concurrency:
   group: production
   cancel-in-progress: false
 
+env:
+  ADRESSE: https://academie.synergiesahel.org
+
 jobs:
   construire:
-    if: github.ref == 'refs/heads/main' && inputs.confirmation == 'PUBLIER'
+    if: inputs.action == 'essai' || (inputs.action == 'publier' && github.ref == 'refs/heads/main' && inputs.confirmation == 'PUBLIER')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -34,11 +49,33 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+      - run: node scripts/verifier-publication.mjs
+      - run: npm run mesure
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+      - name: Résumé
+        run: echo "Page construite depuis ${{ github.ref_name }} @ ${{ github.sha }} (action ${{ inputs.action }})." >> "$GITHUB_STEP_SUMMARY"
+
+  ancienne:
+    if: inputs.action == 'ancienne-page' && github.ref == 'refs/heads/main' && inputs.confirmation == 'PUBLIER'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Vérifier et déballer l'archive du 9 décembre 2026
+        run: |
+          echo "113e7c42e4a39eaad5d8caf29aed3f5240dd3d9fcfa491f0e9dd77efc119eee4  backup/2026-12-19/version-en-ligne/academie-0a61b91.zip" | sha256sum -c -
+          mkdir ancienne
+          unzip -q backup/2026-12-19/version-en-ligne/academie-0a61b91.zip -d ancienne
+          test "$(cat ancienne/CNAME)" = "academie.synergiesahel.org"
+          test -f ancienne/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ancienne
+
   publier:
-    needs: construire
+    needs: [construire, ancienne]
+    if: always() && inputs.action != 'essai' && (needs.construire.result == 'success' || needs.ancienne.result == 'success')
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -46,3 +83,28 @@ jobs:
     steps:
       - id: deploiement
         uses: actions/deploy-pages@v4
+
+  controler:
+    needs: publier
+    runs-on: ubuntu-latest
+    steps:
+      - name: Contrôler la page servie
+        env:
+          NOUVELLE: ${{ inputs.action == 'publier' }}
+        run: |
+          # Le CDN de GitHub Pages peut servir la page précédente quelques minutes.
+          code=000; attendu=0
+          for essai in $(seq 1 20); do
+            code=$(curl -s -o page.html -w '%{http_code}' "$ADRESSE/?controle=$GITHUB_RUN_ID-$essai")
+            if grep -q '/assets/index-' page.html; then marque=1; else marque=0; fi
+            if [ "$NOUVELLE" = "true" ]; then attendu=$marque; else attendu=$((1 - marque)); fi
+            [ "$code" = "200" ] && [ "$attendu" = "1" ] && break
+            sleep 15
+          done
+          [ "$code" = "200" ] && [ "$attendu" = "1" ] || { echo "Page servie inattendue (code $code)"; exit 1; }
+          audit=$(curl -s -o /dev/null -w '%{http_code}' "$ADRESSE/AUDIT.md")
+          [ "$audit" = "404" ] || { echo "AUDIT.md répond $audit au lieu de 404"; exit 1; }
+          if [ "$NOUVELLE" = "true" ]; then
+            curl -s "$ADRESSE/conges" | grep -q '/assets/index-' || { echo "Adresse /conges ouverte directement : application absente"; exit 1; }
+          fi
+          echo "Page servie conforme ($ADRESSE, action ${{ inputs.action }})." >> "$GITHUB_STEP_SUMMARY"
