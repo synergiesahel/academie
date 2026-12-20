@@ -20,7 +20,6 @@ h1,
 h2,
 h3 {
   font-family: var(--display);
-  color: var(--ink);
 }
 h2 {
   font-weight: 700;
@@ -513,6 +512,13 @@ td select {
   .bloc-accueil.panel,
   .bloc-accueil {
     padding: 16px;
+  }
+  /* Recherche et filtres sur toute la largeur (le catalogue dépassait de 172 px) */
+  .row > input[type="search"],
+  .row > select {
+    flex: 1 1 100%;
+    min-width: 0;
+    width: 100%;
   }
 }
 
