@@ -11,7 +11,8 @@ import { meCid, myReports, peut, teamView, viewAllowed } from "../core/permissio
 import { go } from "../core/router.js";
 import { S } from "../core/state.js";
 import { paieDue } from "../modules/documents/service.js";
-import { congesADecider, connexionsARelier, mesActionsEnRetard, todo } from "../modules/quotidien/service.js";
+import { elementsATraiter } from "../modules/accueil/pilotage.js";
+import { congesADecider, connexionsARelier, mesActionsEnRetard } from "../modules/quotidien/service.js";
 
 /** Nombre d'éléments qui attendent la personne connectée, par compteur de COMPTEURS. */
 const COMPTES = {
@@ -19,9 +20,8 @@ const COMPTES = {
   mesActionsEnRetard: () => mesActionsEnRetard().length,
   connexionsARelier: () => connexionsARelier().length,
   paieDue: () => paieDue(),
-  aFaire: () =>
-    (peut("taches.admin") ? todo().reduce((s, t) => s + t.n, 0) : congesADecider().length) +
-    mesActionsEnRetard().length,
+  /* Même total que la liste « À traiter en priorité » de l'accueil (modules/accueil/pilotage.js). */
+  aFaire: () => elementsATraiter().filter((e) => viewAllowed(e.vue)).length,
 };
 export function compteur(k) {
   const c = COMPTEURS[k];

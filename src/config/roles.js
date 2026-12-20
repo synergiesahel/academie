@@ -156,13 +156,14 @@ export function roleA(role, cap) {
  * s'affichent que pour une personne reliée à une fiche consultant.
  * Choix provisoires : le cahier des charges ne fixe pas l'accueil du Senior
  * Associate (accueil d'un Associate, plus les priorités de livraison qu'il lit
- * pour l'équipe) ni celui de RH et support (ses rubriques : à traiter, fins
- * de contrat, paie).
+ * pour l'équipe) ni celui de RH et support (ses rubriques : fins de contrat,
+ * paie). La liste « À traiter » de l'administration n'est plus un bloc : elle
+ * alimente la liste « À traiter en priorité » en tête de page
+ * (modules/accueil/pilotage.js), commune à tous les rôles.
  */
 const MON_SUIVI = ["mesActions", "mesConges", "mesLivrables", "monParcours"];
 export const ACCUEIL = {
   Gérante: [
-    "aTraiter",
     "congesAValider",
     "presences",
     "livraisonEquipe",
@@ -175,7 +176,7 @@ export const ACCUEIL = {
     "paie",
   ],
   Direction: ["feux", "qualite", "evaluation", "fins"],
-  "RH et support": ["aTraiter", "fins", "paie"],
+  "RH et support": ["fins", "paie"],
   "Responsable de bureau": ["presences", "congesAValider", "livraisonEquipe"],
   "Senior Associate": [...MON_SUIVI, "livraisonEquipe"],
   Associate: MON_SUIVI,

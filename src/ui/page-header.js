@@ -31,7 +31,7 @@ function quoteOfDay() {
     n = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5);
   return QUOTES[n % QUOTES.length];
 }
-function ambiance() {
+export function ambiance() {
   const home = S.view === homeView() && (S.view !== "fiche" || S.sel === meCid());
   if (home) {
     const q = quoteOfDay();
@@ -42,12 +42,16 @@ function ambiance() {
     ? `<img class="amb" src="${motion(a)}" style="${AMB_ST[a] || ""}" alt="" loading="lazy" decoding="async">`
     : "";
 }
-export function head(t, sub, right = "") {
+/** `sansIllustration` : la page place elle-même l'illustration (ambiance), comme l'accueil. */
+export function head(t, sub, right = "", sansIllustration = false) {
   const g =
     !teamView("tableau") && (persoItems().some(([k]) => k === S.view) || S.view === "fiche")
       ? "Mon espace"
       : (VIEWS.find(([, it]) => it.some(([k]) => k === S.view)) || ["Académie"])[0];
-  return `<div class="top"><div><p class="eyebrow">${g}</p><h1>${t}</h1></div>${right}</div>` + ambiance();
+  return (
+    `<div class="top"><div><p class="eyebrow">${g}</p><h1>${t}</h1></div>${right}</div>` +
+    (sansIllustration ? "" : ambiance())
+  );
 }
 export function rhOnly(t) {
   return head(t, "") + `<div class="panel empty">Accès non autorisé pour votre profil.</div>`;

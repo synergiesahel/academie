@@ -134,6 +134,21 @@ for (const role of ROLES_FICTIFS) {
       constat: b.querySelector(".constat").textContent,
     })),
     bandeaux: [...document.querySelectorAll("#main .banner")].map((b) => b.textContent.trim()),
+    titre: (document.querySelector("#main h1") || {}).textContent,
+    resume: (document.querySelector("#main .accueil-resume") || {}).textContent,
+    compteurs: [...document.querySelectorAll("#main .compteur")].map((c) => c.textContent.replace(/\s+/g, " ").trim()),
+    priorites: [...document.querySelectorAll("#main .liste-priorites li")].map((l) =>
+      l.textContent.replace(/\s+/g, " ").trim(),
+    ),
+    echeances: [...document.querySelectorAll("#main .liste-echeances li")].map((l) =>
+      l.textContent.replace(/\s+/g, " ").trim(),
+    ),
+    activite: [...document.querySelectorAll("#main .liste-activite li")].map((l) =>
+      l.textContent.replace(/\s+/g, " ").trim(),
+    ),
+    attentes: [...document.querySelectorAll("#main .liste-attentes li")].map((l) =>
+      l.textContent.replace(/\s+/g, " ").trim(),
+    ),
   }));
   /* Le menu latéral est fixe : la fenêtre prend la hauteur de la page pour qu'il soit capturé en entier. */
   const hauteur = await page.evaluate(() =>
