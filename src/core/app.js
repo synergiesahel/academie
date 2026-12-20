@@ -131,6 +131,7 @@ export function init() {
     db.doc("annuaire/main").onSnapshot(
       (s) => {
         S.annu = s.exists ? s.data().map || {} : {};
+        S.annuLu = true;
         S.me = S.uid ? S.annu[S.uid] || null : null;
         rm();
         announce();

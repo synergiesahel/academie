@@ -41,6 +41,8 @@ export const S = {
   ps: {},
   av: {},
   annu: {},
+  /** Vrai dès que le document annuaire/main a été reçu (même absent). */
+  annuLu: false,
   acces: {},
   demandes: {},
   me: null,

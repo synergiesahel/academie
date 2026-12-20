@@ -103,8 +103,9 @@ export function remerge() {
   S.decisions = dec;
 }
 export async function announce() {
-  /* Chaque visiteur reconnu est relié à son rôle ; un visiteur inconnu laisse une demande que la direction traite. */
-  if (!S.db || !S.user || S.announced) return;
+  /* Chaque visiteur reconnu est relié à son rôle ; un visiteur inconnu laisse une demande que la direction traite.
+     On attend l'annuaire : avant son arrivée, S.annu est vide et toute personne inscrite passerait pour inconnue. */
+  if (!S.db || !S.user || !S.annuLu || S.announced) return;
   S.announced = true;
   try {
     const me = await S.user.me();
