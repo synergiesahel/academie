@@ -1,5 +1,17 @@
 # Journal des modifications
 
+## 2.2.0 (menu latéral et priorités de livraison)
+
+### Menu latéral
+
+- Les groupes du menu se replient : un seul groupe ouvert à la fois, celui de la rubrique affichée s'ouvre à chaque changement de rubrique. Un groupe replié affiche la somme de ses compteurs et un point marque le groupe de la page en cours.
+- Champ « Rechercher une rubrique » en tête du menu (touche « / ») : filtre sans tenir compte des accents, Entrée ouvre la première rubrique trouvée, Échap efface.
+- Ouverture animée, rubriques repliées hors de la tabulation (`inert`), titres de groupe en boutons avec `aria-expanded`. Sous 860 px, le menu reste la ligne défilante actuelle.
+
+### Priorités de livraison
+
+- L'équipe de direction (Gérante, Direction, Responsable de bureau) porte aussi une priorité de livraison, en tête du tableau et avec sa fonction sous le nom ; le bloc d'accueil compte la direction avec les senior associates.
+
 ## 2.1.0 (affichage selon le profil, branche refonte/profils)
 
 ### Pilotage par config/roles.js

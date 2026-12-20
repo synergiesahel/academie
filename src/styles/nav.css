@@ -1,0 +1,172 @@
+/**
+ * Menu latéral : groupes repliables, recherche de rubrique, état actif.
+ * Chargé après charte-cvit.css. Sous 860 px, le menu reste une ligne
+ * défilante : les groupes et la recherche s'effacent, les rubriques restent.
+ */
+.navlist {
+  gap: 2px;
+  margin-top: 14px;
+}
+.navlist .navhome {
+  margin-bottom: 6px;
+}
+
+/* Recherche */
+.navfind {
+  position: relative;
+  margin: 4px 0 10px;
+}
+.navfind input {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 13px;
+  color: var(--ink);
+  background: var(--survol);
+  border: 1px solid transparent;
+  border-radius: var(--rayon);
+  padding: 7px 30px 7px 10px;
+  transition:
+    border-color 0.15s,
+    background 0.15s;
+}
+.navfind input::placeholder {
+  color: var(--acier);
+}
+.navfind input:focus {
+  outline: none;
+  background: #fff;
+  border-color: var(--marine);
+}
+.navfind input::-webkit-search-cancel-button {
+  display: none;
+}
+.navfind kbd {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--acier);
+  border: 1px solid var(--trait-fort);
+  border-radius: var(--rayon);
+  padding: 0 5px;
+  line-height: 16px;
+  pointer-events: none;
+}
+.navfind input:focus + kbd,
+.navfind input:not(:placeholder-shown) + kbd {
+  display: none;
+}
+
+/* Groupes */
+.navsec {
+  border-top: 1px solid var(--trait);
+}
+.navsec:first-of-type {
+  border-top: 0;
+}
+.navlist .navgroup {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  width: calc(100% + 10px);
+  margin: 0 0 0 -10px;
+  padding: 11px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--acier);
+  border-radius: var(--rayon);
+  transition: color 0.15s;
+}
+.navlist .navgroup > span:first-child {
+  flex: 1;
+}
+.navlist .navgroup:hover,
+.navsec.open > .navgroup,
+.navsec.actif > .navgroup {
+  color: var(--marine);
+}
+.navlist .navgroup:focus-visible {
+  outline: 2px solid var(--marine);
+  outline-offset: -2px;
+}
+.navsec.actif > .navgroup > span:first-child::after {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-left: 7px;
+  vertical-align: 2px;
+  border-radius: 50%;
+  background: var(--marine);
+}
+.navsec.open.actif > .navgroup > span:first-child::after {
+  display: none;
+}
+.navchev {
+  flex: none;
+  color: var(--acier);
+  transition: transform 0.2s ease;
+}
+.navsec.open .navchev {
+  transform: rotate(180deg);
+}
+.navsec.open .navsum {
+  display: none;
+}
+
+/* Ouverture animée sans hauteur fixe */
+.navitems {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.22s ease;
+}
+.navsec.open > .navitems {
+  grid-template-rows: 1fr;
+}
+.navinner {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.navsec.open .navinner {
+  padding-bottom: 10px;
+}
+.navinner > button {
+  position: relative;
+}
+.navlist .navinner > button[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  bottom: 7px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--marine);
+}
+.navvide {
+  margin: 8px 0 0;
+}
+
+@media (max-width: 860px) {
+  .navfind,
+  .navvide,
+  .navlist .navgroup {
+    display: none;
+  }
+  .navsec,
+  .navitems,
+  .navinner {
+    display: contents;
+  }
+  .navlist .navinner > button[aria-current="page"]::before {
+    display: none;
+  }
+}
