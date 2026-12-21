@@ -121,3 +121,64 @@ export function moisEntiers(debut, fin) {
  */
 export const cssTexte = (t) =>
   String(t ?? "").replace(/[^\p{L}\p{N} ]/gu, (c) => `\\${c.codePointAt(0).toString(16)} `);
+
+const UNITES = [
+  "zéro",
+  "un",
+  "deux",
+  "trois",
+  "quatre",
+  "cinq",
+  "six",
+  "sept",
+  "huit",
+  "neuf",
+  "dix",
+  "onze",
+  "douze",
+  "treize",
+  "quatorze",
+  "quinze",
+  "seize",
+];
+const DIZAINES = ["", "dix", "vingt", "trente", "quarante", "cinquante", "soixante"];
+/** Nombre de 0 à 99 en toutes lettres (« vingt et un », « quatre-vingts ») ; au-delà, en chiffres. */
+export function enLettres(n) {
+  if (!Number.isInteger(n) || n < 0 || n > 99) return String(n);
+  if (n <= 16) return UNITES[n];
+  if (n < 20) return "dix-" + UNITES[n - 10];
+  if (n >= 80) {
+    const r = n - 80;
+    return r === 0 ? "quatre-vingts" : "quatre-vingt-" + enLettres(r);
+  }
+  if (n >= 60) {
+    const r = n - 60;
+    return r === 0 ? "soixante" : r === 1 || r === 11 ? "soixante et " + enLettres(r) : "soixante-" + enLettres(r);
+  }
+  const d = Math.floor(n / 10),
+    u = n % 10;
+  return u === 0 ? DIZAINES[d] : u === 1 ? `${DIZAINES[d]} et un` : `${DIZAINES[d]}-${UNITES[u]}`;
+}
+
+/**
+ * Durée entre deux dates ISO incluses, en mois : « six mois », « cinq mois et quatorze jours »,
+ * « vingt jours » sous un mois. Le mois court d'une date au même quantième du mois suivant
+ * (31 janvier : dernier jour de février). Chaîne vide si les dates manquent ou se suivent mal.
+ */
+export function dureeEnMois(debut, fin) {
+  if (!debut || !fin || fin < debut) return "";
+  const [y1, m1, d1] = debut.split("-").map(Number),
+    [y2, m2, d2] = fin.split("-").map(Number);
+  const lendemain = Date.UTC(y2, m2 - 1, d2 + 1);
+  const borne = (n) => {
+    const dernier = new Date(Date.UTC(y1, m1 - 1 + n + 1, 0)).getUTCDate();
+    return Date.UTC(y1, m1 - 1 + n, Math.min(d1, dernier));
+  };
+  let mois = Math.max(0, (y2 - y1) * 12 + (m2 - m1) - 1);
+  while (borne(mois + 1) <= lendemain) mois++;
+  const jours = Math.round((lendemain - borne(mois)) / 864e5);
+  const j = jours ? `${enLettres(jours)} jour${jours > 1 ? "s" : ""}` : "";
+  if (!mois) return j;
+  const m = `${enLettres(mois)} mois`;
+  return j ? `${m} et ${j}` : m;
+}

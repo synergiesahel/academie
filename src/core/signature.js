@@ -70,7 +70,8 @@ export function contenuSignature(o, v, style) {
     return `Pour le Cabinet<br><br><i>« Lu et approuvé »</i>${mention ? `<br>${mention}` : ""}<br>${img || "<br><br>"}<span class="sl"></span><b>${esc(nom)}</b><br>${esc(fonction)}`;
   if (style === "lettre")
     return `${mention ? `${mention}<br>` : ""}${img ? `${img}<br>` : ""}${esc(nom)}<br>${esc(fonction)}${deleg ? "" : `, ${esc(o.nom)}`}`;
-  return `${mention}${img}<b>${esc(nom)}</b>${esc(fonction)}${deleg ? "" : `<br>${esc(o.nom)}`}`;
+  /* Attestations, certificats et bulletins : la raison sociale figure déjà dans le texte et le cachet. */
+  return `${mention}${img}<b>${esc(nom)}</b>${esc(fonction)}`;
 }
 /** Bloc signature d'un document produit, avec ses repères. */
 export function blocSignature(o, style = "attestation", v = null) {

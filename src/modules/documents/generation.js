@@ -5,7 +5,8 @@
  */
 import { JLAB } from "../../config/constants.js";
 import { $ } from "../../core/dom.js";
-import { champsManquants, cssTexte, departementDe, manque, moisEntiers } from "../../core/cabinet.js";
+import { champsManquants, cssTexte, departementDe, manque } from "../../core/cabinet.js";
+import { texteAttestation } from "./textes.js";
 import { addDays, dateDoc, esc, fcfa, fr, todayIso } from "../../core/format.js";
 import { logAct } from "../../core/journal.js";
 import { ORDRE_LIAISONS, registerBinder } from "../../core/registry.js";
@@ -131,10 +132,14 @@ ul,ol{margin:0 0 3.2mm;padding-left:6mm}li{margin:0 0 1mm}
 sup{font-size:.62em;line-height:0;vertical-align:.55em}
 .c,p.c{text-align:center}.nom{hyphens:manual;-webkit-hyphens:manual}.n{font-weight:inherit;color:inherit}
 .who{text-align:center;margin:7mm 0 6mm}.who b{display:block;font-size:13.5pt;line-height:1.35;font-weight:600;letter-spacing:.01em;color:${ENCRE}}.who i{display:block;font-size:10.5pt;line-height:1.45;color:${GRIS};margin-top:1mm}
-.fait{text-align:right;margin:28px 30px 10px 0}
-.signer{margin-left:auto;width:44%;border-top:.6pt solid ${FILET};padding-top:6px;text-align:center;font-size:10pt;line-height:1.5;color:${GRIS};min-height:96px;position:relative}
-.signer b{display:block;font-size:11pt;color:${ENCRE}}
-.signer img.sg{position:absolute;right:-4px;top:6px;height:104px;opacity:.95}
+.visa{display:flex;justify-content:flex-end;align-items:flex-end;gap:7mm;margin:9mm 0 0;break-inside:avoid}
+.cachet{flex:0 0 27mm;height:27mm;border:.6pt dashed #c2c0b8;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8pt;font-variant-caps:all-small-caps;letter-spacing:.14em;color:#9e9c95}
+.visa-sig{flex:0 0 70mm}
+.fait{text-align:left;margin:0 0 3mm;text-indent:0}
+.signer{display:flex;flex-direction:column;justify-content:flex-end;min-height:30mm;font-size:10pt;line-height:1.45;color:${GRIS}}
+.signer b{display:block;font-size:11pt;font-weight:600;color:${ENCRE}}
+.signer img.sg{display:block;height:19mm;width:auto;max-width:100%;object-fit:contain;object-position:left bottom;margin:0 0 1.5mm}
+.signer .pd{margin-bottom:1.5mm}
 img.sg{display:block;height:80px;margin:6px 0}.pd{display:block;font-style:italic;color:${GRIS};margin-bottom:4px}
 table.sig{width:100%;margin-top:40px;border-collapse:collapse}table.sig td{width:50%;vertical-align:top;padding-right:20px}
 .sl{display:block;width:80%;border-top:.6pt solid ${FILET};margin:40px 0 4px}
@@ -142,9 +147,9 @@ table.pt{width:100%;border-collapse:collapse;margin:8px 0;font-size:10pt;font-va
 .net{border:.8pt solid ${ENCRE};padding:8px 14px;margin:12px 0;display:flex;justify-content:space-between;font-size:12pt;color:${ENCRE};font-weight:600;font-variant-numeric:lining-nums tabular-nums}.net span:first-child{font-variant-caps:all-small-caps;letter-spacing:.1em}
 .kv{width:100%;border-collapse:collapse;font-size:10pt;margin:6px 0 10px;font-variant-numeric:lining-nums tabular-nums}.kv td{padding:2px 6px;vertical-align:top}.kv td.k{color:${GRIS};font-size:9pt;font-variant-caps:all-small-caps;letter-spacing:.06em;width:22%}
 .note{font-size:9pt;line-height:1.5;color:${GRIS};border:.6pt solid ${FILET};padding:6px 10px;text-align:left;hyphens:manual}
-${land ? ".tete{margin-bottom:7mm}.tete img{height:11mm}.ref{margin-bottom:3mm}h1{margin-bottom:5mm}.who{margin:10px 0 8px}p{margin:6px 0}.fait{margin:14px 30px 4px 0}.signer{min-height:84px}.signer img.sg{height:78px;top:4px}" : ""}
-.fait{break-after:avoid}.fait,.signer{break-inside:avoid}
-@media screen and (max-width:640px){body{padding:0;background:#fff}.page{padding:10mm 7mm;border:0;min-height:0}.tete{margin-bottom:9mm}.corps{overflow-x:auto}p{text-align:left}}
+${land ? ".tete{margin-bottom:7mm}.tete img{height:11mm}.ref{margin-bottom:3mm}h1{margin-bottom:5mm}.who{margin:10px 0 8px}p{margin:0 0 2.6mm}.visa{margin-top:6mm}" : ""}
+.fait{break-after:avoid}.fait,.signer,.visa{break-inside:avoid}
+@media screen and (max-width:640px){body{padding:0;background:#fff}.page{padding:10mm 7mm;border:0;min-height:0}.tete{margin-bottom:9mm}.corps{overflow-x:auto}p{text-align:left}.visa{gap:4mm}.cachet{flex-basis:22mm;height:22mm}.visa-sig{flex:0 1 60mm}}
 @media print{.pied{display:none}.pb{page-break-before:always}}
 </style>\x3c/head>\x3cbody><div class="page">
 <header class="tete"><img src="${LOGO}" alt="Synergie Sahel">${coord.length ? `<div class="coord">${coord.map(esc).join("<br>")}</div>` : ""}</header>
@@ -152,61 +157,19 @@ ${land ? ".tete{margin-bottom:7mm}.tete img{height:11mm}.ref{margin-bottom:3mm}h
 ${pied.length ? `<footer class="pied">${pied.map(esc).join(" &nbsp;·&nbsp; ")}</footer>` : ""}</div>\x3c/body>\x3c/html>`;
 }
 export const titre = (t) => `<h1>${esc(t)}</h1>`;
-const NB = ["", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix", "onze", "douze"];
-function duree(a, b) {
-  if (!a || !b || b < a) return "";
-  const mo = moisEntiers(a, b);
-  if (mo) return mo <= 12 ? `${NB[mo]} (${String(mo).padStart(2, "0")}) mois` : `${mo} mois`;
-  const [y1, m1, d1] = a.split("-").map(Number),
-    [y2, m2, d2] = b.split("-").map(Number);
-  const j = Math.round((Date.UTC(y2, m2 - 1, d2) - Date.UTC(y1, m1 - 1, d1)) / 864e5) + 1;
-  return `${j} jours`;
-}
-function signataire(o) {
-  const r = o.representant;
-  const art = /^(Mme|Madame)\b/.test(r) ? "La " : /^(M\.|Monsieur)\s/.test(r) ? "Le " : "";
-  return art
-    ? `${art}${esc(o.qualite)} du cabinet ${esc(o.nom)}`
-    : `${esc(r)}, ${esc(o.qualite)} du cabinet ${esc(o.nom)},`;
-}
-/** Lieu, date et bloc signature. Le bloc reste sans signature jusqu'à la validation (core/signature.js). */
+/**
+ * Lieu, date et visa : place du cachet à gauche, bloc signature à droite (nom et fonction de la
+ * signataire ; l'image de sa signature s'y ajoute à la validation, core/signature.js).
+ */
 export function signBlock(o) {
-  const today = todayIso();
-  return `<p class="fait">Fait à ${esc(o.ville)}, le ${dateDoc(S.attDate || today)}</p><div class="signer">${blocSignature(o)}</div>`;
+  return `<div class="visa"><div class="cachet" aria-hidden="true">Cachet</div><div class="visa-sig"><p class="fait">Fait à ${esc(o.ville)}, le ${dateDoc(S.attDate || todayIso())}</p><div class="signer">${blocSignature(o)}</div></div></div>`;
 }
 /* Attestations et certificats (A4 paysage) */
 export function genAttest(a) {
   const o = org(),
-    fem = a.civ === "Mme",
-    NOM = `${a.civ} ${a.nom ? a.nom : manque("nom de la personne")}`,
-    e = fem ? "e" : "";
-  const who = `<div class="who"><b>${esc(NOM)}</b>${a.fonction ? `<i>${esc(a.fonction)}</i>` : ""}</div>`;
-  const app = a.appreciation ? `<p>${esc(a.appreciation)}</p>` : "";
-  const cab = `<span class="n">${esc(o.nom)}</span>`;
-  let title, intro, corps, fin;
-  if (a.type === "stage") {
-    title = "Attestation de stage";
-    intro = `${signataire(o)} atteste par la présente que :`;
-    corps = `<p>a effectué un stage au sein du cabinet ${cab}${a.dept ? ` au département <span class="n">${esc(a.dept)}</span>` : ""}, pour une période de ${esc(a.duree || duree(a.start, a.end) || manque("durée du stage"))}, du ${dateDoc(a.start, "date de début")} au ${dateDoc(a.end, "date de fin")}.</p>`;
-    fin = `La présente attestation est délivrée à l'intéressé${e} pour servir et valoir ce que de droit.`;
-  } else if (a.type === "travail") {
-    title = "Attestation de travail";
-    intro = `${signataire(o)} atteste par la présente que :`;
-    corps = `<p>est employé${e} au sein du cabinet ${cab} depuis le ${dateDoc(a.start, "date d'entrée")}${a.fonction ? ` en qualité de <span class="n">${esc(a.fonction)}</span>` : ""}${a.dept ? `, rattaché${e} au département ${esc(a.dept)}` : ""}${a.contrat ? `, dans le cadre d'un ${esc(a.contrat.toLowerCase())}` : ""}${a.end ? `, en cours jusqu'au ${dateDoc(a.end)}` : ""}.</p>`;
-    fin = `La présente attestation est délivrée à l'intéressé${e}, sur sa demande, pour servir et valoir ce que de droit.`;
-  } else if (a.type === "certificat") {
-    title = "Certificat de travail";
-    intro = `${signataire(o)} certifie par la présente que :`;
-    corps = `<p>a été employé${e} au sein du cabinet ${cab} du ${dateDoc(a.start, "date d'entrée")} au ${dateDoc(a.end, "date de sortie")}${a.fonction ? `, en qualité de <span class="n">${esc(a.fonction)}</span>` : ""}.</p><p><span class="nom">${esc(NOM)}</span> quitte le cabinet libre de tout engagement.</p>`;
-    fin = `Le présent certificat est délivré pour servir et valoir ce que de droit.`;
-  } else {
-    title = "Attestation de formation";
-    intro = `${signataire(o)} atteste par la présente que :`;
-    corps = `<p>a suivi, du ${dateDoc(a.start, "date de début")} au ${dateDoc(a.end, "date de fin")}, le parcours de formation interne <span class="n">${esc(a.parcours || manque("parcours"))}</span> de l'Académie ${esc(o.nom)}, à raison de deux jours par mois (formations en ligne et ateliers internes).</p>${a.bilan ? `<p>${esc(a.bilan)}</p>` : ""}`;
-    fin = `La présente attestation est délivrée à l'intéressé${e} pour servir et valoir ce que de droit.`;
-  }
+    { titre: title, paragraphes } = texteAttestation(a, o.nom);
   const ref = S.docRef;
-  const body = `${titre(title)}<p>${intro}</p>${who}${corps}${app}<p>${fin}</p>${signBlock(o)}`;
+  const body = `${titre(title)}${paragraphes.map((p) => `<p>${p}</p>`).join("")}${signBlock(o)}`;
   return {
     title: `${title} – ${a.nom || ""}${ref ? " – " + ref.replace(/\//g, "-") : ""}`,
     html: docShell(title, body, true),
