@@ -355,62 +355,28 @@ textarea:focus-visible {
   letter-spacing: 0;
 }
 
-/* Apparition du contenu, sobre */
-main.enter {
-  animation: none;
+/* Changement de rubrique : aucune animation. La nouvelle page remplace
+   l'ancienne d'un coup. Quand la rubrique doit d'abord être téléchargée
+   (#main[aria-busy]), un trait marine en haut de l'écran le signale, après
+   0,2 s pour ne pas clignoter sur une connexion rapide. */
+#main[aria-busy="true"]::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  height: 3px;
+  background: var(--marine);
+  transform-origin: left;
+  animation: chargementRubrique 1.2s 0.2s ease-out both;
 }
-.ssa-rv {
-  opacity: 0;
-}
-.ssa-rv.ssa-in {
-  animation: ssaFade 0.5s var(--ease) both;
-}
-@keyframes ssaFade {
+@keyframes chargementRubrique {
   from {
-    opacity: 0;
-    transform: translateY(8px);
+    transform: scaleX(0);
   }
   to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* Volet de transition entre pages */
-#ssaWipe {
-  position: fixed;
-  inset: 0 0 0 264px;
-  z-index: 50;
-  pointer-events: none;
-  overflow: hidden;
-}
-#ssaWipe i {
-  position: absolute;
-  inset: 0;
-  transform: translateX(-101%);
-}
-#ssaWipe i:nth-child(1) {
-  background: var(--terra);
-}
-#ssaWipe i:nth-child(2) {
-  background: var(--wipe, var(--navy));
-}
-#ssaWipe.go i:nth-child(1) {
-  animation: ssaWipe 0.7s cubic-bezier(0.7, 0, 0.25, 1) both;
-}
-#ssaWipe.go i:nth-child(2) {
-  animation: ssaWipe 0.7s 0.06s cubic-bezier(0.7, 0, 0.25, 1) both;
-}
-@keyframes ssaWipe {
-  0% {
-    transform: translateX(-101%);
-  }
-  48%,
-  52% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(101%);
+    transform: scaleX(0.85);
   }
 }
 
@@ -533,9 +499,6 @@ main > .foot-sig {
     width: auto;
     height: 168px;
   }
-  #ssaWipe {
-    left: 0;
-  }
   .ssa-next {
     grid-template-columns: 1fr;
     margin: 48px -24px 0;
@@ -547,15 +510,12 @@ main > .foot-sig {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ssa-rv {
-    opacity: 1;
-  }
-  .ssa-rv.ssa-in,
   .top::before {
     animation: none;
   }
-  #ssaWipe {
-    display: none;
+  #main[aria-busy="true"]::before {
+    animation: none;
+    transform: scaleX(0.85);
   }
 }
 @media print {
@@ -570,13 +530,9 @@ main > .foot-sig {
     color: var(--ink);
   }
   .top::before,
-  #ssaWipe,
   .ssa-next,
   .ssa-cta,
   #ssaTop {
     display: none;
-  }
-  .ssa-rv {
-    opacity: 1;
   }
 }

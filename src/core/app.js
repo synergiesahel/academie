@@ -9,7 +9,7 @@ import { DEFAULTS } from "../config/constants.js";
 import { pathOf, viewOfLocation } from "../config/navigation.js";
 import { announce, remerge } from "./data.js";
 import { meCid, peut } from "./permissions.js";
-import { enterFx, render, rerender } from "./router.js";
+import { render, rerender } from "./router.js";
 import { setSigImg } from "./signature.js";
 import { S } from "./state.js";
 import { D, use } from "./store.js";
@@ -24,7 +24,6 @@ export function init() {
       } catch (e) {}
   }
   render();
-  enterFx();
   use("user").then(async (u) => {
     if (!u) return;
     S.user = u;

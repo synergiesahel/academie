@@ -1,5 +1,10 @@
 # Journal des modifications
 
+## Non publié (design en aplats, branche design/transition)
+
+- Changement de rubrique sans animation : la nouvelle page remplace l'ancienne d'un coup. Le fondu de #main (annulé par theme.css), le volet de transition et l'apparition au défilement, dont il ne restait que des styles sans effet, sont retirés (`enterFx`, `#ssaWipe`, `.ssa-rv`).
+- Quand une rubrique doit d'abord être téléchargée, un trait marine en haut de l'écran le signale après 0,2 s ; il reste fixe si le système demande de réduire les animations.
+
 ## 2.3.0 (signature de la gérante)
 
 - Tous les documents numérotés attendent la validation de la gérante, ou de la personne à qui elle a délégué sa signature, avant d'être téléchargés. La signature n'apparaît qu'après la validation ; un document validé ne change plus.

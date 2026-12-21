@@ -19,13 +19,6 @@ import { staleChip } from "../ui/stale-chip.js";
 import { paginate } from "../ui/table.js";
 import { sectionize } from "../ui/tabs.js";
 
-export function enterFx() {
-  const m = $("#main");
-  if (!m) return;
-  m.classList.remove("enter");
-  void m.offsetWidth;
-  m.classList.add("enter");
-}
 export function go(v, sel) {
   if (!viewAllowed(v)) v = homeView();
   S.view = v;
@@ -34,7 +27,6 @@ export function go(v, sel) {
     history.replaceState(null, "", pathOf(v));
   } catch (e) {}
   render();
-  enterFx();
   window.scrollTo(0, 0);
 }
 function banner() {
@@ -65,7 +57,6 @@ function attendre(v) {
       if (attente !== v) return;
       attente = null;
       render();
-      enterFx();
     },
     (e) => {
       if (attente !== v) return;
