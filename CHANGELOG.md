@@ -3,10 +3,11 @@
 ## 2.3.2 (attestations en paysage)
 
 - Attestations et certificats de nouveau en A4 paysage, avec la même mise en page (marges de 2,5 cm, logo en haut à gauche, adresse en pied de page). Contrats, avenants, lettres et bulletins restent en portrait.
+- En paysage, espacements verticaux resserrés (en-tête, référence, titre, nom, paragraphes, bloc signature) pour qu'un document numéroté et signé, avec une appréciation et la mention de délégation, tienne sur une page. La ligne « Fait à » et le bloc signature ne se séparent plus d'une page à l'autre.
 
 ## 2.3.1 (mise en page A4 des documents édités)
 
-- Page A4 avec des marges de 2,5 cm pour tous les documents.
+- Page A4 portrait pour tous les documents, attestations et certificats compris (auparavant en paysage), avec des marges de 2,5 cm.
 - En-tête : petit logo en haut à gauche, courriel et téléphone du cabinet à droite quand ils sont saisis ; la référence du document passe sous l'en-tête. Les doubles filets bleu et or en haut et en bas de page, et les traits de part et d'autre du titre, sont supprimés.
 - Pied de page : raison sociale, forme et siège (ou adresse) du cabinet, sans marque « À compléter ». À l'écran, en bas de la feuille ; à l'impression depuis Chrome ou Edge, dans la marge du bas de chaque page, avec le numéro de page pour les contrats et avenants.
 - À l'écran, le document se présente comme une feuille A4 sur fond neutre ; sur téléphone, la feuille occupe la largeur de l'écran.

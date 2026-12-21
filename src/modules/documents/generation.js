@@ -103,6 +103,8 @@ table.pt{width:100%;border-collapse:collapse;margin:8px 0;font-size:10.5pt}table
 .net{border:2px solid ${NAVY};padding:8px 14px;margin:12px 0;display:flex;justify-content:space-between;font-family:Arial,Helvetica,sans-serif;font-size:13pt;color:${NAVY};font-weight:bold}
 .kv{width:100%;border-collapse:collapse;font-size:10pt;margin:6px 0 10px}.kv td{padding:2px 6px;vertical-align:top}.kv td.k{color:#777;font-family:Arial,Helvetica,sans-serif;font-size:9pt;width:22%}
 .note{font-family:Arial,Helvetica,sans-serif;font-size:9pt;color:#666;border:1px solid #ccc;padding:6px 10px}
+${land ? ".tete{margin-bottom:7mm}.tete img{height:11mm}.ref{margin-bottom:3mm}h1{margin-bottom:5mm}.who{margin:10px 0 8px}p{margin:6px 0}.fait{margin:14px 30px 4px 0}.signer{min-height:84px}.signer img.sg{height:78px;top:4px}" : ""}
+.fait{break-after:avoid}.fait,.signer{break-inside:avoid}
 @media screen and (max-width:640px){body{padding:0;background:#fff}.page{padding:10mm 7mm;border:0;min-height:0}.tete{margin-bottom:9mm}.corps{overflow-x:auto}}
 @media print{.pied{display:none}.pb{page-break-before:always}}
 </style>\x3c/head>\x3cbody><div class="page">
