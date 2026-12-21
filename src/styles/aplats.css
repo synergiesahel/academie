@@ -77,6 +77,53 @@ main > .top :focus-visible {
   outline-color: #fff;
 }
 
+/* ---------- Sections : cartes en aplats, sans filet ---------- */
+.tile,
+.tile:last-child,
+.compteur,
+.bloc-accueil,
+.bloc-accueil.panel,
+.pilotage .panel {
+  background: var(--teinte);
+  border: 0;
+}
+.tile:hover {
+  background: var(--palier-3);
+}
+.tile .v {
+  color: var(--marine);
+}
+/* Seul ce qui est en retard prend l'aplat vermillon */
+.compteur.alerte {
+  background: var(--alerte);
+}
+.compteur.alerte .k,
+.compteur.alerte .v,
+.compteur.alerte .h {
+  color: #fff;
+}
+
+/* Panneaux de travail : aplat clair, tableaux et champs sur fond blanc */
+.panel {
+  background: var(--teinte);
+  border: 0;
+  border-radius: var(--rayon);
+  padding: 20px 22px;
+}
+.panel table,
+.panel select,
+.panel input,
+.panel textarea {
+  background: #fff;
+}
+th,
+.panel th {
+  background: var(--palier-3);
+}
+.banner {
+  border: 0;
+}
+
 /* ---------- Pied de page : aplat clair, toujours en bas de l'écran ---------- */
 main::after {
   content: "";
@@ -95,7 +142,11 @@ main > .foot-sig {
 
 @media print {
   main > .top,
-  main > .foot-sig {
+  main > .foot-sig,
+  .panel,
+  .tile,
+  .compteur,
+  .bloc-accueil {
     margin: 0 0 12px;
     padding: 0 0 12px;
     background: none;
