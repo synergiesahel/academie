@@ -27,6 +27,10 @@
   color: var(--marine);
   background: #fff;
 }
+/* Le trait vertical de la rubrique active (nav.css) se confondrait avec l'aplat. */
+.navlist .navinner > button[aria-current="page"]::before {
+  display: none;
+}
 
 /* ---------- En-tête de page : bandeau marine pleine largeur ---------- */
 main > .top {
@@ -69,10 +73,19 @@ main > .top input {
   color: var(--ink);
   background: #fff;
 }
+main > .top :focus-visible {
+  outline-color: #fff;
+}
 
-/* ---------- Pied de page : aplat clair ---------- */
+/* ---------- Pied de page : aplat clair, toujours en bas de l'écran ---------- */
+main::after {
+  content: "";
+  order: 99;
+  flex: 1 0 72px;
+}
 main > .foot-sig {
-  margin: 72px calc(-1 * var(--gouttiere)) calc(-1 * var(--bas-main));
+  order: 100;
+  margin: 0 calc(-1 * var(--gouttiere)) calc(-1 * var(--bas-main));
   padding: 22px var(--gouttiere) 26px;
   background: var(--palier-3);
   border-top: 0;
@@ -91,7 +104,14 @@ main > .foot-sig {
     clip-path: none;
   }
   main > .top h1,
-  main > .top .eyebrow {
+  main > .top .eyebrow,
+  main > .top a,
+  main > .top button.btn {
     color: var(--ink);
+    background: none;
+    border-color: var(--trait-fort);
+  }
+  main::after {
+    display: none;
   }
 }
