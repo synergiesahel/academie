@@ -12,6 +12,7 @@ import "./auth/gate.css";
 import "./styles/charte-cvit.css";
 import "./styles/nav.css";
 import "./styles/accueil-pilotage.css";
+import "./styles/aplats.css";
 
 import { startSession } from "./auth/session.js";
 import { init } from "./core/app.js";
