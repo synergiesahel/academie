@@ -1,5 +1,12 @@
 # Journal des modifications
 
+## 2.3.4 (export PDF et modèle commun à tous les documents)
+
+- Bouton « Enregistrer en PDF » sur un document validé : il ouvre la fenêtre d'impression du navigateur sur le document seul, une fois ses polices et la signature chargées ; le nom proposé reprend le titre et la référence (« Attestation_de_stage-Mme_Achta_Démo-SS-RH-2026-001 »). Le PDF a la même mise en page que l'aperçu, découpée en pages A4. Sur téléphone, le document s'ouvre dans un nouvel onglet, sans script, pour Partager puis Imprimer.
+- Fichier .html téléchargé autonome : les quatre fichiers de Source Serif 4 y sont incrustés, il s'ouvre et s'imprime à l'identique sans connexion. Le document validé enregistré en base ne change pas.
+- Attestations et certificats en paysage : en-tête et texte sur une largeur de 170 mm centrée, au lieu de lignes de toute la largeur de la page.
+- Lettres de fin de contrat et d'offre, avenants, contrats et bulletins au même modèle : dates en toutes lettres, lignes à remplir à la main dessinées en filet (plus de soulignés), bloc signature de la lettre à droite, sans style en ligne. Contrats et avenants : la date et les deux signatures restent sur la même page, et les lignes de signature des deux parties sont alignées. Lettre d'offre sans « () » quand le grade manque, bulletin sans « · » isolé quand le poste manque.
+
 ## 2.3.3 (texte des attestations et bloc signature)
 
 - Attestations et certificats en une phrase : « Synergie Sahel atteste que Mme Achta Démo a effectué un stage de six mois en qualité de… au département…, du 1er juillet au 31 décembre 2026. » Le nom et la fonction de la signataire ne figurent plus que dans le bloc signature ; le poste n'est cité qu'une fois ; l'année n'est répétée que si elle change.
