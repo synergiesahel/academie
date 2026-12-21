@@ -2,10 +2,10 @@
 
 ## 2.3.3 (texte des attestations et bloc signature)
 
-- Attestations et certificats en une phrase : « Synergie Sahel atteste que [nom] a effectué un stage de six mois en qualité de… au département…, du 1er juillet au 31 décembre 2026. » Le nom et la fonction de la signataire ne figurent plus que dans le bloc signature ; le poste n'est cité qu'une fois ; l'année n'est répétée que si elle change.
-- Durée en mois et en toutes lettres (« six mois », « cinq mois et quinze jours », « vingt jours » sous un mois) pour les stages, certificats et attestations de formation. Une durée saisie à la main reste prioritaire.
+- Attestations et certificats en une phrase : « Synergie Sahel atteste que Mme Achta Démo a effectué un stage de six mois en qualité de… au département…, du 1er juillet au 31 décembre 2026. » Le nom et la fonction de la signataire ne figurent plus que dans le bloc signature ; le poste n'est cité qu'une fois ; l'année n'est répétée que si elle change.
+- Durée en mois et en toutes lettres (« six mois », « cinq mois et quinze jours », « vingt jours » sous un mois) pour les stages, certificats et attestations de formation. Pour un stage, une durée saisie à la main reste prioritaire. À partir de vingt-quatre mois, la durée s'écrit en ans et mois.
 - Formule finale raccourcie : « Cette attestation est délivrée pour servir et valoir ce que de droit. »
-- Bloc signature : « Fait à … », place de l'image de la signature, nom en demi-gras, fonction, et place du cachet (cercle en pointillé) à gauche. Le même bloc sert aux bulletins de paie. Les documents déjà numérotés gardent leur présentation d'origine.
+- Bloc signature : « Fait à … », place de l'image de la signature, nom en demi-gras, fonction, et place du cachet (cercle en pointillé) à gauche. Le même bloc sert aux bulletins de paie, datés du jour de leur production. Les documents déjà numérotés gardent leur présentation d'origine.
 
 ## 2.3.2 (attestations en paysage)
 

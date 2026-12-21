@@ -161,15 +161,15 @@ export const titre = (t) => `<h1>${esc(t)}</h1>`;
  * Lieu, date et visa : place du cachet à gauche, bloc signature à droite (nom et fonction de la
  * signataire ; l'image de sa signature s'y ajoute à la validation, core/signature.js).
  */
-export function signBlock(o) {
-  return `<div class="visa"><div class="cachet" aria-hidden="true">Cachet</div><div class="visa-sig"><p class="fait">Fait à ${esc(o.ville)}, le ${dateDoc(S.attDate || todayIso())}</p><div class="signer">${blocSignature(o)}</div></div></div>`;
+export function signBlock(o, date = todayIso()) {
+  return `<div class="visa"><div class="cachet" aria-hidden="true">Cachet</div><div class="visa-sig"><p class="fait">Fait à ${esc(o.ville)}, le ${dateDoc(date)}</p><div class="signer">${blocSignature(o)}</div></div></div>`;
 }
 /* Attestations et certificats (A4 paysage) */
 export function genAttest(a) {
   const o = org(),
     { titre: title, paragraphes } = texteAttestation(a, o.nom);
   const ref = S.docRef;
-  const body = `${titre(title)}${paragraphes.map((p) => `<p>${p}</p>`).join("")}${signBlock(o)}`;
+  const body = `${titre(title)}${paragraphes.map((p) => `<p>${p}</p>`).join("")}${signBlock(o, S.attDate || todayIso())}`;
   return {
     title: `${title} – ${a.nom || ""}${ref ? " – " + ref.replace(/\//g, "-") : ""}`,
     html: docShell(title, body, true),

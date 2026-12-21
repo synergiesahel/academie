@@ -39,6 +39,11 @@ test("durée en mois, avec les jours restants", () => {
   assert.equal(dureeEnMois("2026-03-05", "2026-03-05"), "un jour");
   assert.equal(dureeEnMois("2026-12-31", "2026-07-01"), "");
   assert.equal(dureeEnMois("", "2026-07-01"), "");
+  assert.equal(dureeEnMois("2026-03-31", "2026-04-30"), "un mois");
+  assert.equal(dureeEnMois("2025-08-31", "2026-02-28"), "six mois");
+  assert.equal(dureeEnMois("2019-03-01", "2027-07-31"), "huit ans et cinq mois");
+  assert.equal(dureeEnMois("2024-01-01", "2026-01-03"), "deux ans et trois jours");
+  assert.equal(dureeEnMois("2024-01-01", "2026-02-03"), "deux ans, un mois et trois jours");
 });
 
 test("stage : une phrase, durée en mois, poste une seule fois, année une seule fois", () => {
@@ -115,4 +120,39 @@ test("une donnée manquante reste une marque qui bloque la production", () => {
     "Synergie Sahel",
   );
   assert.deepEqual(champsManquants(paragraphes.join(" ")), ["durée du stage", "date de fin"]);
+});
+
+test("élisions, intitulé de stage, sigle de contrat, période d'un jour", () => {
+  const t1 = texte({
+    type: "stage",
+    civ: "M.",
+    nom: "A",
+    fonction: "Stagiaire – Analyste",
+    start: "2026-01-01",
+    end: "2026-02-15",
+  });
+  assert.match(t1, /un stage d'un mois et quinze jours en qualité d'Analyste, du/);
+  const t2 = texte({ type: "stage", civ: "M.", nom: "A", start: "2025-01-01", end: "2025-11-30" });
+  assert.match(t2, /un stage de onze mois, du/);
+  const t3 = texte({
+    type: "travail",
+    civ: "M.",
+    nom: "A",
+    fonction: "Associate",
+    start: "2025-01-01",
+    contrat: "CDD",
+    end: "2026-06-30",
+  });
+  assert.match(t3, /en qualité d'Associate, dans le cadre d'un CDD qui court jusqu'au 30 juin 2026\./);
+  const t4 = texte({ type: "travail", civ: "M.", nom: "A", start: "2025-01-01", end: "2026-06-30" });
+  assert.match(t4, /depuis le 1er janvier 2025, et ce jusqu'au 30 juin 2026\./);
+  const t5 = texte({
+    type: "formation",
+    civ: "M.",
+    nom: "A",
+    parcours: "Associate",
+    start: "2026-01-05",
+    end: "2026-01-05",
+  });
+  assert.match(t5, /Synergie Sahel, le 5 janvier 2026, soit un jour,/);
 });

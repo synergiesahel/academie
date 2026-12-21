@@ -161,24 +161,34 @@ export function enLettres(n) {
 }
 
 /**
- * Durée entre deux dates ISO incluses, en mois : « six mois », « cinq mois et quatorze jours »,
- * « vingt jours » sous un mois. Le mois court d'une date au même quantième du mois suivant
- * (31 janvier : dernier jour de février). Chaîne vide si les dates manquent ou se suivent mal.
+ * Durée entre deux dates ISO incluses, en mois : « six mois », « cinq mois et quinze jours »,
+ * « vingt jours » sous un mois, « deux ans et trois mois » à partir de vingt-quatre mois. Le mois
+ * court d'une date au même quantième du mois suivant (31 janvier : dernier jour de février) ;
+ * d'une fin de mois à une fin de mois, la durée est en mois entiers (31 mars au 30 avril : un mois).
+ * Chaîne vide si les dates manquent ou se suivent mal.
  */
 export function dureeEnMois(debut, fin) {
   if (!debut || !fin || fin < debut) return "";
   const [y1, m1, d1] = debut.split("-").map(Number),
     [y2, m2, d2] = fin.split("-").map(Number);
-  const lendemain = Date.UTC(y2, m2 - 1, d2 + 1);
-  const borne = (n) => {
-    const dernier = new Date(Date.UTC(y1, m1 - 1 + n + 1, 0)).getUTCDate();
-    return Date.UTC(y1, m1 - 1 + n, Math.min(d1, dernier));
-  };
-  let mois = Math.max(0, (y2 - y1) * 12 + (m2 - m1) - 1);
-  while (borne(mois + 1) <= lendemain) mois++;
-  const jours = Math.round((lendemain - borne(mois)) / 864e5);
-  const j = jours ? `${enLettres(jours)} jour${jours > 1 ? "s" : ""}` : "";
-  if (!mois) return j;
-  const m = `${enLettres(mois)} mois`;
-  return j ? `${m} et ${j}` : m;
+  const dernierJour = (y, m) => new Date(Date.UTC(y, m, 0)).getUTCDate();
+  let mois, jours;
+  if (d1 === dernierJour(y1, m1) && d2 === dernierJour(y2, m2) && fin > debut) {
+    mois = (y2 - y1) * 12 + (m2 - m1);
+    jours = 0;
+  } else {
+    const lendemain = Date.UTC(y2, m2 - 1, d2 + 1);
+    const borne = (n) => Date.UTC(y1, m1 - 1 + n, Math.min(d1, dernierJour(y1, m1 + n)));
+    mois = Math.max(0, (y2 - y1) * 12 + (m2 - m1) - 1);
+    while (borne(mois + 1) <= lendemain) mois++;
+    jours = Math.round((lendemain - borne(mois)) / 864e5);
+  }
+  const ans = mois >= 24 ? Math.floor(mois / 12) : 0;
+  if (ans) mois -= ans * 12;
+  const parties = [
+    ans ? `${enLettres(ans)} ans` : "",
+    mois ? `${enLettres(mois)} mois` : "",
+    jours ? `${enLettres(jours)} jour${jours > 1 ? "s" : ""}` : "",
+  ].filter(Boolean);
+  return parties.length > 1 ? `${parties.slice(0, -1).join(", ")} et ${parties.at(-1)}` : parties[0] || "";
 }
