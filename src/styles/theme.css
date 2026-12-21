@@ -371,6 +371,12 @@ textarea:focus-visible {
   transform-origin: left;
   animation: chargementRubrique 1.2s 0.2s ease-out both;
 }
+@keyframes chargementRubriqueFixe {
+  from,
+  to {
+    transform: scaleX(0.85);
+  }
+}
 @keyframes chargementRubrique {
   from {
     transform: scaleX(0);
@@ -513,9 +519,10 @@ main > .foot-sig {
   .top::before {
     animation: none;
   }
+  /* Pas de mouvement, mais le même délai de 0,2 s : rien ne clignote sur un chargement rapide. */
   #main[aria-busy="true"]::before {
-    animation: none;
     transform: scaleX(0.85);
+    animation: chargementRubriqueFixe 0s 0.2s both;
   }
 }
 @media print {
