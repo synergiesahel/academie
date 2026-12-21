@@ -6,6 +6,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
+  cssTexte,
   CABINET,
   champsManquants,
   departementDe,
@@ -90,4 +91,15 @@ test("champs manquants : libellés sans doublon, apostrophe échappée relue", (
   assert.deepEqual(champsManquants(html), ["ville de signature", "date d'arrivée"]);
   assert.deepEqual(champsManquants("[À compléter]"), ["champ sans libellé"]);
   assert.deepEqual(champsManquants("Rien ne manque."), []);
+});
+
+test("pied de page imprimé : une valeur saisie ne sort pas de la chaîne CSS", () => {
+  const t = cssTexte("N'Djamena </style><script>x</script> \\ \" · é 3");
+  assert.doesNotMatch(t, /[<>"']/);
+  assert.equal(
+    t.replace(/\\([0-9a-f]+) /g, (_, h) => String.fromCodePoint(parseInt(h, 16))),
+    "N'Djamena </style><script>x</script> \\ \" · é 3",
+  );
+  assert.equal(cssTexte("Synergie Sahel"), "Synergie Sahel");
+  assert.equal(cssTexte(null), "");
 });

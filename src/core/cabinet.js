@@ -113,3 +113,11 @@ export function moisEntiers(debut, fin) {
   }
   return null;
 }
+
+/**
+ * Texte placé dans une chaîne CSS (pied de page imprimé dans la marge, docShell).
+ * Tout caractère autre qu'une lettre, un chiffre ou une espace est écrit en échappement
+ * hexadécimal : une valeur saisie ne peut ni fermer la chaîne ni sortir de la feuille de style.
+ */
+export const cssTexte = (t) =>
+  String(t ?? "").replace(/[^\p{L}\p{N} ]/gu, (c) => `\\${c.codePointAt(0).toString(16)} `);

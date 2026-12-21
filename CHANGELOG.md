@@ -5,6 +5,14 @@
 - Changement de rubrique sans animation : la nouvelle page remplace l'ancienne d'un coup. Le fondu de #main (annulé par theme.css), le volet de transition et l'apparition au défilement, dont il ne restait que des styles sans effet, sont retirés (`enterFx`, `#ssaWipe`, `.ssa-rv`).
 - Quand une rubrique doit d'abord être téléchargée, un trait marine en haut de l'écran le signale après 0,2 s ; il reste fixe si le système demande de réduire les animations.
 
+## 2.3.1 (mise en page A4 des documents édités)
+
+- Page A4 portrait pour tous les documents, attestations et certificats compris (auparavant en paysage), avec des marges de 2,5 cm.
+- En-tête : petit logo en haut à gauche, courriel et téléphone du cabinet à droite quand ils sont saisis ; la référence du document passe sous l'en-tête. Les doubles filets bleu et or en haut et en bas de page, et les traits de part et d'autre du titre, sont supprimés.
+- Pied de page : raison sociale, forme et siège (ou adresse) du cabinet, sans marque « À compléter ». À l'écran, en bas de la feuille ; à l'impression depuis Chrome ou Edge, dans la marge du bas de chaque page, avec le numéro de page pour les contrats et avenants.
+- À l'écran, le document se présente comme une feuille A4 sur fond neutre ; sur téléphone, la feuille occupe la largeur de l'écran.
+- Les documents déjà numérotés gardent leur présentation d'origine. Typographie, texte et bloc signature : tâches suivantes.
+
 ## 2.3.0 (signature de la gérante)
 
 - Tous les documents numérotés attendent la validation de la gérante, ou de la personne à qui elle a délégué sa signature, avant d'être téléchargés. La signature n'apparaît qu'après la validation ; un document validé ne change plus.
