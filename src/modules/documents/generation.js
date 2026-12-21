@@ -55,7 +55,9 @@ function riHtml() {
 }
 /*
  * Typographie des documents édités : une seule famille, Source Serif 4 (Adobe,
- * licence SIL Open Font License), servie par l'Académie elle-même depuis
+ * licence SIL Open Font License), fichiers d'Adobe au format CFF (les versions
+ * TrueType espacent mal les petites tailles à l'impression), servie par
+ * l'Académie elle-même depuis
  * public/polices sous des noms fixes. Les documents déjà validés gardent
  * l'adresse de leurs polices, avec l'origine où ils ont été produits (un
  * document produit en recette pointe vers la recette) : ne pas renommer ces
