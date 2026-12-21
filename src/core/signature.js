@@ -67,7 +67,8 @@ export function contenuSignature(o, v, style) {
     fonction = deleg ? v.fonction : o.qualite,
     mention = deleg ? `<span class="pd">${MENTION}</span>` : "";
   if (style === "contrat")
-    return `Pour le Cabinet<br><br><i>« Lu et approuvé »</i>${mention ? `<br>${mention}` : ""}<br>${img || "<br><br>"}<span class="sl"></span><b>${esc(nom)}</b><br>${esc(fonction)}`;
+    /* Zone de signature de hauteur fixe, la même que celle de l'autre partie : les deux lignes de signature s'alignent. */
+    return `Pour le Cabinet<br><i>« Lu et approuvé »</i><span class="zone">${mention}${img}</span><span class="sl"></span><b>${esc(nom)}</b><br>${esc(fonction)}`;
   if (style === "lettre")
     return `${mention ? `${mention}<br>` : ""}${img ? `${img}<br>` : ""}${esc(nom)}<br>${esc(fonction)}${deleg ? "" : `, ${esc(o.nom)}`}`;
   /* Attestations, certificats et bulletins : la raison sociale figure déjà dans le texte et le cachet. */

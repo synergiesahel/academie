@@ -7,7 +7,7 @@ import { blocSignature } from "../../core/signature.js";
 import { COMPS, ROUTES } from "../../config/constants.js";
 import { $ } from "../../core/dom.js";
 import { manque } from "../../core/cabinet.js";
-import { esc, fr, n1, todayIso } from "../../core/format.js";
+import { dateDoc, esc, fr, n1, todayIso } from "../../core/format.js";
 import { logAct } from "../../core/journal.js";
 import { viewAllowed } from "../../core/permissions.js";
 import { go, render } from "../../core/router.js";
@@ -159,9 +159,9 @@ function candDetail(c) {
 function genOffer(c) {
   const o = org(),
     p = S.postes.find((x) => x.id === c.poste) || {},
-    today = fr(todayIso());
+    today = dateDoc(todayIso());
   const title = `Lettre d'offre – ${c.nom}`;
-  const body = `<p class="note">Modèle généré par l'Académie Synergie Sahel. À faire valider par un conseil juridique avant envoi.</p><p style="text-align:right">${esc(o.ville)}, le ${today}</p><p><b>${esc(c.nom)}</b></p><p><b>Objet : proposition d'engagement</b></p><p>Madame, Monsieur,</p><p>À l'issue de notre processus de sélection, nous avons le plaisir de vous proposer le poste de <b>${p.titre ? esc(p.titre) : manque("intitulé du poste")}</b> (${esc(p.grade || "")}) au sein du pôle ${p.pole ? esc(p.pole) : manque("pôle du poste")}, à compter du ${c.arrivee ? fr(c.arrivee) : manque("date d'arrivée")}.</p><p>Le type de contrat, la rémunération et les autres conditions figureront au contrat qui vous sera remis, accompagné du Règlement Intérieur de Synergie Sahel. Votre intégration comprend le parcours de formation de votre grade, à raison de deux jours par mois.</p><p>Nous vous remercions de nous faire part de votre réponse au plus tard le ____________.</p><p>Veuillez agréer, Madame, Monsieur, l'expression de nos salutations distinguées.</p><p>${blocSignature(o, "lettre")}</p><p style="margin-top:30px"><i>Bon pour accord, mention manuscrite « Lu et approuvé »</i><br>Date et signature : ______________________________</p>`;
+  const body = `<p class="note">Modèle généré par l'Académie Synergie Sahel. À faire valider par un conseil juridique avant envoi.</p><p class="droite">${esc(o.ville)}, le ${today}</p><p><b>${esc(c.nom)}</b></p><p><b>Objet : proposition d'engagement</b></p><p>Madame, Monsieur,</p><p>À l'issue de notre processus de sélection, nous avons le plaisir de vous proposer le poste de <b>${p.titre ? esc(p.titre) : manque("intitulé du poste")}</b> ${p.grade ? ` (${esc(p.grade)})` : ""} au sein du pôle ${p.pole ? esc(p.pole) : manque("pôle du poste")}, à compter du ${c.arrivee ? dateDoc(c.arrivee) : manque("date d'arrivée")}.</p><p>Le type de contrat, la rémunération et les autres conditions figureront au contrat qui vous sera remis, accompagné du Règlement Intérieur de Synergie Sahel. Votre intégration comprend le parcours de formation de votre grade, à raison de deux jours par mois.</p><p>Nous vous remercions de nous faire part de votre réponse au plus tard <span class="nb">le <span class="ligne"></span>.</span></p><p>Veuillez agréer, Madame, Monsieur, l'expression de nos salutations distinguées.</p><div class="lettre-sig">${blocSignature(o, "lettre")}</div><p class="accord"><i>Bon pour accord, mention manuscrite « Lu et approuvé »</i><br><span class="nb">Date et signature : <span class="ligne"></span></span></p>`;
   return { title, html: docShell(title, body), body };
 }
 function readCand(id) {
