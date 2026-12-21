@@ -1,5 +1,10 @@
 # Journal des modifications
 
+## 2.3.2 (attestations en paysage)
+
+- Attestations et certificats de nouveau en A4 paysage, avec la même mise en page (marges de 2,5 cm, logo en haut à gauche, adresse en pied de page). Contrats, avenants, lettres et bulletins restent en portrait.
+- En paysage, espacements verticaux resserrés (en-tête, référence, titre, nom, paragraphes, bloc signature) pour qu'un document numéroté et signé, avec une appréciation et la mention de délégation, tienne sur une page. La ligne « Fait à » et le bloc signature ne se séparent plus d'une page à l'autre.
+
 ## 2.3.1 (mise en page A4 des documents édités)
 
 - Page A4 portrait pour tous les documents, attestations et certificats compris (auparavant en paysage), avec des marges de 2,5 cm.
