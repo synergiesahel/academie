@@ -1,9 +1,10 @@
 # Journal des modifications
 
-## Non publié (design en aplats, branche design/transition)
+## Non publié (design en aplats, branches design/transition et design/aplats-entetes)
 
 - Changement de rubrique sans animation : la nouvelle page remplace l'ancienne d'un coup. Le fondu de #main (annulé par theme.css), le volet de transition et l'apparition au défilement, dont il ne restait que des styles sans effet, sont retirés (`enterFx`, `#ssaWipe`, `.ssa-rv`).
 - Quand une rubrique doit d'abord être téléchargée, un trait marine en haut de l'écran le signale après 0,2 s ; il reste fixe si le système demande de réduire les animations.
+- Aplats de couleur (`src/styles/aplats.css`, chargée en dernier) : rubrique active du menu en bloc marine plein ; titre de chaque page sur un bandeau marine pleine largeur, texte blanc ; pied de page sur un aplat bleu clair pleine largeur, toujours en bas de l'écran. Contour de focus blanc dans le bandeau. À l'impression, les aplats sont retirés et le texte repasse en noir.
 
 ## 2.3.1 (mise en page A4 des documents édités)
 
