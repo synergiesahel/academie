@@ -133,7 +133,7 @@ export function signBlock(o) {
   const today = todayIso();
   return `<p class="fait">Fait à ${esc(o.ville)}, le ${dateDoc(S.attDate || today)}</p><div class="signer">${blocSignature(o)}</div>`;
 }
-/* Attestations et certificats (A4 portrait) */
+/* Attestations et certificats (A4 paysage) */
 export function genAttest(a) {
   const o = org(),
     fem = a.civ === "Mme",
@@ -168,7 +168,7 @@ export function genAttest(a) {
   const body = `${titre(title.toUpperCase())}<p>${intro}</p>${who}${corps}${app}<p>${fin}</p>${signBlock(o)}`;
   return {
     title: `${title} – ${a.nom || ""}${ref ? " – " + ref.replace(/\//g, "-") : ""}`,
-    html: docShell(title, body),
+    html: docShell(title, body, true),
     body,
     hint: "",
   };
