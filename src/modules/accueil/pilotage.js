@@ -11,6 +11,7 @@ import { addDays, ech, esc, lastDay, moisLab, monday, todayIso } from "../../cor
 import { meCid, myNom, peut } from "../../core/permissions.js";
 import { PLAN } from "../../core/plan.js";
 import { S } from "../../core/state.js";
+import { documentsEnAttente } from "../../core/signature.js";
 import { pset } from "../documents/service.js";
 import { ECYCLES } from "../performance/evaluation.js";
 import { applies, coachName, metrics } from "../performance/service.js";
@@ -89,6 +90,22 @@ export function elementsATraiter(t = todayIso()) {
       date: addDays(l.from, -1),
       nature: "decision",
       vue: "conges",
+    });
+
+  /* Documents numérotés qui attendent la validation de la gérante ou de la personne déléguée */
+  const aValider = S.live && peut("documents.valider") ? documentsEnAttente() : [];
+  if (aValider.length)
+    E.push({
+      cle: "signature",
+      titre: aValider.length > 1 ? `Valider ${aValider.length} documents` : "Valider un document",
+      detail: aValider
+        .slice(0, 2)
+        .map((e) => `${e.titre || e.type} de ${e.nom || "?"}`)
+        .join(" ; "),
+      nombre: aValider.length,
+      date: null,
+      nature: "decision",
+      vue: "signature",
     });
 
   if (me) {

@@ -1,6 +1,6 @@
 # Académie Synergie Sahel
 
-Plateforme interne du personnel de Synergie Sahel, publiée sur https://academie.synergiesahel.org. Elle regroupe 28 rubriques en 7 groupes (au quotidien, livraison et performance, formation, talents et contrats, documents et paie, administration, références). Les données sont dans le schéma `academie` du projet Supabase `rvsqkczcpqhodvyakppq` ; la connexion se fait par un code à usage unique envoyé par Supabase Auth via Brevo.
+Plateforme interne du personnel de Synergie Sahel, publiée sur https://academie.synergiesahel.org. Elle regroupe 29 rubriques en 7 groupes (au quotidien, livraison et performance, formation, talents et contrats, documents et paie, administration, références). Les données sont dans le schéma `academie` du projet Supabase `rvsqkczcpqhodvyakppq` ; la connexion se fait par un code à usage unique envoyé par Supabase Auth via Brevo.
 
 Depuis la version 2.0.0, le code est un projet Vite en modules ES, sans framework. L'audit qui a précédé la refonte est dans [AUDIT.md](AUDIT.md).
 

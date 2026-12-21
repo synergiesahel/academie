@@ -176,7 +176,7 @@ function genPay(P) {
   <tr><td class="k">Cumul brut ${P.mois.slice(0, 4)}</td><td>${fcfa(cu.brut)}</td><td class="k">Cumul net ${P.mois.slice(0, 4)}</td><td>${fcfa(cu.net)}</td></tr>
   <tr><td class="k">Mode de versement</td><td colspan="3">${st.versement ? esc(st.versement) : manque("mode de versement (paramètres de paie)")}</td></tr></table>
   <p class="small" style="font-size:9pt;color:#666">Toute réclamation sur ce document est à adresser à la direction avant le ${dateDoc(shiftM(P.mois, 1) + "-" + String(st.reclamation || 5).padStart(2, "0"))}. Conservez ce document.</p>
-  ${signBlock(o, false)}`;
+  ${signBlock(o)}`;
   return {
     title: `${title} ${moisLab(P.mois)} – ${c.nom || P.cid}`,
     html: docShell(title, body, false),
@@ -478,11 +478,21 @@ export function bindPaie() {
   if (pd)
     pd.onclick = () => {
       const P = S.pdraft,
-        d = withRef(P.ref, () => genPay(P)),
+        c = S.team.find((t) => t.id === P.cid) || {},
+        build = () => genPay(P),
+        d = withRef(P.ref, build),
         manquent = champsManquants(d.body);
       /* Un bulletin déjà numéroté ne se rouvre pas avec des trous (identité effacée depuis, par exemple). */
       if (manquent.length) showManques(d, manquent);
-      else showDocObj(d);
+      else
+        showDocObj(
+          d,
+          {
+            meta: { type: P.kind, cid: P.cid, nom: c.nom, civ: c.civ, date: lastDay(P.mois), objet: moisLab(P.mois) },
+            build,
+          },
+          P.ref,
+        );
     };
   const ps = $("#pSent");
   if (ps)

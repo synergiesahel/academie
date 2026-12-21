@@ -5,6 +5,7 @@
  * signature et cachet, sauvegarde (export).
  * Écrit dans acces, annuaire et journal.
  */
+import { pathOf } from "../../config/navigation.js";
 import { ROLES, ROLE_LVL, SECTIONS_DELEG } from "../../config/roles.js";
 import { $ } from "../../core/dom.js";
 import { esc, fr, nowIso, slug, todayIso } from "../../core/format.js";
@@ -116,7 +117,7 @@ export function vAcces() {
     )}</dd></dl>
     <p class="small muted" style="margin-bottom:0">Désactiver une personne coupe immédiatement la prise en compte de ses saisies dans le site ; retirez-la aussi du partage pour lui fermer la lecture.</p></div>`;
   h += `<h2>Rôles</h2><div class="tw"><table><thead><tr><th>Rôle</th><th>Niveau de partage</th><th>Ce que le rôle permet</th></tr></thead><tbody>${ROLES.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td class="small">${r[2]}</td></tr>`).join("")}</tbody></table></div>`;
-  h += `<h2>Signature et cachet</h2><div class="panel small">${own ? (SIGIMG ? "Image chargée depuis l'espace protégé de la base, lisible par la propriétaire seule. Elle n'est pas dans le code de la page." : "Aucune image de signature dans l'espace protégé.") : "Réservés à la propriétaire : vous préparez et numérotez les documents, la Gérante les signe."}</div>`;
+  h += `<h2>Signature</h2><div class="panel small">${own ? `${SIGIMG ? "L'image de votre signature est enregistrée dans l'espace protégé de la base." : "Aucune image de signature enregistrée."} L'import de l'image, la délégation de signature et la validation des documents sont dans la rubrique <a href="${pathOf("signature")}" data-go="signature">Signature</a>.` : "Les documents numérotés attendent la validation de la gérante, ou de la personne à qui elle a délégué sa signature."}</div>`;
   if (own)
     h += `<h2>Sauvegarde</h2><div class="panel"><p class="small" style="margin-top:0">Télécharge toute la base dans un fichier. À faire chaque mois, et avant tout changement de compte propriétaire. Le fichier contient des salaires et des données de santé : rangez-le dans un dossier protégé.</p><div class="row"><button type="button" class="btn" id="expBtn">Exporter la base</button><span class="small" id="expMsg"></span></div></div>`;
   return h;

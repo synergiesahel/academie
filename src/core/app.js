@@ -12,7 +12,7 @@ import { meCid, peut } from "./permissions.js";
 import { enterFx, render, rerender } from "./router.js";
 import { setSigImg } from "./signature.js";
 import { S } from "./state.js";
-import { use } from "./store.js";
+import { D, use } from "./store.js";
 
 export function init() {
   const v = viewOfLocation();
@@ -204,6 +204,31 @@ export function init() {
     db.doc("secure/signature").onSnapshot(
       (s) => {
         setSigImg((s.exists && s.data().img) || null);
+        rerender();
+      },
+      () => {},
+    );
+    db.collection("delegation").onSnapshot(
+      (s) => {
+        const p = {};
+        s.docs.forEach((d) => (p[d.id] = d.data()));
+        S.delegations = p;
+        /* Fin de délégation : la personne ne garde en mémoire ni l'image ni les documents qu'elle ne lit plus. */
+        if (!peut("documents.valider")) {
+          setSigImg(null);
+          delete D["secure/signature"];
+          if (!peut("rh")) for (const k of Object.keys(D)) if (k.startsWith("edites/")) delete D[k];
+          if (!peut("rh")) S.edites = {};
+        }
+        rerender();
+      },
+      () => {},
+    );
+    db.collection("edites").onSnapshot(
+      (s) => {
+        const p = {};
+        s.docs.forEach((d) => (p[d.id] = d.data()));
+        S.edites = p;
         rerender();
       },
       () => {},

@@ -1,5 +1,13 @@
 # Journal des modifications
 
+## 2.3.0 (signature de la gérante)
+
+- Tous les documents numérotés attendent la validation de la gérante, ou de la personne à qui elle a délégué sa signature, avant d'être téléchargés. La signature n'apparaît qu'après la validation ; un document validé ne change plus.
+- Nouvelle rubrique Documents et paie, Signature : documents à valider avec l'aperçu du document signé, validation ou renvoi avec un motif ; pour la gérante, import de l'image de sa signature (fond clair rendu transparent), délégation datée avec ou sans l'image, journal des signatures. Compteur dans le menu et ligne « Valider … documents » dans « À traiter en priorité ».
+- La mention « Pour la gérante et par délégation », avec le nom et la fonction de la personne déléguée, remplace le nom de la gérante sur les documents validés par délégation.
+- Le registre affiche l'état de validation de chaque document et ouvre le document validé.
+- Base : migration `20261220160000_signature_validation.sql` (collections `secure`, `delegation`, `edites`, table `journal_signatures`, contrôles par déclencheur), retour arrière `supabase/retour_arriere/20261220_signature.sql`. Voir `docs/DROITS.md`, « Signature des documents ».
+
 ## 2.2.1 (données des documents édités)
 
 - Identité du cabinet : un champ vide d'« Identité de l'employeur » est repris de l'Académie quand elle le connaît. Raison sociale « Synergie Sahel », ville de signature « N'Djamena », signataire : la personne active au rôle de gérante, avec sa civilité et son nom de la fiche Équipe, en qualité de « Gérante ». Une valeur saisie prime toujours ; le signataire saisi n'est jamais complété par celui de l'Académie. Les champs vides du formulaire affichent en grisé la valeur reprise (`src/core/cabinet.js`).
