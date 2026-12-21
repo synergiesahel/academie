@@ -6,11 +6,12 @@ import { $ } from "../core/dom.js";
 import { esc } from "../core/format.js";
 import { S } from "../core/state.js";
 
-/* ---------- Sous-pages : chaque section h2 devient un onglet, avec une vue d'ensemble ---------- */
-const SUB_CSS = `<style id="subcss">.subtabs{position:sticky;top:0;z-index:5;display:flex;gap:0;flex-wrap:wrap;margin:4px 0 18px;background:var(--bg);border-bottom:1px solid var(--line)}
-.subtabs button{font:inherit;font-size:13.5px;background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);padding:11px 16px 10px;cursor:pointer;margin-bottom:-1px}
-.subtabs button:hover{color:var(--ink)}.subtabs button[aria-current="true"]{color:var(--ink);border-bottom-color:var(--terra);font-weight:600}
-.subtabs .all{margin-left:auto}#main.sub-one section.subsec>h2:first-child{display:none}</style>`;
+/* ---------- Sous-pages ----------
+ * Chaque section h2 de #main devient une sous-page. Une seule sous-page est
+ * affichée : on passe de l'une à l'autre par les onglets, les flèches de la
+ * barre, le bouton « Suivant » en bas de page, les touches ← → ou un glissé
+ * horizontal sur écran tactile. Aucune vue ne déroule toutes les sections
+ * les unes sous les autres. Styles : styles/sous-pages.css. */
 document.addEventListener(
   "click",
   (ev) => {
@@ -23,10 +24,82 @@ document.addEventListener(
   },
   true,
 );
+let courant = null;
+const FLECHE_G =
+    '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3.5 5.5 8 10 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  FLECHE_D =
+    '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const saisie = (t) => t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
+document.addEventListener("keydown", (e) => {
+  if (!courant || e.ctrlKey || e.metaKey || e.altKey || saisie(e.target)) return;
+  if (e.target.closest && e.target.closest("nav.rail")) return;
+  if (e.key === "ArrowRight") courant(1, e);
+  else if (e.key === "ArrowLeft") courant(-1, e);
+});
+let tx = null;
+document.addEventListener(
+  "touchstart",
+  (e) => {
+    const t = e.target;
+    tx =
+      courant &&
+      e.touches.length === 1 &&
+      t.closest &&
+      t.closest("#main") &&
+      !t.closest(".tw, .carrousel, input, textarea, select")
+        ? { x: e.touches[0].clientX, y: e.touches[0].clientY }
+        : null;
+  },
+  { passive: true },
+);
+document.addEventListener(
+  "touchend",
+  (e) => {
+    if (!tx || !courant) return;
+    const dx = e.changedTouches[0].clientX - tx.x,
+      dy = e.changedTouches[0].clientY - tx.y;
+    tx = null;
+    if (Math.abs(dx) > 70 && Math.abs(dx) > 2 * Math.abs(dy)) courant(dx < 0 ? 1 : -1);
+  },
+  { passive: true },
+);
+/* Carrousels : flèches qui font défiler les cartes d'un écran, position « 1-3 sur 10 ». */
+function carrousels(main) {
+  main.querySelectorAll("[data-carrousel]").forEach((c) => {
+    const piste = c.querySelector(".carrousel-piste"),
+      pos = c.querySelector(".subtabs-pos"),
+      g = c.querySelector('[data-car="-1"]'),
+      d = c.querySelector('[data-car="1"]');
+    if (!piste) return;
+    const maj = () => {
+      const cartes = [...piste.children],
+        n = cartes.length,
+        gauche = piste.scrollLeft,
+        larg = piste.clientWidth;
+      const vis = cartes.filter(
+        (x) =>
+          x.offsetLeft - piste.offsetLeft >= gauche - 4 &&
+          x.offsetLeft - piste.offsetLeft + x.offsetWidth <= gauche + larg + 4,
+      );
+      const a = vis.length ? cartes.indexOf(vis[0]) + 1 : 1,
+        b = vis.length ? cartes.indexOf(vis[vis.length - 1]) + 1 : n;
+      if (pos) pos.textContent = a === b ? `${a} / ${n}` : `${a}-${b} / ${n}`;
+      g.disabled = gauche <= 4;
+      d.disabled = gauche + larg >= piste.scrollWidth - 4;
+      c.querySelector(".carrousel-barre").hidden = piste.scrollWidth <= larg + 4;
+    };
+    g.onclick = () => piste.scrollBy({ left: -piste.clientWidth, behavior: "smooth" });
+    d.onclick = () => piste.scrollBy({ left: piste.clientWidth, behavior: "smooth" });
+    piste.onscroll = () => requestAnimationFrame(maj);
+    c.maj = maj;
+    requestAnimationFrame(maj);
+  });
+}
 export function sectionize() {
   const main = $("#main");
+  courant = null;
   if (!main) return;
-  if (!document.getElementById("subcss")) document.head.insertAdjacentHTML("beforeend", SUB_CSS);
+  carrousels(main);
   const kids = [...main.children],
     foot = kids.findIndex((k) => k.classList && k.classList.contains("foot-sig")),
     stop = foot >= 0 ? foot : kids.length;
@@ -37,15 +110,24 @@ export function sectionize() {
     return;
   }
   const secs = idx.map((s, j) => ({
-    title: kids[s].textContent.trim(),
+    title: (kids[s].dataset.onglet || kids[s].textContent).replace(/\s+/g, " ").trim(),
     nodes: kids.slice(s, j + 1 < idx.length ? idx[j + 1] : stop),
   }));
   secs.forEach((sc, i) => {
     const w = document.createElement("section");
     w.className = "subsec";
+    w.id = `sous-page-${i}`;
     w.dataset.sub = i;
+    w.setAttribute("role", "tabpanel");
+    w.setAttribute("aria-labelledby", `onglet-${i}`);
     main.insertBefore(w, sc.nodes[0]);
     sc.nodes.forEach((n) => w.appendChild(n));
+    if (i < secs.length - 1) {
+      const n = document.createElement("div");
+      n.className = "subsuite";
+      n.innerHTML = `<button type="button" class="btn ghost" data-pas="1">Suivant : ${esc(secs[i + 1].title.slice(0, 60))} ${FLECHE_D}</button>`;
+      w.appendChild(n);
+    }
   });
   const key = S.view,
     T = (S.tabs = S.tabs || {});
@@ -55,34 +137,60 @@ export function sectionize() {
     sel = d.length ? d[d.length - 1] : secs.length - 1;
     S.subJump = false;
   }
-  if (typeof sel !== "number" || sel >= secs.length) sel = 0;
+  if (typeof sel !== "number" || sel < 0 || sel >= secs.length) sel = 0;
   T[key] = sel;
-  const bar = document.createElement("nav");
+  const bar = document.createElement("div");
   bar.className = "subtabs";
-  bar.setAttribute("aria-label", "Sous-pages");
-  bar.innerHTML =
-    secs
-      .map((s, i) => `<button type="button" data-sub="${i}">${esc(s.title.replace(/\s+/g, " ").slice(0, 48))}</button>`)
-      .join("") + `<button type="button" class="all" data-sub="-1">Vue d'ensemble</button>`;
+  bar.innerHTML = `<div class="subtabs-liste" role="tablist" aria-label="Sous-pages">${secs
+    .map(
+      (s, i) =>
+        `<button type="button" role="tab" id="onglet-${i}" aria-controls="sous-page-${i}" data-sub="${i}">${esc(s.title.slice(0, 48))}</button>`,
+    )
+    .join(
+      "",
+    )}</div><div class="subtabs-pas"><span class="subtabs-pos" aria-live="polite"></span><button type="button" class="subtabs-fl" data-pas="-1" aria-label="Sous-page précédente">${FLECHE_G}</button><button type="button" class="subtabs-fl" data-pas="1" aria-label="Sous-page suivante">${FLECHE_D}</button></div>`;
   main.insertBefore(bar, main.querySelector("section.subsec"));
-  const apply = () => {
-    main.classList.toggle("sub-one", sel !== -1);
-    main
-      .querySelectorAll("section.subsec")
-      .forEach((w) => (w.style.display = sel === -1 || Number(w.dataset.sub) === sel ? "" : "none"));
-    bar
-      .querySelectorAll("button")
-      .forEach((b) => b.setAttribute("aria-current", String(Number(b.dataset.sub) === sel)));
+  main.classList.add("sub-one");
+  const liste = bar.querySelector(".subtabs-liste");
+  const apply = (sens = 0) => {
+    main.querySelectorAll("section.subsec").forEach((w) => {
+      const vis = Number(w.dataset.sub) === sel;
+      w.hidden = !vis;
+      w.classList.remove("entre-g", "entre-d");
+      if (vis && sens) {
+        void w.offsetWidth;
+        w.classList.add(sens > 0 ? "entre-d" : "entre-g");
+      }
+    });
+    bar.querySelectorAll("[role=tab]").forEach((b) => {
+      const on = Number(b.dataset.sub) === sel;
+      b.setAttribute("aria-selected", String(on));
+      b.tabIndex = on ? 0 : -1;
+      if (on && liste.scrollWidth > liste.clientWidth)
+        liste.scrollTo({
+          left: b.offsetLeft - liste.clientWidth / 2 + b.offsetWidth / 2,
+          behavior: sens ? "smooth" : "auto",
+        });
+    });
+    bar.querySelector(".subtabs-pos").textContent = `${sel + 1} / ${secs.length}`;
+    main.querySelectorAll("[data-carrousel]").forEach((c) => c.maj && requestAnimationFrame(c.maj));
+    bar.querySelector('[data-pas="-1"]').disabled = sel === 0;
+    bar.querySelector('.subtabs-pas [data-pas="1"]').disabled = sel === secs.length - 1;
   };
-  bar.querySelectorAll("button").forEach(
-    (b) =>
-      (b.onclick = () => {
-        sel = Number(b.dataset.sub);
-        T[key] = sel;
-        apply();
-        const top = bar.getBoundingClientRect().top;
-        if (top < 0) bar.scrollIntoView({ block: "start" });
-      }),
-  );
+  const aller = (n, focus) => {
+    if (n < 0 || n >= secs.length || n === sel) return;
+    const sens = n > sel ? 1 : -1;
+    sel = n;
+    T[key] = sel;
+    apply(sens);
+    if (bar.getBoundingClientRect().top < 0) bar.scrollIntoView({ block: "start" });
+    if (focus) bar.querySelector(`#onglet-${sel}`).focus();
+  };
+  courant = (d, e) => {
+    if (e) e.preventDefault();
+    aller(sel + d, e && e.target && e.target.closest && e.target.closest(".subtabs"));
+  };
+  bar.querySelectorAll("[role=tab]").forEach((b) => (b.onclick = () => aller(Number(b.dataset.sub))));
+  main.querySelectorAll("[data-pas]").forEach((b) => (b.onclick = () => aller(sel + Number(b.dataset.pas))));
   apply();
 }

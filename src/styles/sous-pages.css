@@ -1,0 +1,197 @@
+/**
+ * Sous-pages (ui/tabs.js) : une section à la fois, navigation horizontale.
+ * Barre d'onglets fixée en haut de la zone de contenu, flèches et position,
+ * entrée de la section par la gauche ou la droite selon le sens.
+ */
+.subtabs {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  margin: 4px 0 20px;
+  background: var(--bg, #fff);
+  border-bottom: 1px solid var(--trait);
+}
+.subtabs-liste {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+}
+.subtabs-liste::-webkit-scrollbar {
+  display: none;
+}
+.subtabs-liste button {
+  flex: none;
+  font: inherit;
+  font-size: 13.5px;
+  white-space: nowrap;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: var(--acier);
+  padding: 12px 16px 10px;
+  margin-bottom: -1px;
+  cursor: pointer;
+  transition:
+    color 0.15s,
+    border-color 0.15s;
+}
+.subtabs-liste button:hover {
+  color: var(--ink);
+}
+.subtabs-liste button[aria-selected="true"] {
+  color: var(--marine);
+  font-weight: 700;
+  border-bottom-color: var(--marine);
+}
+.subtabs-liste button:focus-visible,
+.subtabs-fl:focus-visible {
+  outline: 2px solid var(--marine);
+  outline-offset: -2px;
+}
+.subtabs-pas {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-left: 12px;
+  border-left: 1px solid var(--trait);
+}
+.subtabs-pos {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--acier);
+  margin-right: 4px;
+  min-width: 34px;
+  text-align: right;
+}
+.subtabs-fl {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--marine);
+  border: 1px solid var(--trait-fort);
+  border-radius: var(--rayon);
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+.subtabs-fl:hover:not(:disabled) {
+  background: var(--survol);
+  border-color: var(--marine);
+}
+.subtabs-fl:disabled {
+  color: var(--trait-fort);
+  border-color: var(--trait);
+  cursor: default;
+}
+#main.sub-one section.subsec > h2:first-child {
+  display: none;
+}
+section.subsec[hidden] {
+  display: none !important;
+}
+.subsuite {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+.subsuite .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+@keyframes entree-d {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+}
+@keyframes entree-g {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+}
+section.subsec.entre-d {
+  animation: entree-d 0.24s ease-out;
+}
+section.subsec.entre-g {
+  animation: entree-g 0.24s ease-out;
+}
+
+/* Carrousel horizontal de cartes (accueil, « Par sujet ») */
+.carrousel {
+  position: relative;
+}
+.carrousel-piste {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(280px, calc((100% - 32px) / 3));
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+.carrousel-piste::-webkit-scrollbar {
+  display: none;
+}
+.carrousel-piste > * {
+  scroll-snap-align: start;
+  margin: 0;
+}
+.carrousel-barre {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+.carrousel-barre .subtabs-pos {
+  margin-right: 6px;
+}
+
+@media (max-width: 860px) {
+  .subtabs-pos {
+    display: none;
+  }
+  .carrousel-piste {
+    grid-auto-columns: 86%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  section.subsec.entre-d,
+  section.subsec.entre-g {
+    animation: none;
+  }
+  .subtabs-liste,
+  .carrousel-piste {
+    scroll-behavior: auto;
+  }
+}
+@media print {
+  .subtabs,
+  .subsuite,
+  .carrousel-barre {
+    display: none !important;
+  }
+  section.subsec[hidden] {
+    display: block !important;
+  }
+}
+.carrousel-piste.accueil-grille {
+  grid-template-columns: none;
+  align-items: stretch;
+}
