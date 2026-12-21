@@ -78,7 +78,7 @@ export function vAttest() {
    <dt>Reprendre un consultant</dt><dd><select id="aCid"><option value="">saisie libre (stagiaire, ancien collaborateur)</option>${S.team.map((t) => `<option value="${esc(t.id)}" ${a.cid === t.id ? "selected" : ""}>${esc(t.id)} · ${esc(t.nom)}</option>`).join("")}</select> <span class="small muted">remplit les champs à partir de l'équipe et du contrat</span></dd>
    <dt>Civilité</dt><dd><select id="aCiv">${["M.", "Mme"].map((x) => `<option ${a.civ === x ? "selected" : ""}>${x}</option>`).join("")}</select></dd>
    <dt>Nom complet</dt><dd>${f("aNom", a.nom, "text", 'style="width:100%"')}</dd>
-   <dt>Fonction ou intitulé</dt><dd>${f("aFonc", a.fonction, "text", 'style="width:100%" placeholder="ex. Stagiaire – Chargé d\'appui projets"')}</dd>
+   <dt>Fonction ou intitulé</dt><dd>${f("aFonc", a.fonction, "text", 'style="width:100%" placeholder="ex. Chargé d\'appui projets"')}</dd>
    <dt>Département ou bureau</dt><dd>${f("aDept", a.dept, "text", 'style="width:100%" placeholder="ex. Gestion de projets"')}</dd>
    <dt>Du</dt><dd>${f("aStart", a.start, "date")} au ${f("aEnd", a.end, "date")} <span class="small muted">${a.type === "travail" ? "fin facultative" : ""}</span></dd>
    <dt>Durée (stage)</dt><dd>${f("aDur", a.duree, "text", 'placeholder="calculée si vide"')}</dd>
