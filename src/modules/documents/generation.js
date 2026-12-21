@@ -5,7 +5,7 @@
  */
 import { JLAB } from "../../config/constants.js";
 import { $ } from "../../core/dom.js";
-import { champsManquants, departementDe, manque, moisEntiers } from "../../core/cabinet.js";
+import { champsManquants, cssTexte, departementDe, manque, moisEntiers } from "../../core/cabinet.js";
 import { addDays, dateDoc, esc, fcfa, fr, todayIso } from "../../core/format.js";
 import { logAct } from "../../core/journal.js";
 import { ORDRE_LIAISONS, registerBinder } from "../../core/registry.js";
@@ -54,49 +54,64 @@ function riHtml() {
   close();
   return h;
 }
-const NAVY = "#1F3A5F",
-  GOLD = "#C9A04A";
+const NAVY = "#1F3A5F";
+/* Valeur saisie de l'identité, ou vide si elle manque : l'en-tête et le pied de page n'affichent jamais de marque « À compléter ». */
+const saisi = (v) => (v && !champsManquants(v).length ? String(v).trim() : "");
+/* Documents de plusieurs pages (contrats et avenants) : à l'impression, numéro de page dans la marge du bas, à côté de l'adresse. */
+const plusieursPages = (body) => /class="pb"|<h2>Article /.test(body);
+/**
+ * Page A4 des documents édités. Marges de 2,5 cm, petit logo en haut à gauche
+ * avec les coordonnées du cabinet, référence, corps du document, adresse en pied
+ * de page. À l'écran, le document se lit comme une feuille A4 posée sur un fond
+ * neutre, l'adresse en bas de la feuille. À l'impression (Chrome, Edge), l'adresse
+ * s'imprime dans la marge du bas de chaque page, sans prendre de place au texte.
+ * Les classes du corps (.who, .fait, .signer, table.pt, .kv, .note…) sont
+ * conservées pour les documents déjà validés et pour les tâches suivantes.
+ */
 export function docShell(title, body, land = false) {
-  const o = org();
-  const foot =
-    [o.email, o.tel].filter(Boolean).map(esc).join(" &nbsp;·&nbsp; ") +
-    (o.siege ? `<br>Siège social : ${esc(o.siege)}` : "");
-  return `\x3c!doctype html>\x3chtml lang="fr">\x3chead><meta charset="utf-8"><title>${esc(title)}</title><style>
-@page{size:A4 ${land ? "landscape" : "portrait"};margin:12mm 14mm}
+  const o = org(),
+    coord = [saisi(o.email), saisi(o.tel)].filter(Boolean),
+    pied = [saisi(o.nom), saisi(o.forme), saisi(o.siege) || saisi(o.adresse)].filter(Boolean),
+    long = plusieursPages(body),
+    W = land ? 297 : 210,
+    H = land ? 210 : 297;
+  return `\x3c!doctype html>\x3chtml lang="fr">\x3chead><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><style>
+@page{size:A4 ${land ? "landscape" : "portrait"};margin:25mm}
+${pied.length || long ? `@page{${pied.length ? `@bottom-${long ? "left" : "center"}{content:"${cssTexte(pied.join("  ·  "))}";font:7.5pt/1.5 Arial,Helvetica,sans-serif;color:#8a8f96;vertical-align:middle}` : ""}${long ? `@bottom-right{content:counter(page) " / " counter(pages);font:7.5pt/1.5 Arial,Helvetica,sans-serif;color:#8a8f96;vertical-align:middle}` : ""}}` : ""}
 *{box-sizing:border-box}
-body{font-family:Georgia,"Times New Roman",serif;font-size:11.5pt;line-height:1.6;color:#222;background:#fff;margin:0}
-.page{max-width:${land ? "1040px" : "760px"};margin:0 auto;padding:18px 10px}
-@media print{.land .page{max-width:none}}
 html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.rn{height:2px;background:${NAVY}}.rg{height:3px;background:${GOLD}}.gap{height:14px}
-.logo{text-align:center;margin:20px 0 6px}.logo img{height:${land ? 78 : 70}px}
-h1{font-size:${land ? 19 : 17}pt;color:${NAVY};text-align:center;margin:18px 0 22px;letter-spacing:.3px}
-h1 .l{display:inline-block;width:46px;border-top:1px solid ${GOLD};vertical-align:middle;margin:0 10px}
+body{font-family:Georgia,"Times New Roman",serif;font-size:11.5pt;line-height:1.6;color:#222;background:#f1f1ef;margin:0;padding:24px 0}
+.page{width:${W}mm;max-width:100%;min-height:${H}mm;margin:0 auto;padding:25mm;background:#fff;border:1px solid #e2e2de;display:flex;flex-direction:column}
+.corps{flex:1 0 auto}
+.tete{display:flex;justify-content:space-between;align-items:flex-start;gap:12mm;margin:0 0 14mm}
+.tete img{display:block;height:13mm;width:auto}
+.coord{font-family:Arial,Helvetica,sans-serif;font-size:8pt;line-height:1.55;color:#6b7078;text-align:right;padding-top:1mm}
+.ref{font-family:Arial,Helvetica,sans-serif;font-size:8.5pt;color:#6b7078;margin:0 0 8mm}
+.pied{font-family:Arial,Helvetica,sans-serif;font-size:7.5pt;line-height:1.5;color:#8a8f96;text-align:center;margin-top:12mm}
+h1{font-size:17pt;color:${NAVY};text-align:center;margin:0 0 10mm;letter-spacing:.3px}
 h2{font-size:12pt;color:${NAVY};margin:18px 0 4px}h3{color:${NAVY}}
 sup{font-size:.62em;line-height:0;vertical-align:.55em}
 .c{text-align:center}.n{color:${NAVY};font-weight:bold}
 .who{text-align:center;margin:20px 0 16px}.who b{display:block;font-family:Arial,Helvetica,sans-serif;font-size:14pt;color:${NAVY}}.who i{font-family:Arial,Helvetica,sans-serif;font-size:10.5pt;color:#777}
 .fait{text-align:right;font-style:italic;margin:28px 30px 10px 0}
-.signer{margin-left:auto;width:44%;border-top:1px solid ${NAVY};padding-top:6px;text-align:center;font-family:Arial,Helvetica,sans-serif;font-size:10pt;color:#666;min-height:96px}
+.signer{margin-left:auto;width:44%;border-top:1px solid ${NAVY};padding-top:6px;text-align:center;font-family:Arial,Helvetica,sans-serif;font-size:10pt;color:#666;min-height:96px;position:relative}
 .signer b{display:block;font-size:11.5pt;color:${NAVY}}
-.signer{position:relative}.signer img.sg{position:absolute;right:-4px;top:6px;height:104px;opacity:.95}
+.signer img.sg{position:absolute;right:-4px;top:6px;height:104px;opacity:.95}
 img.sg{display:block;height:80px;margin:6px 0}.pd{display:block;font-style:italic;color:#444;margin-bottom:4px}
-.ref{font-family:Arial,Helvetica,sans-serif;font-size:8.5pt;color:#777;text-align:right;margin:-4px 0 0}
 table.sig{width:100%;margin-top:40px;border-collapse:collapse}table.sig td{width:50%;vertical-align:top;padding-right:20px}
 .sl{display:block;width:80%;border-top:1px solid ${NAVY};margin:40px 0 4px}
 table.pt{width:100%;border-collapse:collapse;margin:8px 0;font-size:10.5pt}table.pt th,table.pt td{border:1px solid #cfd6df;padding:4px 7px;text-align:left;vertical-align:top}table.pt th{background:#EEF2F7;color:${NAVY};font-family:Arial,Helvetica,sans-serif;font-size:9.5pt}table.pt .r{text-align:right;white-space:nowrap}table.pt tr.tot td{font-weight:bold;background:#FAF6EC}
 .net{border:2px solid ${NAVY};padding:8px 14px;margin:12px 0;display:flex;justify-content:space-between;font-family:Arial,Helvetica,sans-serif;font-size:13pt;color:${NAVY};font-weight:bold}
 .kv{width:100%;border-collapse:collapse;font-size:10pt;margin:6px 0 10px}.kv td{padding:2px 6px;vertical-align:top}.kv td.k{color:#777;font-family:Arial,Helvetica,sans-serif;font-size:9pt;width:22%}
 .note{font-family:Arial,Helvetica,sans-serif;font-size:9pt;color:#666;border:1px solid #ccc;padding:6px 10px}
-.foot{text-align:center;font-family:Arial,Helvetica,sans-serif;font-size:8.5pt;color:#777;margin:18px 0 12px;line-height:1.5}
-@media print{.page{padding:0}.pb{page-break-before:always}}
-${land ? `body{font-size:10.5pt;line-height:1.5}.logo{margin:12px 0 2px}.logo img{height:60px}h1{margin:10px 0 14px;font-size:17pt}.who{margin:12px 0 10px}.fait{margin:16px 30px 6px 0}.signer{min-height:112px}.foot{margin:8px 0 8px}p{margin:8px 0}` : ""}
-</style>\x3c/head>\x3cbody><div class="page"><div class="rn"></div><div class="gap"></div><div class="rg"></div>
-<div class="logo"><img src="${LOGO}" alt="Synergie Sahel"></div>
-${S.docRef ? `<p class="ref">Réf. : ${esc(S.docRef)}</p>` : ""}${body}
-${foot ? `<div class="foot">${foot}</div>` : ""}<div class="rg"></div><div class="gap"></div><div class="rn"></div></div>\x3c/body>\x3c/html>`;
+@media screen and (max-width:640px){body{padding:0;background:#fff}.page{padding:10mm 7mm;border:0;min-height:0}.tete{margin-bottom:9mm}}
+@media print{body{background:#fff;padding:0}.page{display:block;width:auto;max-width:none;min-height:0;padding:0;border:0}.pied{display:none}.pb{page-break-before:always}}
+</style>\x3c/head>\x3cbody><div class="page">
+<header class="tete"><img src="${LOGO}" alt="Synergie Sahel">${coord.length ? `<div class="coord">${coord.map(esc).join("<br>")}</div>` : ""}</header>
+<div class="corps">${S.docRef ? `<p class="ref">Réf.&nbsp;: ${esc(S.docRef)}</p>` : ""}${body}</div>
+${pied.length ? `<footer class="pied">${pied.map(esc).join(" &nbsp;·&nbsp; ")}</footer>` : ""}</div>\x3c/body>\x3c/html>`;
 }
-export const titre = (t) => `<h1><span class="l"></span>${esc(t)}<span class="l"></span></h1>`;
+export const titre = (t) => `<h1>${esc(t)}</h1>`;
 const NB = ["", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix", "onze", "douze"];
 function duree(a, b) {
   if (!a || !b || b < a) return "";
@@ -119,7 +134,7 @@ export function signBlock(o) {
   const today = todayIso();
   return `<p class="fait">Fait à ${esc(o.ville)}, le ${dateDoc(S.attDate || today)}</p><div class="signer">${blocSignature(o)}</div>`;
 }
-/* Attestations et certificats (format paysage, charte du modèle) */
+/* Attestations et certificats (A4 portrait) */
 export function genAttest(a) {
   const o = org(),
     fem = a.civ === "Mme",
@@ -154,7 +169,7 @@ export function genAttest(a) {
   const body = `${titre(title.toUpperCase())}<p>${intro}</p>${who}${corps}${app}<p>${fin}</p>${signBlock(o)}`;
   return {
     title: `${title} – ${a.nom || ""}${ref ? " – " + ref.replace(/\//g, "-") : ""}`,
-    html: docShell(title, body, true),
+    html: docShell(title, body),
     body,
     hint: "",
   };
