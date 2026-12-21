@@ -80,9 +80,8 @@ export function docShell(title, body, land = false) {
 ${pied.length || long ? `@page{${pied.length ? `@bottom-${long ? "left" : "center"}{content:"${cssTexte(pied.join("  ·  "))}";font:7.5pt/1.5 Arial,Helvetica,sans-serif;color:#8a8f96;vertical-align:middle}` : ""}${long ? `@bottom-right{content:counter(page) " / " counter(pages);font:7.5pt/1.5 Arial,Helvetica,sans-serif;color:#8a8f96;vertical-align:middle}` : ""}}` : ""}
 *{box-sizing:border-box}
 html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-body{font-family:Georgia,"Times New Roman",serif;font-size:11.5pt;line-height:1.6;color:#222;background:#f1f1ef;margin:0;padding:24px 0}
-.page{width:${W}mm;max-width:100%;min-height:${H}mm;margin:0 auto;padding:25mm;background:#fff;border:1px solid #e2e2de;display:flex;flex-direction:column}
-.corps{flex:1 0 auto}
+body{font-family:Georgia,"Times New Roman",serif;font-size:11.5pt;line-height:1.6;color:#222;margin:0}
+@media screen{body{background:#f1f1ef;padding:24px 0}.page{width:${W}mm;max-width:100%;min-height:${H}mm;margin:0 auto;padding:25mm;background:#fff;border:1px solid #e2e2de;display:flex;flex-direction:column}.corps{flex:1 0 auto}}
 .tete{display:flex;justify-content:space-between;align-items:flex-start;gap:12mm;margin:0 0 14mm}
 .tete img{display:block;height:13mm;width:auto}
 .coord{font-family:Arial,Helvetica,sans-serif;font-size:8pt;line-height:1.55;color:#6b7078;text-align:right;padding-top:1mm}
@@ -100,12 +99,12 @@ sup{font-size:.62em;line-height:0;vertical-align:.55em}
 img.sg{display:block;height:80px;margin:6px 0}.pd{display:block;font-style:italic;color:#444;margin-bottom:4px}
 table.sig{width:100%;margin-top:40px;border-collapse:collapse}table.sig td{width:50%;vertical-align:top;padding-right:20px}
 .sl{display:block;width:80%;border-top:1px solid ${NAVY};margin:40px 0 4px}
-table.pt{width:100%;border-collapse:collapse;margin:8px 0;font-size:10.5pt}table.pt th,table.pt td{border:1px solid #cfd6df;padding:4px 7px;text-align:left;vertical-align:top}table.pt th{background:#EEF2F7;color:${NAVY};font-family:Arial,Helvetica,sans-serif;font-size:9.5pt}table.pt .r{text-align:right;white-space:nowrap}table.pt tr.tot td{font-weight:bold;background:#FAF6EC}
+table.pt{width:100%;border-collapse:collapse;margin:8px 0;font-size:10.5pt}table.pt th,table.pt td{border:1px solid #cfd6df;padding:4px 5px;text-align:left;vertical-align:top}table.pt th{background:#EEF2F7;color:${NAVY};font-family:Arial,Helvetica,sans-serif;font-size:9.5pt}table.pt .r{text-align:right;white-space:nowrap}table.pt tr.tot td{font-weight:bold;background:#FAF6EC}
 .net{border:2px solid ${NAVY};padding:8px 14px;margin:12px 0;display:flex;justify-content:space-between;font-family:Arial,Helvetica,sans-serif;font-size:13pt;color:${NAVY};font-weight:bold}
 .kv{width:100%;border-collapse:collapse;font-size:10pt;margin:6px 0 10px}.kv td{padding:2px 6px;vertical-align:top}.kv td.k{color:#777;font-family:Arial,Helvetica,sans-serif;font-size:9pt;width:22%}
 .note{font-family:Arial,Helvetica,sans-serif;font-size:9pt;color:#666;border:1px solid #ccc;padding:6px 10px}
-@media screen and (max-width:640px){body{padding:0;background:#fff}.page{padding:10mm 7mm;border:0;min-height:0}.tete{margin-bottom:9mm}}
-@media print{body{background:#fff;padding:0}.page{display:block;width:auto;max-width:none;min-height:0;padding:0;border:0}.pied{display:none}.pb{page-break-before:always}}
+@media screen and (max-width:640px){body{padding:0;background:#fff}.page{padding:10mm 7mm;border:0;min-height:0}.tete{margin-bottom:9mm}.corps{overflow-x:auto}}
+@media print{.pied{display:none}.pb{page-break-before:always}}
 </style>\x3c/head>\x3cbody><div class="page">
 <header class="tete"><img src="${LOGO}" alt="Synergie Sahel">${coord.length ? `<div class="coord">${coord.map(esc).join("<br>")}</div>` : ""}</header>
 <div class="corps">${S.docRef ? `<p class="ref">Réf.&nbsp;: ${esc(S.docRef)}</p>` : ""}${body}</div>
