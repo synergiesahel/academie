@@ -10,25 +10,25 @@ export const VIEWS = [
     "Au quotidien",
     [
       ["tableau", "Tableau de bord"],
-      ["actions", "Actions de la semaine"],
-      ["presence", "Présence et télétravail"],
-      ["conges", "Congés et absences"],
+      ["actions", "Actions"],
+      ["presence", "Présence"],
+      ["conges", "Congés"],
     ],
   ],
   [
     "Livraison et performance",
     [
-      ["livraison", "Priorités de livraison"],
+      ["livraison", "Livraison"],
       ["fiche", "Fiche consultant"],
       ["feux", "Feux tricolores"],
       ["qualite", "Contrôle qualité"],
-      ["evaluation", "Évaluation de la performance"],
+      ["evaluation", "Évaluation"],
     ],
   ],
   [
     "Formation",
     [
-      ["parcours", "Parcours mois par mois"],
+      ["parcours", "Parcours"],
       ["toolkits", "Toolkits"],
       ["outils", "Bibliothèque d'outils"],
       ["catalogue", "Formations en ligne"],
@@ -55,9 +55,9 @@ export const VIEWS = [
   [
     "Administration",
     [
-      ["acces", "Accès et rôles"],
+      ["acces", "Accès"],
       ["validations", "Validations"],
-      ["journal", "Journal des actions"],
+      ["journal", "Journal"],
       ["equipe", "Équipe"],
       ["parametres", "Paramètres"],
     ],
@@ -74,9 +74,9 @@ export const PERSO = [
   ["fiche", "Ma fiche"],
   ["actions", "Mes actions"],
   ["conges", "Mes congés"],
-  ["presence", "Présence et télétravail"],
+  ["presence", "Ma présence"],
   ["evaluation", "Mon évaluation"],
-  ["livraison", "Ma priorité de livraison"],
+  ["livraison", "Ma livraison"],
 ];
 /* ---------- Adresses lisibles et chargement différé ---------- */
 

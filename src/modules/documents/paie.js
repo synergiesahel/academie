@@ -191,21 +191,21 @@ export function vPaie() {
   let h = head(
     "Paie",
     `Bulletins de paie (contrats de travail) et états d'honoraires (contrats de prestation), payés au mois ou par livrable validé. Chaque document est numéroté au registre, puis envoyé au consultant par courriel en fin de mois.`,
-    `<div class="row"><button type="button" class="btn ghost" data-pm="-1">‹</button><b>${esc(moisLab(m))}</b><button type="button" class="btn ghost" data-pm="1">›</button><button type="button" class="btn ghost" data-pm="0">Mois en cours</button></div>`,
+    `<div class="row"><button type="button" class="btn ghost" data-pm="-1" aria-label="Mois précédent">‹</button><b>${esc(moisLab(m))}</b><button type="button" class="btn ghost" data-pm="1" aria-label="Mois suivant">›</button><button type="button" class="btn ghost" data-pm="0">Ce mois</button></div>`,
   );
   if (dLeft >= 0 && dLeft <= 5 && nSent < L.length)
     h += `<div class="banner">Fin de mois dans ${dLeft} jour(s) : ${L.length - nSent} document(s) de ${esc(moisLab(m))} restent à envoyer.</div>`;
   {
     const nNew = L.filter((t) => !doc(t.id)).length;
     if (nNew)
-      h += `<div class="row" style="margin:0 0 18px"><button type="button" class="btn" id="pAll">Préparer les ${nNew} bulletin(s) manquant(s) de ${esc(moisLab(m))}</button><span id="pAllMsg" class="small muted">Brouillons calculés depuis les fiches contractuelles, au prorata du mois.</span></div>`;
+      h += `<div class="row" style="margin:0 0 18px"><button type="button" class="btn" id="pAll" title="Préparer les ${nNew} bulletin(s) manquant(s) de ${esc(moisLab(m))}">Préparer ${nNew} bulletin(s)</button><span id="pAllMsg" class="small muted">Brouillons calculés depuis les fiches contractuelles, au prorata du mois.</span></div>`;
   }
   if (L.some((t) => kindOf(S.rh[t.id]) === "bulletin") && !st.cotisations.length)
     h += `<div class="banner">Aucune cotisation sociale n'est paramétrée : les bulletins sortiront sans retenue CNPS. Renseignez les taux avec votre comptable dans « Paramètres de paie » ci-dessous.</div>`;
   if (L.some((t) => kindOf(S.rh[t.id]) === "honoraires") && !Number(st.tauxRetenue))
     h += `<div class="banner">Le taux de retenue à la source sur les honoraires n'est pas renseigné (« Paramètres de paie »).</div>`;
   h += `<div class="tiles">${tile("À payer ce mois", String(L.length), "", "contrats actifs")}${tile("Validés", `${nVal}/${L.length}`, nVal === L.length && L.length ? "Vert" : "Orange", "montants arrêtés")}${tile("Numérotés", `${nProd}/${L.length}`, nProd === L.length && L.length ? "Vert" : "Orange", "inscrits au registre")}${tile("Envoyés", `${nSent}/${L.length}`, nSent === L.length && L.length ? "Vert" : dLeft <= 5 ? "Rouge" : "Orange", dLeft >= 0 ? `fin du mois dans ${dLeft} j` : "mois écoulé")}</div>`;
-  h += `<div class="row" style="margin:6px 0 10px"><button type="button" class="btn ghost" id="pPrep">Préparer les brouillons des contrats mensuels</button><span class="small" id="pPmsg"></span></div>`;
+  h += `<div class="row" style="margin:6px 0 10px"><button type="button" class="btn ghost" id="pPrep" title="Préparer les brouillons des contrats mensuels">Préremplir</button><span class="small" id="pPmsg"></span></div>`;
   h += `<div class="tw"><table><thead><tr><th>Consultant</th><th>Document</th><th>Mode</th><th class="num">Brut</th><th class="num">Net</th><th>Statut</th><th>Référence</th><th>Envoyé le</th></tr></thead><tbody>${
     L.map((t) => {
       const k = S.rh[t.id],
@@ -242,20 +242,20 @@ export function vPaie() {
       }</dd>`;
     } else if (P.periode === "jour") h += `<dt>Jours prestés</dt><dd>${n("pJours", P.jours)} × ${fcfa(P.taux)}</dd>`;
     else h += `<dt>${bul ? "Salaire de base" : "Honoraires du mois"}</dt><dd>${n("pBase", P.base)} FCFA</dd>`;
-    h += `<dt>Primes, indemnités, frais</dt><dd>${(P.gains || []).map((g, i) => `<div class="row" style="gap:6px;margin-bottom:4px"><input data-pg="${i}" data-k="lib" value="${esc(g.lib)}" placeholder="libellé"><input data-pg="${i}" data-k="montant" type="number" min="0" value="${esc(g.montant)}" style="width:120px">${bul ? `<label class="small"><input type="checkbox" data-pg="${i}" data-k="cot" ${g.cot ? "checked" : ""}> cotisable</label><label class="small"><input type="checkbox" data-pg="${i}" data-k="imp" ${g.imp ? "checked" : ""}> imposable</label>` : `<label class="small"><input type="checkbox" data-pg="${i}" data-k="imp" ${g.imp ? "checked" : ""}> soumis à retenue</label>`}<button type="button" class="btn ghost" data-pgdel="${i}">×</button></div>`).join("")}<button type="button" class="btn ghost" id="pGadd">+ ligne</button></dd>`;
+    h += `<dt>Primes, indemnités, frais</dt><dd>${(P.gains || []).map((g, i) => `<div class="row" style="gap:6px;margin-bottom:4px"><input data-pg="${i}" data-k="lib" value="${esc(g.lib)}" placeholder="libellé"><input data-pg="${i}" data-k="montant" type="number" min="0" value="${esc(g.montant)}" style="width:120px">${bul ? `<label class="small"><input type="checkbox" data-pg="${i}" data-k="cot" ${g.cot ? "checked" : ""}> cotisable</label><label class="small"><input type="checkbox" data-pg="${i}" data-k="imp" ${g.imp ? "checked" : ""}> imposable</label>` : `<label class="small"><input type="checkbox" data-pg="${i}" data-k="imp" ${g.imp ? "checked" : ""}> soumis à retenue</label>`}<button type="button" class="btn ghost" data-pgdel="${i}" aria-label="Retirer la ligne">×</button></div>`).join("")}<button type="button" class="btn ghost" id="pGadd">+ ligne</button></dd>`;
     if (bul)
       h += `<dt>IRPP du mois</dt><dd>${n("pIrpp", P.irpp)} FCFA <span class="small muted">montant calculé selon le barème en vigueur, saisi par le comptable</span></dd>`;
-    h += `<dt>Autres retenues</dt><dd>${(P.retenues || []).map((r, i) => `<div class="row" style="gap:6px;margin-bottom:4px"><input data-pr="${i}" data-k="lib" value="${esc(r.lib)}" placeholder="libellé"><input data-pr="${i}" data-k="montant" type="number" min="0" value="${esc(r.montant)}" style="width:120px"><button type="button" class="btn ghost" data-prdel="${i}">×</button></div>`).join("")}<button type="button" class="btn ghost" id="pRadd">+ retenue</button></dd>
+    h += `<dt>Autres retenues</dt><dd>${(P.retenues || []).map((r, i) => `<div class="row" style="gap:6px;margin-bottom:4px"><input data-pr="${i}" data-k="lib" value="${esc(r.lib)}" placeholder="libellé"><input data-pr="${i}" data-k="montant" type="number" min="0" value="${esc(r.montant)}" style="width:120px"><button type="button" class="btn ghost" data-prdel="${i}" aria-label="Retirer la retenue">×</button></div>`).join("")}<button type="button" class="btn ghost" id="pRadd">+ retenue</button></dd>
       <dt>Avance déjà versée</dt><dd>${n("pAv", P.avance)} FCFA</dd></dl></div>
       <div class="panel"><h3 style="margin-top:0">Calcul</h3><dl class="diag"><dt>${bul ? "Brut" : "Honoraires bruts"}</dt><dd>${fcfa(X.brut)}</dd>${X.D.map((d) => `<dt>${esc(d.lib)}</dt><dd>− ${fcfa(d.montant)}</dd>`).join("")}<dt><b>Net à payer</b></dt><dd><b>${fcfa(X.net)}</b></dd>${bul ? `<dt>Charges employeur</dt><dd>${fcfa(X.pat)}</dd>` : ""}</dl>
       <p class="small">Statut : <b>${esc(P.statut)}</b>${P.preparePar ? ` · préparé par ${esc(P.preparePar === S.uid ? "vous" : "un autre éditeur")}` : ""}${P.validePar ? ` · validé par ${esc(P.validePar === S.uid ? "vous" : "un autre éditeur")}` : ""}${P.ref ? ` · réf. ${esc(P.ref)}` : ""}${P.envoyeLe ? ` · envoyé le ${fr(P.envoyeLe)}` : ""}</p>
-      <div class="row"><button type="button" class="btn ghost" id="pSave">Enregistrer</button><button type="button" class="btn ghost" id="pVal" ${P.preparePar === S.uid && !peut("signer") ? 'disabled title="Double validation : une autre personne doit valider"' : ""}>Valider les montants</button><button type="button" class="btn" id="pGen" ${["Validé", "Produit", "Envoyé"].includes(P.statut) ? "" : "disabled"}>Produire le document</button><span class="small" id="pMsg"></span></div>
+      <div class="row"><button type="button" class="btn ghost" id="pSave">Enregistrer</button><button type="button" class="btn ghost" id="pVal" ${P.preparePar === S.uid && !peut("signer") ? 'disabled title="Double validation : une autre personne doit valider"' : ""}>Valider les montants</button><button type="button" class="btn" id="pGen" ${["Validé", "Produit", "Envoyé"].includes(P.statut) ? "" : "disabled"}>Produire</button><span class="small" id="pMsg"></span></div>
       ${
         P.ref
           ? (() => {
               const ml = payMail(P);
-              return `<div class="lbl" style="margin-top:12px">Envoi au consultant</div>${ml.to ? `<p class="small" style="margin:4px 0">À <span class="tag">${esc(ml.to)}</span> · objet « ${esc(ml.su)} ». Le courriel ne contient aucun montant. Téléchargez d'abord le document, puis joignez-le au brouillon : <a href="${esc(gmailLink(ml.to, ml.su, ml.body))}" target="_blank" rel="noopener">Gmail</a> · <a href="${esc(outlookLink(ml.to, ml.su, ml.body))}" target="_blank" rel="noopener">Outlook</a> · <a href="mailto:${esc(ml.to)}?subject=${encodeURIComponent(ml.su)}&body=${encodeURIComponent(ml.body)}">Messagerie de l'appareil</a></p>` : `<p class="err small">Adresse du consultant manquante : renseignez-la dans Équipe.</p>`}
-        <div class="row"><button type="button" class="btn ghost" id="pDoc">Rouvrir le document</button><label class="small">Envoyé le <input type="date" id="pSentD" value="${esc(P.envoyeLe || todayIso())}"></label><button type="button" class="btn ghost" id="pSent">Marquer comme envoyé</button></div>`;
+              return `<div class="lbl" style="margin-top:12px">Envoi au consultant</div>${ml.to ? `<p class="small" style="margin:4px 0">À <span class="tag">${esc(ml.to)}</span> · objet « ${esc(ml.su)} ». Le courriel ne contient aucun montant. Téléchargez d'abord le document, puis joignez-le au brouillon : <a href="${esc(gmailLink(ml.to, ml.su, ml.body))}" target="_blank" rel="noopener">Gmail</a> · <a href="${esc(outlookLink(ml.to, ml.su, ml.body))}" target="_blank" rel="noopener">Outlook</a> · <a href="mailto:${esc(ml.to)}?subject=${encodeURIComponent(ml.su)}&body=${encodeURIComponent(ml.body)}">Autre messagerie</a></p>` : `<p class="err small">Adresse du consultant manquante : renseignez-la dans Équipe.</p>`}
+        <div class="row"><button type="button" class="btn ghost" id="pDoc">Rouvrir</button><label class="small">Envoyé le <input type="date" id="pSentD" value="${esc(P.envoyeLe || todayIso())}"></label><button type="button" class="btn ghost" id="pSent" title="Marquer comme envoyé">Confirmer l'envoi</button></div>`;
             })()
           : ""
       }
@@ -268,7 +268,7 @@ export function vPaie() {
     <div><div class="lbl">Jour du rappel de paie (chaque mois)</div><input id="psRap" type="number" min="1" max="28" value="${esc(st.rappel || 25)}"></div>
     <div><div class="lbl">Jour limite de réclamation (mois suivant)</div><input id="psRec" type="number" min="1" max="28" value="${esc(st.reclamation)}"></div>
     <div class="full"><div class="lbl">Mode de versement imprimé sur les documents</div><input id="psVer" value="${esc(st.versement)}" style="width:100%" placeholder="ex. virement bancaire, mobile money"></div>
-    <div class="full row"><button type="button" class="btn ghost" id="psSave">Enregistrer les paramètres</button><span class="small" id="psMsg"></span></div></div></details>`;
+    <div class="full row"><button type="button" class="btn ghost" id="psSave">Enregistrer</button><span class="small" id="psMsg"></span></div></div></details>`;
   return h + `<div id="docOut"></div>`;
 }
 function readPay() {

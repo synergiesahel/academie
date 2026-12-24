@@ -1,5 +1,13 @@
 # Journal des modifications
 
+## 2.1.1 (libellés des boutons, branche refonte/boutons)
+
+- Boutons, liens d'action et entrées du menu ramenés à deux mots au plus. Six libellés gardent trois mots : « Inscrire au registre », « Valider les montants », « Clore et signer » (actions à conséquence) et « Tableau de bord », « Formations en ligne », « Fins de contrat » (menu).
+- Infobulle (`title`) ou nom accessible (`aria-label`) ajouté quand le libellé court perd une précision ou se répète sur la page (« Traiter », « Ouvrir », « Ajouter », « Annuler »), et sur les boutons faits d'un seul symbole (‹, ›, ×).
+- Accueil, bloc « À traiter » : la description reste en texte et un lien « Traiter » suit le nombre, comme dans le tableau de bord.
+- Le test `tests/boutons.test.js` refuse tout nouveau libellé de plus de deux mots écrit dans le code, hors exceptions listées.
+- Aucun changement de comportement, d'adresse ni de droit. Les titres des pages gardent leur nom complet. Les captures de `docs/captures/profils` montrent encore les anciens libellés du menu.
+
 ## 2.1.0 (affichage selon le profil, branche refonte/profils)
 
 ### Pilotage par config/roles.js

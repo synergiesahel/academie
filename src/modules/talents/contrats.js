@@ -62,7 +62,7 @@ export function vContrats() {
    <dt>Préavis (jours)</dt><dd>${f("kPrea", k.preavis ?? 30, "number", 'min="0"')}</dd>
    <dt>Règlement intérieur remis le</dt><dd>${f("kRI", k.riRemis, "date")} <span class="small muted">accusé de réception versé au dossier (RI, art. 3)</span></dd>
    <dt>Clauses particulières</dt><dd><textarea id="kClause">${esc(k.clauses || "")}</textarea></dd></dl>
-   <div class="row"><button type="button" class="btn" id="kSave">Enregistrer la fiche</button><button type="button" class="btn ghost" data-gen="contrat">Produire le contrat</button><span class="small" id="kMsg"></span></div></div>`;
+   <div class="row"><button type="button" class="btn" id="kSave">Enregistrer</button><button type="button" class="btn ghost" data-gen="contrat" title="Produire le contrat">Produire</button><span class="small" id="kMsg"></span></div></div>`;
   h += orgForm();
   h += `<div id="docOut"></div>`;
   return h;

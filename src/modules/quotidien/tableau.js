@@ -20,7 +20,7 @@ function todoPanel() {
   if (!(S.live && peut("taches.admin"))) return "";
   if (!T.length)
     return `<div class="banner info">Rien en attente : congés, contrats, fins de contrat, paie et recrutement sont à jour.</div>`;
-  return `<h2>À traiter</h2><div class="tw" style="margin-bottom:28px"><table><thead><tr><th>Tâche</th><th class="num">Nombre</th><th>Concerne</th><th></th></tr></thead><tbody>${T.map((t) => `<tr><td>${esc(t.lab)}</td><td class="num"><b>${t.n}</b></td><td class="small muted">${esc(t.hint || "")}</td><td style="text-align:right"><button type="button" class="btn ghost" data-jump="${esc(t.view)}|${esc(t.key || "")}|${esc(t.val || "")}">Traiter</button></td></tr>`).join("")}</tbody></table></div>`;
+  return `<h2>À traiter</h2><div class="tw" style="margin-bottom:28px"><table><thead><tr><th>Tâche</th><th class="num">Nombre</th><th>Concerne</th><th></th></tr></thead><tbody>${T.map((t) => `<tr><td>${esc(t.lab)}</td><td class="num"><b>${t.n}</b></td><td class="small muted">${esc(t.hint || "")}</td><td style="text-align:right"><button type="button" class="btn ghost" data-jump="${esc(t.view)}|${esc(t.key || "")}|${esc(t.val || "")}" aria-label="Traiter : ${esc(t.lab)}">Traiter</button></td></tr>`).join("")}</tbody></table></div>`;
 }
 export function vTableau() {
   if (!S.team.length)

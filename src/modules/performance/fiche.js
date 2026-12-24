@@ -134,10 +134,10 @@ export function vFiche() {
       pb = S.paie[c.id + "_" + mm],
       docs = (S.registre || []).filter((r) => r.cid === c.id).length;
     h += `<h2>Dossier RH</h2><div class="tw" style="margin-bottom:28px"><table><tbody>
-     <tr><td>Contrat</td><td>${k.type ? esc(k.type) + " · du " + fr(k.start) + (effEnd(k) ? " au " + fr(effEnd(k)) : "") : '<span class="pill Orange">fiche à compléter</span>'} ${effEnd(k) ? pill(endFeu(k)) : ""}</td><td style="text-align:right"><button type="button" class="btn ghost" data-jump="contrats|csel|${esc(c.id)}">Ouvrir</button></td></tr>
-     <tr><td>Congés ${y}</td><td>${pris} jour(s) pris, ${Math.max(0, rhs().congeAnnuel - pris)} restant(s)${attente ? ` · ${attente} demande(s) en attente` : ""}</td><td style="text-align:right"><button type="button" class="btn ghost" data-jump="conges||">Ouvrir</button></td></tr>
-     <tr><td>Paie ${esc(moisLab(mm))}</td><td>${pb ? esc(pb.statut || "Brouillon") + (pb.totals ? " · net " + fcfa(pb.totals.net) : "") + (pb.envoyeLe ? " · envoyé" : "") : "non préparée"}</td><td style="text-align:right"><button type="button" class="btn ghost" data-jump="paie|psel|${esc(c.id)}">Ouvrir</button></td></tr>
-     <tr><td>Documents numérotés</td><td>${docs}</td><td style="text-align:right"><button type="button" class="btn ghost" data-jump="registre||">Ouvrir</button></td></tr>
+     <tr><td>Contrat</td><td>${k.type ? esc(k.type) + " · du " + fr(k.start) + (effEnd(k) ? " au " + fr(effEnd(k)) : "") : '<span class="pill Orange">fiche à compléter</span>'} ${effEnd(k) ? pill(endFeu(k)) : ""}</td><td style="text-align:right"><button type="button" class="btn ghost" data-jump="contrats|csel|${esc(c.id)}" aria-label="Ouvrir le contrat">Ouvrir</button></td></tr>
+     <tr><td>Congés ${y}</td><td>${pris} jour(s) pris, ${Math.max(0, rhs().congeAnnuel - pris)} restant(s)${attente ? ` · ${attente} demande(s) en attente` : ""}</td><td style="text-align:right"><button type="button" class="btn ghost" data-jump="conges||" aria-label="Ouvrir les congés">Ouvrir</button></td></tr>
+     <tr><td>Paie ${esc(moisLab(mm))}</td><td>${pb ? esc(pb.statut || "Brouillon") + (pb.totals ? " · net " + fcfa(pb.totals.net) : "") + (pb.envoyeLe ? " · envoyé" : "") : "non préparée"}</td><td style="text-align:right"><button type="button" class="btn ghost" data-jump="paie|psel|${esc(c.id)}" aria-label="Ouvrir la paie">Ouvrir</button></td></tr>
+     <tr><td>Documents numérotés</td><td>${docs}</td><td style="text-align:right"><button type="button" class="btn ghost" data-jump="registre||" aria-label="Ouvrir le registre">Ouvrir</button></td></tr>
     </tbody></table></div>`;
   }
   h += `<div class="grid2"><div><h2>Indicateurs comparés</h2><div class="tw"><table><thead><tr><th>Indicateur</th><th class="num">Consultant</th><th class="num">Grade</th><th class="num">Cabinet</th><th>Feu</th></tr></thead><tbody>

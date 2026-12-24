@@ -25,10 +25,10 @@ function mailBlock(a) {
     (m.body || "") +
     (a.liens && a.liens.length ? "\n\nDocuments :\n" + a.liens.map((l) => `${l.label} : ${l.url}`).join("\n") : "");
   return `<div class="small" style="margin-top:4px">Courriel à <span class="tag" style="user-select:all">${esc(m.to)}</span> · objet « ${esc(m.subject || a.titre)} » ·
-   <a href="${esc(gmailLink(m.to, m.subject || a.titre, body))}" target="_blank" rel="noopener">Ouvrir dans Gmail</a> ·
+   <a href="${esc(gmailLink(m.to, m.subject || a.titre, body))}" target="_blank" rel="noopener">Gmail</a> ·
    <a href="${esc(outlookLink(m.to, m.subject || a.titre, body))}" target="_blank" rel="noopener">Outlook</a> ·
-   <a href="mailto:${esc(m.to)}?subject=${encodeURIComponent(m.subject || a.titre)}&body=${encodeURIComponent(body)}">Messagerie de l'appareil</a> ·
-   <button type="button" class="btn ghost" style="padding:1px 8px" data-acopy="${esc(a.id)}">Copier le courriel</button> <span class="small" data-acmsg="${esc(a.id)}"></span></div>`;
+   <a href="mailto:${esc(m.to)}?subject=${encodeURIComponent(m.subject || a.titre)}&body=${encodeURIComponent(body)}">Autre messagerie</a> ·
+   <button type="button" class="btn ghost" style="padding:1px 8px" data-acopy="${esc(a.id)}" title="Copier le courriel">Copier</button> <span class="small" data-acmsg="${esc(a.id)}"></span></div>`;
 }
 export function vActions() {
   if (!S.aweek) S.aweek = monday(todayIso());
@@ -93,7 +93,7 @@ export function vActions() {
       h += `<tr data-act="${esc(a.id)}"><td style="min-width:240px"><b>${esc(a.titre)}</b>${a.priorite === "Haute" ? ' <span class="pill Rouge">priorité haute</span>' : ""}${late(a) ? ' <span class="pill Rouge">en retard</span>' : ""}${a.note ? `<div class="small muted">${esc(a.note)}</div>` : ""}${mailBlock(a)}</td>
       <td class="small" style="white-space:nowrap">${esc(coachName(a.cid))}</td><td>${fr(a.echeance)}</td>
       <td><select data-ast ${ro ? "disabled" : ""}>${ASTAT.map((s) => `<option ${a.statut === s ? "selected" : ""}>${s}</option>`).join("")}</select> ${AFEU[a.statut] ? `<span class="dot" style="background:var(--${AFEU[a.statut] === "Vert" ? "ok" : AFEU[a.statut] === "Orange" ? "warn" : "bad"})"></span>` : ""}</td>
-      <td class="small">${(a.liens || []).map((l, i) => `<div><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label || "Document")}</a>${ro ? "" : ` <button type="button" class="btn ghost" style="padding:0 6px" data-adel="${i}" title="Retirer ce lien">×</button>`}</div>`).join("")}
+      <td class="small">${(a.liens || []).map((l, i) => `<div><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label || "Document")}</a>${ro ? "" : ` <button type="button" class="btn ghost" style="padding:0 6px" data-adel="${i}" title="Retirer ce lien" aria-label="Retirer ce lien">×</button>`}</div>`).join("")}
         ${ro ? "" : `<div class="row" style="gap:4px;margin-top:4px"><input data-al placeholder="libellé" style="width:90px"><input data-au placeholder="https://…" style="width:150px"><button type="button" class="btn ghost" style="padding:1px 8px" data-aaddl>+ lien</button></div>`}</td>
       <td>${ro ? "" : `<input data-anote placeholder="commentaire" value="${esc(a.note || "")}" style="width:140px"> <button type="button" class="btn ghost" data-asave>Enregistrer</button> <button type="button" class="btn ghost" data-anext title="Copier l'action dans la semaine suivante">Reporter</button> <span class="small" data-amsg></span>`}</td></tr>`;
     }

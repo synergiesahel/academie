@@ -28,7 +28,7 @@ function lienBloc(l) {
     : l.jump
       ? `data-jump="${esc(l.jump)}"`
       : `data-go="${esc(l.vue)}"`;
-  return `<p class="bloc-lien"><a href="${pathOf(l.vue)}" ${attr}>Ouvrir ${esc((LIBELLE[l.vue] || l.vue).toLowerCase())}</a></p>`;
+  return `<p class="bloc-lien"><a href="${pathOf(l.vue)}" ${attr} aria-label="Ouvrir ${esc((LIBELLE[l.vue] || l.vue).toLowerCase())}">Ouvrir</a></p>`;
 }
 function rendreBloc(k, b, i) {
   const id = `bloc-${i}`;

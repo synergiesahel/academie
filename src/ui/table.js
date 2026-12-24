@@ -23,7 +23,7 @@ export function paginate() {
       rows.forEach((r, i) => (r.style.display = i < shown ? "" : "none"));
       btn.innerHTML =
         shown < rows.length
-          ? `<button type="button" class="btn ghost">Afficher ${Math.min(15, rows.length - shown)} lignes de plus</button><button type="button" class="btn ghost">Tout afficher (${rows.length})</button><span class="small muted">${shown} sur ${rows.length}</span>`
+          ? `<button type="button" class="btn ghost" title="Afficher ${Math.min(15, rows.length - shown)} lignes de plus">Afficher plus</button><button type="button" class="btn ghost">Tout afficher (${rows.length})</button><span class="small muted">${shown} sur ${rows.length}</span>`
           : `<button type="button" class="btn ghost">Réduire</button><span class="small muted">${rows.length} lignes</span>`;
       const bs = btn.querySelectorAll("button");
       if (shown < rows.length) {
