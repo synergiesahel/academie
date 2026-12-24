@@ -42,6 +42,9 @@ function relier() {
         if (users.length < 200) return tous;
       }
     },
+    async communValide(p_mdp: string) {
+      return sur(await admin.schema("academie").rpc("premiere_connexion_valide", { p_mdp })) === true;
+    },
     async motDePasseBon(email: string, password: unknown) {
       if (typeof password !== "string" || !password) return false;
       // Client à part : la session d'essai ne doit pas remplacer la clé de service.
@@ -52,26 +55,26 @@ function relier() {
       return !error;
     },
     // Supabase Auth ferme toutes les sessions du compte quand son mot de passe change ainsi.
-    async changer(id: string, password: string, etat: string) {
+    async changer(id: string, password: string, etat: string | null) {
       sur(await admin.auth.admin.updateUserById(id, { password, app_metadata: { academie_mdp: etat } }));
     },
-    async creer(email: string, password: string) {
+    async creer(email: string, password: string, etat: string | null) {
       sur(
         await admin.auth.admin.createUser({
           email,
           password,
           email_confirm: true,
           user_metadata: { source: "academie" },
-          app_metadata: { academie_mdp: "provisoire" },
+          app_metadata: etat ? { academie_mdp: etat } : {},
         }),
       );
     },
-    async noter(moi: { id: string; email?: string }, email: string, cible: string) {
+    async noter(evenement: string, moi: { id: string; email?: string } | undefined, email: string, cible: string) {
       sur(
         await admin.schema("academie").from("journal_acces").insert({
-          acteur: moi.id,
-          acteur_email: moi.email,
-          evenement: "reinitialisation_mdp",
+          acteur: moi?.id,
+          acteur_email: moi?.email,
+          evenement,
           cible,
           apres: { email },
         }),

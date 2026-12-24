@@ -5,7 +5,7 @@
  */
 import { esc } from "../core/format.js";
 import { sb } from "../core/supabase.js";
-import { ouvrirReinitialisation, peutReinitialiser } from "./mots-de-passe.js";
+import { ouvrirReinitialisation, peutReinitialiser, premiereConnexion } from "./mots-de-passe.js";
 
 let gate = null;
 
@@ -72,7 +72,7 @@ export function showGate(step, note, email) {
     g.querySelector("#gRe").onclick = () => location.reload();
     return;
   }
-  g.innerHTML = `<form class="box" novalidate><h1>Académie Synergie Sahel</h1><p>Espace réservé au personnel du cabinet.</p><label for="gMail">Adresse électronique</label><input id="gMail" type="email" autocomplete="username" value="${esc(email || "")}"><label for="gPass">Mot de passe</label><input id="gPass" type="password" autocomplete="current-password"><button type="submit" id="gSend">Se connecter</button><p class="aide">Première connexion ou mot de passe oublié : demandez un mot de passe provisoire à la gérante ou à la direction.</p><div class="msg ${note && note.err ? "err" : ""}" id="gMsg" role="status">${esc((note && note.t) || "")}</div></form>`;
+  g.innerHTML = `<form class="box" novalidate><h1>Académie Synergie Sahel</h1><p>Espace réservé au personnel du cabinet.</p><label for="gMail">Adresse électronique</label><input id="gMail" type="email" autocomplete="username" value="${esc(email || "")}"><label for="gPass">Mot de passe</label><input id="gPass" type="password" autocomplete="current-password"><button type="submit" id="gSend">Se connecter</button><p class="aide">Première connexion : utilisez le mot de passe donné par la direction, puis choisissez le vôtre. Mot de passe oublié : demandez-en un provisoire à la gérante ou à la direction.</p><div class="msg ${note && note.err ? "err" : ""}" id="gMsg" role="status">${esc((note && note.t) || "")}</div></form>`;
   const m = g.querySelector("#gMsg"),
     i = g.querySelector("#gMail"),
     p = g.querySelector("#gPass"),
@@ -91,7 +91,11 @@ export function showGate(step, note, email) {
     m.className = "msg";
     m.textContent = "Connexion…";
     /* Réussite : session.js reçoit la session et ouvre l'Académie. */
-    const { error } = await sb().auth.signInWithPassword({ email: e, password: p.value });
+    let { error } = await sb().auth.signInWithPassword({ email: e, password: p.value });
+    if (error && error.code === "invalid_credentials") {
+      const r = await premiereConnexion(e, p.value);
+      if (r) ({ error } = await sb().auth.signInWithPassword({ email: r.email, password: r.mdp }));
+    }
     b.disabled = false;
     if (error) {
       erreur(messageConnexion(error));

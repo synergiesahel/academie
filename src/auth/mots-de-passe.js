@@ -32,6 +32,12 @@ async function demander(corps) {
   return d;
 }
 
+/**
+ * Première connexion avec le mot de passe commun donné par la direction : rend l'adresse et un mot de
+ * passe provisoire pour ouvrir la session, ou null s'il ne s'agit pas d'une première connexion.
+ */
+export const premiereConnexion = (email, commun) => demander({ action: "premiere", email, commun }).catch(() => null);
+
 /** Vrai si la personne doit choisir son mot de passe avant d'entrer (provisoire, ou jamais choisi). */
 export const doitChoisir = (user) => !user.app_metadata || user.app_metadata.academie_mdp !== "choisi";
 
