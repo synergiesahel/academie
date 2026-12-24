@@ -6,6 +6,7 @@
  */
 import { D, fire, markReady, session } from "../core/store.js";
 import { HERE, createSupabase, sb } from "../core/supabase.js";
+import { lireDocuments } from "./chargement.js";
 import { hideGate, showConnecting, showGate } from "./gate.js";
 
 let started = false;
@@ -21,17 +22,21 @@ async function start(s) {
     return;
   }
   session.ROLE = role;
-  let from = 0;
-  for (;;) {
-    const { data, error: e } = await sb()
-      .schema("academie")
-      .from("docs")
-      .select("path,data")
-      .range(from, from + 999);
-    if (e) break;
-    data.forEach((r) => (D[r.path] = r.data));
-    if (data.length < 1000) break;
-    from += 1000;
+  try {
+    Object.assign(
+      D,
+      await lireDocuments((de, a) =>
+        sb().schema("academie").from("docs").select("path,data").order("path").range(de, a),
+      ),
+    );
+  } catch (e) {
+    started = false;
+    console.error(e);
+    showGate("email", {
+      t: "Vos données n'ont pas pu être chargées. Vérifiez la connexion internet puis rechargez la page.",
+      err: true,
+    });
+    return;
   }
   const mine = Object.values(D).find((v) => v && v.uid === session.ME.id && v.email);
   session.NOM = mine ? mine.nom : "";

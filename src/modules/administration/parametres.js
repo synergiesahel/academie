@@ -56,6 +56,8 @@ async function saveSettings() {
   const thr = {};
   for (const k of Object.keys(S.settings.thr)) thr[k] = [num("tv_" + k), num("to_" + k)];
   const st = {
+    /* Les réglages saisis ailleurs (paie, identité du cabinet) sont conservés. */
+    ...S.settings,
     start: g("pStart"),
     situation: g("pSit"),
     daysPerMonth: num("pDays"),
@@ -66,7 +68,6 @@ async function saveSettings() {
     noteMax: num("pNM"),
     thr,
     simulation: $("#pSim").checked,
-    org: S.settings.org || {},
     rh: { maxTele: num("rT"), teamDay: g("rD"), congeAnnuel: num("rC"), alertRouge: num("rR"), alertOrange: num("rO") },
   };
   if (!st.start) {

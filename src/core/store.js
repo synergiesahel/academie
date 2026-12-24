@@ -56,7 +56,10 @@ const put = async (p, v) => {
   D[p] = clone(v);
   fire(p);
 };
+/* Même format que les identifiants déjà en base. */
+const nouvelId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const doc = (p) => ({
+  id: p.split("/").slice(1).join("/"),
   get: async () => docSnap(p),
   set: async (v) => put(p, clone(v)),
   update: async (v) => {
@@ -71,12 +74,13 @@ const db = {
   collection: (c) => ({
     get: async () => colSnap(c),
     add: async (v) => {
-      const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      const id = nouvelId();
       await doc(c + "/" + id).set(v);
       return { id };
     },
     onSnapshot: (cb) => sub(L.col, c, cb, () => colSnap(c)),
-    doc: (id) => doc(c + "/" + id),
+    /* Sans identifiant : nouveau document, comme dans Firestore. */
+    doc: (id = nouvelId()) => doc(c + "/" + id),
   }),
 };
 const user = {

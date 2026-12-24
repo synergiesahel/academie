@@ -1,5 +1,12 @@
 # Journal des modifications
 
+## 2.3.5 (fiabilité des saisies)
+
+- Actions et candidats : chaque ajout crée un nouvel enregistrement. Auparavant, le deuxième ajout prenait la place du premier. Même correction pour « Reporter » une action.
+- Paramètres : l'enregistrement conserve les réglages de paie (cotisations, retenue, rappel, mode de versement).
+- Paie : un bulletin validé ou numéroté puis corrigé redevient un brouillon ; il est à valider de nouveau, puis à produire sous une nouvelle référence. L'ancienne référence reste notée sur le bulletin et au journal. Une personne autre que la gérante ne peut pas valider un montant qu'elle vient de modifier. Tous les brouillons préparés en groupe portent le nom de la personne qui les a préparés.
+- Ouverture : si les données ne se chargent pas entièrement, un message le dit au lieu d'ouvrir l'Académie sur des données partielles. Chaque page refusée est redemandée deux fois.
+
 ## 2.3.4 (export PDF et modèle commun à tous les documents)
 
 - Bouton « Enregistrer en PDF » sur un document validé : il ouvre la fenêtre d'impression du navigateur sur le document seul, une fois ses polices et la signature chargées ; le nom proposé reprend le titre et la référence (« Attestation_de_stage-Mme_Achta_Démo-SS-RH-2026-001 »). Le PDF a la même mise en page que l'aperçu, découpée en pages A4. Sur téléphone, le document s'ouvre dans un nouvel onglet, sans script, pour Partager puis Imprimer.

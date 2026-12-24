@@ -23,6 +23,7 @@ import { logAct } from "../../core/journal.js";
 import { render } from "../../core/router.js";
 import { S } from "../../core/state.js";
 import { docShell, produce, showDocObj, showManques, signBlock, titre, withRef } from "./generation.js";
+import { estModifie, refusValidation, rouvrir } from "./regles-paie.js";
 import { kindOf, payables, pset } from "./service.js";
 import { effEnd } from "../quotidien/service.js";
 import { org } from "../talents/service.js";
@@ -348,17 +349,15 @@ async function prepAll() {
     out.textContent = `${ok} bulletin(s) préparé(s) en brouillon${skip.length ? `. À faire à la main (paiement par livrable) : ${skip.join(", ")}` : ""}. Vérifiez puis validez chaque bulletin.`;
   }
 }
-async function savePay(statut) {
-  const P = readPay(),
+/** Enregistre le bulletin à l'écran ; « valider » arrête en plus ses montants. */
+async function savePay(valider) {
+  const saisie = readPay(),
+    P = { ...saisie },
     m = $("#pMsg");
   if (P.mode === "Par livrable" && (P.livs || []).some((l) => !l.valideLe)) {
     m.className = "err";
     m.textContent = "Indiquez la date de validation de chaque livrable coché.";
     return false;
-  }
-  if (statut) P.statut = statut;
-  else if (P.statut !== "Brouillon" && P.ref) {
-    /* modification après numérotation */
   }
   const X = calcPay(P);
   if (X.net < 0) {
@@ -366,27 +365,52 @@ async function savePay(statut) {
     m.textContent = "Le net est négatif : vérifiez les retenues.";
     return false;
   }
-  if (statut === "Validé") {
-    if (P.preparePar && P.preparePar === S.uid && !peut("signer")) {
+  const totaux = { brut: X.brut, net: X.net, ret: X.ret, pat: X.pat },
+    enregistre = S.paie[P.cid + "_" + P.mois],
+    modifie = estModifie(P, totaux, enregistre),
+    ancienneRef = P.ref;
+  if (valider) {
+    const refus = refusValidation({ modifie, preparePar: P.preparePar, uid: S.uid, signataire: peut("signer") });
+    if (refus) {
       m.className = "err";
-      m.textContent = "Double validation : une autre personne que celle qui a préparé doit valider (ou la Gérante).";
-      P.statut = "Brouillon";
+      m.textContent = refus;
       return false;
     }
+    if (!modifie && P.statut !== "Brouillon") {
+      m.className = "small";
+      m.textContent = "Montants déjà validés.";
+      return false;
+    }
+    if (modifie) Object.assign(P, rouvrir(P));
+    P.statut = "Validé";
     P.validePar = S.uid;
     P.valideLe = nowIso();
   } else {
+    if (!modifie && P.preparePar) {
+      m.className = "small";
+      m.textContent = "Aucune modification à enregistrer.";
+      return false;
+    }
+    Object.assign(P, rouvrir(P));
     P.preparePar = S.uid;
-    P.validePar = "";
-    if (P.statut === "Validé") P.statut = "Brouillon";
   }
-  P.totals = { brut: X.brut, net: X.net, ret: X.ret, pat: X.pat };
+  const remplacee = ancienneRef && !P.ref ? ` · ${ancienneRef} remplacé` : "";
+  P.totals = totaux;
   P.updatedAt = new Date().toISOString();
   try {
     await S.db.doc("paie/" + P.cid + "_" + P.mois).set(JSON.parse(JSON.stringify(P)));
-    logAct("paie", `${moisLab(P.mois)} · ${statut ? "validation" : "préparation"} · net ${fcfa(X.net)}`, P.cid);
+    logAct(
+      "paie",
+      `${moisLab(P.mois)} · ${valider ? "validation" : "préparation"} · net ${fcfa(X.net)}${remplacee}`,
+      P.cid,
+    );
+    Object.assign(saisie, P);
     m.className = "saved";
-    m.textContent = statut ? "Montants validés" : "Enregistré";
+    m.textContent = valider
+      ? "Montants validés"
+      : remplacee
+        ? "Enregistré : bulletin à revalider, puis à produire sous une nouvelle référence."
+        : "Enregistré";
     return true;
   } catch (e) {
     m.className = "err";
@@ -450,17 +474,23 @@ export function bindPaie() {
       }),
   );
   const sv = $("#pSave");
-  if (sv) sv.onclick = () => savePay(S.pdraft.ref ? S.pdraft.statut : "Brouillon");
+  if (sv) sv.onclick = () => savePay(false);
   const vl = $("#pVal");
   if (vl)
     vl.onclick = async () => {
-      if (await savePay("Validé")) render();
+      if (await savePay(true)) render();
     };
   const gn = $("#pGen");
   if (gn)
     gn.onclick = () => {
       const P = readPay(),
         c = S.team.find((t) => t.id === P.cid) || {};
+      if (estModifie(P, calcPay(P), S.paie[P.cid + "_" + P.mois])) {
+        $("#pMsg").className = "err";
+        $("#pMsg").textContent =
+          "Les montants ont changé depuis la validation : enregistrez-les et faites-les valider avant de produire le document.";
+        return;
+      }
       produce(
         { type: P.kind, cid: P.cid, nom: c.nom, civ: c.civ, date: lastDay(P.mois), objet: moisLab(P.mois) },
         () => genPay(P),
@@ -477,7 +507,7 @@ export function bindPaie() {
   const pd = $("#pDoc");
   if (pd)
     pd.onclick = () => {
-      const P = S.pdraft,
+      const P = S.paie[S.pdraft.cid + "_" + S.pdraft.mois] || S.pdraft,
         c = S.team.find((t) => t.id === P.cid) || {},
         build = () => genPay(P),
         d = withRef(P.ref, build),
@@ -497,12 +527,14 @@ export function bindPaie() {
   const ps = $("#pSent");
   if (ps)
     ps.onclick = async () => {
-      const P = S.pdraft;
+      /* L'envoi porte sur le bulletin enregistré, pas sur une saisie en cours. */
+      const P = JSON.parse(JSON.stringify(S.paie[S.pdraft.cid + "_" + S.pdraft.mois] || S.pdraft));
       P.envoyeLe = $("#pSentD").value || todayIso();
       P.statut = "Envoyé";
       try {
         await S.db.doc("paie/" + P.cid + "_" + P.mois).set(JSON.parse(JSON.stringify(P)));
         logAct("paie", `${moisLab(P.mois)} · envoyé le ${fr(P.envoyeLe)}`, P.cid);
+        S.pdraft = P;
         render();
       } catch (e) {
         $("#pMsg").className = "err";
@@ -521,6 +553,8 @@ export function bindPaie() {
           if ((k.modePaie || "Mensuel") !== "Mensuel" || S.paie[t.id + "_" + m]) continue;
           const P = payDefaults(t.id, m),
             X = calcPay(P);
+          P.preparePar = S.uid;
+          P.updatedAt = new Date().toISOString();
           P.totals = { brut: X.brut, net: X.net, ret: X.ret, pat: X.pat };
           await S.db.doc("paie/" + t.id + "_" + m).set(P);
           n++;
