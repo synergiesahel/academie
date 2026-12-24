@@ -41,6 +41,12 @@
 - À l'écran, le document se présente comme une feuille A4 sur fond neutre ; sur téléphone, la feuille occupe la largeur de l'écran.
 - Les documents déjà numérotés gardent leur présentation d'origine. Typographie, texte et bloc signature : tâches suivantes.
 
+## 2.3.0 (navigation horizontale)
+
+- Les sous-sections d'une rubrique se lisent l'une après l'autre, de gauche à droite : onglets fixés en haut, flèches et position « 2 / 4 », bouton « Suivant » en bas de chaque sous-page, touches ← → et glissé horizontal sur écran tactile. La « Vue d'ensemble », qui empilait toutes les sections, est retirée ; l'impression garde toutes les sections.
+- Accueil : la situation en chiffres reste en tête, puis quatre sous-pages (À traiter en priorité, Échéances, Par sujet, Activité). « Par sujet » devient un carrousel de cartes avec flèches et position « 1-3 / 10 ». La citation du jour quitte l'accueil.
+- Styles dans `src/styles/sous-pages.css`.
+
 ## 2.3.0 (signature de la gérante)
 
 - Tous les documents numérotés attendent la validation de la gérante, ou de la personne à qui elle a délégué sa signature, avant d'être téléchargés. La signature n'apparaît qu'après la validation ; un document validé ne change plus.

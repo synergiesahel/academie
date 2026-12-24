@@ -484,7 +484,8 @@ export function rendrePilotage(peutOuvrir) {
     .filter(Boolean)
     .join(", ");
 
-  let h = `<div class="pilotage">`;
+  const parts = {};
+  let h = "";
   h += `<p class="accueil-resume">${esc(dateLongue(t).charAt(0).toUpperCase() + dateLongue(t).slice(1))} · ${esc(resume.charAt(0).toUpperCase() + resume.slice(1))}.</p>`;
 
   /* Compteurs */
@@ -496,6 +497,8 @@ export function rendrePilotage(peutOuvrir) {
     ${tuile("7 prochains jours", C.prochains, "échéances à venir")}
     ${tuile("Faites", C.faites, "depuis lundi")}
   </section>`;
+  parts.haut = h;
+  h = "";
 
   /* Échéances des 14 prochains jours */
   const nb = (j) => j.aTraiter.length + j.reperes.length;
@@ -528,6 +531,8 @@ export function rendrePilotage(peutOuvrir) {
         : `<p class="small muted">Aucune échéance dans les 14 prochains jours.</p>`
     }
   </section>`;
+  parts.echeances = h;
+  h = "";
 
   /* À traiter en priorité */
   const PRIO = 6;
@@ -546,6 +551,8 @@ export function rendrePilotage(peutOuvrir) {
         : `<p class="small muted">Rien n'attend votre décision ou votre action.</p>`
     }
   </section>`;
+  parts.priorites = h;
+  h = "";
 
   /* Dernière activité et ce qui attend quelqu'un */
   h += `<div class="pilotage-bas">
@@ -568,6 +575,14 @@ export function rendrePilotage(peutOuvrir) {
       }
     </section>
   </div>`;
-  h += `</div>`;
-  return { html: h, salut: p ? `${salut}, ${p}` : salut };
+  parts.activite = h;
+  const enveloppe = (x) => `<div class="pilotage">${x}</div>`;
+  return {
+    html: enveloppe(parts.haut + parts.echeances + parts.priorites + parts.activite),
+    haut: enveloppe(parts.haut),
+    echeances: enveloppe(parts.echeances),
+    priorites: enveloppe(parts.priorites),
+    activite: enveloppe(parts.activite),
+    salut: p ? `${salut}, ${p}` : salut,
+  };
 }
