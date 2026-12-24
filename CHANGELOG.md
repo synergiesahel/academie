@@ -1,5 +1,10 @@
 # Journal des modifications
 
+## 2.5.2 (première connexion plus claire)
+
+- Écran « Première connexion » séparé : le mot de passe donné par la direction est visible et le navigateur ne le remplit pas à la place de la personne. Une panne du service n'est plus présentée comme un mauvais mot de passe.
+- Première connexion : la vérification du mot de passe commun échouait sur le vrai service, qui refuse une modification sans condition. Corrigé dans la base, avec un contrôle dans le banc SQL.
+
 ## 2.5.1 (première connexion)
 
 - Mot de passe commun de première connexion, donné par la direction : il ouvre le choix du mot de passe personnel, une seule fois par personne et jusqu'à une date de fin. Il ne vaut pas pour la gérante. Seule son empreinte est gardée, dans la base.

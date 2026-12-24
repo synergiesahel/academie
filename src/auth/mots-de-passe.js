@@ -28,15 +28,20 @@ async function demander(corps) {
   } catch {
     throw new Error("Service injoignable. Vérifiez la connexion internet, puis réessayez.");
   }
-  if (!r.ok) throw new Error(d.message || "Demande refusée.");
+  if (!r.ok) throw Object.assign(new Error(d.message || "Demande refusée."), { status: r.status });
   return d;
 }
 
 /**
  * Première connexion avec le mot de passe commun donné par la direction : rend l'adresse et un mot de
- * passe provisoire pour ouvrir la session, ou null s'il ne s'agit pas d'une première connexion.
+ * passe provisoire pour ouvrir la session, ou null si elle est refusée. Une panne lève une erreur :
+ * elle ne doit pas passer pour un mauvais mot de passe.
  */
-export const premiereConnexion = (email, commun) => demander({ action: "premiere", email, commun }).catch(() => null);
+export const premiereConnexion = (email, commun) =>
+  demander({ action: "premiere", email, commun }).catch((e) => {
+    if (e.status === 400) return null;
+    throw e;
+  });
 
 /** Vrai si la personne doit choisir son mot de passe avant d'entrer (provisoire, ou jamais choisi). */
 export const doitChoisir = (user) => !user.app_metadata || user.app_metadata.academie_mdp !== "choisi";
