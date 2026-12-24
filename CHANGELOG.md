@@ -1,7 +1,8 @@
 # Journal des modifications
 
-## 2.5.2 (correction)
+## 2.5.2 (première connexion plus claire)
 
+- Écran « Première connexion » séparé : le mot de passe donné par la direction est visible et le navigateur ne le remplit pas à la place de la personne. Une panne du service n'est plus présentée comme un mauvais mot de passe.
 - Première connexion : la vérification du mot de passe commun échouait sur le vrai service, qui refuse une modification sans condition. Corrigé dans la base, avec un contrôle dans le banc SQL.
 
 ## 2.5.1 (première connexion)

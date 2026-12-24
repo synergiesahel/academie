@@ -63,7 +63,7 @@ function refus(email) {
   });
 }
 
-/** step : "email" (par défaut), "refus" ou "panne". note : {t, err}. */
+/** step : "email" (par défaut), "premiere", "refus" ou "panne". note : {t, err}. */
 export function showGate(step, note, email) {
   if (step === "refus") return refus(email);
   const g = ecran();
@@ -72,7 +72,21 @@ export function showGate(step, note, email) {
     g.querySelector("#gRe").onclick = () => location.reload();
     return;
   }
-  g.innerHTML = `<form class="box" novalidate><h1>Académie Synergie Sahel</h1><p>Espace réservé au personnel du cabinet.</p><label for="gMail">Adresse électronique</label><input id="gMail" type="email" autocomplete="username" value="${esc(email || "")}"><label for="gPass">Mot de passe</label><input id="gPass" type="password" autocomplete="current-password"><button type="submit" id="gSend">Se connecter</button><p class="aide">Première connexion : utilisez le mot de passe donné par la direction, puis choisissez le vôtre. Mot de passe oublié : demandez-en un provisoire à la gérante ou à la direction.</p><div class="msg ${note && note.err ? "err" : ""}" id="gMsg" role="status">${esc((note && note.t) || "")}</div></form>`;
+  const premiere = step === "premiere";
+  /* Première connexion : mot de passe visible et champ que le navigateur ne remplit pas tout seul. */
+  g.innerHTML = `<form class="box" novalidate><h1>${premiere ? "Première connexion" : "Académie Synergie Sahel"}</h1><p>${
+    premiere
+      ? "Saisissez le mot de passe donné par la direction, pas le vôtre. Vous choisirez le vôtre à l'écran suivant."
+      : "Espace réservé au personnel du cabinet."
+  }</p><label for="gMail">Adresse électronique</label><input id="gMail" type="email" autocomplete="username" value="${esc(email || "")}">${
+    premiere
+      ? `<label for="gPass">Mot de passe donné par la direction</label><input id="gPass" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">`
+      : `<label for="gPass">Mot de passe</label><input id="gPass" type="password" autocomplete="current-password">`
+  }<button type="submit" id="gSend">${premiere ? "Continuer" : "Se connecter"}</button><br><button type="button" class="lnk" id="gMode">${premiere ? "Connexion habituelle" : "Première connexion"}</button>${
+    premiere
+      ? ""
+      : `<p class="aide">Mot de passe oublié : demandez-en un provisoire à la gérante ou à la direction.</p>`
+  }<div class="msg ${note && note.err ? "err" : ""}" id="gMsg" role="status">${esc((note && note.t) || "")}</div></form>`;
   const m = g.querySelector("#gMsg"),
     i = g.querySelector("#gMail"),
     p = g.querySelector("#gPass"),
@@ -81,26 +95,47 @@ export function showGate(step, note, email) {
     m.className = "msg err";
     m.textContent = t;
   };
+  g.querySelector("#gMode").onclick = () => showGate(premiere ? "email" : "premiere", null, i.value.trim());
   g.querySelector("form").onsubmit = async (ev) => {
     ev.preventDefault();
-    const e = i.value.trim().toLowerCase();
+    const e = i.value.trim().toLowerCase(),
+      mdp = premiere ? p.value.trim() : p.value;
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) return erreur("Adresse invalide.");
-    if (!p.value) return erreur("Saisissez votre mot de passe.");
+    if (!mdp)
+      return erreur(premiere ? "Saisissez le mot de passe donné par la direction." : "Saisissez votre mot de passe.");
     if (!sb()) return location.reload();
     b.disabled = true;
     m.className = "msg";
     m.textContent = "Connexion…";
     /* Réussite : session.js reçoit la session et ouvre l'Académie. */
-    let { error } = await sb().auth.signInWithPassword({ email: e, password: p.value });
-    if (error && error.code === "invalid_credentials") {
-      const r = await premiereConnexion(e, p.value);
-      if (r) ({ error } = await sb().auth.signInWithPassword({ email: r.email, password: r.mdp }));
+    let t;
+    try {
+      t = await (premiere ? entrerPremiere(e, mdp) : entrer(e, mdp));
+    } catch (x) {
+      t = x.message;
     }
     b.disabled = false;
-    if (error) {
-      erreur(messageConnexion(error));
+    if (t) {
+      erreur(t);
       p.select();
     }
   };
   (i.value ? p : i).focus();
+}
+
+/** Ouvre la session ; rend le message d'échec, ou "" si elle est ouverte. */
+async function entrer(email, password) {
+  const { error } = await sb().auth.signInWithPassword({ email, password });
+  if (!error) return "";
+  /* Mot de passe de première connexion saisi sur l'écran habituel : on l'accepte aussi. */
+  if (error.code === "invalid_credentials" && !(await entrerPremiere(email, password))) return "";
+  return messageConnexion(error);
+}
+
+async function entrerPremiere(email, commun) {
+  const r = await premiereConnexion(email, commun);
+  if (!r)
+    return "Adresse ou mot de passe de première connexion incorrect. Si vous avez déjà choisi votre mot de passe, cliquez sur « Connexion habituelle ».";
+  const { error } = await sb().auth.signInWithPassword({ email: r.email, password: r.mdp });
+  return error ? messageConnexion(error) : "";
 }
