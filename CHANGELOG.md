@@ -1,5 +1,9 @@
 # Journal des modifications
 
+## 2.5.1 (première connexion)
+
+- Mot de passe commun de première connexion, donné par la direction : il ouvre le choix du mot de passe personnel, une seule fois par personne et jusqu'à une date de fin. Il ne vaut pas pour la gérante. Seule son empreinte est gardée, dans la base.
+
 ## 2.5.0 (connexion par mot de passe)
 
 - Connexion par adresse et mot de passe, sans code ni courriel. Chacun choisit son mot de passe à sa première ouverture et le change depuis le pied du menu.

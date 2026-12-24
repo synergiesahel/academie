@@ -18,3 +18,7 @@ create publication supabase_realtime;
 -- Supabase donne par défaut l'exécution des nouvelles fonctions à anon et authenticated :
 -- on reproduit ce comportement pour vérifier que les migrations retirent bien ces droits.
 alter default privileges grant execute on functions to anon, authenticated, service_role;
+
+-- pgcrypto, rangé comme chez Supabase (empreinte du mot de passe de première connexion).
+create schema if not exists extensions;
+create extension if not exists pgcrypto with schema extensions;

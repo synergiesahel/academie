@@ -4,6 +4,9 @@
  *
  * Qui réinitialise : la gérante (fiche d'accès), et tout compte portant academie_reinitialise = true
  * dans app_metadata, que seule la clé de service peut écrire.
+ * Première connexion : le mot de passe commun donné par la direction ouvre le choix du sien, tant qu'aucun
+ * n'a été choisi. Il ne devient jamais le mot de passe d'un compte. Il ne vaut pas pour la gérante,
+ * dont le compte valide, signe et donne les droits.
  * État du mot de passe, dans app_metadata.academie_mdp : absent (jamais choisi), provisoire, choisi.
  */
 const LETTRES = "abcdefghijkmnpqrstuvwxyz",
@@ -41,7 +44,27 @@ const reinitialise = (compte) => compte?.app_metadata?.academie_reinitialise ===
 const ficheDe = (fiches, compte) =>
   fiches.find((f) => f.uid === compte.id) || fiches.find((f) => !f.uid && memeAdresse(f.email, compte.email));
 
+/** Rend un mot de passe provisoire à usage immédiat ; même refus quelle que soit la raison. */
+async function premiereConnexion({ email, commun }, base) {
+  const non = refus(400, "Adresse ou mot de passe incorrect.");
+  if (typeof email !== "string" || typeof commun !== "string" || !(await base.communValide(commun))) return non;
+  const fiche = (await base.fiches()).find((f) => f.actif !== false && memeAdresse(f.email, email.trim()));
+  if (!fiche || fiche.role === "Gérante") return non;
+  const compte = (await base.comptes()).find((c) =>
+    fiche.uid ? c.id === fiche.uid : memeAdresse(c.email, fiche.email),
+  );
+  if (compte?.app_metadata?.academie_mdp) return non;
+  const mdp = provisoire(),
+    adresse = compte ? compte.email : fiche.email;
+  await base.noter("premiere_connexion", compte, adresse, fiche.id);
+  /* État laissé vide : si la personne ferme la page avant d'avoir choisi, elle peut recommencer. */
+  if (compte) await base.changer(compte.id, mdp, null);
+  else await base.creer(fiche.email, mdp, null);
+  return ok({ mdp, email: adresse });
+}
+
 export async function traiter(demande, jeton, base) {
+  if (demande.action === "premiere") return premiereConnexion(demande, base);
   const moi = jeton ? await base.compteDuJeton(jeton) : null;
   if (!moi) return refus(401, "Votre session a expiré. Reconnectez-vous.");
   const fiches = (await base.fiches()).filter((f) => f.actif !== false),
@@ -82,9 +105,9 @@ export async function traiter(demande, jeton, base) {
     if (!p) return refus(404, "Personne introuvable, ou accès désactivé.");
     const mdp = provisoire();
     /* Journal d'abord : pas de réinitialisation sans trace. */
-    await base.noter(moi, p.compte ? p.compte.email : p.email, p.id);
+    await base.noter("reinitialisation_mdp", moi, p.compte ? p.compte.email : p.email, p.id);
     if (p.compte) await base.changer(p.compte.id, mdp, "provisoire");
-    else await base.creer(p.email, mdp);
+    else await base.creer(p.email, mdp, "provisoire");
     return ok({ mdp, nom: p.nom, email: p.compte ? p.compte.email : p.email });
   }
   return refus(400, "Demande inconnue.");

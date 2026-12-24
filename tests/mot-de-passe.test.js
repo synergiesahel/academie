@@ -32,8 +32,9 @@ function monde() {
       c.mdp = mdp;
       c.app_metadata.academie_mdp = etat;
     },
-    creer: async (email, mdp) => comptes.push({ id: "neuf", email, mdp, app_metadata: { academie_mdp: "provisoire" } }),
-    noter: async (moi, email) => journal.push([moi.id, email]),
+    creer: async (email, mdp, etat) => comptes.push({ id: "neuf", email, mdp, app_metadata: { academie_mdp: etat } }),
+    communValide: async (m) => m === "commun-fictif",
+    noter: async (evenement, moi, email) => journal.push([evenement, moi?.id, email]),
   };
   const faire = (jeton, demande) => traiter(demande, jeton, base);
   return { comptes, journal, faire, de: (id) => comptes.find((c) => c.id === id) };
@@ -75,7 +76,7 @@ test("seuls la gérante et les comptes désignés réinitialisent", async () => 
       r = await w.faire(qui, { action: "reinitialiser", id: "acces/a" });
     assert.equal(r.status, 200, qui);
     assert.deepEqual([w.de("a").mdp, w.de("a").app_metadata.academie_mdp], [r.corps.mdp, "provisoire"]);
-    assert.deepEqual(w.journal, [[qui, "a@exemple.org"]]);
+    assert.deepEqual(w.journal, [["reinitialisation_mdp", qui, "a@exemple.org"]]);
   }
   const w = monde();
   assert.equal((await w.faire("a", { action: "reinitialiser", id: "acces/d" })).status, 403);
@@ -92,4 +93,26 @@ test("cible : personnel actif et comptes désignés, jamais un autre compte du C
     assert.equal((await w.faire("g", { action: "reinitialiser", id })).status, 404, String(id));
   assert.equal((await w.faire("g", { action: "reinitialiser", id: "acces/n" })).status, 200);
   assert.equal(w.de("neuf").email, "Nouveau@exemple.org");
+});
+
+test("première connexion : une fois par personne inscrite, jamais pour la gérante ni un compte du C-VIT", async () => {
+  const w = monde(),
+    entrer = (email, commun = "commun-fictif") => w.faire("", { action: "premiere", email, commun });
+  const r = await entrer("A@exemple.org");
+  assert.equal(r.status, 200);
+  assert.equal(w.de("a").mdp, r.corps.mdp);
+  assert.notEqual(r.corps.mdp, "commun-fictif");
+  assert.equal((await entrer("a@exemple.org")).status, 200, "page fermée avant le choix : on peut recommencer");
+  assert.equal((await w.faire("a", { action: "choisir", mdp: "Nouveau-1234" })).status, 200);
+  assert.equal((await entrer("nouveau@exemple.org")).status, 200, "compte créé");
+  assert.deepEqual(w.journal.at(-1), ["premiere_connexion", undefined, "Nouveau@exemple.org"]);
+  w.de("g").app_metadata = {};
+  w.de("d").app_metadata.academie_mdp = "provisoire";
+  const refuses = ["a", "gerante", "direction", "designe", "cvit", "ancien", "inconnu"].map((n) => n + "@exemple.org");
+  for (const e of refuses)
+    assert.deepEqual(await entrer(e), { status: 400, corps: { message: "Adresse ou mot de passe incorrect." } }, e);
+  assert.equal((await entrer("d@exemple.org", "faux")).status, 400);
+  assert.equal((await entrer(undefined)).status, 400);
+  assert.equal(w.de("a").mdp, "Nouveau-1234");
+  assert.equal(w.de("g").mdp, "Ancien12345");
 });
