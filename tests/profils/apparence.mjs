@@ -93,7 +93,7 @@ function auditer() {
   const ecarts = [];
   const vus = new Set();
   for (const el of document.querySelectorAll("body *")) {
-    if (el.closest("svg, picture, img, #ssaWipe, [aria-hidden='true']")) continue;
+    if (el.closest("svg, picture, img, [aria-hidden='true']")) continue;
     const texte = [...el.childNodes]
       .filter((n) => n.nodeType === 3)
       .map((n) => n.textContent.trim())
@@ -204,10 +204,20 @@ for (const largeur of LARGEURS) {
       { timeout: 30000 },
     );
     await page.evaluate(() => document.fonts.ready);
-    const vues = await page.$$eval("#nav button[data-v]", (bs) => bs.map((b) => b.dataset.v));
+    /* Espaces du menu, puis rubriques en onglets sous le titre : on relève leurs adresses. */
+    const vues = [];
+    for (const g of await page.$$eval("#nav .espace[data-g]", (bs) => bs.map((b) => b.dataset.g))) {
+      await page.evaluate((x) => document.querySelector(`#nav .espace[data-g="${x}"]`).click(), g);
+      await page.waitForTimeout(150);
+      const liens = await page.$$eval("#main .rubriques a", (as) => as.map((a) => a.getAttribute("href")));
+      vues.push(...(liens.length ? liens : [await page.evaluate(() => location.pathname + location.search)]));
+    }
     const pages = {};
     for (const v of vues) {
-      await page.click(`#nav button[data-v="${v}"]`);
+      await page.evaluate((a) => {
+        history.pushState(null, "", a);
+        dispatchEvent(new PopStateEvent("popstate"));
+      }, v);
       await page.waitForFunction(() => !document.querySelector("#main").hasAttribute("aria-busy"), null, {
         timeout: 30000,
       });

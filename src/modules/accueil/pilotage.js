@@ -8,10 +8,14 @@
  * réservés à une capacité (peut) le restent ici. Aucune donnée n'est écrite.
  */
 import { addDays, ech, esc, lastDay, moisLab, monday, todayIso } from "../../core/format.js";
+import { pathOf } from "../../config/navigation.js";
 import { meCid, myNom, peut } from "../../core/permissions.js";
+import { messageErreur } from "../../core/errors.js";
 import { PLAN } from "../../core/plan.js";
+import { render } from "../../core/router.js";
 import { S } from "../../core/state.js";
 import { documentsEnAttente } from "../../core/signature.js";
+import { deciderConge } from "../quotidien/decision-conge.js";
 import { pset } from "../documents/service.js";
 import { ECYCLES } from "../performance/evaluation.js";
 import { applies, coachName, metrics } from "../performance/service.js";
@@ -90,6 +94,8 @@ export function elementsATraiter(t = todayIso()) {
       date: addDays(l.from, -1),
       nature: "decision",
       vue: "conges",
+      /* Un arrêt maladie se décide dans la rubrique, où l'on coche le certificat reçu. */
+      conge: l.type === "Arrêt maladie" ? null : l.id,
     });
 
   /* Documents numérotés qui attendent la validation de la gérante ou de la personne déléguée */
@@ -430,6 +436,40 @@ export function activite(t = todayIso(), n = 6) {
   return L.sort((a, b) => b.at.localeCompare(a.at)).slice(0, n);
 }
 
+/* ---------- Décider depuis l'accueil ---------- */
+
+/** Boutons Approuver et Refuser d'une demande de congé. Le refus demande un motif avant d'écrire. */
+export function bindDecisions() {
+  document.querySelectorAll(".decider").forEach((d) => {
+    const li = d.closest("li"),
+      id = d.dataset.conge;
+    const ecrire = async (statut, comment) => {
+      d.querySelectorAll("button, input").forEach((x) => (x.disabled = true));
+      /* Le motif part avec la décision : plus de saisie en cours, la page peut se rafraîchir. */
+      S.dirty = false;
+      try {
+        await deciderConge(id, statut, { comment });
+        d.innerHTML = `<span class="saved">${statut}</span>`;
+      } catch (e) {
+        d.innerHTML = `<span class="err">${esc(messageErreur(e, "Réservé au manager direct."))}</span>`;
+      }
+    };
+    d.querySelector('[data-dec="Approuvée"]').onclick = () => ecrire("Approuvée", "");
+    d.querySelector('[data-dec="Refusée"]').onclick = () => {
+      li.classList.add("refus");
+      d.innerHTML = `<input aria-label="Motif du refus" placeholder="Motif du refus"><button type="button" class="btn">Refuser</button><button type="button" class="btn ghost">Annuler</button>`;
+      const champ = d.querySelector("input"),
+        [ok, non] = d.querySelectorAll("button");
+      champ.focus();
+      ok.onclick = () => (champ.value.trim() ? ecrire("Refusée", champ.value.trim()) : champ.focus());
+      non.onclick = () => {
+        S.dirty = false;
+        render();
+      };
+    };
+  });
+}
+
 /* ---------- Rendu ---------- */
 
 function lien(e) {
@@ -438,7 +478,10 @@ function lien(e) {
     : e.jump
       ? `data-jump="${esc(e.jump)}"`
       : `data-go="${esc(e.vue)}"`;
-  return `<a href="#" ${attr} aria-label="${e.nature === "decision" ? "Traiter" : "Ouvrir"} : ${esc(e.titre)}">${e.nature === "decision" ? "Traiter" : "Ouvrir"}</a>`;
+  const verbe = e.vue === "signature" ? "Valider" : e.nature === "decision" ? "Décider" : "Ouvrir";
+  if (e.conge)
+    return `<div class="decider" data-conge="${esc(e.conge)}"><button type="button" class="btn" data-dec="Approuvée" aria-label="Approuver : ${esc(e.titre)}">Approuver</button><button type="button" class="btn ghost" data-dec="Refusée" aria-label="Refuser : ${esc(e.titre)}">Refuser</button></div>`;
+  return `<a href="${pathOf(e.vue)}" ${attr} aria-label="${verbe} : ${esc(e.titre)}">${verbe}</a>`;
 }
 function quand(e, t) {
   if (!e.date) return "";
@@ -475,17 +518,8 @@ export function rendrePilotage(peutOuvrir) {
     salut = heure >= 18 || heure < 4 ? "Bonsoir" : "Bonjour",
     p = prenom();
 
-  const resume = [
-    C.aTraiter + C.enRetard
-      ? `${pl(C.aTraiter + C.enRetard, "élément à traiter", "éléments à traiter")}${C.enRetard ? `, dont ${C.enRetard} en retard` : ""}`
-      : "rien à traiter pour l'instant",
-    C.prochains ? `${pl(C.prochains, "échéance", "échéances")} dans les 7 jours` : "",
-  ]
-    .filter(Boolean)
-    .join(", ");
-
-  let h = `<div class="pilotage">`;
-  h += `<p class="accueil-resume">${esc(dateLongue(t).charAt(0).toUpperCase() + dateLongue(t).slice(1))} · ${esc(resume.charAt(0).toUpperCase() + resume.slice(1))}.</p>`;
+  const parts = {};
+  let h = "";
 
   /* Compteurs */
   const tuile = (k, v, sous, cls = "") =>
@@ -496,6 +530,8 @@ export function rendrePilotage(peutOuvrir) {
     ${tuile("7 prochains jours", C.prochains, "échéances à venir")}
     ${tuile("Faites", C.faites, "depuis lundi")}
   </section>`;
+  parts.haut = h;
+  h = "";
 
   /* Échéances des 14 prochains jours */
   const nb = (j) => j.aTraiter.length + j.reperes.length;
@@ -528,24 +564,24 @@ export function rendrePilotage(peutOuvrir) {
         : `<p class="small muted">Aucune échéance dans les 14 prochains jours.</p>`
     }
   </section>`;
+  parts.echeances = h;
+  h = "";
 
   /* À traiter en priorité */
-  const PRIO = 6;
-  h += `<section class="panel priorites" aria-labelledby="titre-priorites">
-    <div class="titre-ligne"><h2 id="titre-priorites">À traiter en priorité</h2><p class="small muted">${pl(E.length, "élément", "éléments")}, les retards d'abord, puis par date</p></div>
-    ${
-      E.length
-        ? `<ol class="liste-priorites">${E.slice(0, PRIO)
-            .map(
-              (e) =>
-                `<li class="${e.date && e.date < t ? "en-retard" : ""}"><div class="quoi"><p class="titre">${esc(e.titre)}</p><p class="small muted">${esc(e.detail || "")}${e.detail && e.date ? " · " : ""}${quand(e, t)}</p></div>${lien(e)}</li>`,
-            )
-            .join(
-              "",
-            )}</ol>${E.length > PRIO ? `<p class="small muted">Et ${pl(E.length - PRIO, "autre élément", "autres éléments")}, à retrouver dans les rubriques.</p>` : ""}`
-        : `<p class="small muted">Rien n'attend votre décision ou votre action.</p>`
-    }
-  </section>`;
+  const PRIO = 8,
+    ligne = (e) =>
+      `<li class="${e.date && e.date < t ? "en-retard" : ""}"><div class="quoi"><p class="titre">${esc(e.titre)}</p><p class="small muted">${esc(e.detail || "")}${e.detail && e.date ? " · " : ""}${quand(e, t)}</p></div>${lien(e)}</li>`,
+    liste = (L) => `<ol class="liste-priorites">${L.map(ligne).join("")}</ol>`;
+  h += `<section class="panel priorites" aria-label="À traiter en priorité">${
+    E.length
+      ? liste(E.slice(0, PRIO)) +
+        (E.length > PRIO
+          ? `<details class="autres"><summary>Voir ${pl(E.length - PRIO, "autre élément", "autres éléments")}</summary>${liste(E.slice(PRIO))}</details>`
+          : "")
+      : `<p class="muted">Rien n'attend votre décision ou votre action.</p>`
+  }</section>`;
+  parts.priorites = h;
+  h = "";
 
   /* Dernière activité et ce qui attend quelqu'un */
   h += `<div class="pilotage-bas">
@@ -568,6 +604,15 @@ export function rendrePilotage(peutOuvrir) {
       }
     </section>
   </div>`;
-  h += `</div>`;
-  return { html: h, salut: p ? `${salut}, ${p}` : salut };
+  parts.activite = h;
+  const enveloppe = (x) => `<div class="pilotage">${x}</div>`;
+  return {
+    html: enveloppe(parts.haut + parts.echeances + parts.priorites + parts.activite),
+    haut: enveloppe(parts.haut),
+    echeances: enveloppe(parts.echeances),
+    priorites: enveloppe(parts.priorites),
+    activite: enveloppe(parts.activite),
+    date: dateLongue(t).charAt(0).toUpperCase() + dateLongue(t).slice(1),
+    salut: p ? `${salut}, ${p}` : salut,
+  };
 }

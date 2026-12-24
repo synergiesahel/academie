@@ -1,6 +1,6 @@
 # Académie Synergie Sahel
 
-Plateforme interne du personnel de Synergie Sahel, publiée sur https://academie.synergiesahel.org. Elle regroupe 29 rubriques en 7 groupes (au quotidien, livraison et performance, formation, talents et contrats, documents et paie, administration, références). Les données sont dans le schéma `academie` du projet Supabase `rvsqkczcpqhodvyakppq` ; la connexion se fait par un code à usage unique envoyé par Supabase Auth via Brevo.
+Plateforme interne du personnel de Synergie Sahel, publiée sur https://academie.synergiesahel.org. Ses rubriques sont réparties en huit espaces (accueil, pilotage, équipe, contrats, documents et paie, formation, réglages, aide), plus « Mon espace » pour ce qui concerne la personne connectée. Les données sont dans le schéma `academie` du projet Supabase `rvsqkczcpqhodvyakppq` ; la connexion se fait par un code à usage unique envoyé par Supabase Auth via Brevo.
 
 Depuis la version 2.0.0, le code est un projet Vite en modules ES, sans framework. L'audit qui a précédé la refonte est dans [AUDIT.md](AUDIT.md).
 
@@ -50,15 +50,15 @@ tests/                   tests node:test
 backup/                  sauvegarde du 19 décembre 2026 (schéma, page d'origine, outils)
 ```
 
-Le noyau ne charge que ce qu'il faut pour le menu et l'écran de connexion. Chaque groupe de rubriques est un module chargé à la première visite d'une de ses rubriques (`config/navigation.js`, objet `GROUPES`). Les services (`service.js`) contiennent les règles dont le menu a besoin (compteurs, demandes à traiter) ; ils font partie du chargement initial.
+Le noyau ne charge que ce qu'il faut pour le menu et l'écran de connexion. Chaque groupe de rubriques est un module chargé à la première visite d'une de ses rubriques (`config/navigation.js`, objet `MODULES`). Les services (`service.js`) contiennent les règles dont le menu a besoin (compteurs, demandes à traiter) ; ils font partie du chargement initial.
 
-Une rubrique a une adresse lisible, par exemple `/conges` ou `/administration/acces`. Les anciennes adresses en `#conges` restent reconnues et sont converties. GitHub Pages sert `404.html`, copie de `index.html`, pour une adresse de rubrique ouverte directement.
+Une rubrique a une adresse lisible, par exemple `/conges` ou `/administration/acces`. Les anciennes adresses en `#conges` restent reconnues et sont converties. La personne ouverte dans une fiche, un contrat ou un bulletin s'ajoute à l'adresse (`?de=C05`). GitHub Pages sert `404.html`, copie de `index.html`, pour une adresse de rubrique ouverte directement.
 
 ## Ajouter une rubrique
 
 1. Créer la vue dans le dossier du groupe, par exemple `src/modules/talents/formations-internes.js`, avec un en-tête de commentaire, une fonction `vFormationsInternes()` qui renvoie le HTML de `#main` et, si la rubrique a des boutons ou des champs, une fonction de liaison `bindFormationsInternes()`.
 2. Dans `src/modules/talents/index.js`, enregistrer la vue avec `registerViews({ formationsInternes: vFormationsInternes })` et la liaison avec `registerBinder(rang, bindFormationsInternes)` ; ajouter le rang dans `ORDRE_LIAISONS` (`src/core/registry.js`).
-3. Dans `src/config/navigation.js`, ajouter `["formationsInternes", "Formations internes"]` au groupe voulu dans `VIEWS` et l'adresse dans `CHEMINS`.
+3. Dans `src/config/navigation.js`, ajouter `["formationsInternes", "Formations internes"]` à l'espace voulu dans `VIEWS` et l'adresse dans `CHEMINS`.
 4. Dans `src/config/roles.js`, ajouter la clé aux rôles qui la voient (`ROLE_VIEWS` ou `BASE_VIEWS`) et, si elle demande une capacité, à `VUES_CAPACITE`. Dans la vue, tester un droit avec `peut("capacité")` (`src/core/permissions.js`), jamais avec un nom de rôle.
 5. Vérifier que les politiques RLS de Supabase autorisent les lectures et écritures de la rubrique : le menu ne protège pas les données.
 6. Lancer `npm test` : il vérifie qu'aucune rubrique n'est oubliée dans le menu, les adresses ou les modules.

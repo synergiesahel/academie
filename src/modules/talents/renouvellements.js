@@ -13,6 +13,7 @@ import { ctShort } from "./service.js";
 import { pill } from "../../ui/badge.js";
 import { tile } from "../../ui/indicator-card.js";
 import { head, rhOnly } from "../../ui/page-header.js";
+import { messageErreur } from "../../core/errors.js";
 
 function canRenew() {
   return !!S.live && peut("renouvellements.decider");
@@ -74,7 +75,7 @@ export function vRenouv() {
   let h = head("Renouvellements");
   h += `<div class="tiles">${tile("À décider", String(att.length), att.length ? "Orange" : "Vert", "contrats")}${tile("Renouvelés en CDD", String(ren.filter((x) => !x.k.renewForme || x.k.renewForme === "CDD").length), "", "")}${tile("En contrat de prestation", String(ren.filter((x) => x.k.renewForme === "Prestation" || x.k.renewForme === "Consultant").length), "", "")}${tile("Passés en CDI", String(ren.filter((x) => x.k.renewForme === "CDI").length), "", "")}${tile("Non renouvelés", String(L.filter((x) => x.k.decision === "Ne pas renouveler").length), "", "")}</div>`;
   if (ok && att.length)
-    h += `<div class="row" style="margin:16px 0 14px"><select id="rnBulk">${rnOptions(bulk)}</select><button type="button" class="btn" id="rnAll">Appliquer aux ${att.length} contrats en attente</button><span class="small" id="rnMsg"></span></div>`;
+    h += `<div class="row" style="margin:16px 0 14px"><select id="rnBulk">${rnOptions(bulk)}</select><button type="button" class="btn" id="rnAll" title="Appliquer aux ${att.length} contrats en attente">Tout appliquer (${att.length})</button><span class="small" id="rnMsg"></span></div>`;
   if (!L.length) return h + `<div class="panel empty">Aucun contrat à terme en cours.</div>`;
   h += `<div class="tw"><table><thead><tr><th>Consultant</th><th>Échéance</th><th>Suite</th><th>Décision</th></tr></thead><tbody>${L.map(
     ({ t, k }) => {
@@ -96,7 +97,7 @@ export function vRenouv() {
         open && ok
           ? `<select data-rnopt="${esc(t.id)}" style="width:auto;min-width:0">${rnOptions(opt)}</select>`
           : esc(rnLabel(k) || "–");
-      return `<tr data-rn="${esc(t.id)}"><td>${esc(t.nom)}<div class="small muted">${ctShort(k.type)}</div></td><td style="white-space:nowrap">${fr(k.end)}<div class="small muted">nouvelle fin : <span data-rnfin>${fin}</span></div></td><td>${suite}</td><td>${pill(dec === "Renouveler" ? "Vert" : dec === "Ne pas renouveler" ? "Rouge" : "Orange").replace(/>(Vert|Orange|Rouge)</, ">" + esc(dec) + "<")}${k.decidePar ? `<div class="small muted">${esc(k.decidePar)} · ${fr(k.decideLe)}</div>` : ""}<div style="white-space:nowrap;margin-top:6px">${ok && open ? `<button type="button" class="btn ghost" data-rnok="${esc(t.id)}">Valider</button> <button type="button" class="btn ghost" data-rnno="${esc(t.id)}">Fin de contrat</button> <span class="small" data-rnmsg></span>` : ok ? `<button type="button" class="btn ghost" data-rnundo="${esc(t.id)}">Annuler la décision</button> <span class="small" data-rnmsg></span>` : ""}</div></td></tr>`;
+      return `<tr data-rn="${esc(t.id)}"><td>${esc(t.nom)}<div class="small muted">${ctShort(k.type)}</div></td><td style="white-space:nowrap">${fr(k.end)}<div class="small muted">nouvelle fin : <span data-rnfin>${fin}</span></div></td><td>${suite}</td><td>${pill(dec === "Renouveler" ? "Vert" : dec === "Ne pas renouveler" ? "Rouge" : "Orange", esc(dec))}${k.decidePar ? `<div class="small muted">${esc(k.decidePar)} · ${fr(k.decideLe)}</div>` : ""}<div style="white-space:nowrap;margin-top:6px">${ok && open ? `<button type="button" class="btn ghost" data-rnok="${esc(t.id)}">Valider</button> <button type="button" class="btn ghost" data-rnno="${esc(t.id)}" title="Ne pas renouveler : fin de contrat">Mettre fin</button> <span class="small" data-rnmsg></span>` : ok ? `<button type="button" class="btn ghost" data-rnundo="${esc(t.id)}" aria-label="Annuler la décision">Annuler</button> <span class="small" data-rnmsg></span>` : ""}</div></td></tr>`;
     },
   ).join("")}</tbody></table></div>`;
   return h;
@@ -194,7 +195,7 @@ export function bindRenouv() {
         } catch (e) {
           b.disabled = false;
           m.className = "err";
-          m.textContent = "Refusé";
+          m.textContent = messageErreur(e, "Refusé");
         }
       }),
   );
@@ -209,7 +210,7 @@ export function bindRenouv() {
         } catch (e) {
           b.disabled = false;
           m.className = "err";
-          m.textContent = "Refusé";
+          m.textContent = messageErreur(e, "Refusé");
         }
       }),
   );

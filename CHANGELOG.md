@@ -1,5 +1,33 @@
 # Journal des modifications
 
+## 2.4.0 (navigation et présentation)
+
+- Menu : huit espaces et « Mon espace » au lieu de la liste de toutes les rubriques. Les rubriques d'un espace s'ouvrent par des onglets sous le titre. Le nombre d'éléments à traiter s'affiche sur l'espace. Les adresses des rubriques ne changent pas.
+- Recherche dans le menu : une rubrique ou une personne (touche « / »).
+- Bouton Précédent du navigateur : il revient à la rubrique et à la personne affichées avant. L'adresse d'une fiche ou d'un contrat s'enregistre en favori.
+- Téléphone : barre d'espaces en bas de l'écran, menu complet par « Menu », bandeau de titre plus court.
+- Accueil : une demande de congé s'approuve ou se refuse sur place ; un refus demande un motif. Un arrêt maladie se décide dans la rubrique Congés, avec le certificat. Toute la liste à traiter est lisible, sans changer de page.
+- Pages en sous-pages lues de gauche à droite, aplats de couleur sans image, libellés de deux mots au plus.
+- Couleurs : un point de couleur devant la légende des indicateurs ; dans les tableaux, seules les valeurs à surveiller sont colorées. Le sens est aussi écrit pour les lecteurs d'écran.
+- Paie : un seul bouton « Préparer », un seul message sur les taux à renseigner, et la prochaine étape de chaque bulletin.
+- Congés : formulaire avec un intitulé par champ ; le motif de permission n'apparaît que pour une permission.
+- Parcours : ouverture sur le mois en cours ; chaque personne voit le parcours de son grade, l'encadrement voit les deux.
+- Fiche : dernière évaluation dans le dossier RH. Dates du journal et des validations au format français.
+
+## 2.3.5 (fiabilité des saisies)
+
+- Actions et candidats : chaque ajout crée un nouvel enregistrement. Auparavant, le deuxième ajout prenait la place du premier. Même correction pour « Reporter » une action.
+- Paramètres : l'enregistrement conserve les réglages de paie (cotisations, retenue, rappel, mode de versement).
+- Paie : un bulletin validé ou numéroté puis corrigé redevient un brouillon ; il est à valider de nouveau, puis à produire sous une nouvelle référence. L'ancienne référence reste notée sur le bulletin et au journal. Une personne autre que la gérante ne peut pas valider un montant qu'elle vient de modifier. Tous les brouillons préparés en groupe portent le nom de la personne qui les a préparés.
+- Saisie à plusieurs : si une autre personne a modifié la fiche entre-temps, sa saisie n'est plus effacée ; la version récente s'affiche avec un message.
+- Numérotation : un numéro de document est réservé par la base. Deux personnes qui numérotent en même temps obtiennent deux numéros.
+- Contrats : un renouvellement prend effet le lendemain de la fin ; la période échue reste visible sous « Périodes précédentes » et la nouvelle échéance déclenche les mêmes alertes. La paie d'un mois passé suit le contrat de ce mois.
+- Recrutement : le manager direct est choisi à l'embauche. Le code d'une personne partie n'est plus réattribué.
+- Connexion : une panne du service ne s'affiche plus comme un refus d'accès ; une coupure des mises à jour en direct est signalée, et les données sont relues au retour.
+- Messages d'erreur : connexion perdue, conflit de saisie et droits insuffisants sont distingués.
+- Base (migration à appliquer) : contrôles sur les évaluations, la paie, les congés décidés et les journaux, voir `docs/DROITS.md`.
+- Ouverture : si les données ne se chargent pas entièrement, un message le dit au lieu d'ouvrir l'Académie sur des données partielles. Chaque page refusée est redemandée deux fois.
+
 ## 2.3.4 (export PDF et modèle commun à tous les documents)
 
 - Bouton « Enregistrer en PDF » sur un document validé : il ouvre la fenêtre d'impression du navigateur sur le document seul, une fois ses polices et la signature chargées ; le nom proposé reprend le titre et la référence (« Attestation_de_stage-Mme_Achta_Démo-SS-RH-2026-001 »). Le PDF a la même mise en page que l'aperçu, découpée en pages A4. Sur téléphone, le document s'ouvre dans un nouvel onglet, sans script, pour Partager puis Imprimer.
@@ -26,6 +54,12 @@
 - Pied de page : raison sociale, forme et siège (ou adresse) du cabinet, sans marque « À compléter ». À l'écran, en bas de la feuille ; à l'impression depuis Chrome ou Edge, dans la marge du bas de chaque page, avec le numéro de page pour les contrats et avenants.
 - À l'écran, le document se présente comme une feuille A4 sur fond neutre ; sur téléphone, la feuille occupe la largeur de l'écran.
 - Les documents déjà numérotés gardent leur présentation d'origine. Typographie, texte et bloc signature : tâches suivantes.
+
+## 2.3.0 (navigation horizontale)
+
+- Les sous-sections d'une rubrique se lisent l'une après l'autre, de gauche à droite : onglets fixés en haut, flèches et position « 2 / 4 », bouton « Suivant » en bas de chaque sous-page, touches ← → et glissé horizontal sur écran tactile. La « Vue d'ensemble », qui empilait toutes les sections, est retirée ; l'impression garde toutes les sections.
+- Accueil : la situation en chiffres reste en tête, puis quatre sous-pages (À traiter en priorité, Échéances, Par sujet, Activité). « Par sujet » devient un carrousel de cartes avec flèches et position « 1-3 / 10 ». La citation du jour quitte l'accueil.
+- Styles dans `src/styles/sous-pages.css`.
 
 ## 2.3.0 (signature de la gérante)
 

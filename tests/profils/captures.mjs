@@ -104,8 +104,14 @@ for (const role of ROLES_FICTIFS) {
       });
     }
     if (u.pathname.endsWith("/rest/v1/docs")) {
-      ecritures.push(JSON.parse(r.request().postData() || "{}").path || "?");
-      return r.fulfill({ status: 201, contentType: "application/json", body: "[]" });
+      const { path: chemin, data } = JSON.parse(r.request().postData() || "{}"),
+        p = chemin || (u.searchParams.get("path") || "").replace(/^eq\./, "");
+      ecritures.push(p || "?");
+      return r.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify([{ path: p, data, updated_at: new Date().toISOString() }]),
+      });
     }
     return r.fulfill({ status: 200, contentType: "application/json", body: "{}" });
   });
@@ -126,16 +132,14 @@ for (const role of ROLES_FICTIFS) {
   await page.waitForTimeout(2500); /* fin des transitions d'apparition */
   const info = await page.evaluate(() => ({
     adresse: location.pathname,
-    menu: [...document.querySelectorAll("#nav .navgroup, #nav button")].map(
-      (e) => (e.matches(".navgroup") ? "# " : "") + e.textContent.trim(),
-    ),
+    menu: [...document.querySelectorAll("#nav .espace[data-g]")].map((e) => e.textContent.trim()),
     blocs: [...document.querySelectorAll("#main .bloc-accueil")].map((b) => ({
       titre: b.querySelector("h2").textContent,
       constat: b.querySelector(".constat").textContent,
     })),
     bandeaux: [...document.querySelectorAll("#main .banner")].map((b) => b.textContent.trim()),
     titre: (document.querySelector("#main h1") || {}).textContent,
-    resume: (document.querySelector("#main .accueil-resume") || {}).textContent,
+    precision: (document.querySelector("#main .precision") || {}).textContent,
     compteurs: [...document.querySelectorAll("#main .compteur")].map((c) => c.textContent.replace(/\s+/g, " ").trim()),
     priorites: [...document.querySelectorAll("#main .liste-priorites li")].map((l) =>
       l.textContent.replace(/\s+/g, " ").trim(),
@@ -158,10 +162,13 @@ for (const role of ROLES_FICTIFS) {
   await page.waitForTimeout(300);
   await page.screenshot({ path: path.join(SORTIE, `${fichier(role)}.png`) });
   /* Page Accès et rôles : lecture seule pour la Direction, panneau latéral ouvert pour la gérante */
-  if (await page.$('#nav button[data-v="acces"]')) {
+  await page.evaluate(() => {
+    history.pushState(null, "", "/administration/acces");
+    dispatchEvent(new PopStateEvent("popstate"));
+  });
+  await page.waitForTimeout(300);
+  if (await page.$("#main tr[data-accrow]")) {
     await page.setViewportSize({ width: largeur, height: 900 });
-    await page.click('#nav button[data-v="acces"]');
-    await page.waitForSelector("#main tr[data-accrow]");
     const modifier = await page.$("#main [data-accedit]");
     if (modifier) {
       await modifier.click();

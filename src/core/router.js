@@ -2,50 +2,71 @@
  * Noyau · routeur
  * Choisit la rubrique à afficher, charge son module à la demande, écrit
  * #main puis branche les gestionnaires d'événements. Une rubrique a une
- * adresse lisible (config/navigation.js) ; l'adresse est remplacée, pas
- * empilée, comme avant la refonte.
+ * adresse lisible (config/navigation.js), avec l'élément ouvert.
  */
-import { CHEMINS, pathOf } from "../config/navigation.js";
+import { adresseDe, CHEMINS, SELECTION, selectionOfLocation, viewOfLocation } from "../config/navigation.js";
 import { $ } from "./dom.js";
 import { messageChargementRubrique } from "./errors.js";
-import { deM, esc, fr, sit, todayIso } from "./format.js";
+import { fr, sit } from "./format.js";
 import { homeView, meCid, peut, roleNow, viewAllowed } from "./permissions.js";
 import { PLAN_INDEX } from "./plan-index.js";
 import { ORDRE_LIAISONS, loadView, registerBinder, runBinders, viewFn } from "./registry.js";
 import { S } from "./state.js";
-import { paieDue } from "../modules/documents/service.js";
-import { renderNav } from "../ui/nav.js";
+import { poserRubriques, renderNav } from "../ui/nav.js";
 import { staleChip } from "../ui/stale-chip.js";
 import { paginate } from "../ui/table.js";
 import { sectionize } from "../ui/tabs.js";
 
-export function enterFx() {
-  const m = $("#main");
-  if (!m) return;
-  m.classList.remove("enter");
-  void m.offsetWidth;
-  m.classList.add("enter");
-}
 export function go(v, sel) {
   if (!viewAllowed(v)) v = homeView();
   S.view = v;
   if (sel) S.sel = sel;
-  try {
-    history.replaceState(null, "", pathOf(v));
-  } catch (e) {}
+  if (sel && SELECTION[v]) S[SELECTION[v]] = sel;
+  nouvelleEtape = true;
   render();
-  enterFx();
   window.scrollTo(0, 0);
 }
+/* ---------- Adresse et bouton Précédent ----------
+ * Chaque rubrique ouverte, et chaque élément ouvert dans une rubrique, ajoute
+ * une étape à l'historique du navigateur. Un rendu qui ne change pas de page
+ * (nouvelles données) met seulement l'adresse à jour. */
+let nouvelleEtape = false;
+function suivreAdresse() {
+  const k = SELECTION[S.view],
+    a = adresseDe(S.view, k && S[k]),
+    ici = location.pathname + location.search,
+    /* Une autre personne choisie dans la même rubrique compte aussi pour une étape. */
+    autre = location.pathname === a.split("?")[0] && !!location.search && a.includes("?");
+  if (a !== ici)
+    try {
+      history[nouvelleEtape || S.subJump || autre ? "pushState" : "replaceState"](null, "", a);
+    } catch (e) {}
+  nouvelleEtape = false;
+}
+/** Lit la rubrique et l'élément désignés par l'adresse (ouverture, Précédent, Suivant). */
+export function lireAdresse() {
+  const v = viewOfLocation();
+  if (!v) return;
+  S.view = v;
+  const k = SELECTION[v],
+    de = selectionOfLocation();
+  if (!k) return;
+  if (de) S[k] = de;
+  if (v === "paie") S.pdraft = null;
+  if (!de && S.tabs) delete S.tabs[v];
+  S.subJump = !!de && v !== "fiche";
+}
+if (typeof window !== "undefined")
+  window.addEventListener("popstate", () => {
+    lireAdresse();
+    render();
+    window.scrollTo(0, 0);
+  });
+
 function banner() {
   let h = "";
-  if (S.settings.simulation && peut("simulation"))
+  if (S.view === "accueil" && S.settings.simulation && peut("simulation"))
     h += `<div class="banner">Mode simulation actif depuis le ${fr(S.settings.start)}.</div>`;
-  {
-    const n = paieDue();
-    if (n && S.view !== "paie")
-      h += `<div class="banner">Paie ${esc(deM(todayIso().slice(0, 7)))} : ${n} document(s) à traiter. <a href="${pathOf("paie")}" data-go="paie">Ouvrir</a></div>`;
-  }
   if (S.live && S.user && !peut("equipe.ecrire") && S.uid !== null && !meCid())
     h += `<div class="banner">Compte non activé. Contactez la direction.</div>`;
   if (!S.live) h += `<div class="banner info">Consultation seule : les saisies ne sont pas enregistrées.</div>`;
@@ -65,7 +86,6 @@ function attendre(v) {
       if (attente !== v) return;
       attente = null;
       render();
-      enterFx();
     },
     (e) => {
       if (attente !== v) return;
@@ -86,10 +106,6 @@ export function render() {
     const vw = viewAllowed(S.view) ? S.view : homeView();
     if (roleNow()) {
       /* Rubrique interdite demandée par son adresse : l'adresse suit la rubrique affichée. */
-      if (vw !== S.view)
-        try {
-          history.replaceState(null, "", pathOf(vw));
-        } catch (e) {}
       S.view = vw;
     }
     return vw;
@@ -115,6 +131,8 @@ export function render() {
     bandeau +
     html +
     `<footer class="foot-sig"><span>Académie  ·  Synergie Sahel</span><b>SYNERGIE SAHEL</b><span>Données au ${fr(sit())}</span></footer>`;
+  if (roleNow()) suivreAdresse();
+  poserRubriques();
   sectionize();
   paginate();
   runBinders();

@@ -707,22 +707,6 @@ textarea:focus-visible {
   box-shadow: 0 4px 12px rgba(26, 24, 20, 0.18);
 }
 
-@keyframes fade {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-main.enter {
-  animation: fade 0.3s ease-out;
-}
-@media (prefers-reduced-motion: reduce) {
-  main.enter {
-    animation: none;
-  }
-}
 @media print {
   nav.rail {
     display: none;
@@ -803,4 +787,22 @@ main.enter {
 .panneau-sections label {
   display: block;
   margin: 4px 0;
+}
+
+/* État de la connexion en direct (ui/etat-connexion.js) */
+#etatConnexion {
+  position: fixed;
+  z-index: 60;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  max-width: calc(100vw - 32px);
+  padding: 10px 16px;
+  background: var(--marine);
+  color: #fff;
+  font-size: 14px;
+  border-radius: var(--rayon);
+}
+#etatConnexion[data-etat="retablie"] {
+  background: var(--ok);
 }

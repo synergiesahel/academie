@@ -6,25 +6,18 @@
  * jour l'état S et déclenche un nouveau rendu.
  */
 import { DEFAULTS } from "../config/constants.js";
-import { pathOf, viewOfLocation } from "../config/navigation.js";
+import { contratAu } from "./contrat.js";
 import { announce, remerge } from "./data.js";
+import { todayIso } from "./format.js";
 import { meCid, peut } from "./permissions.js";
-import { enterFx, render, rerender } from "./router.js";
+import { lireAdresse, render, rerender } from "./router.js";
 import { setSigImg } from "./signature.js";
 import { S } from "./state.js";
 import { D, use } from "./store.js";
 
 export function init() {
-  const v = viewOfLocation();
-  if (v) {
-    S.view = v;
-    if (location.hash)
-      try {
-        history.replaceState(null, "", pathOf(v));
-      } catch (e) {}
-  }
+  lireAdresse();
   render();
-  enterFx();
   use("user").then(async (u) => {
     if (!u) return;
     S.user = u;
@@ -37,7 +30,7 @@ export function init() {
       S.uid = (me && me.id) || "";
       S.myEmail = (me && me.email) || "";
       S.me = S.uid ? S.annu[S.uid] || null : null;
-      if (!peut("equipe.ecrire") && meCid()) S.sel = meCid();
+      if (!peut("equipe.ecrire") && meCid() && !(S.view === "fiche" && S.sel)) S.sel = meCid();
     } catch (e) {}
     remerge();
     rerender();
@@ -276,7 +269,7 @@ export function init() {
     db.collection("rh").onSnapshot(
       (s) => {
         const p = {};
-        s.docs.forEach((d) => (p[d.id] = d.data()));
+        s.docs.forEach((d) => (p[d.id] = contratAu(d.data(), todayIso())));
         S.rh = p;
         rerender();
       },

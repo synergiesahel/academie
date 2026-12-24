@@ -1,0 +1,301 @@
+/*
+ * Aplats de couleur (décembre 2026), sur le modèle d'AgroSouk et du C-VIT :
+ * barre de menu blanche avec la rubrique active en bloc plein, titre de page
+ * sur un bandeau marine pleine largeur, pied de page sur un aplat clair.
+ * Couleurs de tokens.css uniquement, sans dégradé ni ombre. Chargée en
+ * dernier : elle ne touche qu'à l'apparence.
+ */
+:root {
+  --gouttiere: max(24px, 4vw);
+  --haut-main: 44px;
+  --bas-main: 96px;
+}
+@media (max-width: 860px) {
+  :root {
+    --haut-main: 28px;
+    --bas-main: 64px;
+  }
+}
+
+/* ---------- En-tête de page : bandeau marine pleine largeur ---------- */
+main > .top {
+  margin: calc(-1 * var(--haut-main)) calc(-1 * var(--gouttiere)) 28px;
+  padding: 40px var(--gouttiere) 34px;
+  background: var(--marine);
+  color: #fff;
+  border-bottom: 0;
+  /* Au-delà de la largeur maximale du contenu, l'aplat continue jusqu'au bord droit. */
+  box-shadow: 0 0 0 100vmax var(--marine);
+  clip-path: inset(0 -100vmax 0 0);
+}
+main > .top h1 {
+  color: #fff;
+}
+main > .top .eyebrow {
+  color: var(--palier-2);
+}
+main > .top a {
+  color: #fff;
+  border-bottom-color: rgba(255, 255, 255, 0.5);
+}
+main > .top button.btn {
+  color: var(--marine);
+  background: #fff;
+  border-color: #fff;
+}
+main > .top button.btn.ghost {
+  color: #fff;
+  background: transparent;
+  border-color: #fff;
+}
+main > .top button.btn:hover {
+  color: #fff;
+  background: var(--marine-fonce);
+  border-color: #fff;
+}
+main > .top select,
+main > .top input {
+  color: var(--ink);
+  background: #fff;
+}
+main > .top :focus-visible {
+  outline-color: #fff;
+}
+
+/* ---------- Sections : cartes en aplats, sans filet ---------- */
+.tile,
+.tile:last-child,
+.compteur,
+.bloc-accueil,
+.bloc-accueil.panel,
+.pilotage .panel {
+  background: var(--teinte);
+  border: 0;
+}
+.tile:hover {
+  background: var(--palier-2);
+}
+.tile .v {
+  color: var(--marine);
+}
+/* Seul ce qui est en retard prend l'aplat vermillon */
+.compteur.alerte {
+  background: var(--alerte);
+}
+.compteur.alerte .k,
+.compteur.alerte .v,
+.compteur.alerte .h {
+  color: #fff;
+}
+
+/* Panneaux de travail : aplat clair, tableaux et champs sur fond blanc */
+.panel {
+  background: var(--teinte);
+  border: 0;
+  border-radius: var(--rayon);
+  padding: 20px 22px;
+}
+.panel table,
+.panel :is(select, input, textarea):not(:disabled) {
+  background: #fff;
+}
+th,
+.panel th {
+  background: var(--palier-3);
+}
+.banner {
+  border: 0;
+}
+.banner.info {
+  background: var(--teinte);
+}
+
+/* ---------- Pied de page : aplat clair, toujours en bas de l'écran ---------- */
+main::after {
+  content: "";
+  order: 99;
+  flex: 1 0 72px;
+}
+main > .foot-sig {
+  order: 100;
+  margin: 0 calc(-1 * var(--gouttiere)) calc(-1 * var(--bas-main));
+  padding: 22px var(--gouttiere) 26px;
+  background: var(--palier-3);
+  border-top: 0;
+  box-shadow: 0 0 0 100vmax var(--palier-3);
+  clip-path: inset(0 -100vmax 0 0);
+}
+
+@media print {
+  main > .top,
+  main > .foot-sig,
+  .panel,
+  .tile,
+  .tile:last-child,
+  .compteur,
+  .compteur.alerte,
+  .bloc-accueil,
+  .bloc-accueil.panel,
+  .pilotage .panel {
+    margin: 0 0 12px;
+    padding: 0 0 12px;
+    background: none;
+    color: var(--ink);
+    box-shadow: none;
+    clip-path: none;
+  }
+  main > .top h1,
+  main > .top .eyebrow,
+  main > .top a,
+  main > .top button.btn,
+  .compteur.alerte .k,
+  .compteur.alerte .v,
+  .compteur.alerte .h {
+    color: var(--ink);
+    background: none;
+    border-color: var(--trait-fort);
+  }
+  main::after {
+    display: none;
+  }
+}
+
+/* ---------- Allègement des pages ---------- */
+main > .top .precision {
+  margin: 10px 0 0;
+  font-size: 15px;
+  color: var(--palier-2);
+}
+main > .top .row b {
+  min-width: 118px;
+  text-align: center;
+  font-size: 15px;
+}
+main > .tiles {
+  margin-bottom: 24px;
+}
+.tiles {
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+.point {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 7px;
+  border-radius: 50%;
+}
+.point.Vert {
+  background: var(--ok);
+}
+.point.Orange {
+  background: #d98a1f;
+}
+.point.Rouge {
+  background: var(--alerte);
+}
+/* Un tableau ne colore que ce qui demande attention */
+.cell-Vert {
+  background: none;
+}
+td.num {
+  white-space: nowrap;
+}
+.etape {
+  margin: 0 0 18px;
+}
+.suite {
+  font-weight: 600;
+  color: var(--marine);
+}
+.mois {
+  margin: 0 0 14px;
+  font-weight: 600;
+}
+.decider {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.decider input {
+  min-width: 200px;
+}
+.liste-priorites li {
+  border-color: var(--palier-2);
+}
+.liste-priorites a {
+  background: #fff;
+}
+.autres {
+  margin-top: 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--palier-2);
+}
+.autres summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--marine);
+}
+.autres ol {
+  margin-top: 12px;
+}
+.tile .h {
+  display: block;
+}
+[class*="cell-"] {
+  white-space: nowrap;
+}
+.champs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px 18px;
+}
+.champs label {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.champs label[hidden] {
+  display: none;
+}
+.champs :is(input, select) {
+  width: 100%;
+  box-sizing: border-box;
+}
+.champs .large {
+  grid-column: 1 / -1;
+}
+.urgence {
+  gap: 8px;
+  margin: 14px 0;
+}
+@media (max-width: 860px) {
+  main > .top {
+    padding-top: 24px;
+    padding-bottom: 22px;
+    margin-bottom: 20px;
+    gap: 12px;
+  }
+  main > .top .eyebrow {
+    display: none;
+  }
+  main > .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tile {
+    padding: 14px 16px;
+  }
+  .liste-priorites li.refus,
+  .liste-priorites li:has(.decider) {
+    flex-direction: column;
+  }
+  .decider,
+  .decider input {
+    width: 100%;
+  }
+  .decider .btn {
+    flex: 1;
+  }
+}

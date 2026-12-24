@@ -5,9 +5,11 @@
 import { BUREAUX, GRADES } from "../../config/constants.js";
 import { $ } from "../../core/dom.js";
 import { esc, todayIso } from "../../core/format.js";
+import { nouveauCid } from "../../core/personnes.js";
 import { S } from "../../core/state.js";
 import { head } from "../../ui/page-header.js";
 import { peut } from "../../core/permissions.js";
+import { messageErreur } from "../../core/errors.js";
 
 export function vEquipe() {
   const ro = !S.live || !peut("equipe.ecrire");
@@ -47,7 +49,7 @@ async function saveTeam(id) {
     msg.textContent = "Enregistré";
   } catch (e) {
     msg.className = "err";
-    msg.textContent = "Refusé : réservé aux éditeurs.";
+    msg.textContent = messageErreur(e, "Refusé : réservé aux éditeurs.");
   }
 }
 async function addTeam() {
@@ -58,12 +60,9 @@ async function addTeam() {
     msg.textContent = "Nom requis.";
     return;
   }
-  let i = 1;
-  const ids = new Set(S.team.map((t) => t.id));
-  while (ids.has("C" + String(i).padStart(2, "0"))) i++;
-  const id = "C" + String(i).padStart(2, "0");
+  const id = nouveauCid();
   try {
-    await S.db.doc("team/" + id).set({
+    await S.db.doc("team/" + id).create({
       id,
       civ: $("#nCiv").value,
       nom,
@@ -78,7 +77,7 @@ async function addTeam() {
     msg.textContent = "Ajouté : " + id;
   } catch (e) {
     msg.className = "err";
-    msg.textContent = "Refusé : réservé aux éditeurs.";
+    msg.textContent = messageErreur(e, "Refusé : réservé aux éditeurs.");
   }
 }
 

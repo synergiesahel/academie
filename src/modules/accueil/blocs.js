@@ -278,7 +278,7 @@ export const BLOCS = {
         : "Rien en attente : congés, contrats, fins de contrat, paie et recrutement sont à jour.",
       lignes: T.map(
         (t) =>
-          `<a href="#" data-jump="${esc(t.view)}|${esc(t.key || "")}|${esc(t.val || "")}">${esc(t.lab)}</a> : <b>${t.n}</b>${t.hint ? ` <span class="small muted">${esc(t.hint)}</span>` : ""}`,
+          `${esc(t.lab)} : <b>${t.n}</b>${t.hint ? ` <span class="small muted">${esc(t.hint)}</span>` : ""} <a href="#" data-jump="${esc(t.view)}|${esc(t.key || "")}|${esc(t.val || "")}" aria-label="Traiter : ${esc(t.lab)}">Traiter</a>`,
       ),
     };
   },

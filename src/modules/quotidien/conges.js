@@ -27,25 +27,25 @@ export function vConges() {
     "Congés et absences",
     "Le consultant dépose sa demande, la direction l'approuve ou la refuse. Les demandes approuvées apparaissent dans le planning de présence.",
   );
+  let formulaire = "";
   if (!ro && (adm || meCid()))
-    h += `<div class="panel"><h3>Nouvelle demande</h3><div class="row">
-   <select id="lC">${S.team
-     .filter((t) => peut("equipe.ecrire") || t.id === meCid())
-     .map((t) => `<option value="${esc(t.id)}">${esc(t.id)} · ${esc(t.nom)}</option>`)
-     .join("")}</select>
-   <select id="lT">${LTYPES.map((t) => `<option>${t}</option>`).join("")}</select>
-   <select id="lP" title="Motif de permission exceptionnelle (RI, art. 17)"><option value="">Motif de permission (art. 17)</option>${PERMS.map(([m, d]) => `<option value="${esc(m)}">${esc(m)} · ${d} j</option>`).join("")}</select>
-   <label class="small">du <input type="date" id="lF"></label><label class="small">au <input type="date" id="lTo"></label>
-   <label class="small">heures (absence courte) <input type="number" id="lH" min="0" step="0.5" style="width:80px"></label>
-   <input id="lM" placeholder="Motif (sans détail médical)" style="min-width:220px">
-   <label class="row small" style="gap:4px"><input type="checkbox" id="lU"> urgence (régularisation, art. 11)</label>
-   <button type="button" class="btn" id="lSave">Envoyer la demande</button><span class="small" id="lMsg"></span></div>
-   <p class="small muted" style="margin:8px 0 0">Règlement intérieur, art. 11 : permission ou autorisation d'absence demandée par écrit au moins 48 heures à l'avance, avec justificatifs ; arrêt maladie justifié par certificat médical sous 48 heures ; en urgence, information immédiate puis demande écrite au plus tard au retour. Les demandes sont visibles de l'équipe : n'indiquez jamais de diagnostic, le certificat se remet à la direction.</p></div>`;
+    formulaire = `<h2>Nouvelle demande</h2><div class="panel"><div class="champs">
+   ${adm ? `<label>Personne <select id="lC">${S.team.map((t) => `<option value="${esc(t.id)}" ${t.id === meCid() ? "selected" : ""}>${esc(t.nom)}</option>`).join("")}</select></label>` : `<input type="hidden" id="lC" value="${esc(meCid())}">`}
+   <label>Type <select id="lT">${LTYPES.map((t) => `<option>${t}</option>`).join("")}</select></label>
+   <label id="lPbloc" hidden>Motif de permission (art. 17) <select id="lP"><option value="">choisir</option>${PERMS.map(([m, d]) => `<option value="${esc(m)}">${esc(m)} · ${d} j</option>`).join("")}</select></label>
+   <label>Du <input type="date" id="lF"></label><label>Au <input type="date" id="lTo"></label>
+   <label>Heures, pour une absence courte <input type="number" id="lH" min="0" step="0.5"></label>
+   <label class="large">Motif, sans détail médical <input id="lM"></label></div>
+   <label class="row small urgence"><input type="checkbox" id="lU"> urgence (régularisation, art. 11)</label>
+   <div class="row"><button type="button" class="btn" id="lSave">Envoyer</button><span class="small" id="lMsg"></span></div>
+   <p class="small muted" style="margin:14px 0 0">Règlement intérieur, art. 11 : permission ou autorisation d'absence demandée par écrit au moins 48 heures à l'avance, avec justificatifs ; arrêt maladie justifié par certificat médical sous 48 heures ; en urgence, information immédiate puis demande écrite au plus tard au retour. Les demandes sont visibles de l'équipe : n'indiquez jamais de diagnostic, le certificat se remet à la direction.</p></div>`;
   const tvc = adm || teamView("tableau"),
     scL = scopeIds(),
     L = S.leaves
       .filter((l) => tvc || scL.includes(l.cid))
       .sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
+  /* Qui décide voit d'abord les demandes ; les autres, le formulaire. */
+  if (!adm) h += formulaire;
   h += `<h2>Demandes</h2>${
     L.length
       ? `<div class="tw"><table><thead><tr><th>Consultant</th><th>Type</th><th>Période</th><th class="num">Jours ouvrables</th><th>Motif</th><th>Statut</th><th>Validation</th></tr></thead><tbody>${L.map(
@@ -53,7 +53,7 @@ export function vConges() {
             const st = leaveStatus(l),
               d = S.decisions[l.id];
             return `<tr data-leave="${esc(l.id)}"><td style="white-space:nowrap">${esc(coachName(l.cid))}</td><td>${esc(l.type)}${l.permission ? `<div class="small muted">${esc(l.permission)}</div>` : ""}${lateRequest(l) ? ' <span class="pill Orange">moins de 48 h (art. 11)</span>' : ""}${l.urgence ? ' <span class="pill Orange">urgence</span>' : ""}${permMax(l) && workDays(l.from, l.to) > permMax(l) ? ` <span class="pill Rouge">dépasse ${permMax(l)} j (art. 17)</span>` : ""}${l.type === "Arrêt maladie" ? (d && d.justificatif ? ' <span class="pill Vert">certificat reçu</span>' : ' <span class="pill Orange">certificat attendu</span>') : ""}</td><td>${fr(l.from)} au ${fr(l.to)}</td><td class="num">${l.heures ? esc(l.heures) + " h" : workDays(l.from, l.to)}</td><td class="small">${esc(l.motif || "")}</td>
-    <td>${pill(st === "Approuvée" ? "Vert" : st === "Refusée" ? "Rouge" : "Orange").replace(/>(Vert|Orange|Rouge)</, ">" + st + "<")}${d && d.comment ? `<div class="small muted">${esc(d.comment)}</div>` : ""}</td>
+    <td>${pill(st === "Approuvée" ? "Vert" : st === "Refusée" ? "Rouge" : "Orange", st)}${d && d.comment ? `<div class="small muted">${esc(d.comment)}</div>` : ""}</td>
     <td>${
       canDecideLeave(l) && st === "En attente"
         ? `<input data-lcom placeholder="commentaire" style="width:140px">${l.type === "Arrêt maladie" ? ' <label class="small"><input type="checkbox" data-ljus> certificat reçu</label>' : ""} <button type="button" class="btn ghost" data-ldec="Approuvée">Approuver</button> <button type="button" class="btn ghost" data-ldec="Refusée">Refuser</button> <span class="small" data-lmsg></span>`
@@ -68,8 +68,9 @@ export function vConges() {
     }</td></tr>`;
           },
         ).join("")}</tbody></table></div>`
-      : `<div class="panel empty">Aucune demande pour l'instant. Utilisez le formulaire ci-dessus pour déposer la première.</div>`
+      : `<div class="panel empty">Aucune demande pour l'instant. Déposez la première dans « Nouvelle demande ».</div>`
   }`;
+  if (adm) h += formulaire;
   const y = todayIso().slice(0, 4);
   h += `<h2>Jours approuvés en ${y}</h2><div class="tw"><table><thead><tr><th>Consultant</th>${LTYPES.map((t) => `<th class="num">${t}</th>`).join("")}<th class="num">Solde congé annuel</th></tr></thead><tbody>${S.team
     .filter((c) => tvc || c.id === meCid())

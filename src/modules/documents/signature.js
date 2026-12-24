@@ -22,6 +22,7 @@ import {
   maValidation,
 } from "../../core/signature.js";
 import { S } from "../../core/state.js";
+import { recevoir } from "../../core/store.js";
 import { sb } from "../../core/supabase.js";
 import { tile } from "../../ui/indicator-card.js";
 import { head, rhOnly } from "../../ui/page-header.js";
@@ -45,7 +46,7 @@ function apercu(e) {
   <p class="small">Aperçu du document tel qu'il sera édité après votre validation${v && v.delegation ? ", avec la mention « Pour la gérante et par délégation »" : ""}${v && v.image ? ", avec l'image de la signature" : ", sans image de signature"}.</p>
   <iframe id="sigFrame" title="Aperçu du document validé" sandbox="allow-same-origin" style="width:100%;height:560px;border:1px solid var(--line);border-radius:8px;background:#fff"></iframe>
   <div class="row" style="margin-top:10px"><button type="button" class="btn" id="sigOk">Valider et signer</button><button type="button" class="btn ghost" id="sigNo">Renvoyer</button><button type="button" class="btn ghost" id="sigClose">Fermer</button><span class="small" id="sigMsg" role="status"></span></div>
-  <div id="sigMotifBloc" hidden style="margin-top:8px"><label class="lbl" for="sigMotif">Motif du renvoi</label><textarea id="sigMotif" rows="2" style="width:100%" maxlength="500"></textarea><button type="button" class="btn ghost" id="sigNoOk" style="margin-top:6px">Confirmer le renvoi</button></div></div>`;
+  <div id="sigMotifBloc" hidden style="margin-top:8px"><label class="lbl" for="sigMotif">Motif du renvoi</label><textarea id="sigMotif" rows="2" style="width:100%" maxlength="500"></textarea><button type="button" class="btn ghost" id="sigNoOk" style="margin-top:6px" title="Confirmer le renvoi">Renvoyer</button></div></div>`;
 }
 function blocImage() {
   return `<h2>Image de votre signature</h2><div class="panel"><div class="row" style="align-items:center;gap:18px">${
@@ -63,7 +64,7 @@ function blocDelegation() {
   let h = `<h2>Délégation de signature</h2><div class="panel">`;
   if (d) {
     h += `<p style="margin-top:0"><b>${esc(d.nom)}</b>, ${esc(d.fonction)}, ${estEnCours(d, t) ? "signe" : "signera"} pour vous et par délégation du ${longDate(d.debut)} au ${longDate(d.fin)}, ${d.image ? "avec l'image de votre signature" : "sans l'image de votre signature"}.</p>
-    <div class="row"><button type="button" class="btn ghost" id="delStop">Mettre fin à la délégation</button><span class="small" id="delMsg" role="status"></span></div>`;
+    <div class="row"><button type="button" class="btn ghost" id="delStop" title="Mettre fin à la délégation">Révoquer</button><span class="small" id="delMsg" role="status"></span></div>`;
   } else {
     const P = Object.values(S.acces || {})
       .filter((a) => a.uid && a.actif !== false && a.uid !== S.uid)
@@ -74,7 +75,7 @@ function blocDelegation() {
     <label class="small">Du<br><input type="date" id="delDeb" value="${t}" min="${t}"></label>
     <label class="small">Au<br><input type="date" id="delFin" min="${t}"></label></div>
     <label class="small row" style="gap:6px;margin-top:8px"><input type="checkbox" id="delImg"> Les documents validés par délégation portent l'image de ma signature</label>
-    <div class="row" style="margin-top:8px"><button type="button" class="btn" id="delGo">Déléguer ma signature</button><span class="small" id="delMsg" role="status"></span></div>`;
+    <div class="row" style="margin-top:8px"><button type="button" class="btn" id="delGo" title="Déléguer ma signature">Déléguer</button><span class="small" id="delMsg" role="status"></span></div>`;
   }
   const H = Object.entries(S.delegations || {})
     .map(([id, x]) => ({ id, ...x }))
@@ -216,9 +217,10 @@ async function ecrireEdite(id, data) {
     .from("docs")
     .update({ data })
     .eq("path", "edites/" + id)
-    .select("data")
+    .select("path,data,updated_at")
     .maybeSingle();
   if (error || !r) throw error || new Error("refus");
+  recevoir(r);
   return r.data;
 }
 async function chargerJournal() {

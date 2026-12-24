@@ -13,7 +13,9 @@ import { canEditFor, meCid, myNom, myRole, peut, uidOf } from "../../core/permis
 import { go, render } from "../../core/router.js";
 import { S } from "../../core/state.js";
 import { showDoc } from "../documents/generation.js";
+import { deciderConge } from "../quotidien/decision-conge.js";
 import { leaveStatus, rhs } from "../quotidien/service.js";
+import { messageErreur } from "../../core/errors.js";
 
 /* ---------- Écritures RH ---------- */
 async function savePresence(cid) {
@@ -39,7 +41,7 @@ async function savePresence(cid) {
     msg.textContent = "Enregistré";
   } catch (e) {
     msg.className = "err";
-    msg.textContent = "Refusé";
+    msg.textContent = messageErreur(e, "Refusé");
   }
 }
 async function saveLeave() {
@@ -114,7 +116,7 @@ async function saveLeave() {
       m.textContent = "Demande envoyée";
     } catch (e) {
       m.className = "err";
-      m.textContent = "Envoi refusé : accès non activé.";
+      m.textContent = messageErreur(e, "Envoi refusé : accès non activé.");
     }
     return;
   }
@@ -134,39 +136,22 @@ async function saveLeave() {
     m.textContent = "Demande envoyée";
   } catch (e) {
     m.className = "err";
-    m.textContent = "Envoi refusé : droits insuffisants.";
+    m.textContent = messageErreur(e, "Envoi refusé : droits insuffisants.");
   }
 }
 async function decideLeave(id, status, tr) {
   const m = tr.querySelector("[data-lmsg]"),
-    com = tr.querySelector("[data-lcom]").value.trim();
+    j = tr.querySelector("[data-ljus]");
   try {
-    const j = tr.querySelector("[data-ljus]"),
-      L0 = S.leaves.find((x) => x.id === id),
-      D = {
-        status,
-        comment: com,
-        date: todayIso(),
-        justificatif: j ? j.checked : false,
-        par: myNom(),
-        role: myRole(),
-        cid: L0 ? L0.cid : "",
-      };
-    const L = S.leaves.find((x) => x.id === id);
-    if (L && L._self) await patchDoc("avis/" + L._self, { decisions: { [L._lid]: D } }, { uid: L._self });
-    else await S.db.doc("leavedecisions/" + id).set(D);
-    logAct("conge", `${status} · ${L ? L.type + " du " + fr(L.from) : id}`, L && L.cid);
-    logVal(
-      "conge",
-      L ? `${L.type} du ${fr(L.from)} au ${fr(L.to)}` : id,
-      L && L.cid,
-      status + (com ? " · " + com : ""),
-    );
+    await deciderConge(id, status, {
+      comment: tr.querySelector("[data-lcom]").value.trim(),
+      justificatif: j ? j.checked : false,
+    });
     m.className = "saved";
     m.textContent = status;
   } catch (e) {
     m.className = "err";
-    m.textContent = "Refusé : validation réservée au manager direct.";
+    m.textContent = messageErreur(e, "Refusé : validation réservée au manager direct.");
   }
 }
 async function saveContract() {
@@ -259,7 +244,7 @@ async function saveContract() {
     render();
   } catch (e) {
     m.className = "err";
-    m.textContent = "Réservé à la direction.";
+    m.textContent = messageErreur(e, "Réservé à la direction.");
   }
 }
 export async function saveOrg() {
@@ -273,7 +258,7 @@ export async function saveOrg() {
     m.textContent = "Identité enregistrée";
   } catch (e) {
     m.className = "err";
-    m.textContent = "Échec de l'enregistrement.";
+    m.textContent = messageErreur(e, "Échec de l'enregistrement.");
   }
 }
 async function saveFin(cid) {
@@ -322,7 +307,7 @@ async function saveFin(cid) {
     }
   } catch (e) {
     m.className = "err";
-    m.textContent = "Réservé à la direction.";
+    m.textContent = messageErreur(e, "Réservé à la direction.");
   }
 }
 export function bindRH() {
@@ -336,7 +321,11 @@ export function bindRH() {
   );
   document.querySelectorAll("[data-psave]").forEach((b) => (b.onclick = () => savePresence(b.dataset.psave)));
   const ls = $("#lSave");
-  if (ls) ls.onclick = saveLeave;
+  if (ls) {
+    ls.onclick = saveLeave;
+    const type = $("#lT");
+    type.onchange = () => ($("#lPbloc").hidden = type.value !== "Permission exceptionnelle");
+  }
   document.querySelectorAll("[data-ldec]").forEach(
     (b) =>
       (b.onclick = () => {

@@ -10,6 +10,7 @@ import { S } from "../../core/state.js";
 import { rhs } from "../quotidien/service.js";
 import { head } from "../../ui/page-header.js";
 import { peut } from "../../core/permissions.js";
+import { messageErreur } from "../../core/errors.js";
 
 export function vParametres() {
   const st = S.settings,
@@ -46,7 +47,7 @@ export function vParametres() {
   const R = rhs();
   h += `<h2>Règles RH</h2><div class="panel"><dl class="diag"><dt>Télétravail maximal</dt><dd>${inp("rT", R.maxTele)} jour(s) par semaine</dd><dt>Jour d'équipe</dt><dd><select id="rD" ${ro ? "disabled" : ""}><option value="">aucun</option>${JOURS.map((j) => `<option value="${j}" ${R.teamDay === j ? "selected" : ""}>${JLAB[j]}</option>`).join("")}</select></dd><dt>Congé annuel</dt><dd>${inp("rC", R.congeAnnuel)} jours ouvrables (RI, art. 16 : 24)</dd><dt>Alerte fin de contrat</dt><dd>rouge sous ${inp("rR", R.alertRouge)} jours, orange sous ${inp("rO", R.alertOrange)} jours</dd></dl></div>`;
   if (!ro)
-    h += `<div class="row"><button type="button" class="btn" id="saveP">Enregistrer les paramètres</button><span class="small" id="pMsg"></span></div>`;
+    h += `<div class="row"><button type="button" class="btn" id="saveP">Enregistrer</button><span class="small" id="pMsg"></span></div>`;
   return h;
 }
 async function saveSettings() {
@@ -56,6 +57,8 @@ async function saveSettings() {
   const thr = {};
   for (const k of Object.keys(S.settings.thr)) thr[k] = [num("tv_" + k), num("to_" + k)];
   const st = {
+    /* Les réglages saisis ailleurs (paie, identité du cabinet) sont conservés. */
+    ...S.settings,
     start: g("pStart"),
     situation: g("pSit"),
     daysPerMonth: num("pDays"),
@@ -66,7 +69,6 @@ async function saveSettings() {
     noteMax: num("pNM"),
     thr,
     simulation: $("#pSim").checked,
-    org: S.settings.org || {},
     rh: { maxTele: num("rT"), teamDay: g("rD"), congeAnnuel: num("rC"), alertRouge: num("rR"), alertOrange: num("rO") },
   };
   if (!st.start) {
@@ -81,7 +83,7 @@ async function saveSettings() {
     msg.textContent = "Enregistré";
   } catch (e) {
     msg.className = "err";
-    msg.textContent = "Refusé : réservé aux éditeurs.";
+    msg.textContent = messageErreur(e, "Refusé : réservé aux éditeurs.");
   }
 }
 

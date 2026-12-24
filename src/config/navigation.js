@@ -1,34 +1,54 @@
 /**
  * Configuration · navigation
- * Groupes et rubriques du menu (VIEWS), entrées de « Mon espace » (PERSO),
+ * Espaces et rubriques du menu (VIEWS), entrées de « Mon espace » (PERSO),
  * adresse lisible de chaque rubrique et module chargé à la demande.
  */
-/* ---------- Vues ---------- */
+/* ---------- Espaces ----------
+ * Le menu montre un bouton par espace ; les rubriques d'un espace sont des
+ * onglets sous le titre de la page. */
 export const VIEWS = [
   ["Accueil", [["accueil", "Accueil"]]],
   [
-    "Au quotidien",
+    "Pilotage",
     [
       ["tableau", "Tableau de bord"],
-      ["actions", "Actions de la semaine"],
-      ["presence", "Présence et télétravail"],
-      ["conges", "Congés et absences"],
+      ["actions", "Actions"],
+      ["livraison", "Livraison"],
+      ["feux", "Feux tricolores"],
+      ["qualite", "Contrôle qualité"],
     ],
   ],
   [
-    "Livraison et performance",
+    "Équipe",
     [
-      ["livraison", "Priorités de livraison"],
-      ["fiche", "Fiche consultant"],
-      ["feux", "Feux tricolores"],
-      ["qualite", "Contrôle qualité"],
-      ["evaluation", "Évaluation de la performance"],
+      ["fiche", "Fiches"],
+      ["conges", "Congés"],
+      ["presence", "Présence"],
+      ["evaluation", "Évaluations"],
+    ],
+  ],
+  [
+    "Contrats",
+    [
+      ["contrats", "Contrats"],
+      ["renouvellement", "Renouvellements"],
+      ["fins", "Fins de contrat"],
+      ["recrutement", "Recrutement"],
+    ],
+  ],
+  [
+    "Documents et paie",
+    [
+      ["paie", "Paie"],
+      ["attestations", "Documents"],
+      ["signature", "Signature"],
+      ["registre", "Registre"],
     ],
   ],
   [
     "Formation",
     [
-      ["parcours", "Parcours mois par mois"],
+      ["parcours", "Parcours"],
       ["toolkits", "Toolkits"],
       ["outils", "Bibliothèque d'outils"],
       ["catalogue", "Formations en ligne"],
@@ -36,35 +56,17 @@ export const VIEWS = [
     ],
   ],
   [
-    "Talents et contrats",
+    "Réglages",
     [
-      ["recrutement", "Recrutement"],
-      ["contrats", "Contrats"],
-      ["fins", "Fins de contrat"],
-      ["renouvellement", "Renouvellements"],
-    ],
-  ],
-  [
-    "Documents et paie",
-    [
-      ["attestations", "Documents"],
-      ["registre", "Registre"],
-      ["signature", "Signature"],
-      ["paie", "Paie"],
-    ],
-  ],
-  [
-    "Administration",
-    [
-      ["acces", "Accès et rôles"],
-      ["validations", "Validations"],
-      ["journal", "Journal des actions"],
-      ["equipe", "Équipe"],
+      ["equipe", "Personnes"],
+      ["acces", "Accès"],
       ["parametres", "Paramètres"],
+      ["validations", "Validations"],
+      ["journal", "Journal"],
     ],
   ],
   [
-    "Références",
+    "Aide",
     [
       ["reglement", "Règlement intérieur"],
       ["guide", "Mode d'emploi"],
@@ -75,26 +77,51 @@ export const PERSO = [
   ["fiche", "Ma fiche"],
   ["actions", "Mes actions"],
   ["conges", "Mes congés"],
-  ["presence", "Présence et télétravail"],
+  ["presence", "Ma présence"],
   ["evaluation", "Mon évaluation"],
-  ["livraison", "Ma priorité de livraison"],
+  ["livraison", "Ma livraison"],
 ];
 /* ---------- Adresses lisibles et chargement différé ---------- */
 
 /**
- * Groupe de rubriques : préfixe d'adresse et module chargé à la demande.
+ * Module chargé à la demande pour chaque rubrique. Le découpage du code reste
+ * celui des dossiers de src/modules ; il ne suit pas les espaces du menu.
  * Chaque module s'enregistre lui-même (vues et liaisons) dans core/registry.js.
  */
-export const GROUPES = {
-  Accueil: { id: "accueil", charger: () => import("../modules/accueil/index.js") },
-  "Au quotidien": { id: "quotidien", charger: () => import("../modules/quotidien/index.js") },
-  "Livraison et performance": { id: "performance", charger: () => import("../modules/performance/index.js") },
-  Formation: { id: "formation", charger: () => import("../modules/formation/index.js") },
-  "Talents et contrats": { id: "talents", charger: () => import("../modules/talents/index.js") },
-  "Documents et paie": { id: "documents", charger: () => import("../modules/documents/index.js") },
-  Administration: { id: "administration", charger: () => import("../modules/administration/index.js") },
-  Références: { id: "references", charger: () => import("../modules/references/index.js") },
-};
+const MODULES = [
+  { id: "accueil", vues: "accueil", charger: () => import("../modules/accueil/index.js") },
+  {
+    id: "quotidien",
+    vues: "tableau actions presence conges",
+    charger: () => import("../modules/quotidien/index.js"),
+  },
+  {
+    id: "performance",
+    vues: "livraison fiche feux qualite evaluation",
+    charger: () => import("../modules/performance/index.js"),
+  },
+  {
+    id: "formation",
+    vues: "parcours toolkits outils catalogue programmes",
+    charger: () => import("../modules/formation/index.js"),
+  },
+  {
+    id: "talents",
+    vues: "recrutement contrats fins renouvellement",
+    charger: () => import("../modules/talents/index.js"),
+  },
+  {
+    id: "documents",
+    vues: "attestations registre signature paie",
+    charger: () => import("../modules/documents/index.js"),
+  },
+  {
+    id: "administration",
+    vues: "acces validations journal equipe parametres",
+    charger: () => import("../modules/administration/index.js"),
+  },
+  { id: "references", vues: "reglement guide", charger: () => import("../modules/references/index.js") },
+];
 
 /** Adresse de chaque rubrique, relative à la racine du site. */
 export const CHEMINS = {
@@ -148,8 +175,31 @@ export function viewOfLocation(loc = location) {
   return CHEMINS[h] ? h : null;
 }
 
-/** Groupe (libellé de VIEWS) auquel appartient une rubrique. */
+/** Module qui contient une rubrique. */
 export function groupOf(v) {
-  const g = VIEWS.find(([, it]) => it.some(([k]) => k === v));
-  return g ? GROUPES[g[0]] : null;
+  return MODULES.find((m) => m.vues.split(" ").includes(v)) || null;
+}
+
+/* ---------- Élément ouvert dans une rubrique ----------
+ * La personne, le dossier ou le document ouvert figure dans l'adresse
+ * (?de=C05) : elle se partage, et le bouton Précédent y revient.
+ * Champ de l'état S lu par chaque rubrique. */
+export const SELECTION = {
+  fiche: "sel",
+  contrats: "csel",
+  livraison: "lsel",
+  recrutement: "candSel",
+  evaluation: "esel",
+  paie: "psel",
+  signature: "sigSel",
+};
+
+/** Élément désigné par l'adresse courante, ou "". */
+export function selectionOfLocation(loc = location) {
+  return new URLSearchParams(loc.search).get("de") || "";
+}
+
+/** Adresse d'une rubrique avec l'élément ouvert. */
+export function adresseDe(v, sel) {
+  return pathOf(v) + (SELECTION[v] && sel ? "?de=" + encodeURIComponent(sel) : "");
 }

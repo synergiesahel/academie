@@ -3,7 +3,7 @@
  * Historique des validations : renouvellements, fins de contrat, congés,
  * formations, évaluations.
  */
-import { esc } from "../../core/format.js";
+import { dateHeure, esc } from "../../core/format.js";
 import { planLabel } from "../../core/plan.js";
 import { S } from "../../core/state.js";
 import { tile } from "../../ui/indicator-card.js";
@@ -66,7 +66,7 @@ export function vValid() {
       )
         .map(
           (e) =>
-            `<tr><td class="small" style="white-space:nowrap">${esc(String(e.at).slice(0, 16).replace("T", " "))}</td><td style="white-space:nowrap">${esc(e.par || "–")}<div class="small muted">${esc(e.role || "")}</div></td><td>${esc(VTYPES[e.type] || e.type)}</td><td class="small">${esc(e.type === "formation" && /^[A-Z]\d+$/.test(e.objet || "") ? planLabel(e.objet) : e.objet || "")}</td><td>${e.cid ? `<span class="tag">${esc(e.cid)}</span>` : ""}</td><td class="small">${esc(e.detail || "")}</td></tr>`,
+            `<tr><td class="small" style="white-space:nowrap">${esc(dateHeure(e.at))}</td><td style="white-space:nowrap">${esc(e.par || "–")}<div class="small muted">${esc(e.role || "")}</div></td><td>${esc(VTYPES[e.type] || e.type)}</td><td class="small">${esc(e.type === "formation" && /^[A-Z]\d+$/.test(e.objet || "") ? planLabel(e.objet) : e.objet || "")}</td><td>${e.cid ? `<span class="tag">${esc(e.cid)}</span>` : ""}</td><td class="small">${esc(e.detail || "")}</td></tr>`,
         )
         .join("")}</tbody></table></div>`
     : `<div class="panel empty">Aucune validation enregistrée pour ce filtre.</div>`;

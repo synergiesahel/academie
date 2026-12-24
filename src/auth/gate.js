@@ -2,7 +2,7 @@
  * Connexion · écran de connexion
  * Trois états : saisie de l'adresse, saisie du code à usage unique reçu par
  * courriel (envoyé par Supabase Auth via Brevo), refus si l'adresse n'est pas
- * inscrite ou désactivée. La création du compte d'une adresse inscrite passe
+ * inscrite ou désactivée, et panne du service. La création du compte d'une adresse inscrite passe
  * par la fonction Edge academie-acces.
  */
 import { esc } from "../core/format.js";
@@ -26,7 +26,7 @@ export function hideGate() {
   }
 }
 
-/** step : "email" (par défaut), "code" ou "refus". note : {t, err}. */
+/** step : "email" (par défaut), "code", "refus" ou "panne". note : {t, err}. */
 export function showGate(step, note, email) {
   if (!gate) {
     gate = document.createElement("div");
@@ -41,8 +41,13 @@ export function showGate(step, note, email) {
     };
     return;
   }
+  if (step === "panne") {
+    gate.innerHTML = `<div class="box"><h1>Connexion au service impossible</h1><p>Vos données n'ont pas pu être chargées. Votre accès n'est pas en cause : vérifiez la connexion internet, puis réessayez.</p><button type="button" id="gRe">Réessayer</button></div>`;
+    gate.querySelector("#gRe").onclick = () => location.reload();
+    return;
+  }
   if (step === "code") {
-    gate.innerHTML = `<div class="box"><h1>Vérifiez votre messagerie</h1><p>Un message vient d'être envoyé à ${esc(email)}. Saisissez ci-dessous le code à usage unique qu'il contient. Il peut arriver dans les courriers indésirables.</p><label for="gCode">Code de connexion</label><input id="gCode" inputmode="numeric" autocomplete="one-time-code" maxlength="10"><button type="button" id="gOk">Valider le code</button><br><button type="button" class="lnk" id="gBack">Utiliser une autre adresse</button><div class="msg" id="gMsg"></div></div>`;
+    gate.innerHTML = `<div class="box"><h1>Vérifiez votre messagerie</h1><p>Un message vient d'être envoyé à ${esc(email)}. Saisissez ci-dessous le code à usage unique qu'il contient. Il peut arriver dans les courriers indésirables.</p><label for="gCode">Code de connexion</label><input id="gCode" inputmode="numeric" autocomplete="one-time-code" maxlength="10"><button type="button" id="gOk">Valider</button><br><button type="button" class="lnk" id="gBack">Autre adresse</button><div class="msg" id="gMsg"></div></div>`;
     const m = gate.querySelector("#gMsg"),
       c = gate.querySelector("#gCode");
     gate.querySelector("#gBack").onclick = () => showGate("email");
@@ -68,7 +73,7 @@ export function showGate(step, note, email) {
     c.focus();
     return;
   }
-  gate.innerHTML = `<div class="box"><h1>Académie Synergie Sahel</h1><p>Espace réservé au personnel du cabinet. Saisissez l'adresse inscrite par la direction : vous recevrez un code de connexion.</p><label for="gMail">Adresse électronique</label><input id="gMail" type="email" autocomplete="email" value="${esc(email || "")}"><button type="button" id="gSend">Recevoir le code</button><div class="msg ${note && note.err ? "err" : ""}" id="gMsg">${esc((note && note.t) || "")}</div></div>`;
+  gate.innerHTML = `<div class="box"><h1>Académie Synergie Sahel</h1><p>Espace réservé au personnel du cabinet. Saisissez l'adresse inscrite par la direction : vous recevrez un code de connexion.</p><label for="gMail">Adresse électronique</label><input id="gMail" type="email" autocomplete="email" value="${esc(email || "")}"><button type="button" id="gSend" title="Recevoir le code de connexion">Continuer</button><div class="msg ${note && note.err ? "err" : ""}" id="gMsg">${esc((note && note.t) || "")}</div></div>`;
   const m = gate.querySelector("#gMsg"),
     i = gate.querySelector("#gMail"),
     b = gate.querySelector("#gSend");

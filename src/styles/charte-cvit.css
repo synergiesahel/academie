@@ -432,9 +432,6 @@ td select {
   color: var(--marine);
   letter-spacing: 0.02em;
 }
-#ssaWipe i:nth-child(1) {
-  background: var(--palier-1);
-}
 #ssaTop {
   border-color: var(--trait-fort);
   border-radius: var(--rayon);

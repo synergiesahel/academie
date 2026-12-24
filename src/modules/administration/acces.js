@@ -17,6 +17,7 @@ import { S } from "../../core/state.js";
 import { use } from "../../core/store.js";
 import { tile } from "../../ui/indicator-card.js";
 import { head, rhOnly } from "../../ui/page-header.js";
+import { messageErreur } from "../../core/errors.js";
 
 const SECTION_LIB = Object.fromEntries(SECTIONS_DELEG);
 const badge = (t) => `<span class="pill">${esc(t)}</span>`;
@@ -100,7 +101,7 @@ export function vAcces() {
             )
             .join(
               "",
-            )}</select></td><td><button type="button" class="btn ${m ? "" : "ghost"}" data-demok>${m ? "Activer (adresse reconnue)" : "Relier"}</button> <span class="small" data-demmsg></span></td></tr>`
+            )}</select></td><td><button type="button" class="btn ${m ? "" : "ghost"}" data-demok ${m ? 'title="Adresse reconnue"' : ""}>${m ? "Activer" : "Relier"}</button> <span class="small" data-demmsg></span></td></tr>`
         : `<td class="small">${m ? `${esc(m.email)} · ${badge(m.role)}` : '<span class="muted">aucune inscription reconnue</span>'}</td></tr>`
     }`;
           },
@@ -119,7 +120,7 @@ export function vAcces() {
   h += `<h2>Rôles</h2><div class="tw"><table><thead><tr><th>Rôle</th><th>Niveau de partage</th><th>Ce que le rôle permet</th></tr></thead><tbody>${ROLES.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td class="small">${r[2]}</td></tr>`).join("")}</tbody></table></div>`;
   h += `<h2>Signature</h2><div class="panel small">${own ? `${SIGIMG ? "L'image de votre signature est enregistrée dans l'espace protégé de la base." : "Aucune image de signature enregistrée."} L'import de l'image, la délégation de signature et la validation des documents sont dans la rubrique <a href="${pathOf("signature")}" data-go="signature">Signature</a>.` : "Les documents numérotés attendent la validation de la gérante, ou de la personne à qui elle a délégué sa signature."}</div>`;
   if (own)
-    h += `<h2>Sauvegarde</h2><div class="panel"><p class="small" style="margin-top:0">Télécharge toute la base dans un fichier. À faire chaque mois, et avant tout changement de compte propriétaire. Le fichier contient des salaires et des données de santé : rangez-le dans un dossier protégé.</p><div class="row"><button type="button" class="btn" id="expBtn">Exporter la base</button><span class="small" id="expMsg"></span></div></div>`;
+    h += `<h2>Sauvegarde</h2><div class="panel"><p class="small" style="margin-top:0">Télécharge toute la base dans un fichier. À faire chaque mois, et avant tout changement de compte propriétaire. Le fichier contient des salaires et des données de santé : rangez-le dans un dossier protégé.</p><div class="row"><button type="button" class="btn" id="expBtn" title="Télécharger toute la base">Exporter</button><span class="small" id="expMsg"></span></div></div>`;
   return h;
 }
 async function syncAnnu() {
@@ -132,7 +133,9 @@ async function syncAnnu() {
         actif: a.actif !== false,
         sections: Array.isArray(a.sections) ? a.sections : [],
       };
-  await S.db.doc("annuaire/main").set({ map, at: nowIso() });
+  await S.db
+    .doc("annuaire/main")
+    .set({ map, at: nowIso() }, { sansVersion: true }); /* la base le recalcule aussi à chaque accès modifié */
 }
 export function bindAcces() {
   const xb = $("#expBtn");
@@ -175,7 +178,7 @@ export function bindAcces() {
       m.textContent = "Inscrit";
     } catch (x) {
       m.className = "err";
-      m.textContent = "Réservé à la direction.";
+      m.textContent = messageErreur(x, "Réservé à la direction.");
     }
   };
   document.querySelectorAll("[data-accedit]").forEach(
@@ -222,7 +225,7 @@ export function bindAcces() {
         m.textContent = "Enregistré";
       } catch (e) {
         m.className = "err";
-        m.textContent = "Refusé";
+        m.textContent = messageErreur(e, "Refusé");
       }
     };
     pan.querySelector("[data-acctog]").onclick = async () => {
@@ -237,7 +240,7 @@ export function bindAcces() {
         render();
       } catch (e) {
         m.className = "err";
-        m.textContent = "Refusé";
+        m.textContent = messageErreur(e, "Refusé");
       }
     };
   }
@@ -266,7 +269,7 @@ export function bindAcces() {
         m.textContent = "Accès activé";
       } catch (e) {
         m.className = "err";
-        m.textContent = "Refusé";
+        m.textContent = messageErreur(e, "Refusé");
       }
     };
   });

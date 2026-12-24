@@ -10,12 +10,13 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { register } from "node:module";
+import { clientSimule } from "./profils/client-simule.mjs";
 
 const crochet = `
 const remplace = {
   "/src/core/supabase.js": "export const SB_URL = ''; export const SB_KEY = ''; export const FN = ''; export const HERE = '/';" +
     "export const sb = () => globalThis.__fauxClient; export const createSupabase = async () => globalThis.__fauxClient;",
-  "/src/core/router.js": "export const render = () => {}; export const rerender = () => {}; export const enterFx = () => {};",
+  "/src/core/router.js": "export const render = () => {}; export const lireAdresse = () => {}; export const rerender = () => {};",
 };
 export async function resolve(spec, ctx, suite) {
   const r = await suite(spec, ctx);
@@ -34,17 +35,9 @@ register("data:text/javascript," + encodeURIComponent(crochet));
 globalThis.location = { pathname: "/", hash: "", search: "", origin: "http://localhost" };
 globalThis.history = { replaceState() {} };
 
-const ecrits = [];
-globalThis.__fauxClient = {
-  schema: () => ({
-    from: () => ({
-      upsert: async (ligne) => {
-        ecrits.push(ligne.path);
-        return { error: null };
-      },
-    }),
-  }),
-};
+const client = clientSimule();
+const { ecrits } = client;
+globalThis.__fauxClient = client;
 
 const { D, session, markReady } = await import("../src/core/store.js");
 const { S } = await import("../src/core/state.js");

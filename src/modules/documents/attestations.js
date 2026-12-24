@@ -62,7 +62,7 @@ export function vAttest() {
   let h = head(
     "Documents",
     "Contrats de consultant, avenants, lettres, attestations et certificats, au format officiel du cabinet. Chaque document produit est numéroté et inscrit au registre de la personne concernée.",
-    `<a class="btn ghost" href="${pathOf("registre")}" data-go="registre">Registre des documents</a>`,
+    `<a class="btn ghost" href="${pathOf("registre")}" data-go="registre">Registre</a>`,
   );
   if (KTYPES.some((x) => x[0] === a.type)) {
     const ok = a.cid && S.rh[a.cid];
@@ -70,7 +70,7 @@ export function vAttest() {
      <dt>Consultant</dt><dd><select id="aCid"><option value="">choisir</option>${S.team.map((t) => `<option value="${esc(t.id)}" ${a.cid === t.id ? "selected" : ""}>${esc(t.id)} · ${esc(t.nom)}${S.rh[t.id] ? "" : " (fiche contractuelle manquante)"}</option>`).join("")}</select></dd></dl>
      ${a.cid && !ok ? `<p class="err">La fiche contractuelle de ce consultant n'est pas remplie : complétez-la dans <a href="${pathOf("contrats")}" data-go="contrats">Contrats</a>.</p>` : ""}
      ${ok ? `<p class="small muted">Le document reprend la fiche contractuelle${a.type === "contrat" ? " : type, poste, dates, régime, mode de paiement (mensuel ou par livrable), préavis, clauses, et le règlement intérieur en annexe" : ""}. Pour modifier ces données, passez par <a href="${pathOf("contrats")}" data-go="contrats">Contrats</a>.</p>` : ""}
-     <div class="row"><button type="button" class="btn" id="aGenK" ${ok ? "" : "disabled"}>Produire le document</button><span class="small" id="aMsg"></span></div></div>`;
+     <div class="row"><button type="button" class="btn" id="aGenK" ${ok ? "" : "disabled"}>Produire</button><span class="small" id="aMsg"></span></div></div>`;
     return h + orgForm() + `<div id="docOut"></div>`;
   }
   h += `<div class="panel"><dl class="diag">
@@ -87,7 +87,7 @@ export function vAttest() {
    <dt>Appréciation</dt><dd><textarea id="aApp" placeholder="Facultatif. Phrase complète, par exemple : Durant cette période, M. X a fait preuve de…">${esc(a.appreciation || "")}</textarea></dd>
    <dt>Date de délivrance</dt><dd>${f("aDate", S.attDate || todayIso(), "date")}</dd>
    <dt>Signature</dt><dd><span class="small">Une fois numéroté, le document attend la validation de la gérante, ou de la personne à qui elle a délégué sa signature. La signature n'apparaît qu'après cette validation, et le document ne se télécharge qu'ensuite.</span></dd></dl>
-   <div class="row"><button type="button" class="btn" id="aGen">Produire le document</button><span class="small" id="aMsg"></span></div></div>`;
+   <div class="row"><button type="button" class="btn" id="aGen">Produire</button><span class="small" id="aMsg"></span></div></div>`;
   h += orgForm();
   return h + `<div id="docOut"></div>`;
 }

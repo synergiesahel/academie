@@ -2,7 +2,7 @@
  * Administration · journal des actions
  * Journal des actions, réservé à la gérante.
  */
-import { esc } from "../../core/format.js";
+import { dateHeure, esc } from "../../core/format.js";
 import { S } from "../../core/state.js";
 import { head } from "../../ui/page-header.js";
 import { peut } from "../../core/permissions.js";
@@ -40,7 +40,7 @@ export function vJournal() {
       )
         .map(
           (e) =>
-            `<tr><td class="small" style="white-space:nowrap">${esc(String(e.at).slice(0, 16).replace("T", " "))}</td><td>${esc(who(e.u))}</td><td>${esc(JTYPES[e.type] || e.type)}</td><td class="small">${esc(e.detail)}</td><td>${e.cid ? `<span class="tag">${esc(e.cid)}</span>` : ""}</td></tr>`,
+            `<tr><td class="small" style="white-space:nowrap">${esc(dateHeure(e.at))}</td><td>${esc(who(e.u))}</td><td>${esc(JTYPES[e.type] || e.type)}</td><td class="small">${esc(e.detail)}</td><td>${e.cid ? `<span class="tag">${esc(e.cid)}</span>` : ""}</td></tr>`,
         )
         .join("")}</tbody></table></div>`
     : `<div class="panel empty">Aucune action enregistrée pour l'instant.</div>`;

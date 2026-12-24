@@ -1,9 +1,12 @@
 /**
  * Module « Accueil »
  * Rubrique : page d'accueil propre à chaque profil (config/roles.js, ACCUEIL).
- * Données : lues seulement, celles que la base renvoie à la personne connectée.
+ * Données : celles que la base renvoie à la personne connectée ; seule écriture,
+ * la décision sur un congé (quotidien/decision-conge.js).
  */
-import { registerViews } from "../../core/registry.js";
+import { ORDRE_LIAISONS, registerBinder, registerViews } from "../../core/registry.js";
+import { bindDecisions } from "./pilotage.js";
 import { vAccueil } from "./vue.js";
 
 registerViews({ accueil: vAccueil });
+registerBinder(ORDRE_LIAISONS.decisions, bindDecisions);
