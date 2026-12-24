@@ -1,5 +1,10 @@
 # Journal des modifications
 
+## 2.4.1 (envoi du code de connexion)
+
+- Connexion : si le code ne peut pas être envoyé, la page le dit au lieu de demander un code qui n'arrivera pas.
+- Nouvelle fonction Supabase `envoi-code` : elle envoie les courriels de connexion par Brevo, sans dépendre de l'adresse `synergiesahel.org`. Réglages en tête de `supabase/functions/envoi-code/index.ts`.
+
 ## 2.4.0 (navigation et présentation)
 
 - Menu : huit espaces et « Mon espace » au lieu de la liste de toutes les rubriques. Les rubriques d'un espace s'ouvrent par des onglets sous le titre. Le nombre d'éléments à traiter s'affiche sur l'espace. Les adresses des rubriques ne changent pas.

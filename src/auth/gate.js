@@ -26,6 +26,10 @@ export function hideGate() {
   }
 }
 
+/** Vrai si le service n'a pas pu envoyer le code : courriel, réseau ou serveur. */
+export const envoiEnPanne = (e) =>
+  /^hook_|^unexpected_failure$/.test(e.code || "") || e.name === "AuthRetryableFetchError" || e.status >= 500;
+
 /** step : "email" (par défaut), "code", "refus" ou "panne". note : {t, err}. */
 export function showGate(step, note, email) {
   if (!gate) {
@@ -104,6 +108,13 @@ export function showGate(step, note, email) {
     if (error && /rate|seconds|limit/i.test(error.message)) {
       m.className = "msg err";
       m.textContent = "Trop de demandes rapprochées. Réessayez dans une minute.";
+      return;
+    }
+    /* Panne de l'envoi : le dire, au lieu de demander un code qui n'arrivera pas. Une adresse
+       non inscrite (otp_disabled) garde la même réponse qu'une adresse inscrite. */
+    if (error && envoiEnPanne(error)) {
+      m.className = "msg err";
+      m.textContent = "Le code n'a pas pu être envoyé. Réessayez dans quelques minutes, puis prévenez la direction.";
       return;
     }
     showGate("code", null, e);
