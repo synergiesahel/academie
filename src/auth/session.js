@@ -2,13 +2,15 @@
  * Connexion · session
  * Ouvre la session Supabase, relie le compte à sa fiche d'accès (fonction
  * rattacher()), charge tous les documents lisibles, s'abonne au temps réel,
- * puis débloque use("db"). Ajoute le bouton de déconnexion.
+ * puis débloque use("db"). Ajoute les boutons de mot de passe et de déconnexion.
+ * Un mot de passe provisoire ou jamais choisi est remplacé avant le chargement des documents.
  */
 import { D, fire, markReady, oublier, recevoir, session } from "../core/store.js";
 import { HERE, createSupabase, sb } from "../core/supabase.js";
 import { lireDocuments } from "./chargement.js";
 import { etatConnexion } from "../ui/etat-connexion.js";
 import { hideGate, showConnecting, showGate } from "./gate.js";
+import { choisirMotDePasse, doitChoisir } from "./mots-de-passe.js";
 
 let started = false;
 
@@ -60,6 +62,18 @@ async function start(s) {
     showGate("refus", null, session.ME.email);
     return;
   }
+  if (doitChoisir(session.ME)) {
+    /* started reste vrai : un jeton renouvelé pendant la saisie ne doit pas effacer le formulaire. */
+    choisirMotDePasse(session.ME, {
+      impose: true,
+      apres: (nouvelle) => {
+        started = false;
+        showConnecting();
+        start(nouvelle);
+      },
+    });
+    return;
+  }
   session.ROLE = role;
   try {
     (await lireTout()).forEach(recevoir);
@@ -92,10 +106,16 @@ async function start(s) {
   out.type = "button";
   out.textContent = "Déconnexion";
   out.onclick = async () => {
-    await sb().auth.signOut();
+    await sb().auth.signOut({ scope: "local" });
     location.replace(HERE);
   };
-  (document.querySelector(".rail") || document.body).append(out);
+  const mdp = document.createElement("button");
+  mdp.id = "ssaMdp";
+  mdp.type = "button";
+  mdp.textContent = "Mot de passe";
+  mdp.title = "Changer mon mot de passe";
+  mdp.onclick = () => choisirMotDePasse(session.ME, { apres: hideGate });
+  (document.querySelector(".rail") || document.body).append(mdp, out);
   markReady();
 }
 

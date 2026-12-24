@@ -8,9 +8,9 @@
  */
 export const SB_URL = import.meta.env.VITE_SUPABASE_URL;
 export const SB_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
-/** Fonction Edge qui crée le compte d'une adresse inscrite à l'Académie. */
-export const FN = SB_URL + "/functions/v1/academie-acces";
-/** Adresse de retour des liens de connexion : la racine de l'Académie. */
+/** Fonction Edge qui change et réinitialise les mots de passe. */
+export const FN_MDP = SB_URL + "/functions/v1/academie-mot-de-passe";
+/** Adresse de la racine de l'Académie. */
 export const HERE = location.origin + import.meta.env.BASE_URL;
 
 let client = null;

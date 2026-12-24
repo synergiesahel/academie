@@ -35,6 +35,10 @@ Q -f "$ICI/scenarios_signature.sql"
 Q -f "$ICI/scenarios_metier.sql"
 Q -f "$ICI/verification.sql"
 
+# Journal des mots de passe : événement accepté, puis retour arrière sans perdre la ligne.
+Q -c "set role service_role; insert into academie.journal_acces (evenement, cible) values ('reinitialisation_mdp', 'acces/exemple')"
+Q -1 -f "$RACINE/supabase/retour_arriere/20261224_journal_mot_de_passe.sql"
+
 # Retour arrière des contrôles métier : déclencheur et fonctions retirés.
 Q -1 -f "$RACINE/supabase/retour_arriere/20261224_controles.sql"
 Q -f "$ICI/retour_controles.sql"

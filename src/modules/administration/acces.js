@@ -18,6 +18,7 @@ import { use } from "../../core/store.js";
 import { tile } from "../../ui/indicator-card.js";
 import { head, rhOnly } from "../../ui/page-header.js";
 import { messageErreur } from "../../core/errors.js";
+import { ouvrirReinitialisation } from "../../auth/mots-de-passe.js";
 
 const SECTION_LIB = Object.fromEntries(SECTIONS_DELEG);
 const badge = (t) => `<span class="pill">${esc(t)}</span>`;
@@ -83,7 +84,8 @@ export function vAcces() {
   if (own && S.accEdit) h += panneau(S.acces[S.accEdit]);
   if (own)
     h += `<div class="panel" style="margin-top:12px"><h3 style="margin-top:0">Inscrire une personne</h3><div class="row"><input id="acE" type="email" placeholder="adresse@synergiesahel.org" style="min-width:240px"><input id="acN" placeholder="Nom"><select id="acC"><option value="">hors équipe</option>${S.team.map((t) => `<option value="${esc(t.id)}">${esc(t.id)} · ${esc(t.nom)}</option>`).join("")}</select><select id="acR">${ROLES.map((r) => `<option>${r[0]}</option>`).join("")}</select><button type="button" class="btn" id="acAdd">Inscrire</button><span class="small" id="acMsg"></span></div>
-    <p class="small muted" style="margin-bottom:0">Après l'inscription, la personne ouvre le site une première fois : elle apparaît dans « Demandes de connexion » avec le nom de son compte. Reliez-la à son inscription pour activer son rôle. Si son adresse est reconnue, l'inscription correspondante est proposée.</p></div>`;
+    <p class="small muted" style="margin-bottom:0">Après l'inscription, réinitialisez son mot de passe (onglet « Mots de passe ») et transmettez à la personne son mot de passe provisoire. À sa première connexion, elle en choisit un autre et son compte est relié à son inscription.</p></div>`;
+  h += `<h2>Mots de passe</h2><div class="panel"><p class="small" style="margin-top:0">Mot de passe oublié ou première connexion : donnez à la personne un mot de passe provisoire, qu'elle remplacera à sa connexion. Réservé à la gérante et aux personnes désignées par la direction.</p><button type="button" class="btn" id="accMdp">Réinitialiser</button></div>`;
   h += `<h2>Demandes de connexion</h2>${
     D.length
       ? `<div class="tw"><table><thead><tr><th>Nom du compte</th><th>Courriel transmis</th><th>Première visite</th><th>${own ? "Relier à" : "Inscription reconnue"}</th>${own ? "<th></th>" : ""}</tr></thead><tbody>${D.map(
@@ -138,6 +140,8 @@ async function syncAnnu() {
     .set({ map, at: nowIso() }, { sansVersion: true }); /* la base le recalcule aussi à chaque accès modifié */
 }
 export function bindAcces() {
+  const mb = $("#accMdp");
+  if (mb) mb.onclick = () => ouvrirReinitialisation();
   const xb = $("#expBtn");
   if (xb) xb.onclick = () => exportBase(xb, $("#expMsg"));
   const add = $("#acAdd");

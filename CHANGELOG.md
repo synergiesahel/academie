@@ -1,9 +1,11 @@
 # Journal des modifications
 
-## 2.4.1 (envoi du code de connexion)
+## 2.5.0 (connexion par mot de passe)
 
-- Connexion : si le code ne peut pas être envoyé, la page le dit au lieu de demander un code qui n'arrivera pas.
-- Nouvelle fonction Supabase `envoi-code` : elle envoie les courriels de connexion par Brevo, sans dépendre de l'adresse `synergiesahel.org`. Réglages en tête de `supabase/functions/envoi-code/index.ts`.
+- Connexion par adresse et mot de passe, sans code ni courriel. Chacun choisit son mot de passe à sa première ouverture et le change depuis le pied du menu.
+- Réinitialisation par la gérante et les comptes désignés par la direction : mot de passe provisoire affiché une seule fois, sessions fermées, ligne ajoutée au journal des accès.
+- La déconnexion ne ferme plus que l'appareil utilisé.
+- Fonction Supabase `envoi-code`, en réserve pour les courriels du C-VIT : envoi par Brevo, sans dépendre de l'adresse `synergiesahel.org`. Réglages en tête de `supabase/functions/envoi-code/index.ts`.
 
 ## 2.4.0 (navigation et présentation)
 

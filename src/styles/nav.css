@@ -168,7 +168,8 @@ main > .top:has(.rubriques) {
   padding-bottom: 0;
 }
 
-/* Déconnexion, au pied du menu */
+/* Mot de passe et déconnexion, au pied du menu */
+.rail #ssaMdp,
 .rail #ssaOut {
   position: static;
   align-self: flex-start;
@@ -178,6 +179,15 @@ main > .top:has(.rubriques) {
   color: var(--acier);
   text-decoration: none;
 }
+.rail #ssaMdp {
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.rail #ssaMdp + #ssaOut {
+  margin-top: 0;
+}
+.rail #ssaMdp:hover,
 .rail #ssaOut:hover {
   color: var(--marine);
   text-decoration: underline;
@@ -198,9 +208,14 @@ main > .top:has(.rubriques) {
     padding: 0;
     border: 0;
   }
+  .rail #ssaMdp,
   .rail #ssaOut {
+    align-self: center;
     margin: 0;
     padding: 10px 0;
+  }
+  .rail #ssaMdp {
+    margin-right: 14px;
   }
   .navlist {
     position: fixed;
@@ -308,6 +323,7 @@ main > .top:has(.rubriques) {
     margin-top: 12px;
     background: var(--teinte);
   }
+  .menu-ouvert #ssaMdp,
   .menu-ouvert #ssaOut {
     visibility: hidden;
   }
