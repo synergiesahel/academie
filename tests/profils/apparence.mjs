@@ -93,7 +93,7 @@ function auditer() {
   const ecarts = [];
   const vus = new Set();
   for (const el of document.querySelectorAll("body *")) {
-    if (el.closest("svg, picture, img, #ssaWipe, [aria-hidden='true']")) continue;
+    if (el.closest("svg, picture, img, [aria-hidden='true']")) continue;
     const texte = [...el.childNodes]
       .filter((n) => n.nodeType === 3)
       .map((n) => n.textContent.trim())

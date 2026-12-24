@@ -16,7 +16,7 @@ const crochet = `
 const remplace = {
   "/src/core/supabase.js": "export const SB_URL = ''; export const SB_KEY = ''; export const FN = ''; export const HERE = '/';" +
     "export const sb = () => globalThis.__fauxClient; export const createSupabase = async () => globalThis.__fauxClient;",
-  "/src/core/router.js": "export const render = () => {}; export const rerender = () => {}; export const enterFx = () => {};",
+  "/src/core/router.js": "export const render = () => {}; export const rerender = () => {};",
 };
 export async function resolve(spec, ctx, suite) {
   const r = await suite(spec, ctx);

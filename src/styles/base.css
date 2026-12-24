@@ -707,22 +707,6 @@ textarea:focus-visible {
   box-shadow: 0 4px 12px rgba(26, 24, 20, 0.18);
 }
 
-@keyframes fade {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-main.enter {
-  animation: fade 0.3s ease-out;
-}
-@media (prefers-reduced-motion: reduce) {
-  main.enter {
-    animation: none;
-  }
-}
 @media print {
   nav.rail {
     display: none;
