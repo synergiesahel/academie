@@ -4,39 +4,67 @@
  * rattacher()), charge tous les documents lisibles, s'abonne au temps réel,
  * puis débloque use("db"). Ajoute le bouton de déconnexion.
  */
-import { D, fire, markReady, session } from "../core/store.js";
+import { D, fire, markReady, oublier, recevoir, session } from "../core/store.js";
 import { HERE, createSupabase, sb } from "../core/supabase.js";
 import { lireDocuments } from "./chargement.js";
+import { etatConnexion } from "../ui/etat-connexion.js";
 import { hideGate, showConnecting, showGate } from "./gate.js";
 
 let started = false;
+
+const lireTout = () =>
+  lireDocuments((de, a) =>
+    sb().schema("academie").from("docs").select("path,data,updated_at").order("path").range(de, a),
+  );
+/** Panne du service ou du réseau : ce n'est pas un refus d'accès, et réessayer suffit souvent. */
+function panne(e) {
+  started = false;
+  console.error(e);
+  showGate("panne");
+}
+
+/* Le canal temps réel peut tomber (veille du téléphone, réseau). On le signale ; à son retour,
+   tout est relu, car les changements faits pendant la coupure ne sont pas renvoyés. */
+let coupe = false;
+async function suivreCanal(etat) {
+  if (etat !== "SUBSCRIBED") {
+    coupe = true;
+    etatConnexion("coupee");
+    return;
+  }
+  if (!coupe) return;
+  coupe = false;
+  try {
+    const lignes = await lireTout(),
+      vus = new Set(lignes.map((r) => r.path));
+    for (const p of Object.keys(D))
+      if (!vus.has(p)) {
+        oublier(p);
+        fire(p);
+      }
+    for (const r of lignes) if (recevoir(r)) fire(r.path);
+    etatConnexion("retablie");
+  } catch (e) {
+    coupe = true;
+  }
+}
 
 async function start(s) {
   if (started || !s) return;
   started = true;
   session.ME = s.user;
   const { data: role, error } = await sb().schema("academie").rpc("rattacher");
-  if (error || !role) {
+  if (error) return panne(error);
+  if (!role) {
     started = false;
     showGate("refus", null, session.ME.email);
     return;
   }
   session.ROLE = role;
   try {
-    Object.assign(
-      D,
-      await lireDocuments((de, a) =>
-        sb().schema("academie").from("docs").select("path,data").order("path").range(de, a),
-      ),
-    );
+    (await lireTout()).forEach(recevoir);
   } catch (e) {
-    started = false;
-    console.error(e);
-    showGate("email", {
-      t: "Vos données n'ont pas pu être chargées. Vérifiez la connexion internet puis rechargez la page.",
-      err: true,
-    });
-    return;
+    return panne(e);
   }
   const mine = Object.values(D).find((v) => v && v.uid === session.ME.id && v.email);
   session.NOM = mine ? mine.nom : "";
@@ -46,18 +74,18 @@ async function start(s) {
       if (pl.eventType === "DELETE") {
         const p = pl.old && pl.old.path;
         if (p) {
-          delete D[p];
+          oublier(p);
           fire(p);
         }
         return;
       }
       const r = pl.new;
       if (r && r.path) {
-        D[r.path] = r.data;
+        recevoir(r);
         fire(r.path);
       }
     })
-    .subscribe();
+    .subscribe(suivreCanal);
   hideGate();
   const out = document.createElement("button");
   out.id = "ssaOut";

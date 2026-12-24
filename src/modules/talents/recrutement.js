@@ -11,12 +11,14 @@ import { dateDoc, esc, fr, n1, todayIso } from "../../core/format.js";
 import { logAct } from "../../core/journal.js";
 import { viewAllowed } from "../../core/permissions.js";
 import { go, render } from "../../core/router.js";
+import { nouveauCid } from "../../core/personnes.js";
 import { S } from "../../core/state.js";
 import { docShell, produce } from "../documents/generation.js";
 import { candCurrent, candFeu, candScore, candStages, org } from "./service.js";
 import { pill } from "../../ui/badge.js";
 import { tile } from "../../ui/indicator-card.js";
 import { head, rhOnly } from "../../ui/page-header.js";
+import { messageErreur } from "../../core/errors.js";
 
 /* ---------- Recrutement : parcours talent ---------- */
 const STAGES = {
@@ -153,7 +155,7 @@ function candDetail(c) {
   h += `<dl class="diag" style="margin-top:10px"><dt>Décision</dt><dd><select data-cf="decision"><option value="">en cours</option>${["Retenu", "Non retenu", "Vivier"].map((x) => `<option ${c.decision === x ? "selected" : ""}>${x}</option>`).join("")}</select></dd>
    <dt>Offre envoyée le</dt><dd><input type="date" data-cf="dateOffre" value="${esc(c.dateOffre || "")}"> acceptée <select data-cf="accepte"><option value="">–</option><option ${c.accepte === "Oui" ? "selected" : ""}>Oui</option><option ${c.accepte === "Non" ? "selected" : ""}>Non</option></select></dd>
    <dt>Date d'arrivée</dt><dd><input type="date" data-cf="arrivee" value="${esc(c.arrivee || "")}"></dd></dl>
-   <div class="row" style="margin-top:10px"><button type="button" class="btn" id="cSave">Enregistrer le dossier</button><button type="button" class="btn ghost" id="cOffer">Produire la lettre d'offre</button>${c.decision === "Retenu" && c.accepte === "Oui" && !c.consultantId ? `<button type="button" class="btn ghost" id="cHire">Créer la fiche consultant et le contrat</button>` : ""}${c.consultantId ? `<span class="pill Vert">intégré : ${esc(c.consultantId)}</span>` : ""}<span class="small" id="cMsg"></span></div></div><div id="docOut"></div>`;
+   <div class="row" style="margin-top:10px"><button type="button" class="btn" id="cSave">Enregistrer le dossier</button><button type="button" class="btn ghost" id="cOffer">Produire la lettre d'offre</button>${c.decision === "Retenu" && c.accepte === "Oui" && !c.consultantId ? `<label class="small">Manager direct <select id="cMan"><option value="">choisir</option>${S.team.map((t) => `<option value="${esc(t.id)}">${esc(t.nom)}</option>`).join("")}</select></label><button type="button" class="btn ghost" id="cHire">Créer la fiche consultant et le contrat</button>` : ""}${c.consultantId ? `<span class="pill Vert">intégré : ${esc(c.consultantId)}</span>` : ""}<span class="small" id="cMsg"></span></div></div><div id="docOut"></div>`;
   return h;
 }
 function genOffer(c) {
@@ -203,25 +205,28 @@ async function saveCand() {
     m.textContent = "Dossier enregistré";
   } catch (e) {
     m.className = "err";
-    m.textContent = "Réservé à la direction.";
+    m.textContent = messageErreur(e, "Réservé à la direction.");
   }
 }
 async function hireCand() {
   const c = S.cands[S.candSel],
     p = S.postes.find((x) => x.id === c.poste) || {},
     m = $("#cMsg");
-  let i = 1;
-  const ids = new Set(S.team.map((t) => t.id));
-  while (ids.has("C" + String(i).padStart(2, "0"))) i++;
-  const id = "C" + String(i).padStart(2, "0");
+  const manager = $("#cMan").value;
+  if (!manager) {
+    m.className = "err";
+    m.textContent = "Choisissez le manager direct : c'est lui qui validera les congés.";
+    return;
+  }
+  const id = nouveauCid();
   try {
-    await S.db.doc("team/" + id).set({
+    await S.db.doc("team/" + id).create({
       id,
       nom: c.nom,
       grade: p.grade || "Associate",
       pole: p.pole || "",
       entree: c.arrivee || todayIso(),
-      coach: "Direction des programmes",
+      coach: manager,
       fictif: !!c.fictif,
     });
     await S.db.doc("rh/" + id).set({
@@ -244,7 +249,7 @@ async function hireCand() {
     go("contrats");
   } catch (e) {
     m.className = "err";
-    m.textContent = "Échec : réservé à la direction.";
+    m.textContent = messageErreur(e, "Échec : réservé à la direction.");
   }
 }
 export function bindRec() {
@@ -288,7 +293,7 @@ export function bindRec() {
         m.textContent = "Poste ouvert";
       } catch (e) {
         m.className = "err";
-        m.textContent = "Réservé à la direction.";
+        m.textContent = messageErreur(e, "Réservé à la direction.");
       }
     };
   const nc = $("#ncAdd");
@@ -324,7 +329,7 @@ export function bindRec() {
         m.textContent = "Candidat ajouté";
       } catch (e) {
         m.className = "err";
-        m.textContent = "Réservé à la direction.";
+        m.textContent = messageErreur(e, "Réservé à la direction.");
       }
     };
   const cs = $("#cSave");

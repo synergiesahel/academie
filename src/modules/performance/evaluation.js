@@ -13,6 +13,7 @@ import { S } from "../../core/state.js";
 import { coachName } from "./service.js";
 import { tile } from "../../ui/indicator-card.js";
 import { head } from "../../ui/page-header.js";
+import { messageErreur } from "../../core/errors.js";
 
 /* ---------- Évaluation de la performance (note 202612, annexes 1 à 3) ---------- */
 const EDOM = [
@@ -287,7 +288,7 @@ async function saveEval(kind) {
     if (kind !== "recto" && kind !== "verso") render();
   } catch (x) {
     m.className = "err";
-    m.textContent = "Refusé : droits insuffisants.";
+    m.textContent = messageErreur(x, "Refusé : droits insuffisants.");
   }
 }
 export function bindEval() {
@@ -331,7 +332,7 @@ export function bindEval() {
         m.textContent = "1x1 inscrit";
       } catch (err) {
         m.className = "err";
-        m.textContent = "Refusé : droits insuffisants.";
+        m.textContent = messageErreur(err, "Refusé : droits insuffisants.");
       }
     };
 }

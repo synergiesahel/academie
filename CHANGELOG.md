@@ -5,6 +5,13 @@
 - Actions et candidats : chaque ajout crée un nouvel enregistrement. Auparavant, le deuxième ajout prenait la place du premier. Même correction pour « Reporter » une action.
 - Paramètres : l'enregistrement conserve les réglages de paie (cotisations, retenue, rappel, mode de versement).
 - Paie : un bulletin validé ou numéroté puis corrigé redevient un brouillon ; il est à valider de nouveau, puis à produire sous une nouvelle référence. L'ancienne référence reste notée sur le bulletin et au journal. Une personne autre que la gérante ne peut pas valider un montant qu'elle vient de modifier. Tous les brouillons préparés en groupe portent le nom de la personne qui les a préparés.
+- Saisie à plusieurs : si une autre personne a modifié la fiche entre-temps, sa saisie n'est plus effacée ; la version récente s'affiche avec un message.
+- Numérotation : un numéro de document est réservé par la base. Deux personnes qui numérotent en même temps obtiennent deux numéros.
+- Contrats : un renouvellement prend effet le lendemain de la fin ; la période échue reste visible sous « Périodes précédentes » et la nouvelle échéance déclenche les mêmes alertes. La paie d'un mois passé suit le contrat de ce mois.
+- Recrutement : le manager direct est choisi à l'embauche. Le code d'une personne partie n'est plus réattribué.
+- Connexion : une panne du service ne s'affiche plus comme un refus d'accès ; une coupure des mises à jour en direct est signalée, et les données sont relues au retour.
+- Messages d'erreur : connexion perdue, conflit de saisie et droits insuffisants sont distingués.
+- Base (migration à appliquer) : contrôles sur les évaluations, la paie, les congés décidés et les journaux, voir `docs/DROITS.md`.
 - Ouverture : si les données ne se chargent pas entièrement, un message le dit au lieu d'ouvrir l'Académie sur des données partielles. Chaque page refusée est redemandée deux fois.
 
 ## 2.3.4 (export PDF et modèle commun à tous les documents)

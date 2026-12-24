@@ -63,6 +63,14 @@ export function vContrats() {
    <dt>Règlement intérieur remis le</dt><dd>${f("kRI", k.riRemis, "date")} <span class="small muted">accusé de réception versé au dossier (RI, art. 3)</span></dd>
    <dt>Clauses particulières</dt><dd><textarea id="kClause">${esc(k.clauses || "")}</textarea></dd></dl>
    <div class="row"><button type="button" class="btn" id="kSave">Enregistrer la fiche</button><button type="button" class="btn ghost" data-gen="contrat">Produire le contrat</button><span class="small" id="kMsg"></span></div></div>`;
+  if ((k.historique || []).length)
+    h += `<h2>Périodes précédentes</h2><div class="tw"><table><thead><tr><th>Type</th><th>Début</th><th>Fin</th><th>Décidé par</th><th></th></tr></thead><tbody>${k.historique
+      .map(
+        (p, i) =>
+          `<tr><td>${esc(p.type)}</td><td>${fr(p.debut)}</td><td>${fr(p.fin)}</td><td class="small">${esc(p.decidePar || "–")}${p.decideLe ? ` · ${fr(p.decideLe)}` : ""}</td><td>${i === k.historique.length - 1 ? `<button type="button" class="btn ghost" data-gen="avenant">Avenant</button>` : ""}</td></tr>`,
+      )
+      .reverse()
+      .join("")}</tbody></table></div>`;
   h += orgForm();
   h += `<div id="docOut"></div>`;
   return h;

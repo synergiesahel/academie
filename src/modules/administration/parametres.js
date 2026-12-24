@@ -10,6 +10,7 @@ import { S } from "../../core/state.js";
 import { rhs } from "../quotidien/service.js";
 import { head } from "../../ui/page-header.js";
 import { peut } from "../../core/permissions.js";
+import { messageErreur } from "../../core/errors.js";
 
 export function vParametres() {
   const st = S.settings,
@@ -82,7 +83,7 @@ async function saveSettings() {
     msg.textContent = "Enregistré";
   } catch (e) {
     msg.className = "err";
-    msg.textContent = "Refusé : réservé aux éditeurs.";
+    msg.textContent = messageErreur(e, "Refusé : réservé aux éditeurs.");
   }
 }
 

@@ -32,7 +32,12 @@ Q -f "$ICI/donnees_signature.sql"
 Q -v phase=apres -f "$ICI/test_droits.sql"
 Q -f "$ICI/scenarios.sql"
 Q -f "$ICI/scenarios_signature.sql"
+Q -f "$ICI/scenarios_metier.sql"
 Q -f "$ICI/verification.sql"
+
+# Retour arrière des contrôles métier : déclencheur et fonctions retirés.
+Q -1 -f "$RACINE/supabase/retour_arriere/20261224_controles.sql"
+Q -f "$ICI/retour_controles.sql"
 
 # Retour arrière de la signature : politiques sur peut_lire, peut_ecrire, peut_supprimer, fonctions retirées.
 Q -1 -f "$RACINE/supabase/retour_arriere/20261220_signature.sql"

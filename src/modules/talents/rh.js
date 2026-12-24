@@ -14,6 +14,7 @@ import { go, render } from "../../core/router.js";
 import { S } from "../../core/state.js";
 import { showDoc } from "../documents/generation.js";
 import { leaveStatus, rhs } from "../quotidien/service.js";
+import { messageErreur } from "../../core/errors.js";
 
 /* ---------- Écritures RH ---------- */
 async function savePresence(cid) {
@@ -39,7 +40,7 @@ async function savePresence(cid) {
     msg.textContent = "Enregistré";
   } catch (e) {
     msg.className = "err";
-    msg.textContent = "Refusé";
+    msg.textContent = messageErreur(e, "Refusé");
   }
 }
 async function saveLeave() {
@@ -114,7 +115,7 @@ async function saveLeave() {
       m.textContent = "Demande envoyée";
     } catch (e) {
       m.className = "err";
-      m.textContent = "Envoi refusé : accès non activé.";
+      m.textContent = messageErreur(e, "Envoi refusé : accès non activé.");
     }
     return;
   }
@@ -134,7 +135,7 @@ async function saveLeave() {
     m.textContent = "Demande envoyée";
   } catch (e) {
     m.className = "err";
-    m.textContent = "Envoi refusé : droits insuffisants.";
+    m.textContent = messageErreur(e, "Envoi refusé : droits insuffisants.");
   }
 }
 async function decideLeave(id, status, tr) {
@@ -166,7 +167,7 @@ async function decideLeave(id, status, tr) {
     m.textContent = status;
   } catch (e) {
     m.className = "err";
-    m.textContent = "Refusé : validation réservée au manager direct.";
+    m.textContent = messageErreur(e, "Refusé : validation réservée au manager direct.");
   }
 }
 async function saveContract() {
@@ -259,7 +260,7 @@ async function saveContract() {
     render();
   } catch (e) {
     m.className = "err";
-    m.textContent = "Réservé à la direction.";
+    m.textContent = messageErreur(e, "Réservé à la direction.");
   }
 }
 export async function saveOrg() {
@@ -273,7 +274,7 @@ export async function saveOrg() {
     m.textContent = "Identité enregistrée";
   } catch (e) {
     m.className = "err";
-    m.textContent = "Échec de l'enregistrement.";
+    m.textContent = messageErreur(e, "Échec de l'enregistrement.");
   }
 }
 async function saveFin(cid) {
@@ -322,7 +323,7 @@ async function saveFin(cid) {
     }
   } catch (e) {
     m.className = "err";
-    m.textContent = "Réservé à la direction.";
+    m.textContent = messageErreur(e, "Réservé à la direction.");
   }
 }
 export function bindRH() {

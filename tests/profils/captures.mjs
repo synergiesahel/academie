@@ -104,8 +104,14 @@ for (const role of ROLES_FICTIFS) {
       });
     }
     if (u.pathname.endsWith("/rest/v1/docs")) {
-      ecritures.push(JSON.parse(r.request().postData() || "{}").path || "?");
-      return r.fulfill({ status: 201, contentType: "application/json", body: "[]" });
+      const { path: chemin, data } = JSON.parse(r.request().postData() || "{}"),
+        p = chemin || (u.searchParams.get("path") || "").replace(/^eq\./, "");
+      ecritures.push(p || "?");
+      return r.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify([{ path: p, data, updated_at: new Date().toISOString() }]),
+      });
     }
     return r.fulfill({ status: 200, contentType: "application/json", body: "{}" });
   });

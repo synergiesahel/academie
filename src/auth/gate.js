@@ -2,7 +2,7 @@
  * Connexion · écran de connexion
  * Trois états : saisie de l'adresse, saisie du code à usage unique reçu par
  * courriel (envoyé par Supabase Auth via Brevo), refus si l'adresse n'est pas
- * inscrite ou désactivée. La création du compte d'une adresse inscrite passe
+ * inscrite ou désactivée, et panne du service. La création du compte d'une adresse inscrite passe
  * par la fonction Edge academie-acces.
  */
 import { esc } from "../core/format.js";
@@ -26,7 +26,7 @@ export function hideGate() {
   }
 }
 
-/** step : "email" (par défaut), "code" ou "refus". note : {t, err}. */
+/** step : "email" (par défaut), "code", "refus" ou "panne". note : {t, err}. */
 export function showGate(step, note, email) {
   if (!gate) {
     gate = document.createElement("div");
@@ -39,6 +39,11 @@ export function showGate(step, note, email) {
       await sb().auth.signOut();
       showGate("email");
     };
+    return;
+  }
+  if (step === "panne") {
+    gate.innerHTML = `<div class="box"><h1>Connexion au service impossible</h1><p>Vos données n'ont pas pu être chargées. Votre accès n'est pas en cause : vérifiez la connexion internet, puis réessayez.</p><button type="button" id="gRe">Réessayer</button></div>`;
+    gate.querySelector("#gRe").onclick = () => location.reload();
     return;
   }
   if (step === "code") {

@@ -12,7 +12,7 @@ const pause = (ms) => new Promise((r) => setTimeout(r, ms));
  * @param {number[]} attentes délai avant chaque nouvel essai d'une page, en millisecondes
  */
 export async function lireDocuments(lirePage, attentes = [500, 2000]) {
-  const docs = {};
+  const lignes = [];
   for (let de = 0; ; de += PAGE) {
     let rep = await lirePage(de, de + PAGE - 1);
     for (const ms of attentes) {
@@ -21,7 +21,7 @@ export async function lireDocuments(lirePage, attentes = [500, 2000]) {
       rep = await lirePage(de, de + PAGE - 1);
     }
     if (rep.error) throw rep.error;
-    rep.data.forEach((r) => (docs[r.path] = r.data));
-    if (rep.data.length < PAGE) return docs;
+    lignes.push(...rep.data);
+    if (rep.data.length < PAGE) return lignes;
   }
 }

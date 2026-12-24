@@ -8,10 +8,13 @@
  * use("db" | "user" | "downloads") se résout une fois la session ouverte.
  */
 import { roleA } from "../config/roles.js";
-import { invalidArgument, permissionDenied } from "./errors.js";
+import { annoncerConflit } from "../ui/etat-connexion.js";
+import { CONFLIT, conflit, dejaPris, erreurBase, invalidArgument, permissionDenied } from "./errors.js";
 import { sb } from "./supabase.js";
 
 export const D = {};
+/* Date de dernière modification (updated_at) de chaque document, telle que la base la donne. */
+const V = {};
 const L = { doc: {}, col: {} };
 /** Compte connecté, rôle renvoyé par rattacher(), nom lu dans l'annuaire. */
 export const session = { ME: null, ROLE: null, NOM: "" };
@@ -50,10 +53,50 @@ const sub = (map, k, cb, snap) => {
     map[k] = map[k].filter((x) => x !== cb);
   };
 };
-const put = async (p, v) => {
-  const { error } = await sb().schema("academie").from("docs").upsert({ path: p, data: v });
-  if (error) throw permissionDenied(error.message);
-  D[p] = clone(v);
+const table = () => sb().schema("academie").from("docs");
+const LIGNE = "path,data,updated_at";
+/** Range une ligne lue ou reçue de la base ; faux si elle n'est pas plus récente que celle déjà connue. */
+export function recevoir(r) {
+  if (V[r.path] && r.updated_at && r.updated_at <= V[r.path]) return false;
+  D[r.path] = r.data;
+  if (r.updated_at) V[r.path] = r.updated_at;
+  return true;
+}
+/** Oublie un document supprimé. */
+export function oublier(p) {
+  delete D[p];
+  delete V[p];
+}
+const relire = async (p) => {
+  const { data, error } = await table().select(LIGNE).eq("path", p);
+  if (error) throw erreurBase(error);
+  const r = data && data[0];
+  if (r) recevoir(r);
+  else oublier(p);
+  fire(p);
+  return r;
+};
+/* Une écriture ne passe que si le document est encore celui qui a servi à la préparer (updated_at) :
+   sinon il est relu et l'écriture échoue avec le code « conflict », au lieu d'effacer la saisie d'une autre personne. */
+const put = async (p, v, { creation = false, sansVersion = false } = {}) => {
+  const connu = p in D && !creation,
+    version = V[p];
+  let q;
+  if (connu) {
+    q = table().update({ data: v }).eq("path", p);
+    if (version && !sansVersion) q = q.eq("updated_at", version);
+  } else q = table().insert({ path: p, data: v });
+  const { data, error } = await q.select(LIGNE);
+  if (error && error.code === "23505") {
+    if (await relire(p)) throw creation ? dejaPris() : conflit();
+    throw permissionDenied(error.message);
+  }
+  if (error) throw erreurBase(error);
+  if (data && data.length) recevoir(data[0]);
+  else {
+    const r = await relire(p);
+    throw r && r.updated_at === version ? permissionDenied("écriture refusée") : conflit();
+  }
   fire(p);
 };
 /* Même format que les identifiants déjà en base. */
@@ -61,13 +104,29 @@ const nouvelId = () => Date.now().toString(36) + Math.random().toString(36).slic
 const doc = (p) => ({
   id: p.split("/").slice(1).join("/"),
   get: async () => docSnap(p),
-  set: async (v) => put(p, clone(v)),
+  set: async (v, options) => {
+    try {
+      await put(p, clone(v), options);
+    } catch (e) {
+      /* La page se réaffiche avec la version relue : le message doit lui survivre. */
+      if (e.code === "conflict") annoncerConflit(CONFLIT);
+      throw e;
+    }
+  },
+  /** Création seulement : code « exists » si le chemin est déjà pris. */
+  create: async (v) => put(p, clone(v), { creation: true }),
+  /* Seuls les champs donnés changent : en cas de conflit, ils sont reposés sur la version relue. */
   update: async (v) => {
-    if (!(p in D)) throw invalidArgument();
-    await put(p, merge(D[p], clone(v)));
+    for (let essai = 0; ; essai++) {
+      if (!(p in D)) throw invalidArgument();
+      try {
+        return await put(p, merge(D[p], clone(v)));
+      } catch (e) {
+        if (e.code !== "conflict" || essai === 3) throw e;
+      }
+    }
   },
   onSnapshot: (cb) => sub(L.doc, p, cb, () => docSnap(p)),
-  acquire: async () => ({ acquired: true }),
 });
 const db = {
   doc,

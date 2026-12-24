@@ -220,11 +220,12 @@ async function saveRow(k) {
   try {
     const at = nowIso();
     if (peut("equipe.ecrire")) {
-      const ref = S.db.doc("progress/" + cid),
-        snap = await ref.get();
-      const items = { ...((snap.exists && snap.data().items) || {}) };
-      items[code] = { ...r, at, ...(r.n != null ? { nat: at } : {}) };
-      await ref.set({ items });
+      const vide = { s: null, d: null, a: null, l: null, c: null, n: null, nat: null };
+      await patchDoc(
+        "progress/" + cid,
+        { items: { [code]: { ...vide, ...r, at, ...(r.n != null ? { nat: at } : {}) } } },
+        {},
+      );
     } else if (cid === meCid()) {
       const full = { s: null, d: null, a: null, l: null, c: null };
       const { n, ...own } = r;

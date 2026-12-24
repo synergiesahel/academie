@@ -20,6 +20,7 @@ import { ctLabel, org } from "../talents/service.js";
 import LOGO from "../../assets/logo-documents.png?inline"; /* logo des documents produits, intégré au fichier téléchargé */
 import { peut } from "../../core/permissions.js";
 import { pathOf } from "../../config/navigation.js";
+import { messageErreur } from "../../core/errors.js";
 
 /* ---------- Documents ---------- */
 /* Lieu, date et signatures des deux parties : ils restent ensemble sur la même page. */
@@ -190,7 +191,7 @@ const blank = (v, lib) => (v != null && String(v).trim() !== "" ? esc(v) : manqu
 const blankDate = (v, lib) => (v ? dateDoc(v) : manque(lib));
 function genDoc(kind, cid) {
   const c = S.team.find((t) => t.id === cid),
-    k = S.rh[cid] || {},
+    k = fiche(kind, cid),
     o = org(),
     r = rhs();
   const pres = k.type === "Contrat de prestation de services",
@@ -274,31 +275,32 @@ function nextRef(date) {
       .map((r) => Number(String(r.ref).split("/").pop()) || 0);
   return `SS/RH/${yr}/${String((n.length ? Math.max(...n) : 0) + 1).padStart(3, "0")}`;
 }
+/* Le numéro est pris par une création : si une autre personne l'a pris entre-temps, la base refuse,
+   le registre est relu et le numéro suivant est essayé. */
 async function registerDoc(meta) {
-  const hold = S.uid || "t" + Math.random().toString(36).slice(2),
-    lock = S.db.doc("verrous/registre");
-  let ok = false;
-  for (let i = 0; i < 12 && !ok; i++) {
-    ok = (await lock.acquire({ holder: hold, ttlMs: 8000 })).acquired;
-    if (!ok) await new Promise((z) => setTimeout(z, 600));
+  let ref;
+  for (let essai = 0; ; essai++) {
+    const snap = await S.db.collection("registre").get();
+    S.registre = snap.docs.map((d) => d.data());
+    ref = nextRef(meta.date);
+    try {
+      await S.db.doc("registre/" + ref.replace(/\//g, "-")).create({
+        ref,
+        type: meta.type,
+        cid: meta.cid || "",
+        civ: meta.civ || "",
+        nom: meta.nom || "",
+        date: meta.date || todayIso(),
+        objet: meta.objet || "",
+        signe: false /* la signature vient de la validation (collection edites) */,
+        par: S.uid || "",
+        createdAt: new Date().toISOString(),
+      });
+      break;
+    } catch (e) {
+      if (e.code !== "exists" || essai === 9) throw e;
+    }
   }
-  if (!ok) throw { code: "busy" };
-  const snap = await S.db.collection("registre").get();
-  S.registre = snap.docs.map((d) => d.data());
-  const ref = nextRef(meta.date);
-  let par = S.uid || "";
-  await S.db.doc("registre/" + ref.replace(/\//g, "-")).set({
-    ref,
-    type: meta.type,
-    cid: meta.cid || "",
-    civ: meta.civ || "",
-    nom: meta.nom || "",
-    date: meta.date || todayIso(),
-    objet: meta.objet || "",
-    signe: false /* la signature vient de la validation (collection edites) */,
-    par,
-    createdAt: new Date().toISOString(),
-  });
   logAct("registre", `${ref} · ${REGT[meta.type] || meta.type} · ${meta.nom || ""} · soumis à la validation`, meta.cid);
   return ref;
 }
@@ -330,6 +332,12 @@ export function showManques(d, manquent) {
       if (champ) champ.focus();
     };
   out.scrollIntoView();
+}
+/* Avenant demandé après la prise d'effet du renouvellement : la période échue est dans l'historique. */
+function fiche(kind, cid) {
+  const k = S.rh[cid] || {},
+    derniere = (k.historique || []).at(-1);
+  return kind === "avenant" && k.decision !== "Renouveler" && derniere ? { ...k, ...derniere, end: derniere.fin } : k;
 }
 export function showDoc(kind, cid) {
   const c = S.team.find((t) => t.id === cid) || {};
@@ -406,7 +414,7 @@ export function showDocObj(d, job, ref, sansDefiler) {
     m.textContent =
       e && e.code === "sans-bloc"
         ? "Ce document n'a pas de bloc signature : il ne peut pas être soumis."
-        : "Soumission refusée : réservée à l'administration.";
+        : messageErreur(e, "Soumission refusée : réservée à l'administration.");
   };
   if (draft) {
     $("#dReg").onclick = async () => {
@@ -417,13 +425,18 @@ export function showDocObj(d, job, ref, sansDefiler) {
         r = await registerDoc(job.meta);
       } catch (e) {
         m.className = "err";
-        m.textContent = "Inscription refusée : réservé à la direction.";
+        m.textContent = messageErreur(e, "Inscription refusée : réservé à la direction.");
         $("#dReg").disabled = false;
         return;
       }
       try {
         if (job.after) await job.after(r);
-      } catch (e) {}
+      } catch (e) {
+        /* Numéro pris, mais la fiche liée (bulletin) ne le porte pas : le dire au lieu de continuer en silence. */
+        m.className = "err";
+        m.textContent = `Document numéroté ${r}, mais la fiche n'a pas été mise à jour. ${messageErreur(e, "Droits insuffisants.")}`;
+        return;
+      }
       try {
         await soumettre(r, withRef(r, job.build), job.meta);
       } catch (e) {

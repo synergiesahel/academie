@@ -122,6 +122,21 @@ Un document validé contient l'image de la signature quand elle a été apposée
 
 Retour arrière : `supabase/retour_arriere/20261220_signature.sql` remet les politiques sur `peut_lire`, `peut_ecrire` et `peut_supprimer` et retire le déclencheur et les fonctions de la signature ; les documents restent en place, lisibles et modifiables par l'administration, et le journal des signatures est conservé.
 
+## Contrôles métier
+
+Les politiques disent qui écrit dans une collection. Le déclencheur `academie_metier` (migration `supabase/migrations/20261224090000_controles_metier.sql`) dit ce que chacun peut y changer. Un refus s'affiche tel quel dans l'interface.
+
+| Collection               | Règle                                                                                                                                                                                                                                                  |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `evaluations`            | l'administration ouvre la fiche ; la personne évaluée remplit le recto et la remet ; le reviewer remplit le verso et confirme le 1x1 ; le comité est inscrit par l'administration, jamais pour son propre cas ; une fiche close ne change plus         |
+| `unaun`                  | tenu par le reviewer, le manager ou l'administration, pas par la personne concernée ; un 1x1 inscrit ne change plus                                                                                                                                    |
+| `paie`                   | la base inscrit qui prépare et qui valide ; hors gérante, une personne ne valide ni ce qu'elle a préparé, ni un montant qu'elle vient de changer, ni son propre bulletin ; un bulletin numéroté ne change plus sous sa référence et ne se supprime pas |
+| `perso`                  | une demande de congé qui a reçu une décision ne change plus                                                                                                                                                                                            |
+| `journal`, `validations` | ajout seulement ; heure et auteur donnés par la base                                                                                                                                                                                                   |
+| `team`                   | personne, sauf la gérante, ne change son propre manager ni son propre grade                                                                                                                                                                            |
+
+La clé de service et les restaurations ne sont pas contrôlées. Retour arrière : `supabase/retour_arriere/20261224_controles.sql`. Scénarios M01 à M36 du banc.
+
 ## Notes du manager sur la progression
 
 Un manager qui n'est ni Gérante, ni Direction, ni RH et support note de 1 à 4 les livrables de formation des personnes qu'il encadre. Ces notes sont rangées dans la collection `notes`, un document par personne encadrée et par manager, au chemin `notes/<code de l'encadré>_<code du manager>` (migration `supabase/migrations/20261220010000_notes_manager.sql`). Les administrateurs continuent d'écrire directement dans la progression (`progress`).

@@ -4,6 +4,10 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { register } from "node:module";
 import { lireDocuments } from "../src/auth/chargement.js";
+import { contratAu } from "../src/core/contrat.js";
+import { messageErreur } from "../src/core/errors.js";
+import { prochainCid } from "../src/core/personnes.js";
+import { clientSimule } from "./profils/client-simule.mjs";
 import { estModifie, refusValidation, rouvrir } from "../src/modules/documents/regles-paie.js";
 
 /* Faux client Supabase : store.js se charge hors de Vite et les écritures sont notées. */
@@ -13,10 +17,9 @@ const crochet = `export async function load(url, ctx, suite) {
   return suite(url, ctx);
 }`;
 register("data:text/javascript," + encodeURIComponent(crochet));
-const ecrits = [];
-globalThis.__client = {
-  schema: () => ({ from: () => ({ upsert: async (d) => (ecrits.push(d.path), { error: null }) }) }),
-};
+const client = clientSimule();
+const { ecrits } = client;
+globalThis.__client = client;
 
 test("chaque nouveau document reçoit son propre identifiant", async () => {
   const { markReady, use } = await import("../src/core/store.js");
@@ -50,7 +53,7 @@ test("chargement : toutes les pages, avec reprise d'une page refusée", async ()
     },
     [0],
   );
-  assert.equal(Object.keys(docs).length, 1005);
+  assert.equal(docs.length, 1005);
   assert.equal(appels, 3);
 });
 
@@ -85,4 +88,89 @@ test("paie : personne ne valide seul ce qu'il a préparé ou modifié, sauf la g
 test("paie : un bulletin numéroté corrigé redevient un brouillon sans référence", () => {
   const x = rouvrir({ ...bulletin, statut: "Envoyé", ref: "R1", envoyeLe: "2026-12-20", validePar: "b" });
   assert.deepEqual([x.statut, x.ref, x.envoyeLe, x.validePar, x.refsRemplacees], ["Brouillon", "", "", "", ["R1"]]);
+});
+
+async function base() {
+  const { D, fire, markReady, recevoir, use } = await import("../src/core/store.js");
+  markReady();
+  return { D, fire, recevoir, db: await use("db") };
+}
+
+test("écriture : la saisie d'une autre personne n'est pas effacée", async () => {
+  const { D, recevoir, db } = await base();
+  recevoir(client.ailleurs("rh/C01", { poste: "A" }));
+  client.ailleurs("rh/C01", { poste: "B", lieu: "Moundou" });
+  await assert.rejects(db.doc("rh/C01").set({ poste: "C" }), { code: "conflict" });
+  assert.deepEqual(client.lignes["rh/C01"].data, { poste: "B", lieu: "Moundou" });
+  assert.deepEqual(D["rh/C01"], { poste: "B", lieu: "Moundou" }, "la version récente est affichée");
+  await db.doc("rh/C01").set({ poste: "C" });
+  assert.deepEqual(client.lignes["rh/C01"].data, { poste: "C" });
+});
+
+test("écriture partielle : les champs des deux personnes sont gardés", async () => {
+  const { recevoir, db } = await base();
+  recevoir(client.ailleurs("suivi/u1", { actions: { a: { t: 1 } } }));
+  client.ailleurs("suivi/u1", { actions: { a: { t: 1 }, b: { t: 2 } } });
+  await db.doc("suivi/u1").update({ actions: { c: { t: 3 } } });
+  assert.deepEqual(Object.keys(client.lignes["suivi/u1"].data.actions), ["a", "b", "c"]);
+});
+
+test("numérotation : une création ne remplace jamais un document existant", async () => {
+  const { D, db } = await base();
+  client.ailleurs("registre/SS-RH-2026-001", { ref: "SS/RH/2026/001", nom: "Autre" });
+  await assert.rejects(db.doc("registre/SS-RH-2026-001").create({ nom: "Moi" }), { code: "exists" });
+  assert.equal(client.lignes["registre/SS-RH-2026-001"].data.nom, "Autre");
+  assert.equal(D["registre/SS-RH-2026-001"].nom, "Autre", "le numéro pris est connu, le suivant sera essayé");
+});
+
+test("réception : une ligne plus ancienne n'écrase pas la plus récente", async () => {
+  const { D, recevoir } = await base();
+  recevoir({ path: "t/x", data: { v: 2 }, updated_at: "2026-12-24T06:44:36.12+00:00" });
+  assert.equal(recevoir({ path: "t/x", data: { v: 1 }, updated_at: "2026-12-24T06:44:36+00:00" }), false);
+  assert.equal(D["t/x"].v, 2);
+});
+
+test("message d'erreur selon la cause", () => {
+  assert.match(messageErreur({ code: "reseau" }, "Refusé"), /Connexion perdue/);
+  assert.match(messageErreur({ code: "conflict" }, "Refusé"), /autre personne/);
+  assert.equal(messageErreur({ code: "regle", message: "Règle X" }, "Refusé"), "Règle X");
+  assert.equal(messageErreur({ code: "permission_denied" }, "Refusé"), "Refusé");
+});
+
+const cdd = "Contrat à durée déterminée";
+const fiche = {
+  type: cdd,
+  start: "2026-01-01",
+  end: "2026-06-30",
+  decision: "Renouveler",
+  renewForme: "Prestation",
+  renewType: "Contrat de prestation de services",
+  renewedTo: "2026-12-31",
+  notifiedAt: "2026-06-01",
+};
+
+test("contrat : le renouvellement prend effet le lendemain de la fin", () => {
+  assert.equal(contratAu(fiche, "2026-06-30"), fiche);
+  const k = contratAu(fiche, "2026-07-01");
+  assert.deepEqual(
+    [k.type, k.start, k.debutPeriode, k.end, k.decision, k.notifiedAt],
+    ["Contrat de prestation de services", "2026-01-01", "2026-07-01", "2026-12-31", undefined, undefined],
+  );
+  assert.equal(k.historique.length, 1);
+  assert.equal(contratAu(k, "2026-05-31").type, cdd, "un mois passé garde le contrat de l'époque");
+  const k2 = contratAu({ ...k, decision: "Renouveler", renewForme: "CDI" }, "2027-01-01");
+  assert.deepEqual([k2.type, k2.end, k2.historique.length], ["Contrat à durée indéterminée", "", 2]);
+  assert.equal(contratAu(k2, "2026-08-31").type, "Contrat de prestation de services");
+});
+
+test("contrat : sans décision ou sans nouvelle date, la fiche ne change pas", () => {
+  const a = { ...fiche, decision: "" },
+    b = { ...fiche, renewedTo: "" };
+  assert.equal(contratAu(a, "2027-01-01"), a);
+  assert.equal(contratAu(b, "2027-01-01"), b);
+});
+
+test("identifiant : celui d'une personne partie ne ressert pas", () => {
+  assert.equal(prochainCid(["C01", "C02"], ["C07"], [undefined, ""]), "C08");
+  assert.equal(prochainCid([]), "C01");
 });

@@ -22,6 +22,8 @@ jobs:
       - run: npm run lint
       - run: npm run format:check
       - run: npm test
+      # Droits et contrôles de la base, dans un Postgres jetable avec des données fictives.
+      - run: sudo apt-get install -y -q postgresql && supabase/tests/lancer.sh
       - run: npm run build
       - run: node scripts/verifier-publication.mjs
       - run: npm run mesure

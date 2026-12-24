@@ -15,6 +15,7 @@ import { bureauOf } from "./service.js";
 import { tile } from "../../ui/indicator-card.js";
 import { gmailLink, okUrl, outlookLink } from "../../ui/mail-links.js";
 import { head } from "../../ui/page-header.js";
+import { messageErreur } from "../../core/errors.js";
 
 const ASTAT = ["À faire", "En cours", "Bloqué", "Terminé", "Reporté"];
 const AFEU = { "À faire": "", "En cours": "Orange", Bloqué: "Rouge", Terminé: "Vert", Reporté: "" };
@@ -125,7 +126,7 @@ async function actWrite(a, tr) {
   } catch (e) {
     if (m) {
       m.className = "err";
-      m.textContent = "Refusé : droits insuffisants.";
+      m.textContent = messageErreur(e, "Refusé : droits insuffisants.");
     }
     return false;
   }

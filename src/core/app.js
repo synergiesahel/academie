@@ -7,7 +7,9 @@
  */
 import { DEFAULTS } from "../config/constants.js";
 import { pathOf, viewOfLocation } from "../config/navigation.js";
+import { contratAu } from "./contrat.js";
 import { announce, remerge } from "./data.js";
+import { todayIso } from "./format.js";
 import { meCid, peut } from "./permissions.js";
 import { enterFx, render, rerender } from "./router.js";
 import { setSigImg } from "./signature.js";
@@ -276,7 +278,7 @@ export function init() {
     db.collection("rh").onSnapshot(
       (s) => {
         const p = {};
-        s.docs.forEach((d) => (p[d.id] = d.data()));
+        s.docs.forEach((d) => (p[d.id] = contratAu(d.data(), todayIso())));
         S.rh = p;
         rerender();
       },

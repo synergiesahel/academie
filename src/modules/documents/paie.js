@@ -19,6 +19,7 @@ import {
   shiftM,
   todayIso,
 } from "../../core/format.js";
+import { contratAu } from "../../core/contrat.js";
 import { logAct } from "../../core/journal.js";
 import { render } from "../../core/router.js";
 import { S } from "../../core/state.js";
@@ -31,6 +32,7 @@ import { tile } from "../../ui/indicator-card.js";
 import { gmailLink, outlookLink } from "../../ui/mail-links.js";
 import { head, rhOnly } from "../../ui/page-header.js";
 import { peut } from "../../core/permissions.js";
+import { messageErreur } from "../../core/errors.js";
 
 function paidLiv(cid, except) {
   const o = {};
@@ -42,7 +44,7 @@ function paidLiv(cid, except) {
   return o;
 }
 function payDefaults(cid, m) {
-  const k = S.rh[cid] || {},
+  const k = contratAu(S.rh[cid], lastDay(m)) || {},
     mode = k.modePaie || "Mensuel",
     P = {
       cid,
@@ -151,7 +153,7 @@ function cumul(P) {
 function genPay(P) {
   const o = org(),
     c = S.team.find((t) => t.id === P.cid) || {},
-    k = S.rh[P.cid] || {},
+    k = contratAu(S.rh[P.cid], lastDay(P.mois)) || {},
     X = calcPay(P),
     st = pset(),
     bul = P.kind === "bulletin",
@@ -215,15 +217,15 @@ export function vPaie() {
     if (nNew)
       h += `<div class="row" style="margin:0 0 18px"><button type="button" class="btn" id="pAll">Préparer les ${nNew} bulletin(s) manquant(s) de ${esc(moisLab(m))}</button><span id="pAllMsg" class="small muted">Brouillons calculés depuis les fiches contractuelles, au prorata du mois.</span></div>`;
   }
-  if (L.some((t) => kindOf(S.rh[t.id]) === "bulletin") && !st.cotisations.length)
+  if (L.some((t) => kindOf(contratAu(S.rh[t.id], lastDay(m))) === "bulletin") && !st.cotisations.length)
     h += `<div class="banner">Aucune cotisation sociale n'est paramétrée : les bulletins sortiront sans retenue CNPS. Renseignez les taux avec votre comptable dans « Paramètres de paie » ci-dessous.</div>`;
-  if (L.some((t) => kindOf(S.rh[t.id]) === "honoraires") && !Number(st.tauxRetenue))
+  if (L.some((t) => kindOf(contratAu(S.rh[t.id], lastDay(m))) === "honoraires") && !Number(st.tauxRetenue))
     h += `<div class="banner">Le taux de retenue à la source sur les honoraires n'est pas renseigné (« Paramètres de paie »).</div>`;
   h += `<div class="tiles">${tile("À payer ce mois", String(L.length), "", "contrats actifs")}${tile("Validés", `${nVal}/${L.length}`, nVal === L.length && L.length ? "Vert" : "Orange", "montants arrêtés")}${tile("Numérotés", `${nProd}/${L.length}`, nProd === L.length && L.length ? "Vert" : "Orange", "inscrits au registre")}${tile("Envoyés", `${nSent}/${L.length}`, nSent === L.length && L.length ? "Vert" : dLeft <= 5 ? "Rouge" : "Orange", dLeft >= 0 ? `fin du mois dans ${dLeft} j` : "mois écoulé")}</div>`;
   h += `<div class="row" style="margin:6px 0 10px"><button type="button" class="btn ghost" id="pPrep">Préparer les brouillons des contrats mensuels</button><span class="small" id="pPmsg"></span></div>`;
   h += `<div class="tw"><table><thead><tr><th>Consultant</th><th>Document</th><th>Mode</th><th class="num">Brut</th><th class="num">Net</th><th>Statut</th><th>Référence</th><th>Envoyé le</th></tr></thead><tbody>${
     L.map((t) => {
-      const k = S.rh[t.id],
+      const k = contratAu(S.rh[t.id], lastDay(m)),
         p = doc(t.id);
       return `<tr class="click" data-psel="${esc(t.id)}"><td><span class="tag">${esc(t.id)}</span> ${esc(t.nom)}</td><td class="small">${kindOf(k) === "bulletin" ? "Bulletin de paie" : "État d'honoraires"}</td><td class="small">${esc(k.modePaie || "Mensuel")}</td><td class="num">${p && p.totals ? fcfa(p.totals.brut) : "–"}</td><td class="num">${p && p.totals ? fcfa(p.totals.net) : "–"}</td><td>${p ? `<span class="pill ${p.statut === "Envoyé" ? "Vert" : p.statut === "Brouillon" ? "Orange" : ""}">${esc(p.statut)}</span>` : '<span class="muted">à préparer</span>'}</td><td class="small">${p && p.ref ? esc(p.ref) : ""}</td><td>${p && p.envoyeLe ? fr(p.envoyeLe) : ""}</td></tr>`;
     }).join("") ||
@@ -235,7 +237,7 @@ export function vPaie() {
     if (!S.pdraft || S.pdraft.cid !== cid || S.pdraft.mois !== m)
       S.pdraft = JSON.parse(JSON.stringify(S.paie[id] || payDefaults(cid, m)));
     const P = S.pdraft,
-      k = S.rh[cid],
+      k = contratAu(S.rh[cid], lastDay(m)),
       c = S.team.find((t) => t.id === cid),
       X = calcPay(P),
       bul = P.kind === "bulletin",
@@ -414,7 +416,7 @@ async function savePay(valider) {
     return true;
   } catch (e) {
     m.className = "err";
-    m.textContent = "Réservé à la direction.";
+    m.textContent = messageErreur(e, "Réservé à la direction.");
     return false;
   }
 }
@@ -538,7 +540,7 @@ export function bindPaie() {
         render();
       } catch (e) {
         $("#pMsg").className = "err";
-        $("#pMsg").textContent = "Réservé à la direction.";
+        $("#pMsg").textContent = messageErreur(e, "Réservé à la direction.");
       }
     };
   const pp = $("#pPrep");
@@ -563,7 +565,7 @@ export function bindPaie() {
         msg.textContent = `${n} brouillon(s) créé(s). Les contrats par livrable se préparent un par un.`;
       } catch (e) {
         msg.className = "err";
-        msg.textContent = "Réservé à la direction.";
+        msg.textContent = messageErreur(e, "Réservé à la direction.");
       }
     };
   const pss = $("#psSave");
@@ -597,7 +599,7 @@ export function bindPaie() {
         m.textContent = "Paramètres enregistrés";
       } catch (e) {
         m.className = "err";
-        m.textContent = "Réservé à la direction.";
+        m.textContent = messageErreur(e, "Réservé à la direction.");
       }
     };
 }

@@ -13,6 +13,7 @@ import { ctShort } from "./service.js";
 import { pill } from "../../ui/badge.js";
 import { tile } from "../../ui/indicator-card.js";
 import { head, rhOnly } from "../../ui/page-header.js";
+import { messageErreur } from "../../core/errors.js";
 
 function canRenew() {
   return !!S.live && peut("renouvellements.decider");
@@ -194,7 +195,7 @@ export function bindRenouv() {
         } catch (e) {
           b.disabled = false;
           m.className = "err";
-          m.textContent = "Refusé";
+          m.textContent = messageErreur(e, "Refusé");
         }
       }),
   );
@@ -209,7 +210,7 @@ export function bindRenouv() {
         } catch (e) {
           b.disabled = false;
           m.className = "err";
-          m.textContent = "Refusé";
+          m.textContent = messageErreur(e, "Refusé");
         }
       }),
   );

@@ -22,6 +22,7 @@ import {
   maValidation,
 } from "../../core/signature.js";
 import { S } from "../../core/state.js";
+import { recevoir } from "../../core/store.js";
 import { sb } from "../../core/supabase.js";
 import { tile } from "../../ui/indicator-card.js";
 import { head, rhOnly } from "../../ui/page-header.js";
@@ -216,9 +217,10 @@ async function ecrireEdite(id, data) {
     .from("docs")
     .update({ data })
     .eq("path", "edites/" + id)
-    .select("data")
+    .select("path,data,updated_at")
     .maybeSingle();
   if (error || !r) throw error || new Error("refus");
+  recevoir(r);
   return r.data;
 }
 async function chargerJournal() {

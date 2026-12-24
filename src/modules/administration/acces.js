@@ -17,6 +17,7 @@ import { S } from "../../core/state.js";
 import { use } from "../../core/store.js";
 import { tile } from "../../ui/indicator-card.js";
 import { head, rhOnly } from "../../ui/page-header.js";
+import { messageErreur } from "../../core/errors.js";
 
 const SECTION_LIB = Object.fromEntries(SECTIONS_DELEG);
 const badge = (t) => `<span class="pill">${esc(t)}</span>`;
@@ -132,7 +133,9 @@ async function syncAnnu() {
         actif: a.actif !== false,
         sections: Array.isArray(a.sections) ? a.sections : [],
       };
-  await S.db.doc("annuaire/main").set({ map, at: nowIso() });
+  await S.db
+    .doc("annuaire/main")
+    .set({ map, at: nowIso() }, { sansVersion: true }); /* la base le recalcule aussi à chaque accès modifié */
 }
 export function bindAcces() {
   const xb = $("#expBtn");
@@ -175,7 +178,7 @@ export function bindAcces() {
       m.textContent = "Inscrit";
     } catch (x) {
       m.className = "err";
-      m.textContent = "Réservé à la direction.";
+      m.textContent = messageErreur(x, "Réservé à la direction.");
     }
   };
   document.querySelectorAll("[data-accedit]").forEach(
@@ -222,7 +225,7 @@ export function bindAcces() {
         m.textContent = "Enregistré";
       } catch (e) {
         m.className = "err";
-        m.textContent = "Refusé";
+        m.textContent = messageErreur(e, "Refusé");
       }
     };
     pan.querySelector("[data-acctog]").onclick = async () => {
@@ -237,7 +240,7 @@ export function bindAcces() {
         render();
       } catch (e) {
         m.className = "err";
-        m.textContent = "Refusé";
+        m.textContent = messageErreur(e, "Refusé");
       }
     };
   }
@@ -266,7 +269,7 @@ export function bindAcces() {
         m.textContent = "Accès activé";
       } catch (e) {
         m.className = "err";
-        m.textContent = "Refusé";
+        m.textContent = messageErreur(e, "Refusé");
       }
     };
   });
