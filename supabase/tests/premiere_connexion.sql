@@ -18,5 +18,8 @@ begin
   assert not has_function_privilege('authenticated', 'academie.premiere_connexion_valide(text)', 'execute'), 'fonction fermée';
   assert not has_function_privilege('anon', 'academie.premiere_connexion_valide(text)', 'execute'), 'fonction fermée';
   assert has_function_privilege('service_role', 'academie.premiere_connexion_valide(text)', 'execute'), 'clé de service';
+  assert (select bool_and(m[1] ~* '\mwhere\M') from regexp_matches(
+    pg_get_functiondef('academie.premiere_connexion_valide(text)'::regprocedure), '(update academie[^;]*);', 'gi') m),
+    'UPDATE sans WHERE : refusé par l''API de Supabase (safeupdate)';
   raise notice 'Première connexion conforme.';
 end $$;

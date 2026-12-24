@@ -1,5 +1,9 @@
 # Journal des modifications
 
+## 2.5.2 (correction)
+
+- Première connexion : la vérification du mot de passe commun échouait sur le vrai service, qui refuse une modification sans condition. Corrigé dans la base, avec un contrôle dans le banc SQL.
+
 ## 2.5.1 (première connexion)
 
 - Mot de passe commun de première connexion, donné par la direction : il ouvre le choix du mot de passe personnel, une seule fois par personne et jusqu'à une date de fin. Il ne vaut pas pour la gérante. Seule son empreinte est gardée, dans la base.
