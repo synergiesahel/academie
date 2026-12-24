@@ -7,8 +7,8 @@
  */
 import { pathOf, VIEWS } from "../../config/navigation.js";
 import { ACCUEIL, ACCUEIL_PAR_DEFAUT, BLOCS_ENCADRANT } from "../../config/roles.js";
-import { esc, fr, sit } from "../../core/format.js";
-import { myNom, myReports, roleNow, viewAllowed } from "../../core/permissions.js";
+import { esc } from "../../core/format.js";
+import { myReports, roleNow, viewAllowed } from "../../core/permissions.js";
 import { head } from "../../ui/page-header.js";
 import { BLOCS } from "./blocs.js";
 import { rendrePilotage } from "./pilotage.js";
@@ -28,7 +28,7 @@ function lienBloc(l) {
     : l.jump
       ? `data-jump="${esc(l.jump)}"`
       : `data-go="${esc(l.vue)}"`;
-  return `<p class="bloc-lien"><a href="${pathOf(l.vue)}" ${attr}>Ouvrir ${esc((LIBELLE[l.vue] || l.vue).toLowerCase())}</a></p>`;
+  return `<p class="bloc-lien"><a href="${pathOf(l.vue)}" ${attr} aria-label="Ouvrir ${esc((LIBELLE[l.vue] || l.vue).toLowerCase())}">Ouvrir</a></p>`;
 }
 function rendreBloc(k, b, i) {
   const id = `bloc-${i}`;
@@ -43,12 +43,10 @@ export function vAccueil() {
   const blocs = blocsDuProfil()
     .map((k) => [k, BLOCS[k] ? BLOCS[k]() : null])
     .filter(([, b]) => b);
-  const nom = myNom(),
-    role = roleNow(),
+  const role = roleNow(),
     pilotage = rendrePilotage(viewAllowed);
   /* La citation du jour passe sous la partie haute : ce qui attend la personne vient en premier. */
-  let h = head(esc(pilotage.salut), "", "", true);
-  h += `<p class="accueil-profil">${esc(nom)}${role ? ` · ${esc(role)}` : ""} · situation au ${fr(sit())}</p>`;
+  let h = head(esc(pilotage.salut), "", "", true, [pilotage.date, role].filter(Boolean).map(esc).join(" · "));
   /* La situation en chiffres reste en tête ; le reste se lit en sous-pages,
      de gauche à droite (ui/tabs.js), sans dérouler la page. */
   h += pilotage.haut;

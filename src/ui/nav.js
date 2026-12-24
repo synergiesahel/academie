@@ -1,10 +1,10 @@
 /**
  * Interface · menu
- * Menu latéral : accueil, « Mon espace », groupes de rubriques visibles et
- * compteurs. Les rubriques et les compteurs affichés viennent de
- * config/roles.js ; un groupe sans rubrique visible disparaît.
+ * Un bouton par espace, une recherche (rubriques et personnes), et les
+ * onglets des rubriques de l'espace ouvert. Les rubriques et les compteurs
+ * affichés viennent de config/roles.js ; un espace sans rubrique disparaît.
  */
-import { PERSO, VIEWS } from "../config/navigation.js";
+import { PERSO, VIEWS, pathOf } from "../config/navigation.js";
 import { COMPTEURS, VUES_PERSONNELLES } from "../config/roles.js";
 import { $ } from "../core/dom.js";
 import { meCid, myReports, peut, teamView, viewAllowed } from "../core/permissions.js";
@@ -13,6 +13,7 @@ import { documentsEnAttente } from "../core/signature.js";
 import { S } from "../core/state.js";
 import { paieDue } from "../modules/documents/service.js";
 import { elementsATraiter } from "../modules/accueil/pilotage.js";
+import { icone } from "./icones.js";
 import { congesADecider, connexionsARelier, mesActionsEnRetard } from "../modules/quotidien/service.js";
 
 /** Nombre d'éléments qui attendent la personne connectée, par compteur de COMPTEURS. */
@@ -30,10 +31,6 @@ export function compteur(k) {
   if (!c || !S.live || (c.capacite && !peut(c.capacite))) return 0;
   return COMPTES[c.compte]() || 0;
 }
-function navBadge(k) {
-  const n = compteur(k);
-  return n ? ` <span class="pill Rouge" aria-label="${n} à traiter">${n}</span>` : "";
-}
 export function persoItems() {
   const me = meCid();
   if (!me) return [];
@@ -42,174 +39,194 @@ export function persoItems() {
   if (!lead && myReports().length) P.splice(2, 0, ["equipe-moi", "Mon équipe"]);
   return P;
 }
-/* ---------- Groupes repliables ----------
- * Un seul groupe ouvert à la fois. Le groupe de la rubrique affichée s'ouvre à
- * chaque changement de rubrique ; un clic sur un titre ouvre ou referme son
- * groupe sans recharger le menu. Un groupe replié garde la somme de ses
- * compteurs à droite de son titre. */
-let ouvert = null,
-  vueVue = null,
-  filtre = "";
-const CHEVRON =
-  '<svg class="navchev" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 6.5 8 9.5 11 6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+/* ---------- Espaces ----------
+ * Un bouton par espace. Il ouvre la dernière rubrique vue dans cet espace, ou
+ * la première accessible. Les rubriques de l'espace ouvert sont affichées en
+ * onglets sous le titre de la page (poserRubriques). */
+const derniere = {};
+let filtre = "";
 const sansAccent = (x) =>
   x
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase();
-const ETROIT = typeof matchMedia === "function" ? matchMedia("(max-width: 860px)") : null;
-function appliquerOuverture(nav) {
-  const etroit = !!(ETROIT && ETROIT.matches),
-    f = sansAccent(filtre.trim());
-  nav.querySelectorAll(".navsec").forEach((sec) => {
-    let vis = 0;
-    sec.querySelectorAll(".navinner > button").forEach((b) => {
-      const ok = !f || sansAccent(b.dataset.lab || "").includes(f);
-      b.hidden = !ok;
-      if (ok) vis++;
-    });
-    const open = f ? vis > 0 : sec.dataset.g === ouvert;
-    sec.hidden = !!f && !vis;
-    sec.classList.toggle("open", open);
-    sec.querySelector(".navgroup").setAttribute("aria-expanded", String(open));
-    const it = sec.querySelector(".navitems");
-    if (open || etroit) it.removeAttribute("inert");
-    else it.setAttribute("inert", "");
-  });
-  const vide = nav.querySelector(".navvide");
-  if (vide) vide.hidden = !f || !!nav.querySelector(".navinner > button:not([hidden])");
-}
-export function renderNav() {
+const attr = (x) => String(x).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+
+/** Espaces visibles : [{ g, items: [{ k, l, perso, cur, n }] }]. */
+export function espaces() {
   const me = meCid(),
     lead = teamView("tableau"),
     P = persoItems(),
-    placed = new Set(lead ? [] : P.map((p) => p[0]));
-  const on = (k) =>
+    place = new Set(lead ? [] : P.map((p) => p[0]));
+  const actif = (k) =>
     k === "fiche"
       ? S.view === "fiche" && S.sel === me
       : k === "equipe-moi"
         ? S.view === "fiche" && S.sel !== me
         : !lead && S.view === k;
-  const groupes = [];
-  if (P.length)
-    groupes.push({
-      g: "Mon espace",
-      items: P.map(([k, l]) => ({ attr: `data-me="${k}"`, k, l, cur: on(k), n: lead ? 0 : compteur(k) })),
-    });
+  const L = [];
   for (const [g, items0] of VIEWS) {
-    const items = items0.filter(
-      ([k]) => k !== "accueil" && !placed.has(k) && viewAllowed(k) && (!VUES_PERSONNELLES.includes(k) || teamView(k)),
-    );
-    if (items.length)
-      groupes.push({
-        g,
-        items: items.map(([k, l]) => ({
-          attr: `data-v="${k}"`,
-          k,
-          l,
-          cur: S.view === k && !(k === "fiche" && S.sel === me),
-          n: compteur(k),
-        })),
+    const items = items0
+      .filter(([k]) => !place.has(k) && viewAllowed(k) && (!VUES_PERSONNELLES.includes(k) || teamView(k)))
+      .map(([k, l]) => ({ k, l, cur: S.view === k && !(k === "fiche" && S.sel === me), n: compteur(k) }));
+    if (items.length) L.push({ g, items });
+    if (g === "Accueil" && P.length)
+      L.push({
+        g: "Mon espace",
+        items: P.map(([k, l]) => ({ k, l, perso: true, cur: actif(k), n: lead ? 0 : compteur(k) })),
       });
   }
-  /* Le groupe de la rubrique affichée s'ouvre quand la rubrique change. */
-  if (S.view !== vueVue && groupes.length) {
-    const g = groupes.find((x) => x.items.some((i) => i.cur));
-    if (g) ouvert = g.g;
-    else if (ouvert == null && groupes[0]) ouvert = groupes[0].g;
-    vueVue = S.view;
-  }
-  const badge = (n, lab) => (n ? ` <span class="pill Rouge" aria-label="${n} ${lab}">${n}</span>` : "");
-  let h = viewAllowed("accueil")
-    ? `<button type="button" class="navhome" data-v="accueil" data-lab="Accueil" ${S.view === "accueil" ? 'aria-current="page"' : ""}>Accueil${navBadge("accueil")}</button>`
-    : "";
-  if (groupes.reduce((a, x) => a + x.items.length, 0) > 8)
-    h += `<div class="navfind"><input type="search" id="navq" placeholder="Rechercher une rubrique" aria-label="Rechercher une rubrique" autocomplete="off" value="${filtre.replace(/"/g, "&quot;")}"><kbd aria-hidden="true">/</kbd></div>`;
-  h += groupes
-    .map((x, i) => {
-      const tot = x.items.reduce((a, it) => a + it.n, 0),
-        id = `navg${i}`;
-      return `<div class="navsec${x.items.some((it) => it.cur) ? " actif" : ""}" data-g="${x.g}"><button type="button" class="navgroup" aria-expanded="false" aria-controls="${id}"><span>${x.g}</span><span class="navsum">${badge(tot, "à traiter dans ce groupe")}</span>${CHEVRON}</button><div class="navitems" id="${id}"><div class="navinner">${x.items
-        .map(
-          (it) =>
-            `<button type="button" ${it.attr} data-lab="${it.l.replace(/"/g, "&quot;")}" ${it.cur ? 'aria-current="page"' : ""}>${it.l}${badge(it.n, "à traiter")}</button>`,
-        )
-        .join("")}</div></div></div>`;
-    })
-    .join("");
-  h += `<p class="navvide small muted" hidden>Aucune rubrique ne correspond.</p>`;
-  const nav = $("#nav");
-  nav.innerHTML = h;
-  appliquerOuverture(nav);
-  if (ETROIT && !ETROIT.onchange) ETROIT.onchange = () => appliquerOuverture($("#nav"));
-  nav.querySelectorAll(".navgroup").forEach(
-    (b) =>
-      (b.onclick = () => {
-        const g = b.parentElement.dataset.g;
-        if (filtre) return;
-        ouvert = ouvert === g ? null : g;
-        appliquerOuverture(nav);
-      }),
-  );
-  const q = nav.querySelector("#navq");
-  if (q) {
-    q.oninput = () => {
-      filtre = q.value;
-      appliquerOuverture(nav);
-    };
-    q.onkeydown = (e) => {
-      if (e.key === "Escape") {
-        filtre = q.value = "";
-        appliquerOuverture(nav);
-        q.blur();
-      } else if (e.key === "Enter") {
-        const b = nav.querySelector(".navinner > button:not([hidden])");
-        if (b) {
-          filtre = "";
-          b.click();
-        }
-      } else if (e.key === "ArrowDown") {
-        e.preventDefault();
-        const b = nav.querySelector(".navinner > button:not([hidden])");
-        if (b) b.focus();
-      }
-    };
-  }
-  if (!document.body.dataset.navSlash) {
-    document.body.dataset.navSlash = "1";
-    document.addEventListener("keydown", (e) => {
-      const t = e.target;
-      if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
-      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
-      const x = document.getElementById("navq");
-      if (x && x.offsetParent) {
-        e.preventDefault();
-        x.focus();
-      }
-    });
-  }
-  nav.querySelectorAll("button[data-v]").forEach(
-    (b) =>
-      (b.onclick = () => {
-        filtre = "";
-        go(b.dataset.v);
-      }),
-  );
-  nav.querySelectorAll("button[data-me]").forEach(
-    (b) =>
-      (b.onclick = () => {
-        const v = b.dataset.me;
-        filtre = "";
-        if (v === "equipe-moi") {
-          go("fiche", myReports()[0].id);
-          return;
-        }
-        if (v === "actions") {
-          S.afC = me;
-          S.afB = "";
-        }
-        if (v === "livraison") S.lsel = me;
-        go(v, v === "fiche" ? me : undefined);
-      }),
-  );
+  return L;
 }
+/** Espace affiché. Une fiche hors du menu garde l'espace d'où l'on vient. */
+export function espaceCourant(L = espaces()) {
+  return L.find((x) => x.items.some((i) => i.cur)) || null;
+}
+const badge = (n, lab) => (n ? ` <span class="pill Rouge" aria-label="${n} ${lab}">${n}</span>` : "");
+
+function ouvrir(it) {
+  const me = meCid();
+  filtre = "";
+  document.body.classList.remove("menu-ouvert");
+  if (!it.perso) return go(it.k);
+  if (it.k === "equipe-moi") return go("fiche", myReports()[0].id);
+  if (it.k === "actions") {
+    S.afC = me;
+    S.afB = "";
+  }
+  if (it.k === "livraison") S.lsel = me;
+  go(it.k, it.k === "fiche" ? me : undefined);
+}
+
+/** Résultats de la recherche : rubriques, puis personnes. */
+function resultats(f, L) {
+  const R = L.flatMap((x) => x.items.map((it) => ({ t: it.l, d: x.g, go: () => ouvrir(it) }))).filter((r) =>
+    sansAccent(r.t + " " + r.d).includes(f),
+  );
+  const personnes = viewAllowed("fiche")
+    ? S.team
+        .filter((t) => (teamView("fiche") || t.id === meCid()) && sansAccent(`${t.nom} ${t.id}`).includes(f))
+        .slice(0, 6)
+        .map((t) => ({
+          t: t.nom,
+          d: t.grade || "Fiche",
+          go: () => {
+            filtre = "";
+            document.body.classList.remove("menu-ouvert");
+            go("fiche", t.id);
+          },
+        }))
+    : [];
+  return [...R.slice(0, 8), ...personnes];
+}
+
+export function renderNav() {
+  const nav = $("#nav"),
+    L = espaces(),
+    ici = espaceCourant(L),
+    saisie = document.activeElement && document.activeElement.id === "navq";
+  if (ici) derniere[ici.g] = ici.items.find((i) => i.cur).k;
+  const bouton = (x) => {
+    const n = x.items.reduce((a, i) => a + i.n, 0);
+    return `<button type="button" class="espace" data-g="${attr(x.g)}" ${x === ici ? 'aria-current="page"' : ""}>${icone(x.g)}<span>${x.g}</span>${badge(n, "à traiter")}</button>`;
+  };
+  nav.innerHTML = `<div class="navfind"><input type="search" id="navq" placeholder="Rechercher" aria-label="Rechercher une rubrique ou une personne" autocomplete="off" value="${attr(filtre)}"><kbd aria-hidden="true">/</kbd></div><div class="navresultats" hidden></div><div class="navespaces">${L.map(bouton).join("")}</div><button type="button" class="espace navplus" aria-expanded="false">${icone("Menu")}<span>Menu</span></button>`;
+  nav.querySelectorAll(".espace[data-g]").forEach(
+    (b) =>
+      (b.onclick = () => {
+        const x = L.find((e) => e.g === b.dataset.g);
+        ouvrir(x.items.find((i) => i.k === derniere[x.g]) || x.items[0]);
+      }),
+  );
+  const plus = nav.querySelector(".navplus");
+  const etatMenu = () => {
+    const ouvert = document.body.classList.contains("menu-ouvert");
+    plus.setAttribute("aria-expanded", String(ouvert));
+    plus.querySelector("span").textContent = ouvert ? "Fermer" : "Menu";
+  };
+  etatMenu();
+  plus.onclick = () => {
+    document.body.classList.toggle("menu-ouvert");
+    etatMenu();
+  };
+  const q = nav.querySelector("#navq"),
+    boite = nav.querySelector(".navresultats");
+  const chercher = () => {
+    const f = sansAccent(filtre.trim()),
+      R = f ? resultats(f, L) : [];
+    boite.hidden = !f;
+    nav.querySelector(".navespaces").hidden = !!f;
+    boite.innerHTML = R.length
+      ? R.map((r, i) => `<button type="button" data-r="${i}">${attr(r.t)}<small>${attr(r.d)}</small></button>`).join("")
+      : `<p class="small muted">Aucun résultat.</p>`;
+    boite.querySelectorAll("[data-r]").forEach((b) => (b.onclick = () => R[b.dataset.r].go()));
+  };
+  q.oninput = () => {
+    filtre = q.value;
+    chercher();
+  };
+  q.onkeydown = (e) => {
+    const premier = boite.querySelector("button");
+    if (e.key === "Escape") {
+      filtre = q.value = "";
+      chercher();
+      q.blur();
+    } else if (e.key === "Enter" && premier) premier.click();
+    else if (e.key === "ArrowDown" && premier) {
+      e.preventDefault();
+      premier.focus();
+    }
+  };
+  boite.onkeydown = (e) => {
+    const b = { ArrowDown: "nextElementSibling", ArrowUp: "previousElementSibling" }[e.key];
+    if (!b) return;
+    e.preventDefault();
+    (document.activeElement[b] || q).focus();
+  };
+  if (filtre) chercher();
+  /* Un rendu en arrière-plan ne retire pas le curseur de la recherche. */
+  if (saisie) {
+    q.focus();
+    q.setSelectionRange(filtre.length, filtre.length);
+  }
+}
+
+/** Onglets des rubriques de l'espace ouvert, dans le bandeau de titre. */
+export function poserRubriques() {
+  const top = $("#main > .top"),
+    ici = espaceCourant();
+  if (!top || !ici || ici.items.length < 2) return;
+  const n = document.createElement("nav");
+  n.className = "rubriques";
+  n.setAttribute("aria-label", ici.g);
+  n.innerHTML = ici.items
+    .map(
+      (it, i) =>
+        `<a href="${pathOf(it.k === "equipe-moi" ? "fiche" : it.k)}" data-i="${i}" ${it.cur ? 'aria-current="page"' : ""}>${it.l}${badge(it.n, "à traiter")}</a>`,
+    )
+    .join("");
+  n.querySelectorAll("a").forEach(
+    (a) =>
+      (a.onclick = (e) => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        ouvrir(ici.items[a.dataset.i]);
+      }),
+  );
+  top.append(n);
+  const c = n.querySelector("[aria-current]");
+  if (c && n.scrollWidth > n.clientWidth) n.scrollLeft = c.offsetLeft - n.clientWidth / 2 + c.offsetWidth / 2;
+}
+
+/* « / » place le curseur dans la recherche. */
+if (typeof document !== "undefined")
+  document.addEventListener("keydown", (e) => {
+    const t = e.target;
+    if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    const x = document.getElementById("navq");
+    if (x && x.offsetParent) {
+      e.preventDefault();
+      x.focus();
+    }
+  });

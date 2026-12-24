@@ -1,34 +1,75 @@
 /**
- * Menu latéral : groupes repliables, recherche de rubrique, état actif.
- * Chargé après charte-cvit.css. Sous 860 px, le menu reste une ligne
- * défilante : les groupes et la recherche s'effacent, les rubriques restent.
+ * Menu : un bouton par espace, recherche, déconnexion. Les rubriques de
+ * l'espace ouvert sont des onglets dans le bandeau de titre (.rubriques).
+ * Sous 860 px, les espaces passent en barre fixe en bas de l'écran.
+ * Chargé après charte-cvit.css.
  */
+nav.rail {
+  display: flex;
+  flex-direction: column;
+}
 .navlist {
+  flex: 1;
   gap: 2px;
   margin-top: 14px;
 }
-.navlist .navhome {
-  margin-bottom: 6px;
+.navespaces {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.navespaces[hidden],
+.navresultats[hidden] {
+  display: none;
+}
+.navlist .espace {
+  justify-content: flex-start;
+  gap: 12px;
+  margin: 0 -8px;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--encre);
+  border-radius: var(--rayon);
+}
+.navlist .espace > span:not(.pill) {
+  flex: 1;
+}
+.navlist .espace .ico {
+  flex: none;
+  color: var(--palier-1);
+}
+.navlist .espace:hover {
+  background: var(--teinte);
+}
+.navlist .espace[aria-current="page"],
+.navlist .espace[aria-current="page"]:hover {
+  color: #fff;
+  background: var(--marine);
+  font-weight: 700;
+}
+.navlist .espace[aria-current="page"] .ico {
+  color: #fff;
+}
+.navlist .navplus {
+  display: none;
 }
 
 /* Recherche */
 .navfind {
   position: relative;
-  margin: 4px 0 10px;
+  margin: 0 -8px 12px;
 }
 .navfind input {
   width: 100%;
   box-sizing: border-box;
   font: inherit;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--ink);
-  background: var(--survol);
+  background: var(--teinte);
   border: 1px solid transparent;
   border-radius: var(--rayon);
-  padding: 7px 30px 7px 10px;
-  transition:
-    border-color 0.15s,
-    background 0.15s;
+  padding: 9px 30px 9px 12px;
 }
 .navfind input::placeholder {
   color: var(--acier);
@@ -43,7 +84,7 @@
 }
 .navfind kbd {
   position: absolute;
-  right: 8px;
+  right: 10px;
   top: 50%;
   transform: translateY(-50%);
   font-family: var(--mono);
@@ -59,114 +100,234 @@
 .navfind input:not(:placeholder-shown) + kbd {
   display: none;
 }
-
-/* Groupes */
-.navsec {
-  border-top: 1px solid var(--trait);
+.navresultats {
+  margin: 0 -8px;
 }
-.navsec:first-of-type {
-  border-top: 0;
-}
-.navlist .navgroup {
-  all: unset;
-  box-sizing: border-box;
-  cursor: pointer;
-  width: calc(100% + 10px);
-  margin: 0 0 0 -10px;
-  padding: 11px 10px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--acier);
-  border-radius: var(--rayon);
-  transition: color 0.15s;
-}
-.navlist .navgroup > span:first-child {
-  flex: 1;
-}
-.navlist .navgroup:hover,
-.navsec.open > .navgroup,
-.navsec.actif > .navgroup {
-  color: var(--marine);
-}
-.navlist .navgroup:focus-visible {
-  outline: 2px solid var(--marine);
-  outline-offset: -2px;
-}
-.navsec.actif > .navgroup > span:first-child::after {
-  content: "";
-  display: inline-block;
-  width: 5px;
-  height: 5px;
-  margin-left: 7px;
-  vertical-align: 2px;
-  border-radius: 50%;
-  background: var(--marine);
-}
-.navsec.open.actif > .navgroup > span:first-child::after {
-  display: none;
-}
-.navchev {
-  flex: none;
-  color: var(--acier);
-  transition: transform 0.2s ease;
-}
-.navsec.open .navchev {
-  transform: rotate(180deg);
-}
-.navsec.open .navsum {
-  display: none;
-}
-
-/* Ouverture animée sans hauteur fixe */
-.navitems {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.22s ease;
-}
-.navsec.open > .navitems {
-  grid-template-rows: 1fr;
-}
-.navinner {
-  overflow: hidden;
+.navlist .navresultats button {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 1px;
+  margin: 0;
+  padding: 8px 12px;
+  color: var(--encre);
 }
-.navsec.open .navinner {
-  padding-bottom: 10px;
+.navlist .navresultats button:hover,
+.navlist .navresultats button:focus {
+  outline: none;
+  background: var(--teinte);
 }
-.navinner > button {
-  position: relative;
+.navresultats small {
+  color: var(--acier);
+  font-size: 12px;
 }
-.navlist .navinner > button[aria-current="page"]::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 7px;
-  bottom: 7px;
-  width: 2px;
-  border-radius: 2px;
-  background: var(--marine);
+.navresultats p {
+  padding: 0 12px;
 }
-.navvide {
-  margin: 8px 0 0;
+
+/* Rubriques de l'espace : onglets au bas du bandeau de titre */
+main > .top {
+  flex-wrap: wrap;
+}
+.rubriques {
+  flex: 1 0 100%;
+  min-width: 0;
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 10px 0 0 -14px;
+}
+.rubriques::-webkit-scrollbar {
+  display: none;
+}
+main > .top .rubriques a {
+  flex: none;
+  padding: 11px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--palier-2);
+  text-decoration: none;
+  border: 0;
+}
+main > .top .rubriques a:hover {
+  color: #fff;
+  background: var(--marine-fonce);
+}
+main > .top .rubriques a[aria-current="page"] {
+  color: var(--marine);
+  background: var(--bg);
+  font-weight: 700;
+}
+main > .top .rubriques a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -3px;
+}
+main > .top:has(.rubriques) {
+  padding-bottom: 0;
+}
+
+/* Déconnexion, au pied du menu */
+.rail #ssaOut {
+  position: static;
+  align-self: flex-start;
+  margin: 24px 0 0 -8px;
+  padding: 10px 12px;
+  font: 500 13px var(--body);
+  color: var(--acier);
+  text-decoration: none;
+}
+.rail #ssaOut:hover {
+  color: var(--marine);
+  text-decoration: underline;
 }
 
 @media (max-width: 860px) {
-  .navfind,
-  .navvide,
-  .navlist .navgroup {
+  nav.rail {
+    z-index: 40;
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    padding-block: 10px;
+    border-bottom: 0;
+  }
+  .brand {
+    flex: 1;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .rail #ssaOut {
+    margin: 0;
+    padding: 10px 0;
+  }
+  .navlist {
+    position: fixed;
+    z-index: 40;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: row;
+    gap: 0;
+    overflow: visible;
+    background: #fff;
+    border-top: 1px solid var(--trait-fort);
+    padding: 0 0 env(safe-area-inset-bottom, 0px);
+  }
+  .navfind {
     display: none;
   }
-  .navsec,
-  .navitems,
-  .navinner {
-    display: contents;
+  .navespaces {
+    flex: 4;
+    flex-direction: row;
+    gap: 0;
   }
-  .navlist .navinner > button[aria-current="page"]::before {
+  .navlist .espace {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    margin: 0;
+    padding: 8px 2px 7px;
+    min-height: 44px;
+    font-size: 11px;
+    text-align: center;
+    border-radius: 0;
+  }
+  .navlist .espace > span:not(.pill) {
+    flex: none;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .navlist .espace .pill {
+    position: absolute;
+    top: 3px;
+    left: calc(50% + 6px);
+    padding: 0 5px;
+    font-size: 10px;
+  }
+  .navespaces .espace:nth-child(n + 5) {
+    display: none;
+  }
+  .navlist .navplus {
+    display: flex;
+  }
+  /* Menu complet : recherche et tous les espaces, au-dessus de la page */
+  .menu-ouvert .navlist {
+    top: 0;
+    flex-direction: column;
+    padding: 20px 20px calc(12px + env(safe-area-inset-bottom, 0px));
+    overflow-y: auto;
+    border: 0;
+  }
+  .menu-ouvert .navfind {
+    display: block;
+    margin: 0 0 12px;
+  }
+  .menu-ouvert .navfind input {
+    font-size: 16px;
+    padding-block: 12px;
+  }
+  .menu-ouvert .navfind kbd {
+    display: none;
+  }
+  .menu-ouvert .navresultats {
+    flex: 1;
+    margin: 0;
+  }
+  .menu-ouvert .navlist .navresultats button {
+    padding-block: 12px;
+  }
+  .menu-ouvert .navespaces {
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .menu-ouvert .navlist .espace {
+    display: flex;
+    flex: none;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 14px;
+    padding: 13px 12px;
+    font-size: 16px;
+    border-radius: var(--rayon);
+  }
+  .menu-ouvert .navlist .espace .pill {
+    position: static;
+    font-size: 12px;
+  }
+  .menu-ouvert .navlist .navplus {
+    margin-top: 12px;
+    background: var(--teinte);
+  }
+  .menu-ouvert #ssaOut {
+    visibility: hidden;
+  }
+  body.menu-ouvert {
+    overflow: hidden;
+  }
+  main {
+    padding-bottom: calc(var(--bas-main) + 64px);
+  }
+  #ssaTop,
+  #staleChip {
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  #etatConnexion {
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+    width: max-content;
+  }
+}
+@media print {
+  .rubriques {
     display: none;
   }
 }

@@ -17,21 +17,6 @@
   }
 }
 
-/* ---------- Menu : rubrique active en bloc plein ---------- */
-.navlist button[aria-current="page"],
-.navlist button[aria-current="page"]:hover {
-  color: #fff;
-  background: var(--marine);
-}
-.navlist button[aria-current="page"] .pill {
-  color: var(--marine);
-  background: #fff;
-}
-/* Le trait vertical de la rubrique active (nav.css) se confondrait avec l'aplat. */
-.navlist .navinner > button[aria-current="page"]::before {
-  display: none;
-}
-
 /* ---------- En-tête de page : bandeau marine pleine largeur ---------- */
 main > .top {
   margin: calc(-1 * var(--haut-main)) calc(-1 * var(--gouttiere)) 28px;
@@ -172,5 +157,145 @@ main > .foot-sig {
   }
   main::after {
     display: none;
+  }
+}
+
+/* ---------- Allègement des pages ---------- */
+main > .top .precision {
+  margin: 10px 0 0;
+  font-size: 15px;
+  color: var(--palier-2);
+}
+main > .top .row b {
+  min-width: 118px;
+  text-align: center;
+  font-size: 15px;
+}
+main > .tiles {
+  margin-bottom: 24px;
+}
+.tiles {
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+.point {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 7px;
+  border-radius: 50%;
+}
+.point.Vert {
+  background: var(--ok);
+}
+.point.Orange {
+  background: #d98a1f;
+}
+.point.Rouge {
+  background: var(--alerte);
+}
+/* Un tableau ne colore que ce qui demande attention */
+.cell-Vert {
+  background: none;
+}
+td.num {
+  white-space: nowrap;
+}
+.etape {
+  margin: 0 0 18px;
+}
+.suite {
+  font-weight: 600;
+  color: var(--marine);
+}
+.mois {
+  margin: 0 0 14px;
+  font-weight: 600;
+}
+.decider {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.decider input {
+  min-width: 200px;
+}
+.liste-priorites li {
+  border-color: var(--palier-2);
+}
+.liste-priorites a {
+  background: #fff;
+}
+.autres {
+  margin-top: 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--palier-2);
+}
+.autres summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--marine);
+}
+.autres ol {
+  margin-top: 12px;
+}
+.tile .h {
+  display: block;
+}
+[class*="cell-"] {
+  white-space: nowrap;
+}
+.champs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px 18px;
+}
+.champs label {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.champs label[hidden] {
+  display: none;
+}
+.champs :is(input, select) {
+  width: 100%;
+  box-sizing: border-box;
+}
+.champs .large {
+  grid-column: 1 / -1;
+}
+.urgence {
+  gap: 8px;
+  margin: 14px 0;
+}
+@media (max-width: 860px) {
+  main > .top {
+    padding-top: 24px;
+    padding-bottom: 22px;
+    margin-bottom: 20px;
+    gap: 12px;
+  }
+  main > .top .eyebrow {
+    display: none;
+  }
+  main > .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tile {
+    padding: 14px 16px;
+  }
+  .liste-priorites li.refus,
+  .liste-priorites li:has(.decider) {
+    flex-direction: column;
+  }
+  .decider,
+  .decider input {
+    width: 100%;
+  }
+  .decider .btn {
+    flex: 1;
   }
 }

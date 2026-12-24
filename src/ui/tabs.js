@@ -137,6 +137,8 @@ export function sectionize() {
     sel = d.length ? d[d.length - 1] : secs.length - 1;
     S.subJump = false;
   }
+  /* data-defaut : sous-page ouverte tant que la personne n'en a pas choisi une. */
+  if (typeof sel !== "number") sel = idx.findIndex((i) => "defaut" in kids[i].dataset);
   if (typeof sel !== "number" || sel < 0 || sel >= secs.length) sel = 0;
   T[key] = sel;
   const bar = document.createElement("div");
@@ -152,15 +154,9 @@ export function sectionize() {
   main.insertBefore(bar, main.querySelector("section.subsec"));
   main.classList.add("sub-one");
   const liste = bar.querySelector(".subtabs-liste");
-  const apply = (sens = 0) => {
+  const apply = () => {
     main.querySelectorAll("section.subsec").forEach((w) => {
-      const vis = Number(w.dataset.sub) === sel;
-      w.hidden = !vis;
-      w.classList.remove("entre-g", "entre-d");
-      if (vis && sens) {
-        void w.offsetWidth;
-        w.classList.add(sens > 0 ? "entre-d" : "entre-g");
-      }
+      w.hidden = Number(w.dataset.sub) !== sel;
     });
     bar.querySelectorAll("[role=tab]").forEach((b) => {
       const on = Number(b.dataset.sub) === sel;
@@ -169,7 +165,7 @@ export function sectionize() {
       if (on && liste.scrollWidth > liste.clientWidth)
         liste.scrollTo({
           left: b.offsetLeft - liste.clientWidth / 2 + b.offsetWidth / 2,
-          behavior: sens ? "smooth" : "auto",
+          behavior: "auto",
         });
     });
     bar.querySelector(".subtabs-pos").textContent = `${sel + 1} / ${secs.length}`;
@@ -179,10 +175,9 @@ export function sectionize() {
   };
   const aller = (n, focus) => {
     if (n < 0 || n >= secs.length || n === sel) return;
-    const sens = n > sel ? 1 : -1;
     sel = n;
     T[key] = sel;
-    apply(sens);
+    apply();
     if (bar.getBoundingClientRect().top < 0) bar.scrollIntoView({ block: "start" });
     if (focus) bar.querySelector(`#onglet-${sel}`).focus();
   };

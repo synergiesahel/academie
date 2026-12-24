@@ -10,10 +10,10 @@ import "./styles/base.css";
 import "./styles/theme.css";
 import "./auth/gate.css";
 import "./styles/charte-cvit.css";
-import "./styles/nav.css";
 import "./styles/sous-pages.css";
 import "./styles/accueil-pilotage.css";
 import "./styles/aplats.css";
+import "./styles/nav.css";
 
 import { startSession } from "./auth/session.js";
 import { init } from "./core/app.js";

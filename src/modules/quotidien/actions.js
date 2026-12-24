@@ -6,7 +6,7 @@
 import { BUREAUX } from "../../config/constants.js";
 import { patchDoc, selfPatch } from "../../core/data.js";
 import { $ } from "../../core/dom.js";
-import { addDays, esc, fr, monday, pct, todayIso } from "../../core/format.js";
+import { addDays, esc, fr, monday, pct, semaine, todayIso } from "../../core/format.js";
 import { canEditFor, meCid, peut, scopeIds, teamView, uidOf } from "../../core/permissions.js";
 import { render } from "../../core/router.js";
 import { S } from "../../core/state.js";
@@ -26,10 +26,10 @@ function mailBlock(a) {
     (m.body || "") +
     (a.liens && a.liens.length ? "\n\nDocuments :\n" + a.liens.map((l) => `${l.label} : ${l.url}`).join("\n") : "");
   return `<div class="small" style="margin-top:4px">Courriel à <span class="tag" style="user-select:all">${esc(m.to)}</span> · objet « ${esc(m.subject || a.titre)} » ·
-   <a href="${esc(gmailLink(m.to, m.subject || a.titre, body))}" target="_blank" rel="noopener">Ouvrir dans Gmail</a> ·
+   <a href="${esc(gmailLink(m.to, m.subject || a.titre, body))}" target="_blank" rel="noopener">Gmail</a> ·
    <a href="${esc(outlookLink(m.to, m.subject || a.titre, body))}" target="_blank" rel="noopener">Outlook</a> ·
-   <a href="mailto:${esc(m.to)}?subject=${encodeURIComponent(m.subject || a.titre)}&body=${encodeURIComponent(body)}">Messagerie de l'appareil</a> ·
-   <button type="button" class="btn ghost" style="padding:1px 8px" data-acopy="${esc(a.id)}">Copier le courriel</button> <span class="small" data-acmsg="${esc(a.id)}"></span></div>`;
+   <a href="mailto:${esc(m.to)}?subject=${encodeURIComponent(m.subject || a.titre)}&body=${encodeURIComponent(body)}">Autre messagerie</a> ·
+   <button type="button" class="btn ghost" style="padding:1px 8px" data-acopy="${esc(a.id)}" title="Copier le courriel">Copier</button> <span class="small" data-acmsg="${esc(a.id)}"></span></div>`;
 }
 export function vActions() {
   if (!S.aweek) S.aweek = monday(todayIso());
@@ -50,7 +50,7 @@ export function vActions() {
   let h = head(
     "Actions de la semaine",
     `Semaine du ${fr(S.aweek)} au ${fr(addDays(S.aweek, 4))}. Chaque consultant inscrit ses actions, met à jour le statut et joint les liens vers les documents de travail.`,
-    `<div class="row"><button type="button" class="btn ghost" data-awk="-7">Semaine précédente</button><button type="button" class="btn ghost" data-awk="0">Cette semaine</button><button type="button" class="btn ghost" data-awk="7">Semaine suivante</button></div>`,
+    `<div class="row"><button type="button" class="btn ghost" data-awk="-7" aria-label="Semaine précédente">‹</button><b>${semaine(S.aweek)}</b><button type="button" class="btn ghost" data-awk="7" aria-label="Semaine suivante">›</button>${S.aweek === monday(todayIso()) ? "" : `<button type="button" class="btn ghost" data-awk="0">Cette semaine</button>`}</div>`,
   );
   const cnt = (s) => all.filter((a) => a.statut === s).length;
   h += `<div class="tiles">${tile("Actions", String(all.length), "", "cette semaine")}${tile("Terminées", String(cnt("Terminé")), "Vert", all.length ? pct(cnt("Terminé") / all.length) : "")}${tile("En cours", String(cnt("En cours")), "Orange", "")}${tile("Bloquées", String(cnt("Bloqué")), cnt("Bloqué") ? "Rouge" : "", "à débloquer")}${tile("En retard", String(all.filter(late).length), all.some(late) ? "Rouge" : "Vert", "échéance dépassée")}</div>`;
@@ -94,7 +94,7 @@ export function vActions() {
       h += `<tr data-act="${esc(a.id)}"><td style="min-width:240px"><b>${esc(a.titre)}</b>${a.priorite === "Haute" ? ' <span class="pill Rouge">priorité haute</span>' : ""}${late(a) ? ' <span class="pill Rouge">en retard</span>' : ""}${a.note ? `<div class="small muted">${esc(a.note)}</div>` : ""}${mailBlock(a)}</td>
       <td class="small" style="white-space:nowrap">${esc(coachName(a.cid))}</td><td>${fr(a.echeance)}</td>
       <td><select data-ast ${ro ? "disabled" : ""}>${ASTAT.map((s) => `<option ${a.statut === s ? "selected" : ""}>${s}</option>`).join("")}</select> ${AFEU[a.statut] ? `<span class="dot" style="background:var(--${AFEU[a.statut] === "Vert" ? "ok" : AFEU[a.statut] === "Orange" ? "warn" : "bad"})"></span>` : ""}</td>
-      <td class="small">${(a.liens || []).map((l, i) => `<div><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label || "Document")}</a>${ro ? "" : ` <button type="button" class="btn ghost" style="padding:0 6px" data-adel="${i}" title="Retirer ce lien">×</button>`}</div>`).join("")}
+      <td class="small">${(a.liens || []).map((l, i) => `<div><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label || "Document")}</a>${ro ? "" : ` <button type="button" class="btn ghost" style="padding:0 6px" data-adel="${i}" title="Retirer ce lien" aria-label="Retirer ce lien">×</button>`}</div>`).join("")}
         ${ro ? "" : `<div class="row" style="gap:4px;margin-top:4px"><input data-al placeholder="libellé" style="width:90px"><input data-au placeholder="https://…" style="width:150px"><button type="button" class="btn ghost" style="padding:1px 8px" data-aaddl>+ lien</button></div>`}</td>
       <td>${ro ? "" : `<input data-anote placeholder="commentaire" value="${esc(a.note || "")}" style="width:140px"> <button type="button" class="btn ghost" data-asave>Enregistrer</button> <button type="button" class="btn ghost" data-anext title="Copier l'action dans la semaine suivante">Reporter</button> <span class="small" data-amsg></span>`}</td></tr>`;
     }

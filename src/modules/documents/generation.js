@@ -388,20 +388,20 @@ export function showDocObj(d, job, ref, sansDefiler) {
   S.lastDoc = vu;
   let barre;
   if (draft)
-    barre = `${holes(d) ? `<div class="banner">Document incomplet : ${holes(d)} champ(s) « [À compléter] ». Complétez l'identité de l'employeur et la fiche concernée avant de numéroter.</div>` : ""}<button type="button" class="btn" id="dReg" ${holes(d) ? "disabled" : ""}>Numéroter et soumettre à la validation</button>`;
+    barre = `${holes(d) ? `<div class="banner">Document incomplet : ${holes(d)} champ(s) « [À compléter] ». Complétez l'identité de l'employeur et la fiche concernée avant de numéroter.</div>` : ""}<button type="button" class="btn" id="dReg" ${holes(d) ? "disabled" : ""} title="Numéroter et soumettre à la validation">Numéroter</button>`;
   else if (valide)
-    barre = `<button type="button" class="btn" id="dPdf">Enregistrer en PDF</button><button type="button" class="btn ghost" id="dSave">Télécharger (.html)</button><button type="button" class="btn ghost" id="dCopy">Copier le texte</button>`;
+    barre = `<button type="button" class="btn" id="dPdf">Enregistrer PDF</button><button type="button" class="btn ghost" id="dSave" title="Télécharger le fichier .html">Télécharger</button><button type="button" class="btn ghost" id="dCopy">Copier</button>`;
   else if (ref && job && (!E || E.statut === "renvoye"))
-    barre = `<button type="button" class="btn" id="dResub">Soumettre ${E ? "de nouveau " : ""}à la validation</button>`;
+    barre = `<button type="button" class="btn" id="dResub" title="Soumettre à la validation">Soumettre</button>`;
   else if (E && E.statut === "attente" && peut("documents.valider"))
-    barre = `<a class="btn" href="${pathOf("signature")}" data-go="signature">Valider ce document</a>`;
+    barre = `<a class="btn" href="${pathOf("signature")}" data-go="signature">Valider</a>`;
   else barre = "";
   const info = draft
     ? `Aperçu non numéroté. Vérifiez le contenu, puis numérotez : le document reçoit sa référence, s'inscrit au registre de ${esc(job.meta.nom || "la personne")} et attend la validation de la gérante, ou de la personne à qui elle a délégué sa signature.`
     : ref
       ? esc(etatDocument(ref, E))
       : "Aperçu.";
-  out.innerHTML = `<h2>${esc(vu.title)}</h2><div class="banner ${valide ? "info" : ""}">${info}</div>${d.hint && (valide || draft) ? `<div class="banner info">${esc(d.hint)}</div>` : ""}<div class="row" style="margin-bottom:10px">${barre}<span class="small" id="dMsg"></span></div>${valide ? `<p class="small muted" style="margin:0 0 8px">« Enregistrer en PDF » ouvre la fenêtre d'impression : choisissez « Enregistrer au format PDF » comme destination, format A4, sans réduire l'échelle. Le PDF reprend la mise en page de l'aperçu, découpée en pages A4. Dans Chrome et Edge, décochez « En-têtes et pieds de page » : l'adresse du cabinet et les numéros de page s'impriment alors dans la marge du bas. Sur téléphone, le document s'ouvre dans un nouvel onglet : Partager, puis Imprimer. Le fichier .html contient ses polices : il s'ouvre et s'imprime de la même façon sans connexion.</p>` : ""}<iframe id="dFrame" title="Aperçu du document" sandbox="allow-same-origin" style="width:100%;max-width:1100px;height:640px;border:1px solid var(--line);border-radius:8px;background:#fff"></iframe>`;
+  out.innerHTML = `<h2>${esc(vu.title)}</h2><div class="banner ${valide ? "info" : ""}">${info}</div>${d.hint && (valide || draft) ? `<div class="banner info">${esc(d.hint)}</div>` : ""}<div class="row" style="margin-bottom:10px">${barre}<span class="small" id="dMsg"></span></div>${valide ? `<p class="small muted" style="margin:0 0 8px">« Enregistrer PDF » ouvre la fenêtre d'impression : choisissez « Enregistrer au format PDF » comme destination, format A4, sans réduire l'échelle. Le PDF reprend la mise en page de l'aperçu, découpée en pages A4. Dans Chrome et Edge, décochez « En-têtes et pieds de page » : l'adresse du cabinet et les numéros de page s'impriment alors dans la marge du bas. Sur téléphone, le document s'ouvre dans un nouvel onglet : Partager, puis Imprimer. Le fichier .html contient ses polices : il s'ouvre et s'imprime de la même façon sans connexion.</p>` : ""}<iframe id="dFrame" title="Aperçu du document" sandbox="allow-same-origin" style="width:100%;max-width:1100px;height:640px;border:1px solid var(--line);border-radius:8px;background:#fff"></iframe>`;
   const fr_ = $("#dFrame");
   fr_.srcdoc = vu.html;
   fr_.onload = () => {

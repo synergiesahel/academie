@@ -91,6 +91,13 @@ function diagnostic(c, m, gradeAvg) {
   }
   return d;
 }
+/** Dernière évaluation de la personne, avec le lien vers sa fiche. */
+function ligneEval(cid) {
+  const e = Object.values(S.evals || {})
+    .filter((x) => x.cid === cid)
+    .sort((a, b) => String(b.cycle).localeCompare(String(a.cycle)))[0];
+  return `<tr><td>Évaluation</td><td>${e ? `${esc(e.cycle)} · ${esc(e.statut || "Fiche à remplir")}` : "aucune fiche"}</td><td style="text-align:right">${e ? `<button type="button" class="btn ghost" data-jump="evaluation|esel|${esc(e.id)}" aria-label="Ouvrir l'évaluation">Ouvrir</button>` : ""}</td></tr>`;
+}
 export function vFiche() {
   if (!S.team.length) return head("Fiche consultant") + `<div class="panel empty">Aucun consultant enregistré.</div>`;
   const tv = teamView("fiche"),
@@ -134,13 +141,13 @@ export function vFiche() {
       pb = S.paie[c.id + "_" + mm],
       docs = (S.registre || []).filter((r) => r.cid === c.id).length;
     h += `<h2>Dossier RH</h2><div class="tw" style="margin-bottom:28px"><table><tbody>
-     <tr><td>Contrat</td><td>${k.type ? esc(k.type) + " · du " + fr(k.start) + (effEnd(k) ? " au " + fr(effEnd(k)) : "") : '<span class="pill Orange">fiche à compléter</span>'} ${effEnd(k) ? pill(endFeu(k)) : ""}</td><td style="text-align:right"><button type="button" class="btn ghost" data-jump="contrats|csel|${esc(c.id)}">Ouvrir</button></td></tr>
-     <tr><td>Congés ${y}</td><td>${pris} jour(s) pris, ${Math.max(0, rhs().congeAnnuel - pris)} restant(s)${attente ? ` · ${attente} demande(s) en attente` : ""}</td><td style="text-align:right"><button type="button" class="btn ghost" data-jump="conges||">Ouvrir</button></td></tr>
-     <tr><td>Paie ${esc(moisLab(mm))}</td><td>${pb ? esc(pb.statut || "Brouillon") + (pb.totals ? " · net " + fcfa(pb.totals.net) : "") + (pb.envoyeLe ? " · envoyé" : "") : "non préparée"}</td><td style="text-align:right"><button type="button" class="btn ghost" data-jump="paie|psel|${esc(c.id)}">Ouvrir</button></td></tr>
-     <tr><td>Documents numérotés</td><td>${docs}</td><td style="text-align:right"><button type="button" class="btn ghost" data-jump="registre||">Ouvrir</button></td></tr>
-    </tbody></table></div>`;
+     <tr><td>Contrat</td><td>${k.type ? esc(k.type) + " · du " + fr(k.start) + (effEnd(k) ? " au " + fr(effEnd(k)) : "") : '<span class="pill Orange">fiche à compléter</span>'} ${effEnd(k) ? pill(endFeu(k)) : ""}</td><td style="text-align:right"><button type="button" class="btn ghost" data-jump="contrats|csel|${esc(c.id)}" aria-label="Ouvrir le contrat">Ouvrir</button></td></tr>
+     <tr><td>Congés ${y}</td><td>${pris} jour(s) pris, ${Math.max(0, rhs().congeAnnuel - pris)} restant(s)${attente ? ` · ${attente} demande(s) en attente` : ""}</td><td style="text-align:right"><button type="button" class="btn ghost" data-jump="conges||" aria-label="Ouvrir les congés">Ouvrir</button></td></tr>
+     <tr><td>Paie ${esc(moisLab(mm))}</td><td>${pb ? esc(pb.statut || "Brouillon") + (pb.totals ? " · net " + fcfa(pb.totals.net) : "") + (pb.envoyeLe ? " · envoyé" : "") : "non préparée"}</td><td style="text-align:right"><button type="button" class="btn ghost" data-jump="paie|psel|${esc(c.id)}" aria-label="Ouvrir la paie">Ouvrir</button></td></tr>
+     <tr><td>Documents numérotés</td><td>${docs}</td><td style="text-align:right"><button type="button" class="btn ghost" data-jump="registre||" aria-label="Ouvrir le registre">Ouvrir</button></td></tr>
+    ${ligneEval(c.id)}</tbody></table></div>`;
   }
-  h += `<div class="grid2"><div><h2>Indicateurs comparés</h2><div class="tw"><table><thead><tr><th>Indicateur</th><th class="num">Consultant</th><th class="num">Grade</th><th class="num">Cabinet</th><th>Feu</th></tr></thead><tbody>
+  h += `<h2 data-onglet="Performance">Performance</h2><div class="grid2"><div><h2>Indicateurs comparés</h2><div class="tw"><table><thead><tr><th>Indicateur</th><th class="num">Consultant</th><th class="num">Grade</th><th class="num">Cabinet</th><th>Feu</th></tr></thead><tbody>
    ${[
      ["Achèvement", "ach", pct, "ach", false],
      ["Ponctualité", "ponc", pct, "pon", false],
@@ -158,7 +165,7 @@ export function vFiche() {
     .join("")}</dl></div></div></div>`;
   h += `<div class="grid2"><div><h2>Livrables à reprendre (notes 1 ou 2)</h2>${m.weak.length ? `<div class="tw"><table><thead><tr><th>Module</th><th class="num">Note</th><th>Outils à retravailler</th></tr></thead><tbody>${m.weak.map((w) => `<tr><td><span class="tag">${w.code}</span> ${esc(w.title)}</td><td class="num">${w.r.n}</td><td class="small">${esc(PLAN_INDEX.mods[w.code]?.outils || "")}</td></tr>`).join("")}</tbody></table></div>` : `<div class="panel muted">Aucun livrable noté 1 ou 2.</div>`}</div>
    <div><h2>Éléments en retard</h2>${m.lateList.length ? `<div class="tw"><table><thead><tr><th>Élément</th><th>Échéance</th><th>Statut</th></tr></thead><tbody>${m.lateList.map((x) => `<tr><td><span class="tag">${x.code}</span> ${esc(x.title)}</td><td>${fr(x.E)}</td><td>${esc(x.r.s || "À faire")}</td></tr>`).join("")}</tbody></table></div>` : `<div class="panel muted">Aucun retard.</div>`}</div></div>`;
-  h += `<h2>Suivi et saisie, mois par mois</h2><p class="sub small">${S.live ? (S.canWrite === false ? "Lecture seule : vos droits ne permettent pas d'enregistrer." : "Modifiez une ligne puis cliquez sur Enregistrer. Le consultant renseigne statut, date et attestation ; le coach note le livrable.") : "Saisie désactivée en consultation."}</p>`;
+  h += `<h2 data-onglet="Formation">Suivi et saisie, mois par mois</h2><p class="sub small">${S.live ? (S.canWrite === false ? "Lecture seule : vos droits ne permettent pas d'enregistrer." : "Modifiez une ligne puis cliquez sur Enregistrer. Le consultant renseigne statut, date et attestation ; le coach note le livrable.") : "Saisie désactivée en consultation."}</p>`;
   const P = S.prog[c.id] || {},
     RO0 = !S.live || S.canWrite === false,
     ro = RO0 || !canEditFor(c.id),
@@ -167,7 +174,7 @@ export function vFiche() {
     const items = PLAN.filter((e) => e.m === mo && applies(e, c.grade));
     const x = m.months[mo - 1];
     const t = x.due && x.a ? x.d / x.a : null;
-    h += `<details class="mod" ${mo <= 7 ? "open" : ""}><summary><span class="code">M${mo}</span><span class="t">${esc(theme(mo, c.grade))}</span><span class="muted small">${monthLabel(mo)} · échéance ${fr(ech(mo))}</span>${x.due ? pill(feu(t, "mois")) : ""}</summary><div class="tw" style="border:0;border-radius:0"><table><thead><tr><th>Élément</th><th>Statut</th><th>Achevé le</th><th>Attestation / livrable</th><th>Note</th><th>Commentaire</th><th></th></tr></thead><tbody>`;
+    h += `<details class="mod" ${x.due && x.d < x.a ? "open" : ""}><summary><span class="code">M${mo}</span><span class="t">${esc(theme(mo, c.grade))}</span><span class="muted small">${monthLabel(mo)} · échéance ${fr(ech(mo))}</span>${x.due ? pill(feu(t, "mois")) : ""}</summary><div class="tw" style="border:0;border-radius:0"><table><thead><tr><th>Élément</th><th>Statut</th><th>Achevé le</th><th>Attestation / livrable</th><th>Note</th><th>Commentaire</th><th></th></tr></thead><tbody>`;
     for (const e of items) {
       const r = P[e.code] || {},
         on = e.type === "Formation en ligne",

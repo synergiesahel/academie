@@ -107,7 +107,7 @@ export function vRI() {
       "Synergie Sahel · édition 2026, révisée. Il s'applique à tout le personnel, consultants et prestataires compris (art. 2), et est annexé à chaque contrat produit depuis l'Académie.",
     ) + RI_CSS;
   const cur = S.riSel == null ? 1 : S.riSel; /* 1 = premier titre ; -1 = tout le règlement */
-  h += `<div class="ri-toc">${B.map((b, i) => `<button type="button" data-ri="${i}" ${cur === i ? 'aria-current="true"' : ""}>${esc(b.titre ? b.titre.replace(/^Titre ([IVXL]+)\.\s*/, "$1 · ") : "Préambule")}</button>`).join("")}<button type="button" data-ri="-1" ${cur === -1 ? 'aria-current="true"' : ""}>Tout le règlement</button></div>`;
+  h += `<div class="ri-toc">${B.map((b, i) => `<button type="button" data-ri="${i}" ${cur === i ? 'aria-current="true"' : ""}>${esc(b.titre ? b.titre.replace(/^Titre ([IVXL]+)\.\s*/, "$1 · ") : "Préambule")}</button>`).join("")}<button type="button" data-ri="-1" ${cur === -1 ? 'aria-current="true"' : ""}>Texte intégral</button></div>`;
   B.forEach((b, i) => {
     if (cur !== -1 && cur !== i) {
       if (b.titre) ti++;

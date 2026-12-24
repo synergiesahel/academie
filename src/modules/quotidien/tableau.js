@@ -9,24 +9,15 @@ import { PLAN_INDEX } from "../../core/plan-index.js";
 import { PLANBY } from "../../core/plan.js";
 import { S } from "../../core/state.js";
 import { allMetrics, applies, coachName, feu, qc } from "../performance/service.js";
-import { bureauOf, todo } from "./service.js";
+import { bureauOf } from "./service.js";
 import { pill } from "../../ui/badge.js";
 import { tile } from "../../ui/indicator-card.js";
 import { head } from "../../ui/page-header.js";
-import { peut } from "../../core/permissions.js";
 
-function todoPanel() {
-  const T = todo();
-  if (!(S.live && peut("taches.admin"))) return "";
-  if (!T.length)
-    return `<div class="banner info">Rien en attente : congés, contrats, fins de contrat, paie et recrutement sont à jour.</div>`;
-  return `<h2>À traiter</h2><div class="tw" style="margin-bottom:28px"><table><thead><tr><th>Tâche</th><th class="num">Nombre</th><th>Concerne</th><th></th></tr></thead><tbody>${T.map((t) => `<tr><td>${esc(t.lab)}</td><td class="num"><b>${t.n}</b></td><td class="small muted">${esc(t.hint || "")}</td><td style="text-align:right"><button type="button" class="btn ghost" data-jump="${esc(t.view)}|${esc(t.key || "")}|${esc(t.val || "")}">Traiter</button></td></tr>`).join("")}</tbody></table></div>`;
-}
 export function vTableau() {
   if (!S.team.length)
     return (
       head("Tableau de bord") +
-      todoPanel() +
       `<div class="panel empty">Aucun consultant enregistré. Ajoutez l'équipe dans <a href="${pathOf("equipe")}" data-go="equipe">Équipe</a>.</div>`
     );
   const rows = allMetrics(),
@@ -42,11 +33,10 @@ export function vTableau() {
   const cnt = (f) => rows.filter((r) => r.feu === f).length;
   const q = qc(),
     ok = q.filter((x) => x.n === 0).length;
-  let h =
-    head(
-      "Tableau de bord",
-      `Situation au ${fr(sit())}. Score sur 100 : achèvement ${pct(S.settings.wAch)}, qualité des livrables ${pct(S.settings.wQual)}, ponctualité ${pct(S.settings.wPonc)}.`,
-    ) + todoPanel();
+  let h = head(
+    "Tableau de bord",
+    `Situation au ${fr(sit())}. Score sur 100 : achèvement ${pct(S.settings.wAch)}, qualité des livrables ${pct(S.settings.wQual)}, ponctualité ${pct(S.settings.wPonc)}.`,
+  );
   h += `<div class="tiles">
    ${tile("Achèvement global", pct(ach), feu(ach, "ach"), "éléments échus terminés")}
    ${tile("Ponctualité", pct(ponc), feu(ponc, "pon"), "terminés avant l'échéance")}

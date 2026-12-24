@@ -114,3 +114,18 @@ export const shiftM = (m, n) => {
   return iso(new Date(y, mo - 1 + n, 1)).slice(0, 7);
 };
 export const prevMonth = (m) => shiftM(m, -1);
+
+/** « 21 au 27 déc. » : semaine qui commence le lundi donné. */
+export function semaine(lundi) {
+  const j = (s, o) => new Date(s + "T12:00:00").toLocaleDateString("fr-FR", o),
+    fin = addDays(lundi, 6),
+    court = { day: "numeric", month: "short" };
+  return `${j(lundi, lundi.slice(0, 7) === fin.slice(0, 7) ? { day: "numeric" } : court)} au ${j(fin, court)}`;
+}
+/** « 22/12/2026 à 08:05 » : date et heure locales d'une ligne de journal. */
+export function dateHeure(iso) {
+  const d = new Date(iso);
+  return isNaN(d)
+    ? String(iso || "")
+    : `${d.toLocaleDateString("fr-FR")} à ${d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}`;
+}

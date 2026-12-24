@@ -1,5 +1,19 @@
 # Journal des modifications
 
+## 2.4.0 (navigation et présentation)
+
+- Menu : huit espaces et « Mon espace » au lieu de la liste de toutes les rubriques. Les rubriques d'un espace s'ouvrent par des onglets sous le titre. Le nombre d'éléments à traiter s'affiche sur l'espace. Les adresses des rubriques ne changent pas.
+- Recherche dans le menu : une rubrique ou une personne (touche « / »).
+- Bouton Précédent du navigateur : il revient à la rubrique et à la personne affichées avant. L'adresse d'une fiche ou d'un contrat s'enregistre en favori.
+- Téléphone : barre d'espaces en bas de l'écran, menu complet par « Menu », bandeau de titre plus court.
+- Accueil : une demande de congé s'approuve ou se refuse sur place ; un refus demande un motif. Un arrêt maladie se décide dans la rubrique Congés, avec le certificat. Toute la liste à traiter est lisible, sans changer de page.
+- Pages en sous-pages lues de gauche à droite, aplats de couleur sans image, libellés de deux mots au plus.
+- Couleurs : un point de couleur devant la légende des indicateurs ; dans les tableaux, seules les valeurs à surveiller sont colorées. Le sens est aussi écrit pour les lecteurs d'écran.
+- Paie : un seul bouton « Préparer », un seul message sur les taux à renseigner, et la prochaine étape de chaque bulletin.
+- Congés : formulaire avec un intitulé par champ ; le motif de permission n'apparaît que pour une permission.
+- Parcours : ouverture sur le mois en cours ; chaque personne voit le parcours de son grade, l'encadrement voit les deux.
+- Fiche : dernière évaluation dans le dossier RH. Dates du journal et des validations au format français.
+
 ## 2.3.5 (fiabilité des saisies)
 
 - Actions et candidats : chaque ajout crée un nouvel enregistrement. Auparavant, le deuxième ajout prenait la place du premier. Même correction pour « Reporter » une action.

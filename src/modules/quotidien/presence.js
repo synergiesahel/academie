@@ -4,7 +4,7 @@
  */
 import { JLAB, JOURS } from "../../config/constants.js";
 import { pathOf } from "../../config/navigation.js";
-import { addDays, esc, fr, monday, todayIso } from "../../core/format.js";
+import { addDays, esc, fr, monday, semaine, todayIso } from "../../core/format.js";
 import { canEditFor } from "../../core/permissions.js";
 import { S } from "../../core/state.js";
 import { approvedLeaveOn, leaveStatus, rhs } from "./service.js";
@@ -21,7 +21,7 @@ export function vPresence() {
   let h = head(
     "Présence et télétravail",
     `Semaine du ${fr(S.week)}. Règle : ${r.maxTele} jour(s) de télétravail au plus par semaine${r.teamDay ? `, présence attendue le ${JLAB[r.teamDay].toLowerCase()} (jour d'équipe)` : ""}. Les congés approuvés s'inscrivent d'eux-mêmes.`,
-    `<div class="row"><button type="button" class="btn ghost" data-wk="-7">Semaine précédente</button><button type="button" class="btn ghost" data-wk="0">Cette semaine</button><button type="button" class="btn ghost" data-wk="7">Semaine suivante</button></div>`,
+    `<div class="row"><button type="button" class="btn ghost" data-wk="-7" aria-label="Semaine précédente">‹</button><b>${semaine(S.week)}</b><button type="button" class="btn ghost" data-wk="7" aria-label="Semaine suivante">›</button>${S.week === monday(todayIso()) ? "" : `<button type="button" class="btn ghost" data-wk="0">Cette semaine</button>`}</div>`,
   );
   const counts = {};
   days.forEach((d) => (counts[d.k] = { P: 0, T: 0, M: 0, C: 0, A: 0 }));
@@ -71,6 +71,6 @@ export function vPresence() {
   h += `<h2>Planning de la semaine</h2><div class="tw"><table><thead><tr><th>Consultant</th>${days.map((d) => `<th>${JLAB[d.k]} ${d.date.slice(8)}/${d.date.slice(5, 7)}</th>`).join("")}<th class="num">Télétravail</th><th>Règle</th><th></th></tr></thead><tbody>${rows}</tbody>
    <tfoot><tr><td class="small muted">Présentiel / télétravail / terrain</td>${days.map((d) => `<td class="tag">${counts[d.k].P} / ${counts[d.k].T} / ${counts[d.k].M}</td>`).join("")}<td colspan="3"></td></tr></tfoot></table></div>`;
   h += `<div class="panel small" style="margin-top:14px"><b>Horaires du règlement intérieur (art. 9)</b> : 39 heures par semaine, de 8h00 à 17h00 du lundi au jeudi et de 8h00 à 16h00 le vendredi, pause de 12h30 à 13h30, samedi non travaillé. Le pointage et le récapitulatif mensuel des heures restent obligatoires (art. 10). Le règlement intérieur ne traite pas du télétravail : la règle ci-dessus est un paramètre de la direction, à formaliser par note de service.</div>`;
-  h += `<p class="small muted">Chaque consultant déclare sa semaine avant le lundi. Les congés et autorisations d'absence se demandent dans <a href="${pathOf("conges")}" data-go="conges">Congés et absences</a>.</p>`;
+  h += `<p class="small muted">Chaque consultant déclare sa semaine avant le lundi. Les congés et autorisations d'absence se demandent dans <a href="${pathOf("conges")}" data-go="conges">Congés</a>.</p>`;
   return h;
 }

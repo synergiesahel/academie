@@ -7,6 +7,7 @@ import { $ } from "../../core/dom.js";
 import { render } from "../../core/router.js";
 import { pathOf } from "../../config/navigation.js";
 import { cap, ech, esc, fr, monthLabel, n1, todayIso } from "../../core/format.js";
+import { meCid, teamView } from "../../core/permissions.js";
 import { PLAN } from "../../core/plan.js";
 import { S } from "../../core/state.js";
 import { CATALOGUE, OUTILS, PROGRAMMES, TOOLKITS } from "./data.js";
@@ -18,9 +19,14 @@ export function vParcours() {
     "Parcours mois par mois",
     `Deux jours par mois : jour 1 pour les formations en ligne, jour 2 pour l'atelier interne du toolkit. Capacité : ${cap()} heures par mois.`,
   );
+  /* L'encadrement voit les deux parcours ; les autres, le leur. */
+  const moi = S.team.find((t) => t.id === meCid()),
+    pistes = ["Associate", "Senior Associate"].filter(
+      (g) => !moi || teamView("tableau") || (g === "Senior Associate") === (moi.grade === "Senior Associate"),
+    );
   for (let m = 1; m <= 12; m++) {
-    h += `<h2>Mois ${m} · ${monthLabel(m)} <span class="muted small">échéance ${fr(ech(m))}</span></h2><div class="grid2">`;
-    for (const g of ["Associate", "Senior Associate"]) {
+    h += `<h2 data-onglet="${esc(monthLabel(m).split(" ")[0])}"${ech(m) >= todayIso() && (m === 1 || ech(m - 1) < todayIso()) ? " data-defaut" : ""}>Mois ${m} · ${monthLabel(m)} <span class="muted small">échéance ${fr(ech(m))}</span></h2><p class="mois">Mois ${m} · ${monthLabel(m)}, échéance le ${fr(ech(m))}</p><div class="grid2">`;
+    for (const g of pistes) {
       const L = load(m, g),
         items = PLAN.filter((e) => e.m === m && applies(e, g));
       h += `<div class="panel"><h3>${g} · ${esc(theme(m, g))}</h3><div class="row small" style="margin:6px 0 10px"><div class="bar ${L.total > cap() ? "over" : ""}" style="flex:1"><i style="width:${Math.min(100, (L.total / cap()) * 100)}%"></i></div><span class="tag">${n1(L.total)} / ${cap()} h${L.ni ? ` · ${L.ni} sans durée` : ""}</span></div>

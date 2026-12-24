@@ -1,7 +1,6 @@
 /**
  * Sous-pages (ui/tabs.js) : une section à la fois, navigation horizontale.
- * Barre d'onglets fixée en haut de la zone de contenu, flèches et position,
- * entrée de la section par la gauche ou la droite selon le sens.
+ * Barre d'onglets fixée en haut de la zone de contenu, flèches et position, sans animation.
  */
 .subtabs {
   position: sticky;
@@ -111,25 +110,6 @@ section.subsec[hidden] {
   align-items: center;
   gap: 6px;
 }
-@keyframes entree-d {
-  from {
-    opacity: 0;
-    transform: translateX(28px);
-  }
-}
-@keyframes entree-g {
-  from {
-    opacity: 0;
-    transform: translateX(-28px);
-  }
-}
-section.subsec.entre-d {
-  animation: entree-d 0.24s ease-out;
-}
-section.subsec.entre-g {
-  animation: entree-g 0.24s ease-out;
-}
-
 /* Carrousel horizontal de cartes (accueil, « Par sujet ») */
 .carrousel {
   position: relative;
@@ -172,10 +152,6 @@ section.subsec.entre-g {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  section.subsec.entre-d,
-  section.subsec.entre-g {
-    animation: none;
-  }
   .subtabs-liste,
   .carrousel-piste {
     scroll-behavior: auto;

@@ -90,12 +90,12 @@ async function start(s) {
   const out = document.createElement("button");
   out.id = "ssaOut";
   out.type = "button";
-  out.textContent = "Se déconnecter";
+  out.textContent = "Déconnexion";
   out.onclick = async () => {
     await sb().auth.signOut();
     location.replace(HERE);
   };
-  document.body.append(out);
+  (document.querySelector(".rail") || document.body).append(out);
   markReady();
 }
 
