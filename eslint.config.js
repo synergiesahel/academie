@@ -13,7 +13,7 @@ export default [
     },
   },
   {
-    files: ["scripts/**/*.mjs", "tests/**/*.js", "*.config.js"],
+    files: ["supabase/functions/**/*.js", "scripts/**/*.mjs", "tests/**/*.js", "*.config.js"],
     languageOptions: { ecmaVersion: 2022, sourceType: "module", globals: { ...globals.node } },
   },
   {

@@ -169,7 +169,7 @@ L'annuaire `annuaire/main` est recalculé par la base à chaque changement d'une
 
 ## Sécurité de la connexion
 
-Ces migrations ne touchent ni à Supabase Auth, ni à l'envoi des codes par Brevo, ni au blocage par adresse IP de Brevo, ni à la fonction Edge `academie-acces`. La connexion par code à usage unique fonctionne comme avant. Les droits de table ont été réduits : le rôle `anon` n'a plus aucun droit sur `academie.docs` ni sur `rattacher()`, et `authenticated` perd `TRUNCATE`, `TRIGGER` et `REFERENCES`.
+Depuis le 24 décembre 2026, chacun se connecte avec son adresse et un mot de passe qu'il choisit ; aucun courriel n'est envoyé. La fonction Edge `academie-mot-de-passe` permet de changer le sien, et à la gérante de réinitialiser celui des autres. La direction peut désigner d'autres comptes : la clé `academie_reinitialise` vaut `true` dans leur `app_metadata`, que l'API ne laisse pas modifier. Une réinitialisation donne un mot de passe provisoire affiché une seule fois, ferme les sessions de la personne et ajoute une ligne `reinitialisation_mdp` au journal des accès. Les comptes sont communs avec le C-VIT : le mot de passe est donc le même. Les droits de table ont été réduits : le rôle `anon` n'a plus aucun droit sur `academie.docs` ni sur `rattacher()`, et `authenticated` perd `TRUNCATE`, `TRIGGER` et `REFERENCES`.
 
 ## Effets sur l'interface actuelle
 

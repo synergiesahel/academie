@@ -14,7 +14,7 @@ import { clientSimule } from "./profils/client-simule.mjs";
 
 const crochet = `
 const remplace = {
-  "/src/core/supabase.js": "export const SB_URL = ''; export const SB_KEY = ''; export const FN = ''; export const HERE = '/';" +
+  "/src/core/supabase.js": "export const SB_URL = ''; export const SB_KEY = ''; export const FN_MDP = ''; export const HERE = '/';" +
     "export const sb = () => globalThis.__fauxClient; export const createSupabase = async () => globalThis.__fauxClient;",
   "/src/core/router.js": "export const render = () => {}; export const lireAdresse = () => {}; export const rerender = () => {};",
 };

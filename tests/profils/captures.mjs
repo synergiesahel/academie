@@ -79,7 +79,7 @@ for (const role of ROLES_FICTIFS) {
       email: ds.email,
       aud: "authenticated",
       role: "authenticated",
-      app_metadata: {},
+      app_metadata: { academie_mdp: "choisi" },
       user_metadata: {},
       created_at: "2026-12-01T00:00:00Z",
     },

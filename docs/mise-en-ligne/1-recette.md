@@ -26,7 +26,7 @@ Deux appareils suffisent : un ordinateur (Chrome, fenêtre d'au moins 1 366 pix
 
 | Code | Contrôle                                                      | Résultat attendu                                                                                                           | Type |
 | ---- | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ---- |
-| C01  | Connexion : saisir l'adresse, puis le code reçu par courriel  | Code reçu en moins de 2 minutes, hors des indésirables ; accueil affiché avec le nom de la personne                        | E    |
+| C01  | Connexion : saisir l'adresse et le mot de passe provisoire    | Choix d'un nouveau mot de passe demandé, puis accueil affiché avec le nom de la personne                                   | E    |
 | C02  | Fermer l'onglet et rouvrir l'Académie le même jour            | Aucun nouvel écran de connexion ; aucune demande de connexion créée (compteur d'Accès et rôles inchangé chez la gérante)   | E    |
 | C03  | Compter les rubriques du menu                                 | Exactement les rubriques de la table « Rubriques visibles par rôle »                                                       | L    |
 | C04  | Lire les blocs de l'accueil                                   | Les blocs listés pour le rôle, dans cet ordre                                                                              | L    |
