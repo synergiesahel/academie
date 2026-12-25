@@ -5,42 +5,75 @@
  */
 import { $ } from "../../core/dom.js";
 import { render } from "../../core/router.js";
-import { gradeSenior, parcoursDe } from "../../config/constants.js";
+import { parcoursDe } from "../../config/constants.js";
 import { pathOf } from "../../config/navigation.js";
-import { cap, ech, esc, fr, monthLabel, n1, todayIso } from "../../core/format.js";
+import { esc, fr, nombre, todayIso } from "../../core/format.js";
 import { meCid, teamView } from "../../core/permissions.js";
 import { PLAN } from "../../core/plan.js";
 import { S } from "../../core/state.js";
 import { CATALOGUE, OUTILS, PROGRAMMES, TOOLKITS } from "./data.js";
-import { applies, load, theme } from "../performance/service.js";
+import { applies } from "../performance/service.js";
+import { PISTES, pisteDe, stations } from "./stations.js";
 import { head } from "../../ui/page-header.js";
 
+/** Une ligne par élément du mois : son état, son titre, sa durée, et « Ouvrir ». */
+function ligneElement(e, st) {
+  const etat = !e.suivi
+      ? ""
+      : e.fait
+        ? `Terminé${e.date ? ` le ${fr(e.date)}` : ""}`
+        : st.retard
+          ? `<span class="tard">En retard</span>`
+          : e.encours
+            ? "En cours"
+            : "À faire",
+    details = [
+      e.code,
+      e.type === "Module toolkit"
+        ? e.p === "Commun"
+          ? "Tronc commun, atelier interne"
+          : "Atelier interne"
+        : e.p === "Commun"
+          ? "Tronc commun"
+          : "Formation en ligne",
+      typeof e.h === "number" ? `${nombre(e.h)} h` : "durée non indiquée",
+      etat,
+    ].filter(Boolean),
+    lien = e.u
+      ? `href="${esc(e.u)}" target="_blank" rel="noopener"`
+      : `href="${pathOf("toolkits")}" data-mod="${esc(e.code)}"`;
+  return `<li class="${e.fait ? "fait" : ""}">${e.suivi ? `<span class="rond" aria-hidden="true"></span>` : ""}<div><p class="titre">${esc(e.title)}</p><p class="small muted">${details.join(" · ")}</p></div><a ${lien} aria-label="Ouvrir : ${esc(e.title)}">Ouvrir</a></li>`;
+}
 export function vParcours() {
-  /* L'encadrement voit les deux parcours ; les autres, le leur. */
+  /* Chacun voit son parcours et son avancement. L'encadrement choisit entre les deux parcours :
+     sur celui qu'il ne suit pas, la page montre le contenu, sans avancement. */
   const moi = S.team.find((t) => t.id === meCid()),
-    suivi = moi ? parcoursDe(moi.grade) : "";
-  let h = head(
-    "Parcours mois par mois",
-    `Deux jours par mois : jour 1 pour les formations en ligne, jour 2 pour l'atelier interne du toolkit. Capacité : ${cap()} heures par mois.`,
-    "",
-    false,
-    moi && suivi !== moi.grade ? `Votre grade, ${esc(moi.grade)}, suit le parcours ${esc(suivi)}.` : "",
-  );
-  const pistes = ["Associate", "Senior Associate"].filter(
-    (g) => !moi || teamView("tableau") || (g === "Senior Associate") === gradeSenior(moi.grade),
-  );
-  for (let m = 1; m <= 12; m++) {
-    h += `<h2 data-onglet="${esc(monthLabel(m).split(" ")[0])}"${ech(m) >= todayIso() && (m === 1 || ech(m - 1) < todayIso()) ? " data-defaut" : ""}>Mois ${m} · ${monthLabel(m)} <span class="muted small">échéance ${fr(ech(m))}</span></h2><p class="mois">Mois ${m} · ${monthLabel(m)}, échéance le ${fr(ech(m))}</p><div class="grid2">`;
-    for (const g of pistes) {
-      const L = load(m, g),
-        items = PLAN.filter((e) => e.m === m && applies(e, g));
-      h += `<div class="panel"><h3>${g} · ${esc(theme(m, g))}</h3><div class="row small" style="margin:6px 0 10px"><div class="bar ${L.total > cap() ? "over" : ""}" style="flex:1"><i style="width:${Math.min(100, (L.total / cap()) * 100)}%"></i></div><span class="tag">${n1(L.total)} / ${cap()} h${L.ni ? ` · ${L.ni} sans durée` : ""}</span></div>
-      <table><tbody>${items.map((e) => `<tr><td class="tag">${e.code}</td><td>${e.u ? `<a href="${esc(e.u)}" target="_blank" rel="noopener">${esc(e.title)}</a>` : `<a href="${pathOf("toolkits")}" data-mod="${e.code}">${esc(e.title)}</a>`}<div class="small muted">${e.type === "Module toolkit" ? (e.p === "Commun" ? "Tronc commun, atelier interne" : "Atelier interne") : e.p === "Commun" ? "Tronc commun" : "Formation en ligne"}</div></td><td class="num">${typeof e.h === "number" ? n1(e.h) + " h" : "n.i."}</td></tr>`).join("")}</tbody></table></div>`;
-    }
-    h += `</div>`;
+    choix = !moi || teamView("tableau"),
+    piste = (choix && S.piste) || pisteDe(moi),
+    c = moi && piste === pisteDe(moi) ? moi : null,
+    /* Seul le tronc commun compte dans la fiche d'un grade qui n'a pas son propre parcours. */
+    partiel = c && !PISTES.includes(parcoursDe(c.grade));
+  const precision =
+    c && parcoursDe(c.grade) !== c.grade
+      ? `Votre grade, ${esc(c.grade)}, suit le parcours ${esc(piste)}.`
+      : partiel
+        ? "Votre fiche ne compte que les éléments du tronc commun."
+        : c && choix
+          ? `Votre avancement dans le parcours ${esc(piste)}.`
+          : choix
+            ? `Contenu du parcours ${esc(piste)}. L'avancement de chaque personne se lit dans sa fiche.`
+            : "";
+  let h = head("Parcours mois par mois", "", choix ? choixPiste(piste, "data-piste") : "", false, precision);
+  for (const st of stations(piste, c)) {
+    h += `<h2 data-onglet="${esc(st.nom)}" data-station="${st.etat}${st.passe ? " passe" : ""}" data-court="${esc(st.court)}" data-compte="${esc(st.compte)}" data-mot="${st.retard ? "en retard" : ""}" data-titre="${esc([st.libelle, st.compte, st.mot].filter(Boolean).join(", "))}"${st.etat === "cours" ? " data-defaut" : ""}>Mois ${st.m} · ${esc(st.libelle)}</h2>
+    <div class="mois-tete"><div><h3>${esc(st.theme)}</h3><p class="mois">Mois ${st.m} · ${esc(st.libelle)}, échéance le ${fr(st.echeance)}</p><p class="small muted">${esc(st.charge)}</p></div>${st.a ? `<p class="mois-compte${st.retard ? " tard" : ""}"><b>${st.compte}</b> ${st.d >= 2 ? "terminés" : "terminé"}</p>` : ""}</div>
+    <ul class="mois-elements">${st.elements.map((e) => ligneElement(e, st)).join("")}</ul>`;
   }
   return h;
 }
+/** Les deux boutons Associate et Senior Associate de l'en-tête. */
+const choixPiste = (piste, attribut) =>
+  `<div class="row">${PISTES.map((p) => `<button type="button" class="btn ${p === piste ? "" : "ghost"}" ${attribut}="${p}" aria-pressed="${p === piste}">${p}</button>`).join("")}</div>`;
 export function vToolkits() {
   const t = S.track,
     mods = Object.values(TOOLKITS)
@@ -53,7 +86,7 @@ export function vToolkits() {
     t === "Associate"
       ? "Douze ateliers pour apprendre le métier, du problème posé à la recommandation défendue. Chaque atelier se valide par un livrable sur une mission réelle, noté de 1 à 4. Un atelier de procédures, commun aux deux pistes, s'y ajoute au mois 4."
       : "Douze ateliers de délivrologie appliquée. Dès le mois 1, chaque participant porte une priorité réelle et chaque atelier y ajoute une pièce : chaîne de livraison, trajectoire, plan et premortem, routines, résolution de problèmes, jugement de probabilité, revues avec les décideurs, transfert au client. Apport court, puis travail sur sa propre priorité. Un atelier de procédures, commun aux deux pistes, s'y ajoute au mois 4.",
-    `<div class="row"><button type="button" class="btn ${t === "Associate" ? "" : "ghost"}" data-track="Associate">Associate</button><button type="button" class="btn ${t !== "Associate" ? "" : "ghost"}" data-track="Senior Associate">Senior Associate</button></div>`,
+    choixPiste(t, "data-track"),
   );
   for (const md of mods) {
     const on = PLAN.filter((e) => e.m === md.mois && e.type === "Formation en ligne" && applies(e, t));
@@ -122,8 +155,15 @@ export function vProgrammes() {
   return h;
 }
 
-/** Choix de la piste des toolkits. */
+/** Choix de la piste, dans Toolkits et dans Parcours. */
 export function bindPisteToolkit() {
+  document.querySelectorAll("[data-piste]").forEach(
+    (el) =>
+      (el.onclick = () => {
+        S.piste = el.dataset.piste;
+        render();
+      }),
+  );
   document.querySelectorAll("[data-track]").forEach(
     (el) =>
       (el.onclick = () => {

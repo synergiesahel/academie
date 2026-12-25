@@ -15,6 +15,7 @@ import "./styles/accueil-pilotage.css";
 import "./styles/aplats.css";
 import "./styles/cartes.css";
 import "./styles/sous-actions.css";
+import "./styles/chemin.css";
 import "./styles/nav.css";
 import "./styles/terrain.css";
 
