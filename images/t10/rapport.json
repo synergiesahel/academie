@@ -1,0 +1,350 @@
+[
+ {
+  "nom": "accueil-associate-1047-apres.png",
+  "role": "Associate",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-associate-1047-avant.png",
+  "role": "Associate",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-associate-1366-apres.png",
+  "role": "Associate",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-associate-1366-avant.png",
+  "role": "Associate",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-associate-390-apres.png",
+  "role": "Associate",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-associate-390-avant.png",
+  "role": "Associate",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-gerante-1047-apres.png",
+  "role": "Gérante",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-gerante-1047-avant.png",
+  "role": "Gérante",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-gerante-1366-apres.png",
+  "role": "Gérante",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-gerante-1366-avant.png",
+  "role": "Gérante",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-gerante-390-apres.png",
+  "role": "Gérante",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-gerante-390-avant.png",
+  "role": "Gérante",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "actions-gerante-1047-apres.png",
+  "role": "Gérante",
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "actions-gerante-1047-avant.png",
+  "role": "Gérante",
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "actions-gerante-1366-apres.png",
+  "role": "Gérante",
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "actions-gerante-1366-avant.png",
+  "role": "Gérante",
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "actions-gerante-390-apres.png",
+  "role": "Gérante",
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 507/342"
+  ],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "actions-gerante-390-avant.png",
+  "role": "Gérante",
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 507/342"
+  ],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-associate-1047-apres.png",
+  "role": "Associate",
+  "adresse": "/performance/fiche?de=C06",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-associate-1047-avant.png",
+  "role": "Associate",
+  "adresse": "/performance/fiche?de=C06",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-associate-1366-apres.png",
+  "role": "Associate",
+  "adresse": "/performance/fiche?de=C06",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-associate-1366-avant.png",
+  "role": "Associate",
+  "adresse": "/performance/fiche?de=C06",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-associate-390-apres.png",
+  "role": "Associate",
+  "adresse": "/performance/fiche?de=C06",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 404/342"
+  ],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-associate-390-avant.png",
+  "role": "Associate",
+  "adresse": "/performance/fiche?de=C06",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 404/342"
+  ],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "tableau-gerante-1047-apres.png",
+  "role": "Gérante",
+  "adresse": "/tableau-de-bord",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 977/699"
+  ],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "tableau-gerante-1047-avant.png",
+  "role": "Gérante",
+  "adresse": "/tableau-de-bord",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 977/699"
+  ],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "tableau-gerante-1366-apres.png",
+  "role": "Gérante",
+  "adresse": "/tableau-de-bord",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "tableau-gerante-1366-avant.png",
+  "role": "Gérante",
+  "adresse": "/tableau-de-bord",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "tableau-gerante-390-apres.png",
+  "role": "Gérante",
+  "adresse": "/tableau-de-bord",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 977/342",
+   "tw 425/342",
+   "tw 372/342"
+  ],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "tableau-gerante-390-avant.png",
+  "role": "Gérante",
+  "adresse": "/tableau-de-bord",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 977/342",
+   "tw 425/342",
+   "tw 372/342"
+  ],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "tresorerie-gerante-1047-apres.png",
+  "role": "Gérante",
+  "adresse": "/comptabilite/tresorerie",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "tresorerie-gerante-1047-avant.png",
+  "role": "Gérante",
+  "adresse": "/comptabilite/tresorerie",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "tresorerie-gerante-1366-apres.png",
+  "role": "Gérante",
+  "adresse": "/comptabilite/tresorerie",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "tresorerie-gerante-1366-avant.png",
+  "role": "Gérante",
+  "adresse": "/comptabilite/tresorerie",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "tresorerie-gerante-390-apres.png",
+  "role": "Gérante",
+  "adresse": "/comptabilite/tresorerie",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 459/342"
+  ],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "tresorerie-gerante-390-avant.png",
+  "role": "Gérante",
+  "adresse": "/comptabilite/tresorerie",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 459/342"
+  ],
+  "vus": {},
+  "erreurs": []
+ }
+]

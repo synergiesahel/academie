@@ -1,0 +1,1562 @@
+[
+ {
+  "nom": "accueil-associate-1047-apres.png",
+  "role": "Associate",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".priorites > .liste-priorites > li": {
+    "nombre": 6,
+    "entiersAlEcran": 6,
+    "premier": {
+     "top": 381,
+     "bottom": 442,
+     "left": 306,
+     "right": 1005
+    }
+   },
+   "main > .top": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 0,
+     "bottom": 296,
+     "left": 264,
+     "right": 1047
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-associate-1047-avant.png",
+  "role": "Associate",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".priorites > .liste-priorites > li": {
+    "nombre": 6,
+    "entiersAlEcran": 3,
+    "premier": {
+     "top": 624,
+     "bottom": 686,
+     "left": 306,
+     "right": 1005
+    }
+   },
+   "main > .top": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 0,
+     "bottom": 527,
+     "left": 264,
+     "right": 1047
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-associate-1366-apres.png",
+  "role": "Associate",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".priorites > .liste-priorites > li": {
+    "nombre": 6,
+    "entiersAlEcran": 6,
+    "premier": {
+     "top": 410,
+     "bottom": 472,
+     "left": 319,
+     "right": 1311
+    }
+   },
+   "main > .top": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 0,
+     "bottom": 313,
+     "left": 264,
+     "right": 1366
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-associate-1366-avant.png",
+  "role": "Associate",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".priorites > .liste-priorites > li": {
+    "nombre": 6,
+    "entiersAlEcran": 6,
+    "premier": {
+     "top": 410,
+     "bottom": 472,
+     "left": 319,
+     "right": 1311
+    }
+   },
+   "main > .top": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 0,
+     "bottom": 313,
+     "left": 264,
+     "right": 1366
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-associate-390-apres.png",
+  "role": "Associate",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".priorites > .liste-priorites > li": {
+    "nombre": 6,
+    "entiersAlEcran": 2,
+    "premier": {
+     "top": 564,
+     "bottom": 652,
+     "left": 24,
+     "right": 366
+    }
+   },
+   "main > .top": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 57,
+     "bottom": 475,
+     "left": 0,
+     "right": 390
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-associate-390-avant.png",
+  "role": "Associate",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".priorites > .liste-priorites > li": {
+    "nombre": 6,
+    "entiersAlEcran": 2,
+    "premier": {
+     "top": 576,
+     "bottom": 664,
+     "left": 24,
+     "right": 366
+    }
+   },
+   "main > .top": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 57,
+     "bottom": 487,
+     "left": 0,
+     "right": 390
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-bureau-1047-apres.png",
+  "role": "Responsable de bureau",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".priorites > .liste-priorites > li": {
+    "nombre": 8,
+    "entiersAlEcran": 6,
+    "premier": {
+     "top": 381,
+     "bottom": 442,
+     "left": 306,
+     "right": 1005
+    }
+   },
+   "main > .top": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 0,
+     "bottom": 296,
+     "left": 264,
+     "right": 1047
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-bureau-1047-avant.png",
+  "role": "Responsable de bureau",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".priorites > .liste-priorites > li": {
+    "nombre": 8,
+    "entiersAlEcran": 3,
+    "premier": {
+     "top": 624,
+     "bottom": 686,
+     "left": 306,
+     "right": 1005
+    }
+   },
+   "main > .top": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 0,
+     "bottom": 527,
+     "left": 264,
+     "right": 1047
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-bureau-1366-apres.png",
+  "role": "Responsable de bureau",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".priorites > .liste-priorites > li": {
+    "nombre": 8,
+    "entiersAlEcran": 6,
+    "premier": {
+     "top": 410,
+     "bottom": 472,
+     "left": 319,
+     "right": 1311
+    }
+   },
+   "main > .top": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 0,
+     "bottom": 313,
+     "left": 264,
+     "right": 1366
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-bureau-1366-avant.png",
+  "role": "Responsable de bureau",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".priorites > .liste-priorites > li": {
+    "nombre": 8,
+    "entiersAlEcran": 6,
+    "premier": {
+     "top": 410,
+     "bottom": 472,
+     "left": 319,
+     "right": 1311
+    }
+   },
+   "main > .top": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 0,
+     "bottom": 313,
+     "left": 264,
+     "right": 1366
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-bureau-390-apres.png",
+  "role": "Responsable de bureau",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".priorites > .liste-priorites > li": {
+    "nombre": 8,
+    "entiersAlEcran": 2,
+    "premier": {
+     "top": 588,
+     "bottom": 695,
+     "left": 24,
+     "right": 366
+    }
+   },
+   "main > .top": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 57,
+     "bottom": 499,
+     "left": 0,
+     "right": 390
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-bureau-390-avant.png",
+  "role": "Responsable de bureau",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".priorites > .liste-priorites > li": {
+    "nombre": 8,
+    "entiersAlEcran": 2,
+    "premier": {
+     "top": 600,
+     "bottom": 707,
+     "left": 24,
+     "right": 366
+    }
+   },
+   "main > .top": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 57,
+     "bottom": 511,
+     "left": 0,
+     "right": 390
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-direction-1047-apres.png",
+  "role": "Direction",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".priorites > .liste-priorites > li": {
+    "nombre": 8,
+    "entiersAlEcran": 6,
+    "premier": {
+     "top": 401,
+     "bottom": 463,
+     "left": 306,
+     "right": 1005
+    }
+   },
+   "main > .top": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 0,
+     "bottom": 316,
+     "left": 264,
+     "right": 1047
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-direction-1047-avant.png",
+  "role": "Direction",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".priorites > .liste-priorites > li": {
+    "nombre": 8,
+    "entiersAlEcran": 3,
+    "premier": {
+     "top": 644,
+     "bottom": 706,
+     "left": 306,
+     "right": 1005
+    }
+   },
+   "main > .top": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 0,
+     "bottom": 547,
+     "left": 264,
+     "right": 1047
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-direction-1366-apres.png",
+  "role": "Direction",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".priorites > .liste-priorites > li": {
+    "nombre": 8,
+    "entiersAlEcran": 6,
+    "premier": {
+     "top": 410,
+     "bottom": 472,
+     "left": 319,
+     "right": 1311
+    }
+   },
+   "main > .top": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 0,
+     "bottom": 313,
+     "left": 264,
+     "right": 1366
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-direction-1366-avant.png",
+  "role": "Direction",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".priorites > .liste-priorites > li": {
+    "nombre": 8,
+    "entiersAlEcran": 6,
+    "premier": {
+     "top": 410,
+     "bottom": 472,
+     "left": 319,
+     "right": 1311
+    }
+   },
+   "main > .top": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 0,
+     "bottom": 313,
+     "left": 264,
+     "right": 1366
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-direction-390-apres.png",
+  "role": "Direction",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".priorites > .liste-priorites > li": {
+    "nombre": 8,
+    "entiersAlEcran": 2,
+    "premier": {
+     "top": 564,
+     "bottom": 672,
+     "left": 24,
+     "right": 366
+    }
+   },
+   "main > .top": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 57,
+     "bottom": 475,
+     "left": 0,
+     "right": 390
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-direction-390-avant.png",
+  "role": "Direction",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".priorites > .liste-priorites > li": {
+    "nombre": 8,
+    "entiersAlEcran": 2,
+    "premier": {
+     "top": 576,
+     "bottom": 684,
+     "left": 24,
+     "right": 366
+    }
+   },
+   "main > .top": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 57,
+     "bottom": 487,
+     "left": 0,
+     "right": 390
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-gerante-1047-apres.png",
+  "role": "Gérante",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".priorites > .liste-priorites > li": {
+    "nombre": 8,
+    "entiersAlEcran": 5,
+    "premier": {
+     "top": 464,
+     "bottom": 525,
+     "left": 306,
+     "right": 1005
+    }
+   },
+   "main > .top": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 0,
+     "bottom": 316,
+     "left": 264,
+     "right": 1047
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-gerante-1047-avant.png",
+  "role": "Gérante",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".priorites > .liste-priorites > li": {
+    "nombre": 8,
+    "entiersAlEcran": 2,
+    "premier": {
+     "top": 707,
+     "bottom": 769,
+     "left": 306,
+     "right": 1005
+    }
+   },
+   "main > .top": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 0,
+     "bottom": 547,
+     "left": 264,
+     "right": 1047
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-gerante-1366-apres.png",
+  "role": "Gérante",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".priorites > .liste-priorites > li": {
+    "nombre": 8,
+    "entiersAlEcran": 5,
+    "premier": {
+     "top": 473,
+     "bottom": 535,
+     "left": 319,
+     "right": 1311
+    }
+   },
+   "main > .top": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 0,
+     "bottom": 313,
+     "left": 264,
+     "right": 1366
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-gerante-1366-avant.png",
+  "role": "Gérante",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".priorites > .liste-priorites > li": {
+    "nombre": 8,
+    "entiersAlEcran": 5,
+    "premier": {
+     "top": 473,
+     "bottom": 535,
+     "left": 319,
+     "right": 1311
+    }
+   },
+   "main > .top": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 0,
+     "bottom": 313,
+     "left": 264,
+     "right": 1366
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-gerante-390-apres.png",
+  "role": "Gérante",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".priorites > .liste-priorites > li": {
+    "nombre": 8,
+    "entiersAlEcran": 2,
+    "premier": {
+     "top": 627,
+     "bottom": 715,
+     "left": 24,
+     "right": 366
+    }
+   },
+   "main > .top": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 57,
+     "bottom": 475,
+     "left": 0,
+     "right": 390
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-gerante-390-avant.png",
+  "role": "Gérante",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".priorites > .liste-priorites > li": {
+    "nombre": 8,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 639,
+     "bottom": 727,
+     "left": 24,
+     "right": 366
+    }
+   },
+   "main > .top": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 57,
+     "bottom": 487,
+     "left": 0,
+     "right": 390
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-implementation-1047-apres.png",
+  "role": "Implementation Associate",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".priorites > .liste-priorites > li": {
+    "nombre": 3,
+    "entiersAlEcran": 3,
+    "premier": {
+     "top": 381,
+     "bottom": 442,
+     "left": 306,
+     "right": 1005
+    }
+   },
+   "main > .top": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 0,
+     "bottom": 296,
+     "left": 264,
+     "right": 1047
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-implementation-1047-avant.png",
+  "role": "Implementation Associate",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".priorites > .liste-priorites > li": {
+    "nombre": 3,
+    "entiersAlEcran": 3,
+    "premier": {
+     "top": 624,
+     "bottom": 686,
+     "left": 306,
+     "right": 1005
+    }
+   },
+   "main > .top": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 0,
+     "bottom": 527,
+     "left": 264,
+     "right": 1047
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-implementation-1366-apres.png",
+  "role": "Implementation Associate",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".priorites > .liste-priorites > li": {
+    "nombre": 3,
+    "entiersAlEcran": 3,
+    "premier": {
+     "top": 410,
+     "bottom": 472,
+     "left": 319,
+     "right": 1311
+    }
+   },
+   "main > .top": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 0,
+     "bottom": 313,
+     "left": 264,
+     "right": 1366
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-implementation-1366-avant.png",
+  "role": "Implementation Associate",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".priorites > .liste-priorites > li": {
+    "nombre": 3,
+    "entiersAlEcran": 3,
+    "premier": {
+     "top": 410,
+     "bottom": 472,
+     "left": 319,
+     "right": 1311
+    }
+   },
+   "main > .top": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 0,
+     "bottom": 313,
+     "left": 264,
+     "right": 1366
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-implementation-390-apres.png",
+  "role": "Implementation Associate",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".priorites > .liste-priorites > li": {
+    "nombre": 3,
+    "entiersAlEcran": 2,
+    "premier": {
+     "top": 588,
+     "bottom": 695,
+     "left": 24,
+     "right": 366
+    }
+   },
+   "main > .top": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 57,
+     "bottom": 499,
+     "left": 0,
+     "right": 390
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-implementation-390-avant.png",
+  "role": "Implementation Associate",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".priorites > .liste-priorites > li": {
+    "nombre": 3,
+    "entiersAlEcran": 2,
+    "premier": {
+     "top": 600,
+     "bottom": 707,
+     "left": 24,
+     "right": 366
+    }
+   },
+   "main > .top": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 57,
+     "bottom": 511,
+     "left": 0,
+     "right": 390
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-largeurs-768-apres.png",
+  "role": "Gérante",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".priorites > .liste-priorites > li": {
+    "nombre": 8,
+    "entiersAlEcran": 4,
+    "premier": {
+     "top": 573,
+     "bottom": 635,
+     "left": 31,
+     "right": 737
+    }
+   },
+   "main > .top": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 57,
+     "bottom": 422,
+     "left": 0,
+     "right": 768
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-largeurs-768-avant.png",
+  "role": "Gérante",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".priorites > .liste-priorites > li": {
+    "nombre": 8,
+    "entiersAlEcran": 3,
+    "premier": {
+     "top": 623,
+     "bottom": 685,
+     "left": 31,
+     "right": 737
+    }
+   },
+   "main > .top": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 57,
+     "bottom": 471,
+     "left": 0,
+     "right": 768
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-largeurs-900-apres.png",
+  "role": "Gérante",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".priorites > .liste-priorites > li": {
+    "nombre": 8,
+    "entiersAlEcran": 5,
+    "premier": {
+     "top": 464,
+     "bottom": 525,
+     "left": 300,
+     "right": 864
+    }
+   },
+   "main > .top": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 0,
+     "bottom": 316,
+     "left": 264,
+     "right": 900
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-largeurs-900-avant.png",
+  "role": "Gérante",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".priorites > .liste-priorites > li": {
+    "nombre": 8,
+    "entiersAlEcran": 3,
+    "premier": {
+     "top": 676,
+     "bottom": 738,
+     "left": 300,
+     "right": 864
+    }
+   },
+   "main > .top": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 0,
+     "bottom": 517,
+     "left": 264,
+     "right": 900
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-rh-1047-apres.png",
+  "role": "RH et support",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".priorites > .liste-priorites > li": {
+    "nombre": 8,
+    "entiersAlEcran": 6,
+    "premier": {
+     "top": 401,
+     "bottom": 463,
+     "left": 306,
+     "right": 1005
+    }
+   },
+   "main > .top": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 0,
+     "bottom": 316,
+     "left": 264,
+     "right": 1047
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-rh-1047-avant.png",
+  "role": "RH et support",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".priorites > .liste-priorites > li": {
+    "nombre": 8,
+    "entiersAlEcran": 3,
+    "premier": {
+     "top": 644,
+     "bottom": 706,
+     "left": 306,
+     "right": 1005
+    }
+   },
+   "main > .top": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 0,
+     "bottom": 547,
+     "left": 264,
+     "right": 1047
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-rh-1366-apres.png",
+  "role": "RH et support",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".priorites > .liste-priorites > li": {
+    "nombre": 8,
+    "entiersAlEcran": 6,
+    "premier": {
+     "top": 410,
+     "bottom": 472,
+     "left": 319,
+     "right": 1311
+    }
+   },
+   "main > .top": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 0,
+     "bottom": 313,
+     "left": 264,
+     "right": 1366
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-rh-1366-avant.png",
+  "role": "RH et support",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".priorites > .liste-priorites > li": {
+    "nombre": 8,
+    "entiersAlEcran": 6,
+    "premier": {
+     "top": 410,
+     "bottom": 472,
+     "left": 319,
+     "right": 1311
+    }
+   },
+   "main > .top": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 0,
+     "bottom": 313,
+     "left": 264,
+     "right": 1366
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-rh-390-apres.png",
+  "role": "RH et support",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".priorites > .liste-priorites > li": {
+    "nombre": 8,
+    "entiersAlEcran": 2,
+    "premier": {
+     "top": 564,
+     "bottom": 698,
+     "left": 24,
+     "right": 366
+    }
+   },
+   "main > .top": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 57,
+     "bottom": 475,
+     "left": 0,
+     "right": 390
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-rh-390-avant.png",
+  "role": "RH et support",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".priorites > .liste-priorites > li": {
+    "nombre": 8,
+    "entiersAlEcran": 2,
+    "premier": {
+     "top": 576,
+     "bottom": 710,
+     "left": 24,
+     "right": 366
+    }
+   },
+   "main > .top": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 57,
+     "bottom": 487,
+     "left": 0,
+     "right": 390
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-senior-associate-1047-apres.png",
+  "role": "Senior Associate",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".priorites > .liste-priorites > li": {
+    "nombre": 4,
+    "entiersAlEcran": 4,
+    "premier": {
+     "top": 381,
+     "bottom": 442,
+     "left": 306,
+     "right": 1005
+    }
+   },
+   "main > .top": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 0,
+     "bottom": 296,
+     "left": 264,
+     "right": 1047
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-senior-associate-1047-avant.png",
+  "role": "Senior Associate",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".priorites > .liste-priorites > li": {
+    "nombre": 4,
+    "entiersAlEcran": 3,
+    "premier": {
+     "top": 624,
+     "bottom": 686,
+     "left": 306,
+     "right": 1005
+    }
+   },
+   "main > .top": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 0,
+     "bottom": 527,
+     "left": 264,
+     "right": 1047
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-senior-associate-1366-apres.png",
+  "role": "Senior Associate",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".priorites > .liste-priorites > li": {
+    "nombre": 4,
+    "entiersAlEcran": 4,
+    "premier": {
+     "top": 410,
+     "bottom": 472,
+     "left": 319,
+     "right": 1311
+    }
+   },
+   "main > .top": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 0,
+     "bottom": 313,
+     "left": 264,
+     "right": 1366
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-senior-associate-1366-avant.png",
+  "role": "Senior Associate",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".priorites > .liste-priorites > li": {
+    "nombre": 4,
+    "entiersAlEcran": 4,
+    "premier": {
+     "top": 410,
+     "bottom": 472,
+     "left": 319,
+     "right": 1311
+    }
+   },
+   "main > .top": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 0,
+     "bottom": 313,
+     "left": 264,
+     "right": 1366
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-senior-associate-390-apres.png",
+  "role": "Senior Associate",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".priorites > .liste-priorites > li": {
+    "nombre": 4,
+    "entiersAlEcran": 3,
+    "premier": {
+     "top": 564,
+     "bottom": 645,
+     "left": 24,
+     "right": 366
+    }
+   },
+   "main > .top": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 57,
+     "bottom": 475,
+     "left": 0,
+     "right": 390
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-senior-associate-390-avant.png",
+  "role": "Senior Associate",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".priorites > .liste-priorites > li": {
+    "nombre": 4,
+    "entiersAlEcran": 3,
+    "premier": {
+     "top": 576,
+     "bottom": 657,
+     "left": 24,
+     "right": 366
+    }
+   },
+   "main > .top": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 57,
+     "bottom": 487,
+     "left": 0,
+     "right": 390
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-stagiaire-1047-apres.png",
+  "role": "Stagiaire",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".priorites > .liste-priorites > li": {
+    "nombre": 4,
+    "entiersAlEcran": 4,
+    "premier": {
+     "top": 381,
+     "bottom": 442,
+     "left": 306,
+     "right": 1005
+    }
+   },
+   "main > .top": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 0,
+     "bottom": 296,
+     "left": 264,
+     "right": 1047
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-stagiaire-1047-avant.png",
+  "role": "Stagiaire",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".priorites > .liste-priorites > li": {
+    "nombre": 4,
+    "entiersAlEcran": 3,
+    "premier": {
+     "top": 624,
+     "bottom": 686,
+     "left": 306,
+     "right": 1005
+    }
+   },
+   "main > .top": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 0,
+     "bottom": 527,
+     "left": 264,
+     "right": 1047
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-stagiaire-1366-apres.png",
+  "role": "Stagiaire",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".priorites > .liste-priorites > li": {
+    "nombre": 4,
+    "entiersAlEcran": 4,
+    "premier": {
+     "top": 410,
+     "bottom": 472,
+     "left": 319,
+     "right": 1311
+    }
+   },
+   "main > .top": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 0,
+     "bottom": 313,
+     "left": 264,
+     "right": 1366
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-stagiaire-1366-avant.png",
+  "role": "Stagiaire",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".priorites > .liste-priorites > li": {
+    "nombre": 4,
+    "entiersAlEcran": 4,
+    "premier": {
+     "top": 410,
+     "bottom": 472,
+     "left": 319,
+     "right": 1311
+    }
+   },
+   "main > .top": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 0,
+     "bottom": 313,
+     "left": 264,
+     "right": 1366
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-stagiaire-390-apres.png",
+  "role": "Stagiaire",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".priorites > .liste-priorites > li": {
+    "nombre": 4,
+    "entiersAlEcran": 3,
+    "premier": {
+     "top": 564,
+     "bottom": 652,
+     "left": 24,
+     "right": 366
+    }
+   },
+   "main > .top": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 57,
+     "bottom": 475,
+     "left": 0,
+     "right": 390
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-stagiaire-390-avant.png",
+  "role": "Stagiaire",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".priorites > .liste-priorites > li": {
+    "nombre": 4,
+    "entiersAlEcran": 3,
+    "premier": {
+     "top": 576,
+     "bottom": 664,
+     "left": 24,
+     "right": 366
+    }
+   },
+   "main > .top": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 57,
+     "bottom": 487,
+     "left": 0,
+     "right": 390
+    }
+   }
+  },
+  "erreurs": []
+ }
+]
