@@ -152,8 +152,8 @@
     "nombre": 1,
     "entiersAlEcran": 1,
     "premier": {
-     "top": 237,
-     "bottom": 282,
+     "top": 366,
+     "bottom": 411,
      "left": 24,
      "right": 177
     }
@@ -162,28 +162,28 @@
     "nombre": 1,
     "entiersAlEcran": 1,
     "premier": {
-     "top": 302,
-     "bottom": 328,
+     "top": 431,
+     "bottom": 457,
      "left": 24,
      "right": 366
     }
    },
    "section.subsec:not([hidden]) li": {
     "nombre": 8,
-    "entiersAlEcran": 5,
+    "entiersAlEcran": 8,
     "premier": {
-     "top": 527,
-     "bottom": 596,
+     "top": 655,
+     "bottom": 725,
      "left": 42,
      "right": 366
     }
    },
    "section.subsec:not([hidden]) .panel": {
     "nombre": 1,
-    "entiersAlEcran": 0,
+    "entiersAlEcran": 1,
     "premier": {
-     "top": 828,
-     "bottom": 1206,
+     "top": 957,
+     "bottom": 1335,
      "left": 24,
      "right": 366
     }
@@ -192,8 +192,8 @@
     "nombre": 5,
     "entiersAlEcran": 2,
     "premier": {
-     "top": 237,
-     "bottom": 282,
+     "top": 366,
+     "bottom": 411,
      "left": 24,
      "right": 177
     }
@@ -202,8 +202,8 @@
     "nombre": 1,
     "entiersAlEcran": 1,
     "premier": {
-     "top": 170,
-     "bottom": 213,
+     "top": 299,
+     "bottom": 342,
      "left": 120,
      "right": 255
     }
@@ -241,7 +241,7 @@
    },
    "section.subsec:not([hidden]) li": {
     "nombre": 8,
-    "entiersAlEcran": 6,
+    "entiersAlEcran": 8,
     "premier": {
      "top": 490,
      "bottom": 560,
@@ -251,7 +251,7 @@
    },
    "section.subsec:not([hidden]) .panel": {
     "nombre": 1,
-    "entiersAlEcran": 0,
+    "entiersAlEcran": 1,
     "premier": {
      "top": 459,
      "bottom": 982,
@@ -365,8 +365,8 @@
     "nombre": 1,
     "entiersAlEcran": 1,
     "premier": {
-     "top": 237,
-     "bottom": 282,
+     "top": 294,
+     "bottom": 338,
      "left": 92,
      "right": 209
     }
@@ -375,28 +375,28 @@
     "nombre": 1,
     "entiersAlEcran": 1,
     "premier": {
-     "top": 302,
-     "bottom": 328,
+     "top": 358,
+     "bottom": 384,
      "left": 24,
      "right": 366
     }
    },
    "section.subsec:not([hidden]) li": {
     "nombre": 8,
-    "entiersAlEcran": 5,
+    "entiersAlEcran": 8,
     "premier": {
-     "top": 527,
-     "bottom": 596,
+     "top": 583,
+     "bottom": 652,
      "left": 42,
      "right": 366
     }
    },
    "section.subsec:not([hidden]) .panel": {
     "nombre": 1,
-    "entiersAlEcran": 0,
+    "entiersAlEcran": 1,
     "premier": {
-     "top": 851,
-     "bottom": 1351,
+     "top": 907,
+     "bottom": 1407,
      "left": 24,
      "right": 366
     }
@@ -405,8 +405,8 @@
     "nombre": 5,
     "entiersAlEcran": 2,
     "premier": {
-     "top": 237,
-     "bottom": 282,
+     "top": 294,
+     "bottom": 338,
      "left": -58,
      "right": 92
     }
@@ -415,8 +415,8 @@
     "nombre": 1,
     "entiersAlEcran": 1,
     "premier": {
-     "top": 170,
-     "bottom": 213,
+     "top": 226,
+     "bottom": 270,
      "left": 120,
      "right": 255
     }
@@ -454,7 +454,7 @@
    },
    "section.subsec:not([hidden]) li": {
     "nombre": 8,
-    "entiersAlEcran": 6,
+    "entiersAlEcran": 8,
     "premier": {
      "top": 490,
      "bottom": 560,
@@ -464,7 +464,7 @@
    },
    "section.subsec:not([hidden]) .panel": {
     "nombre": 1,
-    "entiersAlEcran": 0,
+    "entiersAlEcran": 1,
     "premier": {
      "top": 459,
      "bottom": 982,
@@ -525,7 +525,7 @@
    },
    "section.subsec:not([hidden]) li": {
     "nombre": 8,
-    "entiersAlEcran": 7,
+    "entiersAlEcran": 8,
     "premier": {
      "top": 508,
      "bottom": 555,
@@ -535,7 +535,7 @@
    },
    "section.subsec:not([hidden]) .panel": {
     "nombre": 1,
-    "entiersAlEcran": 0,
+    "entiersAlEcran": 1,
     "premier": {
      "top": 477,
      "bottom": 930,
@@ -578,8 +578,8 @@
     "nombre": 1,
     "entiersAlEcran": 1,
     "premier": {
-     "top": 237,
-     "bottom": 282,
+     "top": 269,
+     "bottom": 314,
      "left": 98,
      "right": 203
     }
@@ -588,28 +588,28 @@
     "nombre": 1,
     "entiersAlEcran": 1,
     "premier": {
-     "top": 302,
-     "bottom": 353,
+     "top": 334,
+     "bottom": 385,
      "left": 24,
      "right": 366
     }
    },
    "section.subsec:not([hidden]) li": {
     "nombre": 8,
-    "entiersAlEcran": 4,
+    "entiersAlEcran": 8,
     "premier": {
-     "top": 552,
-     "bottom": 622,
+     "top": 584,
+     "bottom": 653,
      "left": 42,
      "right": 366
     }
    },
    "section.subsec:not([hidden]) .panel": {
     "nombre": 1,
-    "entiersAlEcran": 0,
+    "entiersAlEcran": 1,
     "premier": {
-     "top": 923,
-     "bottom": 1400,
+     "top": 955,
+     "bottom": 1432,
      "left": 24,
      "right": 366
     }
@@ -618,8 +618,8 @@
     "nombre": 5,
     "entiersAlEcran": 2,
     "premier": {
-     "top": 237,
-     "bottom": 282,
+     "top": 269,
+     "bottom": 314,
      "left": -167,
      "right": -17
     }
@@ -628,8 +628,8 @@
     "nombre": 1,
     "entiersAlEcran": 1,
     "premier": {
-     "top": 170,
-     "bottom": 213,
+     "top": 202,
+     "bottom": 245,
      "left": 120,
      "right": 255
     }
@@ -667,7 +667,7 @@
    },
    "section.subsec:not([hidden]) li": {
     "nombre": 8,
-    "entiersAlEcran": 7,
+    "entiersAlEcran": 8,
     "premier": {
      "top": 490,
      "bottom": 560,
@@ -677,7 +677,7 @@
    },
    "section.subsec:not([hidden]) .panel": {
     "nombre": 1,
-    "entiersAlEcran": 0,
+    "entiersAlEcran": 1,
     "premier": {
      "top": 459,
      "bottom": 936,
@@ -791,8 +791,8 @@
     "nombre": 1,
     "entiersAlEcran": 1,
     "premier": {
-     "top": 237,
-     "bottom": 282,
+     "top": 305,
+     "bottom": 350,
      "left": 94,
      "right": 206
     }
@@ -801,28 +801,28 @@
     "nombre": 1,
     "entiersAlEcran": 1,
     "premier": {
-     "top": 302,
-     "bottom": 328,
+     "top": 370,
+     "bottom": 395,
      "left": 24,
      "right": 366
     }
    },
    "section.subsec:not([hidden]) li": {
     "nombre": 8,
-    "entiersAlEcran": 5,
+    "entiersAlEcran": 8,
     "premier": {
-     "top": 527,
-     "bottom": 596,
+     "top": 594,
+     "bottom": 664,
      "left": 42,
      "right": 366
     }
    },
    "section.subsec:not([hidden]) .panel": {
     "nombre": 1,
-    "entiersAlEcran": 0,
+    "entiersAlEcran": 1,
     "premier": {
-     "top": 851,
-     "bottom": 1328,
+     "top": 919,
+     "bottom": 1396,
      "left": 24,
      "right": 366
     }
@@ -831,8 +831,8 @@
     "nombre": 5,
     "entiersAlEcran": 2,
     "premier": {
-     "top": 237,
-     "bottom": 282,
+     "top": 305,
+     "bottom": 350,
      "left": -274,
      "right": -124
     }
@@ -841,8 +841,8 @@
     "nombre": 1,
     "entiersAlEcran": 1,
     "premier": {
-     "top": 170,
-     "bottom": 213,
+     "top": 238,
+     "bottom": 281,
      "left": 120,
      "right": 255
     }
@@ -890,7 +890,7 @@
    },
    "section.subsec:not([hidden]) .panel": {
     "nombre": 1,
-    "entiersAlEcran": 0,
+    "entiersAlEcran": 1,
     "premier": {
      "top": 459,
      "bottom": 907,
@@ -1004,8 +1004,8 @@
     "nombre": 1,
     "entiersAlEcran": 1,
     "premier": {
-     "top": 237,
-     "bottom": 282,
+     "top": 377,
+     "bottom": 422,
      "left": 171,
      "right": 277
     }
@@ -1014,28 +1014,28 @@
     "nombre": 1,
     "entiersAlEcran": 1,
     "premier": {
-     "top": 302,
-     "bottom": 328,
+     "top": 442,
+     "bottom": 467,
      "left": 24,
      "right": 366
     }
    },
    "section.subsec:not([hidden]) li": {
     "nombre": 8,
-    "entiersAlEcran": 5,
+    "entiersAlEcran": 8,
     "premier": {
-     "top": 501,
-     "bottom": 547,
+     "top": 641,
+     "bottom": 687,
      "left": 42,
      "right": 366
     }
    },
    "section.subsec:not([hidden]) .panel": {
     "nombre": 1,
-    "entiersAlEcran": 0,
+    "entiersAlEcran": 1,
     "premier": {
-     "top": 802,
-     "bottom": 1250,
+     "top": 942,
+     "bottom": 1390,
      "left": 24,
      "right": 366
     }
@@ -1044,8 +1044,8 @@
     "nombre": 5,
     "entiersAlEcran": 2,
     "premier": {
-     "top": 237,
-     "bottom": 282,
+     "top": 377,
+     "bottom": 422,
      "left": -306,
      "right": -156
     }
@@ -1054,8 +1054,8 @@
     "nombre": 1,
     "entiersAlEcran": 1,
     "premier": {
-     "top": 170,
-     "bottom": 213,
+     "top": 309,
+     "bottom": 353,
      "left": 120,
      "right": 255
     }
