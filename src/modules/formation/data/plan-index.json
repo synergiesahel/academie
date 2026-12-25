@@ -185,6 +185,14 @@
    "h": 8
   },
   {
+   "code": "P01",
+   "type": "Module toolkit",
+   "n": null,
+   "p": "Commun",
+   "m": 4,
+   "h": 4
+  },
+  {
    "code": "F043",
    "type": "Formation en ligne",
    "n": 43,
@@ -953,6 +961,12 @@
    "t": "Recevoir un mandat et le confier",
    "track": "Responsable de programme",
    "outils": "T29 Matrice RACI ; T35 Charte d'équipe ; T20 Registre RAID ; T26 Revue qualité en trois passes"
+  },
+  "P01": {
+   "code": "P01",
+   "t": "Acheter, justifier, partir en mission",
+   "track": "Commun",
+   "outils": "Page Procédures de l'Académie ; Manuel de procédures, annexe B"
   }
  }
 }
