@@ -86,6 +86,7 @@ export function espaces() {
 }
 /** Espace affiché. Une fiche hors du menu garde l'espace d'où l'on vient. */
 export function espaceCourant(L = espaces()) {
+  if (S.introuvable) return null;
   return L.find((x) => x.items.some((i) => i.cur)) || null;
 }
 const badge = (n, lab) => (n ? ` <span class="pill Rouge" aria-label="${n} ${lab}">${n}</span>` : "");

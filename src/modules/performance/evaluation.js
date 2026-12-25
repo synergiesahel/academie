@@ -83,7 +83,7 @@ export function vEval() {
   let h = head(
     "Évaluation de la performance",
     "Deux fois par an, chaque personne fait le point avec son reviewer sur une seule fiche ; le comité de direction harmonise les notes et décide des suites. Chaque mois, un 1x1 de 30 minutes entretient le suivi.",
-    `<div class="row"><select id="eCy">${Object.entries(ECYCLES)
+    `<div class="row"><select id="eCy" aria-label="Cycle">${Object.entries(ECYCLES)
       .map(([k, v]) => `<option value="${k}" ${k === cy ? "selected" : ""}>Cycle ${esc(v.lab)}</option>`)
       .join("")}</select></div>`,
   );
@@ -169,7 +169,7 @@ function evalForm(e) {
    <div class="lbl">Points forts</div><textarea data-ev="forts" ${rv}>${esc(V.forts || "")}</textarea>
    <div class="lbl">Axes de progrès</div><textarea data-ev="progres" ${rv}>${esc(V.progres || "")}</textarea>
    <div class="lbl">Désaccord éventuel</div><textarea data-ev="desaccord" ${rv}>${esc(V.desaccord || "")}</textarea>
-   <div class="lbl" style="margin-top:12px">Trois actions pour le prochain cycle</div>${[0, 1, 2].map((i) => `<div class="row" style="gap:6px;margin-bottom:6px"><span class="small">${i + 1}</span><input data-eat="${i}" value="${esc((A[i] || {}).t || "")}" placeholder="action prise dans le programme de formation" style="flex:1" ${rv}><input type="date" data-eae="${i}" value="${esc((A[i] || {}).e || "")}" ${rv}></div>`).join("")}
+   <div class="lbl" style="margin-top:12px">Trois actions pour le prochain cycle</div>${[0, 1, 2].map((i) => `<div class="row" style="gap:6px;margin-bottom:6px"><span class="small">${i + 1}</span><input data-eat="${i}" aria-label="Action ${i + 1}" value="${esc((A[i] || {}).t || "")}" placeholder="action prise dans le programme de formation" style="flex:1" ${rv}><input type="date" data-eae="${i}" aria-label="Échéance de l'action ${i + 1}" value="${esc((A[i] || {}).e || "")}" ${rv}></div>`).join("")}
    <div class="row" style="margin-top:10px">${rv ? "" : `<button type="button" class="btn" data-esave="verso">Enregistrer</button><button type="button" class="btn ghost" data-esave="1x1" title="Marquer le 1x1 d'évaluation comme fait">Confirmer 1x1</button>`}<span class="small" data-emsg="verso"></span></div></div></div>`;
   const one = g2 != null && EDOM.some(([k]) => Number(V.notes[k].n) === 1);
   h += `<div class="ev-card"><h3>Après le comité</h3><div class="row" style="gap:28px;align-items:flex-end"><div><div class="lbl">Note globale (qualité × 2 + 3 autres) ÷ 5</div><div class="ev-g">${g2 == null ? "–" : Math.round(g2)}</div><div class="small muted">${g2 == null ? "en attente des notes convenues" : "calcul : " + String(g2).replace(".", ",")}</div></div>
@@ -185,7 +185,7 @@ function evalForm(e) {
       .sort((a, b) => String(b.date).localeCompare(String(a.date)));
   h += `<div class="ev-card"><h3>Journal des 1x1 mensuels</h3><p class="small muted">30 minutes, la première semaine du mois. Quatre questions : qu'est-ce qui avance, qu'est-ce qui bloque, quel retour dans chaque sens, quelle priorité pour le mois. Obligatoire à partir de janvier 2027.</p>
    ${JL.length ? `<div class="tw"><table><thead><tr><th>Date</th><th>Ce qui avance / ce qui bloque</th><th>Retour dans chaque sens</th><th>Priorité du mois</th></tr></thead><tbody>${JL.map((x) => `<tr><td style="white-space:nowrap">${fr(x.date)}</td><td class="small">${esc(x.avance || "")}</td><td class="small">${esc(x.retour || "")}</td><td class="small">${esc(x.priorite || "")}</td></tr>`).join("")}</tbody></table></div>` : `<p class="small muted">Aucun 1x1 inscrit pour l'instant.</p>`}
-   ${rv ? "" : `<div class="row" style="margin-top:8px;gap:6px"><input type="date" id="j1D" value="${esc(todayIso())}"><input id="j1A" placeholder="ce qui avance / bloque" style="flex:1;min-width:160px"><input id="j1R" placeholder="retour dans chaque sens" style="flex:1;min-width:160px"><input id="j1P" placeholder="priorité du mois" style="flex:1;min-width:140px"><button type="button" class="btn ghost" id="j1Add">Nouveau 1x1</button><span class="small" id="j1Msg"></span></div>`}</div>`;
+   ${rv ? "" : `<div class="champs" style="margin-top:12px"><label>Date <input type="date" id="j1D" value="${esc(todayIso())}"></label><label>Ce qui avance ou bloque <input id="j1A"></label><label>Retour dans chaque sens <input id="j1R"></label><label>Priorité du mois <input id="j1P"></label></div><div class="row" style="margin-top:12px"><button type="button" class="btn ghost" id="j1Add">Nouveau 1x1</button><span class="small" id="j1Msg"></span></div>`}</div>`;
   return h;
 }
 async function saveEval(kind) {

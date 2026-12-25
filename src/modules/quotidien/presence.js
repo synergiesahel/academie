@@ -5,7 +5,7 @@
  */
 import { JLAB, JOURS } from "../../config/constants.js";
 import { pathOf } from "../../config/navigation.js";
-import { addDays, esc, fr, monday, semaine, todayIso } from "../../core/format.js";
+import { addDays, esc, fr, monday, pluriel, semaine, todayIso } from "../../core/format.js";
 import { canEditFor, meCid, vueMoi } from "../../core/permissions.js";
 import { S } from "../../core/state.js";
 import { approvedLeaveOn, leaveStatus, rhs } from "./service.js";
@@ -23,7 +23,7 @@ export function vPresence() {
   const RO0 = !S.live || S.canWrite === false;
   let h = head(
     "Présence et télétravail",
-    `Semaine du ${fr(S.week)}. Règle : ${r.maxTele} jour(s) de télétravail au plus par semaine${r.teamDay ? `, présence attendue le ${JLAB[r.teamDay].toLowerCase()} (jour d'équipe)` : ""}. Les congés approuvés s'inscrivent d'eux-mêmes.`,
+    `Semaine du ${fr(S.week)}. Règle : ${pluriel(r.maxTele, "jour")} de télétravail au plus par semaine${r.teamDay ? `, présence attendue le ${JLAB[r.teamDay].toLowerCase()} (jour d'équipe)` : ""}. Les congés approuvés s'inscrivent d'eux-mêmes.`,
     `<div class="row"><button type="button" class="btn ghost" data-wk="-7" aria-label="Semaine précédente">‹</button><b>${semaine(S.week)}</b><button type="button" class="btn ghost" data-wk="7" aria-label="Semaine suivante">›</button>${S.week === monday(todayIso()) ? "" : `<button type="button" class="btn ghost" data-wk="0">Cette semaine</button>`}</div>`,
   );
   const counts = {};

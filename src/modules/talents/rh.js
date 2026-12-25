@@ -7,7 +7,7 @@
 import { JOURS, ORGF } from "../../config/constants.js";
 import { patchDoc, selfPatch } from "../../core/data.js";
 import { $ } from "../../core/dom.js";
-import { addDays, monday, nowIso, todayIso, workDays } from "../../core/format.js";
+import { addDays, monday, nowIso, pluriel, todayIso, workDays } from "../../core/format.js";
 import { logAct } from "../../core/journal.js";
 import { canEditFor, meCid, peut, uidOf } from "../../core/permissions.js";
 import { render } from "../../core/router.js";
@@ -89,7 +89,7 @@ async function saveLeave() {
         dem = workDays(from, to);
       if (r.congeAnnuel && pris + dem > r.congeAnnuel) {
         m.className = "err";
-        m.textContent = `Solde insuffisant : ${dem} jour(s) demandé(s), ${Math.max(0, r.congeAnnuel - pris)} disponible(s) en ${y}.`;
+        m.textContent = `Solde insuffisant : ${pluriel(dem, "jour demandé", "jours demandés")}, ${pluriel(Math.max(0, r.congeAnnuel - pris), "disponible")} en ${y}.`;
         return;
       }
     }

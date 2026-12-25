@@ -189,6 +189,11 @@ export function pathOf(v) {
   return BASE + (CHEMINS[v] || "");
 }
 
+/** L'adresse courante n'est ni la racine ni une rubrique. */
+export function adresseInconnue(loc = location) {
+  const p = loc.pathname.startsWith(BASE) ? loc.pathname.slice(BASE.length).replace(/\/+$/, "") : "";
+  return !!p && p !== "index.html" && !viewOfLocation(loc);
+}
 /** Rubrique désignée par l'adresse courante, ou null pour la racine. */
 export function viewOfLocation(loc = location) {
   const p = loc.pathname.startsWith(BASE) ? loc.pathname.slice(BASE.length) : "";

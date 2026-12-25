@@ -8,7 +8,7 @@ import { $ } from "../../core/dom.js";
 import { champsManquants, cssTexte, departementDe, manque } from "../../core/cabinet.js";
 import { texteAttestation } from "./textes.js";
 import { documentAutonome, ecranTactile, imprimer, nomFichier } from "./export.js";
-import { addDays, dateDoc, esc, fcfa, todayIso } from "../../core/format.js";
+import { addDays, dateDoc, esc, fcfa, pluriel, todayIso } from "../../core/format.js";
 import { logAct } from "../../core/journal.js";
 import { ORDRE_LIAISONS, registerBinder } from "../../core/registry.js";
 import { aUnBloc, blocSignature, edite, idEdite } from "../../core/signature.js";
@@ -388,7 +388,7 @@ export function showDocObj(d, job, ref, sansDefiler) {
   S.lastDoc = vu;
   let barre;
   if (draft)
-    barre = `${holes(d) ? `<div class="banner">Document incomplet : ${holes(d)} champ(s) « [À compléter] ». Complétez l'identité de l'employeur et la fiche concernée avant de numéroter.</div>` : ""}<button type="button" class="btn" id="dReg" ${holes(d) ? "disabled" : ""} title="Numéroter et soumettre à la validation">Numéroter</button>`;
+    barre = `${holes(d) ? `<div class="banner">Document incomplet : ${pluriel(holes(d), "champ")} « [À compléter] ». Complétez l'identité de l'employeur et la fiche concernée avant de numéroter.</div>` : ""}<button type="button" class="btn" id="dReg" ${holes(d) ? "disabled" : ""} title="Numéroter et soumettre à la validation">Numéroter</button>`;
   else if (valide)
     barre = `<button type="button" class="btn" id="dPdf">Enregistrer PDF</button><button type="button" class="btn ghost" id="dSave" title="Télécharger le fichier .html">Télécharger</button><button type="button" class="btn ghost" id="dCopy">Copier</button>`;
   else if (ref && job && (!E || E.statut === "renvoye"))

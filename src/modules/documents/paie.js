@@ -16,6 +16,7 @@ import {
   longDate,
   moisLab,
   nowIso,
+  pluriel,
   shiftM,
   todayIso,
 } from "../../core/format.js";
@@ -220,7 +221,7 @@ export function vPaie() {
     h += `<div class="banner">À renseigner avec votre comptable dans « Paramètres de paie » : ${manque.join(" et ")}. Sans cela, les documents sortent sans ces retenues.</div>`;
   h += `<div class="tiles">${tile("À payer ce mois", String(L.length), "", "contrats actifs")}${tile("Validés", `${nVal}/${L.length}`, nVal === L.length && L.length ? "Vert" : "Orange", "montants arrêtés")}${tile("Numérotés", `${nProd}/${L.length}`, nProd === L.length && L.length ? "Vert" : "Orange", "inscrits au registre")}${tile("Envoyés", `${nSent}/${L.length}`, nSent === L.length && L.length ? "Vert" : dLeft <= 5 ? "Rouge" : "Orange", dLeft >= 0 ? `fin du mois dans ${dLeft} j` : "mois écoulé")}</div>`;
   if (nNew)
-    h += `<div class="row etape"><button type="button" class="btn" id="pAll" title="Préparer les ${nNew} bulletin(s) manquant(s) de ${esc(moisLab(m))}">Préparer ${nNew} bulletin(s)</button><span id="pAllMsg" class="small muted">Brouillons calculés depuis les contrats, au prorata du mois.</span></div>`;
+    h += `<div class="row etape"><button type="button" class="btn" id="pAll" title="Préparer ${pluriel(nNew, "bulletin manquant", "bulletins manquants")} de ${esc(moisLab(m))}">Préparer ${pluriel(nNew, "bulletin")}</button><span id="pAllMsg" class="small muted">Brouillons calculés depuis les contrats, au prorata du mois.</span></div>`;
   h += `<div class="tw"><table><thead><tr><th>Consultant</th><th>Document</th><th>Mode</th><th class="num">Brut</th><th class="num">Net</th><th>Statut</th><th>Référence</th><th>Envoyé le</th><th>Prochaine étape</th></tr></thead><tbody>${
     L.map((t) => {
       const k = contratAu(S.rh[t.id], lastDay(m)),
@@ -353,15 +354,15 @@ async function prepAll() {
       if (e.code === "conflict") continue;
       if (out) {
         out.className = "err";
-        out.textContent = `${ok} bulletin(s) préparé(s), puis arrêt. ${messageErreur(e, "Réservé à la direction.")}`;
+        out.textContent = `${pluriel(ok, "bulletin préparé", "bulletins préparés")}, puis arrêt. ${messageErreur(e, "Réservé à la direction.")}`;
       }
       return;
     }
   }
-  logAct("paie", `${moisLab(m)} · préparation groupée de ${ok} bulletin(s)`, "");
+  logAct("paie", `${moisLab(m)} · préparation groupée de ${pluriel(ok, "bulletin")}`, "");
   if (out) {
     out.className = "saved";
-    out.textContent = `${ok} bulletin(s) préparé(s) en brouillon${skip.length ? `. À faire à la main (paiement par livrable) : ${skip.join(", ")}` : ""}. Vérifiez puis validez chaque bulletin.`;
+    out.textContent = `${pluriel(ok, "bulletin préparé", "bulletins préparés")} en brouillon${skip.length ? `. À faire à la main (paiement par livrable) : ${skip.join(", ")}` : ""}. Vérifiez puis validez chaque bulletin.`;
   }
 }
 /** Enregistre le bulletin à l'écran ; « valider » arrête en plus ses montants. */

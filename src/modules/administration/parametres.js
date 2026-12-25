@@ -45,7 +45,7 @@ export function vParametres() {
       "",
     )}</tbody></table></div><p class="small muted">Taux exprimés de 0 à 1 (0,85 = 85 %). En dessous du seuil orange : rouge ; pour les retards, au-dessus.</p>`;
   const R = rhs();
-  h += `<h2>Règles RH</h2><div class="panel"><dl class="diag"><dt>Télétravail maximal</dt><dd>${inp("rT", R.maxTele)} jour(s) par semaine</dd><dt>Jour d'équipe</dt><dd><select id="rD" ${ro ? "disabled" : ""}><option value="">aucun</option>${JOURS.map((j) => `<option value="${j}" ${R.teamDay === j ? "selected" : ""}>${JLAB[j]}</option>`).join("")}</select></dd><dt>Congé annuel</dt><dd>${inp("rC", R.congeAnnuel)} jours ouvrables (RI, art. 16 : 24)</dd><dt>Alerte fin de contrat</dt><dd>rouge sous ${inp("rR", R.alertRouge)} jours, orange sous ${inp("rO", R.alertOrange)} jours</dd></dl></div>`;
+  h += `<h2>Règles RH</h2><div class="panel"><dl class="diag"><dt>Télétravail maximal</dt><dd>${inp("rT", R.maxTele)} par semaine, en jours</dd><dt>Jour d'équipe</dt><dd><select id="rD" ${ro ? "disabled" : ""}><option value="">aucun</option>${JOURS.map((j) => `<option value="${j}" ${R.teamDay === j ? "selected" : ""}>${JLAB[j]}</option>`).join("")}</select></dd><dt>Congé annuel</dt><dd>${inp("rC", R.congeAnnuel)} jours ouvrables (RI, art. 16 : 24)</dd><dt>Alerte fin de contrat</dt><dd>rouge sous ${inp("rR", R.alertRouge)} jours, orange sous ${inp("rO", R.alertOrange)} jours</dd></dl></div>`;
   if (!ro)
     h += `<div class="row"><button type="button" class="btn" id="saveP">Enregistrer</button><span class="small" id="pMsg"></span></div>`;
   return h;

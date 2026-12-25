@@ -13,6 +13,10 @@ export const esc = (v) =>
   );
 export const pct = (x) => (x == null || isNaN(x) ? "–" : Math.round(x * 100) + " %");
 export const n1 = (x) => (x == null || isNaN(x) ? "–" : x.toFixed(1).replace(".", ","));
+/** Nombre sans arrondi visible, au plus deux décimales, avec la virgule : 164,58. */
+export const nombre = (x) => (x == null || isNaN(x) ? "–" : String(Math.round(x * 100) / 100).replace(".", ","));
+/** « 1 jour », « 10 jours » ; `plusieurs` quand le pluriel ne se fait pas en « s ». */
+export const pluriel = (n, un, plusieurs = un + "s") => `${nombre(n)} ${Math.abs(n) >= 2 ? plusieurs : un}`;
 export const n0 = (x) => (x == null || isNaN(x) ? "–" : String(Math.round(x)));
 export const iso = (d) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;

@@ -23,6 +23,8 @@ export const S = {
   decisions: {},
   rh: {},
   week: null,
+  /** L'adresse ouverte ne correspond à aucune rubrique (core/router.js). */
+  introuvable: false,
   /** Personne ouverte dans le panneau de la rubrique Personnes. */
   eqEdit: null,
   csel: null,

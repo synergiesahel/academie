@@ -3,7 +3,7 @@
  * Historique des validations : renouvellements, fins de contrat, congés,
  * formations, évaluations.
  */
-import { dateHeure, esc } from "../../core/format.js";
+import { dateHeure, esc, pluriel } from "../../core/format.js";
 import { planLabel } from "../../core/plan.js";
 import { S } from "../../core/state.js";
 import { tile } from "../../ui/indicator-card.js";
@@ -52,13 +52,13 @@ export function vValid() {
         );
       })
       .join("")}</div>`;
-  h += `<div class="row" style="margin:0 0 12px"><select id="vfT"><option value="">Tous les types</option>${Object.entries(
+  h += `<div class="row" style="margin:0 0 12px"><select id="vfT" aria-label="Type"><option value="">Tous les types</option>${Object.entries(
     VTYPES,
   )
     .map(([k, l]) => `<option value="${k}" ${fT === k ? "selected" : ""}>${l}</option>`)
     .join(
       "",
-    )}</select><select id="vfP"><option value="">Toutes les personnes</option>${people.map((p) => `<option ${fP === p ? "selected" : ""}>${esc(p)}</option>`).join("")}</select><span class="small muted">${F.length} validation(s)</span></div>`;
+    )}</select><select id="vfP" aria-label="Personne"><option value="">Toutes les personnes</option>${people.map((p) => `<option ${fP === p ? "selected" : ""}>${esc(p)}</option>`).join("")}</select><span class="small muted">${pluriel(F.length, "validation")}</span></div>`;
   h += F.length
     ? `<div class="tw"><table><thead><tr><th>Date</th><th>Validé par</th><th>Type</th><th>Objet</th><th>Consultant</th><th>Détail</th></tr></thead><tbody>${F.slice(
         0,

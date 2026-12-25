@@ -6,6 +6,7 @@
  */
 import {
   adresseDe,
+  adresseInconnue,
   CHEMINS,
   pathOf,
   SELECTION,
@@ -21,6 +22,8 @@ import { PLAN_INDEX } from "./plan-index.js";
 import { ORDRE_LIAISONS, loadView, registerBinder, runBinders, viewFn } from "./registry.js";
 import { S } from "./state.js";
 import { poserRubriques, renderNav } from "../ui/nav.js";
+import { intituler } from "../ui/intitules.js";
+import { pageIntrouvable } from "../ui/page-header.js";
 import { staleChip } from "../ui/stale-chip.js";
 import { paginate } from "../ui/table.js";
 import { sectionize } from "../ui/tabs.js";
@@ -29,6 +32,7 @@ export function go(v, sel, { moi = false } = {}) {
   if (!viewAllowed(v)) v = homeView();
   S.moi = moi && VUES_MOI.includes(v) ? v : "";
   S.view = v;
+  S.introuvable = false;
   if (sel) S.sel = sel;
   if (sel && SELECTION[v]) S[SELECTION[v]] = sel;
   nouvelleEtape = true;
@@ -55,6 +59,7 @@ function suivreAdresse() {
 /** Lit la rubrique et l'élément désignés par l'adresse (ouverture, Précédent, Suivant). */
 export function lireAdresse() {
   const v = viewOfLocation();
+  S.introuvable = adresseInconnue();
   if (!v) return;
   S.view = v;
   const k = SELECTION[v],
@@ -115,14 +120,15 @@ export function render() {
   renderNav();
   const vw = (() => {
     const vw = viewAllowed(S.view) ? S.view : homeView();
-    if (roleNow()) {
-      /* Rubrique interdite demandée par son adresse : l'adresse suit la rubrique affichée. */
+    if (roleNow() && S.annuLu) {
+      /* Rubrique interdite demandée par son adresse : l'adresse suit la rubrique affichée. On attend
+         l'annuaire : avant lui, les rubriques personnelles paraissent toutes interdites. */
       S.view = vw;
     }
     return vw;
   })();
   const cle = CHEMINS[vw] ? vw : "tableau",
-    f = viewFn(cle);
+    f = S.introuvable ? pageIntrouvable : viewFn(cle);
   /* Avant l'ouverture de la session, l'écran de connexion couvre la page : on ne télécharge
      aucune rubrique tant que les données ne sont pas là. */
   if (!f) {
@@ -142,10 +148,11 @@ export function render() {
     bandeau +
     html +
     `<footer class="foot-sig"><span>Académie  ·  Synergie Sahel</span><b>SYNERGIE SAHEL</b><span>Données au ${fr(sit())}</span></footer>`;
-  if (roleNow()) suivreAdresse();
+  if (roleNow() && !S.introuvable) suivreAdresse();
   poserRubriques();
   sectionize();
   paginate();
+  intituler(m);
   runBinders();
 }
 

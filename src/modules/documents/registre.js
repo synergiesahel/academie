@@ -4,7 +4,7 @@
  */
 import { pathOf } from "../../config/navigation.js";
 import { $ } from "../../core/dom.js";
-import { esc, fr } from "../../core/format.js";
+import { esc, fr, pluriel } from "../../core/format.js";
 import { render } from "../../core/router.js";
 import { S } from "../../core/state.js";
 import { REGT, showDocObj } from "./generation.js";
@@ -51,7 +51,7 @@ export function vRegistre() {
    <label class="small">Type <select id="rfT"><option value="">tous</option>${Object.entries(REGT)
      .map(([k, l]) => `<option value="${k}" ${F.type === k ? "selected" : ""}>${esc(l)}</option>`)
      .join("")}</select></label>
-   <label class="small">Année <select id="rfA"><option value="">toutes</option>${ans.map((a) => `<option ${F.an === a ? "selected" : ""}>${a}</option>`).join("")}</select></label><span class="small muted">${L.length} document(s)</span></div>`;
+   <label class="small">Année <select id="rfA"><option value="">toutes</option>${ans.map((a) => `<option ${F.an === a ? "selected" : ""}>${a}</option>`).join("")}</select></label><span class="small muted">${pluriel(L.length, "document")}</span></div>`;
   h += L.length
     ? `<div class="tw"><table><thead><tr><th>Référence</th><th>Document</th><th>Bénéficiaire</th><th>Objet</th><th>Date du document</th><th>Validation</th><th>Numéroté le</th><th></th></tr></thead><tbody>${L.slice(
         0,

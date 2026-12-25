@@ -1,5 +1,13 @@
 # Journal des modifications
 
+## Libellés et champs (à paraître)
+
+- Accueil et activité : les livrables sont nommés par leur titre, avec leur code.
+- Accords et nombres : « 10 jours », « 1 bulletin », « 164,58 ».
+- Chaque champ a un intitulé lu par les lecteurs d'écran ; les formulaires d'ajout l'affichent au-dessus du champ. Les champs d'un tableau reprennent l'en-tête de colonne et la ligne (`src/ui/intitules.js`).
+- Une adresse inconnue affiche « Page introuvable », avec un lien vers l'accueil.
+- Une adresse personnelle ouverte directement (`/actions`, `/conges`) ne renvoie plus à l'accueil pendant le chargement.
+
 ## « Mon espace » complet (à paraître)
 
 - Gérante, Direction, RH et support, et Responsable de bureau trouvent aussi dans « Mon espace » leurs congés, leur présence et leur évaluation, limités à eux-mêmes ; « Mes actions » suit la même règle. L'adresse porte `?de=moi`.
@@ -31,18 +39,22 @@
 - « Reporter » une action ancienne la place dans la première semaine qui n'est pas finie, au lieu de la semaine qui suivait la sienne.
 - Une action partagée modifiée par une personne qui a un compte ne s'affiche plus deux fois.
 - Formulaire : un intitulé au-dessus de chaque champ ; lien et courriel, facultatifs, sont repliés.
+
 ## Tableaux lisibles sans défilement (à paraître)
 
 - Tableau de bord : nom, score, feu, achèvement, retards et coach. La ponctualité, la note, les heures, le rang, le grade et le bureau se lisent dans la fiche.
 - Personnes : liste en lecture (nom, grade, bureau, manager direct) ; « Modifier » ouvre un panneau à droite, avec un intitulé par champ.
 - Sur téléphone, ces listes, et les synthèses par bureau, par grade et par coach, se lisent en cartes.
+
 ## Accueil plus compact (à paraître)
 
 - De 861 à 1099 px de large, la photo se place à droite du titre et les chiffres dessous : au moins cinq tâches se voient sans défiler à 1047 x 898. En dessous de 861 px, la photo est moins haute.
+
 ## Couleur réservée au sens (à paraître)
 
 - Les chiffres des indicateurs sont en brun foncé. Une valeur en alerte passe en rouge, avec un filet rouge en haut de sa carte ; sur l'accueil, « En retard » est un bloc rouge.
 - L'orange reste aux actions et aux compteurs du menu.
+
 ## Un seul total à traiter (à paraître)
 
 - L'accueil et le menu affichent le même nombre d'éléments à traiter ; l'accueil précise « dont 4 en retard ». Jusqu'ici, l'accueil retirait les retards de son total.

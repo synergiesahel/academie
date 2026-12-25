@@ -7,11 +7,11 @@
  * la base renvoie à la personne connectée (RLS, docs/DROITS.md) ; les éléments
  * réservés à une capacité (peut) le restent ici. Aucune donnée n'est écrite.
  */
-import { addDays, ech, esc, fcfa, lastDay, moisLab, monday, todayIso } from "../../core/format.js";
+import { addDays, ech, esc, fcfa, lastDay, moisLab, monday, pluriel as pl, todayIso } from "../../core/format.js";
 import { adresseDe, pathOf } from "../../config/navigation.js";
 import { meCid, myNom, peut } from "../../core/permissions.js";
 import { messageErreur } from "../../core/errors.js";
-import { PLAN } from "../../core/plan.js";
+import { PLAN, planLabel } from "../../core/plan.js";
 import { render } from "../../core/router.js";
 import { S } from "../../core/state.js";
 import { documentsEnAttente } from "../../core/signature.js";
@@ -47,7 +47,6 @@ const MOIS_COURTS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", 
 const JOURS_COURTS = ["D", "L", "M", "M", "J", "V", "S"];
 const JOURS_LONGS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
 
-const pl = (n, un, plusieurs) => `${n} ${n > 1 ? plusieurs : un}`;
 const dateDe = (s) => {
   const [y, m, d] = s.split("-").map(Number);
   return new Date(y, m - 1, d);
@@ -74,6 +73,15 @@ function moisCourant(ref) {
 }
 
 /* ---------- Éléments à traiter ---------- */
+
+/** Titres des deux premiers livrables, avec leur code, puis le nombre des autres. */
+function titres(L) {
+  return (
+    L.slice(0, 2)
+      .map((e) => planLabel(e.code))
+      .join(" ; ") + (L.length > 2 ? ` ; ${L.length - 2} de plus` : "")
+  );
+}
 
 /**
  * Chaque élément : titre, détail, date limite (ISO ou null), nature
@@ -180,13 +188,7 @@ export function elementsATraiter(t = todayIso()) {
             retard.length > 1
               ? `${retard.length} livrables des mois précédents à terminer`
               : `Livrable ${premier.code} : ${premier.title}`,
-          detail:
-            retard.length > 1
-              ? retard
-                  .slice(0, 4)
-                  .map((e) => e.code)
-                  .join(", ") + (retard.length > 4 ? "…" : "")
-              : `Mois ${premier.m} du parcours`,
+          detail: retard.length > 1 ? titres(retard) : `Mois ${premier.m} du parcours`,
           date: ech(premier.m),
           nature: "action",
           vue: "fiche",
@@ -204,10 +206,7 @@ export function elementsATraiter(t = todayIso()) {
         E.push({
           cle: "livrables-mois",
           titre: `${pl(ouverts.length, "livrable", "livrables")} du mois ${m} à terminer`,
-          detail: ouverts
-            .slice(0, 3)
-            .map((e) => e.code)
-            .join(", "),
+          detail: titres(ouverts),
           date: ech(m),
           nature: "action",
           vue: "fiche",
@@ -473,7 +472,7 @@ export function activite(t = todayIso(), n = 6) {
           L.push({
             at: r.at || r.d,
             qui: c.id === me ? "Vous" : c.nom,
-            texte: `livrable ${code} terminé`,
+            texte: `livrable terminé, ${planLabel(code)}`,
           });
   return L.sort((a, b) => b.at.localeCompare(a.at)).slice(0, n);
 }

@@ -3,6 +3,7 @@
  * Comptes de trésorerie, règles d'achat et de paiement, bailleurs, plan de
  * comptes, clôture. Écrit dans compta/main (direction ; règles : gérante seule).
  */
+import { pluriel } from "../../core/format.js";
 import { peut } from "../../core/permissions.js";
 import { S } from "../../core/state.js";
 import { ecritures, finDeMois, moisPlus, solde, validee } from "./calculs.js";
@@ -119,7 +120,7 @@ function cloture() {
     pointer = S.compta.ops.filter((o) => validee(o) && !o.pointeLe && o.date <= propose).length;
   return `<div class="banner info">${c ? `Comptes clos jusqu'au ${fr(c)} : plus rien ne s'y saisit ni ne s'y corrige.` : "Aucune période close."}</div>${
     peut("compta.valider")
-      ? `${form("cxClot", [date("Clore jusqu'au", "au", propose < t ? propose : c)], bouton("Clore", "cloture"))}<ul><li>${attente ? `${attente} décaissement(s) à valider avant de clore.` : "Aucun décaissement en attente."}</li><li>${pointer ? `${pointer} opération(s) pas encore retrouvée(s) sur un relevé.` : "Toutes les opérations sont rapprochées."}</li></ul><p class="small muted">Seule la gérante peut revenir à une date antérieure.</p>`
+      ? `${form("cxClot", [date("Clore jusqu'au", "au", propose < t ? propose : c)], bouton("Clore", "cloture"))}<ul><li>${attente ? `${pluriel(attente, "décaissement")} à valider avant de clore.` : "Aucun décaissement en attente."}</li><li>${pointer ? `${pluriel(pointer, "opération pas encore retrouvée", "opérations pas encore retrouvées")} sur un relevé.` : "Toutes les opérations sont rapprochées."}</li></ul><p class="small muted">Seule la gérante peut revenir à une date antérieure.</p>`
       : ""
   }`;
 }
