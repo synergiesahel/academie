@@ -10,7 +10,7 @@ import { PLANBY } from "../../core/plan.js";
 import { S } from "../../core/state.js";
 import { allMetrics, applies, coachName, feu, qc } from "../performance/service.js";
 import { bureauOf } from "./service.js";
-import { pill } from "../../ui/badge.js";
+import { pill, point } from "../../ui/badge.js";
 import { tile } from "../../ui/indicator-card.js";
 import { head } from "../../ui/page-header.js";
 
@@ -53,7 +53,7 @@ export function vTableau() {
     <td class="num cell-${feu(m.ach, "ach")}" data-label="Achèvement">${pct(m.ach)}</td><td class="num cell-${feu(m.late, "ret", true)}" data-label="Retards">${m.late}</td><td class="entier" data-label="Coach">${esc(coachName(r.c.coach))}</td></tr>`;
   }
   h += `</tbody></table></div><p class="small muted">Du meilleur score au plus bas. La fiche donne aussi la ponctualité, la note, les heures, le rang, le grade et le bureau.</p>`;
-  h += `<div class="grid2"><div><h2>Par grade</h2><div class="tw"><table><thead><tr><th>Grade</th><th class="num">Effectif</th><th class="num">Achèvement</th><th class="num">Note</th><th class="num">Score moyen</th></tr></thead><tbody>`;
+  h += `<div class="grid2"><div><h2>Par grade</h2><div class="tw cartes"><table><thead><tr><th>Grade</th><th class="num">Effectif</th><th class="num">Achèvement</th><th class="num">Note</th><th class="num">Score moyen</th></tr></thead><tbody>`;
   for (const g of GRADES) {
     const R = rows.filter((r) => r.c.grade === g);
     if (!R.length && g === "Implementation Associate") continue;
@@ -61,17 +61,17 @@ export function vTableau() {
       dd = R.reduce((a, r) => a + r.m.doneDue, 0);
     const nt = avg(R.flatMap((r) => notesOf(r.c)));
     const sc = avg(R.map((r) => r.m.score));
-    h += `<tr><td>${g}</td><td class="num">${R.length}</td><td class="num cell-${feu(d ? dd / d : null, "ach")}">${pct(d ? dd / d : null)}</td><td class="num cell-${feu(nt, "note")}">${n1(nt)}</td><td class="num cell-${feu(sc, "score")}">${n0(sc)}</td></tr>`;
+    h += `<tr><td class="entier">${g}</td><td class="num" data-label="Effectif">${R.length}</td><td class="num cell-${feu(d ? dd / d : null, "ach")}" data-label="Achèvement">${pct(d ? dd / d : null)}</td><td class="num cell-${feu(nt, "note")}" data-label="Note">${n1(nt)}</td><td class="num cell-${feu(sc, "score")}" data-label="Score moyen">${n0(sc)}</td></tr>`;
   }
-  h += `</tbody></table></div></div><div><h2>Par coach</h2><div class="tw"><table><thead><tr><th>Coach</th><th class="num">Coachés</th><th class="num">Score moyen</th><th class="num">Orange</th><th class="num">Rouge</th></tr></thead><tbody>`;
+  h += `</tbody></table></div></div><div><h2>Par coach</h2><div class="tw cartes"><table><thead><tr><th>Coach</th><th class="num">Coachés</th><th class="num">Score moyen</th><th class="num">À surveiller</th><th class="num">En alerte</th></tr></thead><tbody>`;
   const coaches = [...new Set(S.team.map((t) => t.coach).filter(Boolean))];
   for (const co of coaches) {
     const R = rows.filter((r) => r.c.coach === co);
     const sc = avg(R.map((r) => r.m.score));
-    h += `<tr><td>${esc(coachName(co))}</td><td class="num">${R.length}</td><td class="num cell-${feu(sc, "score")}">${n0(sc)}</td><td class="num">${R.filter((r) => r.feu === "Orange").length}</td><td class="num">${R.filter((r) => r.feu === "Rouge").length}</td></tr>`;
+    h += `<tr><td class="entier">${esc(coachName(co))}</td><td class="num" data-label="Coachés">${R.length}</td><td class="num cell-${feu(sc, "score")}" data-label="Score moyen">${n0(sc)}</td><td class="num" data-label="À surveiller">${R.filter((r) => r.feu === "Orange").length}</td><td class="num" data-label="En alerte">${R.filter((r) => r.feu === "Rouge").length}</td></tr>`;
   }
   h += `</tbody></table></div></div></div>`;
-  h += `<h2>Par bureau</h2><div class="tw"><table><thead><tr><th>Bureau</th><th class="num">Effectif</th><th class="num">Achèvement</th><th class="num">Note</th><th class="num">Score moyen</th><th class="num">Vert · orange · rouge</th><th class="num">Actions terminées cette semaine</th></tr></thead><tbody>${[
+  h += `<h2>Par bureau</h2><div class="tw cartes"><table><thead><tr><th>Bureau</th><th class="num">Effectif</th><th class="num">Achèvement</th><th class="num">Note</th><th class="num">Score</th><th>Feux</th><th class="num">Actions de la semaine</th></tr></thead><tbody>${[
     ...BUREAUX,
     "Non rattaché",
   ]
@@ -84,7 +84,12 @@ export function vTableau() {
         sc = avg(R.map((r) => r.m.score));
       const wk = monday(todayIso()),
         A = S.actions.filter((a) => a.week === wk && bureauOf(a.cid) === b);
-      return `<tr><td>${esc(b)}</td><td class="num">${R.length}</td><td class="num cell-${feu(d ? dd / d : null, "ach")}">${pct(d ? dd / d : null)}</td><td class="num cell-${feu(nt, "note")}">${n1(nt)}</td><td class="num cell-${feu(sc, "score")}">${n0(sc)}</td><td class="num">${["Vert", "Orange", "Rouge"].map((f) => R.filter((r) => r.feu === f).length).join(" · ")}</td><td class="num">${A.length ? A.filter((a) => a.statut === "Terminé").length + " / " + A.length : "–"}</td></tr>`;
+      const feux = ["Vert", "Orange", "Rouge"]
+        .map((f) => [f, R.filter((r) => r.feu === f).length])
+        .filter(([, n]) => n)
+        .map(([f, n]) => `<span class="nb">${point(f)}${n}</span>`)
+        .join(" ");
+      return `<tr><td class="entier">${esc(b)}</td><td class="num" data-label="Effectif">${R.length}</td><td class="num cell-${feu(d ? dd / d : null, "ach")}" data-label="Achèvement">${pct(d ? dd / d : null)}</td><td class="num cell-${feu(nt, "note")}" data-label="Note">${n1(nt)}</td><td class="num cell-${feu(sc, "score")}" data-label="Score moyen">${n0(sc)}</td><td data-label="Feux">${feux || "–"}</td><td class="num" data-label="Actions de la semaine">${A.length ? A.filter((a) => a.statut === "Terminé").length + " / " + A.length : "–"}</td></tr>`;
     })
     .join("")}</tbody></table></div>`;
   h += `<div class="grid2"><div><h2>Par mois</h2><div class="tw"><table><thead><tr><th>Mois</th><th class="num">Assignés</th><th class="num">Terminés</th><th class="num">Réalisation</th><th class="num">Note</th></tr></thead><tbody>`;

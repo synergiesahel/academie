@@ -38,7 +38,7 @@
   }
   .cartes tr td,
   .cartes tbody tr:hover td,
-  .cartes td:last-child:has(button) {
+  .tw.cartes td:last-child:has(button) {
     display: block;
     position: static;
     min-width: 0;
