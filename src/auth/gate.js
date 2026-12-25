@@ -3,25 +3,30 @@
  * Adresse et mot de passe ; refus si l'adresse n'est pas inscrite ou désactivée ;
  * panne du service. Le choix et la réinitialisation d'un mot de passe sont dans mots-de-passe.js.
  */
+import logo from "../assets/logo.webp";
 import { esc } from "../core/format.js";
 import { sb } from "../core/supabase.js";
+import { photoConnexion } from "../ui/photos.js";
 import { ouvrirReinitialisation, peutReinitialiser, premiereConnexion } from "./mots-de-passe.js";
 
 let gate = null;
 
-/** Écran plein, au-dessus de l'application. Rend l'élément à remplir. */
+/** Écran plein, photo d'un côté et zone à remplir de l'autre. Rend cette zone. */
 export function ecran() {
   if (!gate) {
     gate = document.createElement("div");
     gate.id = "ssaGate";
+    gate.innerHTML = `<div class="gate-photo">${photoConnexion()}<p>Au Sahel, décider sur des faits</p></div><div class="gate-zone"></div>`;
     (document.body || document.documentElement).append(gate);
   }
-  return gate;
+  gate.classList.remove("attente");
+  return gate.lastElementChild;
 }
 
-/** Affiche l'écran « Connexion… » pendant le démarrage. */
+/** Affiche l'écran « Connexion… » pendant le démarrage, sans photo : il ne dure qu'un instant. */
 export function showConnecting() {
   ecran().innerHTML = `<div class="box"><p>Connexion…</p></div>`;
+  gate.classList.add("attente");
 }
 
 /** Retire l'écran de connexion une fois la session ouverte. */
@@ -74,7 +79,7 @@ export function showGate(step, note, email) {
   }
   const premiere = step === "premiere";
   /* Première connexion : mot de passe visible et champ que le navigateur ne remplit pas tout seul. */
-  g.innerHTML = `<form class="box" novalidate><h1>${premiere ? "Première connexion" : "Académie Synergie Sahel"}</h1><p>${
+  g.innerHTML = `<form class="box" novalidate><img class="gate-logo" src="${logo}" alt="Synergie Sahel" width="118"><h1>${premiere ? "Première connexion" : "Académie"}</h1><p>${
     premiere
       ? "Saisissez le mot de passe donné par la direction, pas le vôtre. Vous choisirez le vôtre à l'écran suivant."
       : "Espace réservé au personnel du cabinet."

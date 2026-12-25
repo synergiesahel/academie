@@ -24,6 +24,9 @@ const DIST = path.resolve(process.env.DIST || new URL("../../dist", import.meta.
 const SORTIE = process.argv[2];
 const env = fs.readFileSync(new URL("../../.env", import.meta.url), "utf8");
 const SB = (env.match(/^VITE_SUPABASE_URL=(.+)$/m) || [])[1].trim();
+/* PROFILS="Gérante,Associate" limite le contrôle à ces profils, pour le répartir en parts parallèles. */
+const PROFILS = process.env.PROFILS ? process.env.PROFILS.split(",") : ROLES_FICTIFS;
+if (PROFILS.some((r) => !ROLES_FICTIFS.includes(r))) throw new Error(`Profil inconnu : ${PROFILS}`);
 const LARGEURS = (process.env.LARGEURS || "1366,390").split(",").map(Number);
 
 const TYPES = {
@@ -144,7 +147,7 @@ function auditer() {
 const rapport = {};
 let total = 0;
 for (const largeur of LARGEURS) {
-  for (const role of ROLES_FICTIFS) {
+  for (const role of PROFILS) {
     const ds = jeuFictif(role);
     const ctx = await navigateur.newContext({
       viewport: { width: largeur, height: 900 },
@@ -195,7 +198,8 @@ for (const largeur of LARGEURS) {
     const erreurs = [];
     page.on("pageerror", (e) => erreurs.push(String(e)));
     await page.goto(BASE + "/", { waitUntil: "load" });
-    await page.waitForSelector("#ssaOut", { timeout: 30000 });
+    /* Sur téléphone, « Déconnexion » est dans le menu complet : présente, mais masquée. */
+    await page.waitForSelector("#ssaOut", { state: "attached", timeout: 30000 });
     await page.waitForFunction(
       () =>
         document.querySelector("#main .accueil-grille, #main .panel.empty") &&

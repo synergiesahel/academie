@@ -1,0 +1,335 @@
+/*
+ * Charte de www.synergiesahel.org appliquée à l'Académie (version 3, décembre
+ * 2026) : bandeau encre avec photo de terrain, très grands titres serrés,
+ * chiffres fins, liens fléchés soulignés d'orange, trame de points. Chargée
+ * en dernier : elle ne touche qu'à l'apparence.
+ */
+
+/* ---------- Bandeau de titre et photo ---------- */
+main > .top {
+  position: relative;
+  align-content: flex-end;
+  min-height: 212px;
+}
+main > .top h1 {
+  font-size: clamp(32px, 3.5vw, 50px);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  word-spacing: 0.06em;
+  text-wrap: balance;
+}
+main > .top .eyebrow {
+  color: var(--orange-clair);
+}
+main > .top .eyebrow::after {
+  display: none;
+}
+main > .top > :not(.top-photo) {
+  position: relative;
+  z-index: 1;
+}
+.top-photo {
+  margin: 0;
+  background: var(--brun-1);
+}
+.top-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.top-photo figcaption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  max-width: 90%;
+  padding: 7px 14px;
+  background: var(--noir);
+  color: var(--sable);
+  font-size: 12px;
+}
+@media (min-width: 1100px) {
+  main > .top {
+    --photo: clamp(300px, 24vw, 440px);
+    /* Au-delà de la largeur maximale du contenu, la photo va jusqu'au bord de l'écran. */
+    --reste: max(0px, 100vw - 264px - 1480px);
+    padding-right: calc(var(--photo) + 36px);
+  }
+  main > .top-accueil {
+    --photo: clamp(380px, 33vw, 600px);
+  }
+  .top-photo {
+    position: absolute;
+    top: 0;
+    right: calc(-1 * var(--reste));
+    bottom: 0;
+    width: calc(var(--photo) + var(--reste));
+  }
+}
+@media (max-width: 1099px) {
+  /* Écran étroit : la photo n'est ni affichée ni téléchargée, sauf sur l'accueil. */
+  main > .top:not(.top-accueil) .top-photo {
+    display: none;
+  }
+  main > .top:not(.top-accueil) {
+    min-height: 0;
+  }
+  main > .top-accueil .top-photo {
+    order: -1;
+    position: relative;
+    flex: 0 0 calc(100% + 2 * var(--gouttiere));
+    height: clamp(124px, 26vw, 260px);
+    margin: -40px calc(-1 * var(--gouttiere)) 8px;
+  }
+}
+
+/* ---------- Accueil : la situation en chiffres dans le bandeau ---------- */
+main > .top-accueil {
+  gap: 28px;
+  padding-bottom: 36px;
+}
+.top-accueil .pilotage {
+  flex: 1 0 100%;
+  margin: 0;
+}
+.top-accueil .compteurs {
+  gap: 20px;
+}
+.top-accueil .compteur,
+.top-accueil .compteur.alerte {
+  padding: 12px 0 0;
+  background: none;
+  border: 0;
+  border-top: 2px solid var(--palier-1);
+}
+.top-accueil .compteur.alerte {
+  border-top-color: var(--orange-clair);
+}
+.top-accueil .compteur .k {
+  color: #fff;
+}
+.top-accueil .compteur .h {
+  color: var(--sable-moyen);
+}
+.top-accueil .compteur .v {
+  color: #fff;
+}
+.top-accueil .compteur.alerte .v,
+.top-accueil .compteur.alerte .k {
+  color: var(--orange-clair);
+}
+.compteur .v,
+.tile .v {
+  font-weight: 300;
+  font-size: clamp(34px, 3.2vw, 48px);
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+}
+
+/* ---------- Indicateurs ---------- */
+.tile .v {
+  margin: 8px 0 6px;
+  font-size: clamp(28px, 2.5vw, 40px);
+  color: var(--orange);
+  white-space: nowrap;
+}
+
+/* ---------- Menu ---------- */
+.navlist .espace[aria-current="page"],
+.navlist .espace[aria-current="page"]:hover {
+  color: var(--noir);
+  background: var(--creme);
+  box-shadow: inset 3px 0 0 var(--orange);
+}
+.navlist .espace[aria-current="page"] .ico {
+  color: var(--orange);
+}
+.navlist .pill {
+  background: var(--orange);
+  font-weight: 700;
+}
+
+/* ---------- Boutons : orange pour agir, filet pour le reste ---------- */
+button.btn {
+  background: var(--orange);
+  border-color: var(--orange);
+}
+button.btn:hover {
+  background: var(--brun-2);
+  border-color: var(--brun-2);
+}
+button.btn.ghost {
+  border-color: var(--trait-fort);
+}
+button.btn.ghost:hover {
+  background: var(--creme);
+  color: var(--noir);
+  border-color: var(--noir);
+}
+main > .top button.btn {
+  color: var(--noir);
+}
+main > .top button.btn:hover {
+  background: var(--brun-2);
+}
+
+/* ---------- Liens fléchés ---------- */
+.liste-priorites a,
+.bloc-accueil .bloc-lien a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0 3px;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid var(--orange-vif);
+  color: var(--noir);
+  font-weight: 600;
+}
+.liste-priorites a::after,
+.bloc-accueil .bloc-lien a::after {
+  content: "→";
+  transition: transform 0.3s var(--ease);
+}
+.liste-priorites a:hover,
+.bloc-accueil .bloc-lien a:hover {
+  color: var(--orange);
+  border-color: var(--orange-vif);
+}
+.liste-priorites a:hover::after {
+  transform: translateX(4px);
+}
+
+/* ---------- Listes et panneaux : filets, pas de boîtes dans les boîtes ---------- */
+.pilotage .panel.priorites {
+  padding: 0;
+  background: none;
+}
+.liste-priorites li {
+  padding: 16px 0;
+  border-color: var(--trait);
+}
+.liste-priorites li:hover .titre {
+  color: var(--orange);
+}
+.liste-priorites .titre {
+  font-size: 17px;
+  letter-spacing: -0.015em;
+}
+.liste-priorites li.en-retard .titre::before {
+  border-radius: 50%;
+}
+.subtabs-liste button[aria-selected="true"] {
+  border-bottom-color: var(--orange);
+}
+th,
+.panel th {
+  background: none;
+  color: var(--noir);
+  border-bottom: 2px solid var(--noir);
+}
+/* Colonne d'actions toujours visible quand le tableau défile */
+.tw td:last-child:has(button) {
+  position: sticky;
+  right: 0;
+  background: #fff;
+  box-shadow: -1px 0 0 var(--trait);
+}
+
+/* ---------- Progression : trame de points du site ---------- */
+.bar {
+  height: 9px;
+  border-radius: 0;
+  background: var(--sable-moyen);
+  -webkit-mask: radial-gradient(circle, #000 3.4px, transparent 3.9px) 0 0 / 11px 9px repeat-x;
+  mask: radial-gradient(circle, #000 3.4px, transparent 3.9px) 0 0 / 11px 9px repeat-x;
+}
+.bar > i {
+  background: var(--orange);
+}
+
+/* ---------- Pied de page ---------- */
+main > .foot-sig {
+  background: var(--creme);
+  box-shadow: 0 0 0 100vmax var(--creme);
+}
+
+/* ---------- Téléphone ---------- */
+@media (max-width: 860px) {
+  main > .top h1 {
+    font-size: 32px;
+  }
+  main > .top-accueil {
+    gap: 20px;
+  }
+  main > .top-accueil .top-photo {
+    margin-top: -24px;
+  }
+  .top-accueil .compteurs {
+    gap: 16px 20px;
+  }
+  /* Les priorités doivent se voir sans faire défiler : ni légende ni sous-titre. */
+  .top-accueil .compteur .h,
+  .top-photo figcaption {
+    display: none;
+  }
+  main > .top-accueil {
+    padding-bottom: 24px;
+  }
+  .navlist .espace[aria-current="page"],
+  .navlist .espace[aria-current="page"]:hover {
+    box-shadow: inset 0 3px 0 var(--orange);
+  }
+  .menu-ouvert .navlist .espace[aria-current="page"] {
+    box-shadow: inset 3px 0 0 var(--orange);
+  }
+  /* Mot de passe et déconnexion : au bas du menu complet, plus dans l'en-tête */
+  .rail #ssaMdp,
+  .rail #ssaOut {
+    display: none;
+  }
+  .menu-ouvert .rail #ssaMdp,
+  .menu-ouvert .rail #ssaOut {
+    display: block;
+    visibility: visible;
+    position: fixed;
+    z-index: 41;
+    bottom: calc(6px + env(safe-area-inset-bottom, 0px));
+    padding: 12px;
+    font-size: 15px;
+  }
+  .menu-ouvert .rail #ssaMdp {
+    left: 20px;
+  }
+  .menu-ouvert .rail #ssaOut {
+    right: 20px;
+  }
+  .menu-ouvert .navlist .espace {
+    box-sizing: border-box;
+    height: 50px;
+  }
+}
+@media print {
+  .app {
+    display: block;
+  }
+  nav.rail,
+  .top-photo,
+  main > .foot-sig {
+    display: none;
+  }
+  main > .top {
+    min-height: 0;
+    padding: 0 0 12px;
+  }
+  .top-accueil .compteur .k,
+  .top-accueil .compteur .v,
+  .top-accueil .compteur .h {
+    color: var(--ink);
+  }
+}
+/* Message d'état : reste visible sur un aplat encre */
+#etatConnexion {
+  box-shadow: 0 0 0 1px var(--palier-1) !important;
+}

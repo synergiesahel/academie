@@ -45,11 +45,15 @@ export function vAccueil() {
     .filter(([, b]) => b);
   const role = roleNow(),
     pilotage = rendrePilotage(viewAllowed);
-  /* La citation du jour passe sous la partie haute : ce qui attend la personne vient en premier. */
-  let h = head(esc(pilotage.salut), "", "", true, [pilotage.date, role].filter(Boolean).map(esc).join(" · "));
-  /* La situation en chiffres reste en tête ; le reste se lit en sous-pages,
+  let h = head(
+    esc(pilotage.salut),
+    "",
+    pilotage.haut,
+    true,
+    [pilotage.date, role].filter(Boolean).map(esc).join(" · "),
+  );
+  /* La situation en chiffres est dans le bandeau ; le reste se lit en sous-pages,
      de gauche à droite (ui/tabs.js), sans dérouler la page. */
-  h += pilotage.haut;
   h += `<h2>À traiter en priorité</h2>${pilotage.priorites}`;
   h += `<h2>Échéances</h2>${pilotage.echeances}`;
   if (blocs.length)

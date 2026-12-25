@@ -2,7 +2,7 @@
  * Menu : un bouton par espace, recherche, déconnexion. Les rubriques de
  * l'espace ouvert sont des onglets dans le bandeau de titre (.rubriques).
  * Sous 860 px, les espaces passent en barre fixe en bas de l'écran.
- * Chargé après charte-cvit.css.
+ * Chargé après charte.css.
  */
 nav.rail {
   display: flex;
@@ -278,8 +278,9 @@ main > .top:has(.rubriques) {
   .menu-ouvert .navlist {
     top: 0;
     flex-direction: column;
-    padding: 20px 20px calc(12px + env(safe-area-inset-bottom, 0px));
-    overflow-y: auto;
+    /* Le bas est laissé à « Mot de passe » et « Déconnexion » (terrain.css) ; la liste défile. */
+    padding: 20px 20px calc(60px + env(safe-area-inset-bottom, 0px));
+    overflow: hidden;
     border: 0;
   }
   .menu-ouvert .navfind {
@@ -299,6 +300,11 @@ main > .top:has(.rubriques) {
   }
   .menu-ouvert .navlist .navresultats button {
     padding-block: 12px;
+  }
+  .menu-ouvert .navespaces,
+  .menu-ouvert .navresultats {
+    min-height: 0;
+    overflow-y: auto;
   }
   .menu-ouvert .navespaces {
     flex: 1;
@@ -322,10 +328,6 @@ main > .top:has(.rubriques) {
   .menu-ouvert .navlist .navplus {
     margin-top: 12px;
     background: var(--teinte);
-  }
-  .menu-ouvert #ssaMdp,
-  .menu-ouvert #ssaOut {
-    visibility: hidden;
   }
   body.menu-ouvert {
     overflow: hidden;

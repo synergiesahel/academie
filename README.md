@@ -43,8 +43,9 @@ src/ui/                  composants réutilisables : en-tête de page, carte d'i
                          onglets, tableaux paginés, menu, écran de verrouillage
 src/modules/<groupe>/    un dossier par groupe de rubriques : index.js (enregistrement),
                          une vue par rubrique, service.js (règles et calculs partagés), data/
-src/styles/              tokens.css (couleurs, polices), fonts.css, base.css, theme.css
-src/assets/              polices WOFF2, logo WebP, animations SVG, logo des documents
+src/styles/              tokens.css (couleurs, polices), fonts.css, base.css, theme.css,
+                         charte.css (habillage commun), terrain.css (charte de www.synergiesahel.org)
+src/assets/              polices WOFF2, logo WebP, photos de terrain, animations SVG, logo des documents
 scripts/                 index du plan de formation, mesure du poids
 tests/                   tests node:test
 backup/                  sauvegarde du 19 décembre 2026 (schéma, page d'origine, outils)

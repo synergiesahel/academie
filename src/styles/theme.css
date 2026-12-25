@@ -121,6 +121,42 @@ main > .top {
   font-size: 14px;
 }
 
+main > .top {
+  order: -1;
+}
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin: 0 0 24px;
+  padding: 28px 0 16px;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  color: var(--ink);
+}
+.top .eyebrow {
+  display: block;
+  margin: 0 0 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.top h1 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 26px;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.meta {
+  margin: -12px 0 20px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
 /* Animations d'ambiance */
 .amb {
   display: block;
@@ -128,7 +164,7 @@ main > .top {
   height: 140px;
   object-fit: cover;
   margin: 0 0 24px;
-  background: #13233a;
+  background: var(--noir);
 }
 .amb-q {
   display: block;
@@ -136,7 +172,7 @@ main > .top {
   aspect-ratio: 16/7;
   max-height: 320px;
   margin: 0 0 28px;
-  background: #132230;
+  background: var(--noir);
   overflow: hidden;
 }
 .amb-q img {
@@ -265,7 +301,7 @@ th {
   border-bottom: 1px solid var(--ink);
 }
 tbody tr:hover td {
-  background: #faf9f6;
+  background: var(--survol);
 }
 tr.click:hover td {
   background: var(--gold-soft);

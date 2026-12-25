@@ -14,7 +14,7 @@ import { messageErreur } from "../../core/errors.js";
 export function vEquipe() {
   const ro = !S.live || !peut("equipe.ecrire");
   let h = head(
-    "Équipe",
+    "Personnes",
     ro
       ? "Lecture seule : seuls les éditeurs de la page modifient l'équipe."
       : "Modifiez une ligne puis enregistrez. L'identifiant ne change pas une fois créé.",
