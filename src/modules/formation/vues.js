@@ -21,7 +21,10 @@ export function vParcours() {
     suivi = moi ? parcoursDe(moi.grade) : "";
   let h = head(
     "Parcours mois par mois",
-    `Deux jours par mois : jour 1 pour les formations en ligne, jour 2 pour l'atelier interne du toolkit. Capacité : ${cap()} heures par mois.${moi && suivi !== moi.grade ? ` Votre grade, ${esc(moi.grade)}, suit le parcours ${esc(suivi)}.` : ""}`,
+    `Deux jours par mois : jour 1 pour les formations en ligne, jour 2 pour l'atelier interne du toolkit. Capacité : ${cap()} heures par mois.`,
+    "",
+    false,
+    moi && suivi !== moi.grade ? `Votre grade, ${esc(moi.grade)}, suit le parcours ${esc(suivi)}.` : "",
   );
   const pistes = ["Associate", "Senior Associate"].filter(
     (g) => !moi || teamView("tableau") || (g === "Senior Associate") === gradeSenior(moi.grade),

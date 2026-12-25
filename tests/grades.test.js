@@ -58,6 +58,7 @@ const { porteursLivraison } = await import("../src/modules/performance/livraison
 const { vTableau } = await import("../src/modules/quotidien/tableau.js");
 const { vEquipe } = await import("../src/modules/administration/equipe.js");
 const { vRecrutement } = await import("../src/modules/talents/recrutement.js");
+const { vParcours } = await import("../src/modules/formation/vues.js");
 const codes = (g) => PLAN.filter((e) => applies(e, g)).map((e) => e.code);
 
 test("les deux grades suivent le parcours Senior Associate, les autres ne changent pas", () => {
@@ -72,6 +73,18 @@ test("les deux grades suivent le parcours Senior Associate, les autres ne change
     assert.ok(!codes(g).includes("S01"));
   }
   assert.equal(metrics(S.team.find((t) => t.id === "C06")).assigned, codes("Senior Associate").length);
+});
+
+test("la page Parcours dit, dans le bandeau visible, quel parcours suit le grade", () => {
+  const moi = S.team.find((t) => t.id === "C01"),
+    avant = moi.grade;
+  assert.doesNotMatch(vParcours(), /Votre grade/);
+  moi.grade = "Chef de projet";
+  assert.match(
+    vParcours(),
+    /<p class="precision">Votre grade, Chef de projet, suit le parcours Senior Associate\.<\/p>/,
+  );
+  moi.grade = avant;
 });
 
 test("ils portent une priorité de livraison, sous leur propre grade", () => {
