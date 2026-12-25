@@ -61,7 +61,7 @@
 ## Module de formation aux procédures (à paraître)
 
 - Un atelier de plus dans le parcours, P01 « Acheter, justifier, partir en mission », quatre heures, au mois 4. Il est commun à tous les grades et figure dans les deux pistes de la rubrique Toolkits.
-- Il compte dans l'avancement de chacun comme les autres étapes. Tant que l'échéance du mois 4 n'est pas passée, il ne crée aucun retard.
+- Il compte dans l'avancement de chacun comme les autres étapes. Si l'échéance du mois 4 est déjà passée, d'après la date de départ réglée dans Paramètres, il s'affiche en retard pour tous dès la publication.
 - La fiche ne porte ni montant ni corrigé. Les supports de la séance restent hors de l'Académie.
 - Aucun changement de la base ni des droits.
 
