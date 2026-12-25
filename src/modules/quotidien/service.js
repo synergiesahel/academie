@@ -4,11 +4,12 @@
  * fin de contrat effective, bureau d'une personne.
  */
 import { PERMS } from "../../config/constants.js";
-import { addDays, daysTo, moisLab, monday, todayIso } from "../../core/format.js";
+import { addDays, daysTo, moisLab, todayIso } from "../../core/format.js";
 import { meCid, peut, uidOf } from "../../core/permissions.js";
 import { S } from "../../core/state.js";
 import { payables } from "../documents/service.js";
 import { qc } from "../performance/service.js";
+import { actionEnRetard } from "./retards.js";
 import { candCurrent, candFeu } from "../talents/service.js";
 
 export function todo() {
@@ -121,16 +122,10 @@ export function congesADecider() {
 export function connexionsARelier() {
   return Object.values(S.demandes || {}).filter((d) => !(S.annu[d.uid] && S.annu[d.uid].actif !== false));
 }
-/** Actions de la personne connectée, cette semaine, dont l'échéance est dépassée. */
+/** Actions en retard de la personne connectée. */
 export function mesActionsEnRetard() {
-  const me = meCid(),
-    t = todayIso(),
-    wk = monday(t);
-  if (!me) return [];
-  return S.actions.filter(
-    (a) =>
-      a.cid === me && a.week === wk && a.echeance && a.echeance < t && a.statut !== "Terminé" && a.statut !== "Reporté",
-  );
+  const me = meCid();
+  return me ? S.actions.filter((a) => a.cid === me && actionEnRetard(a)) : [];
 }
 export function lateRequest(l) {
   return (
