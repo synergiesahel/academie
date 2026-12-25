@@ -1,5 +1,10 @@
 # Journal des modifications
 
+## Couleur réservée au sens (à paraître)
+
+- Les chiffres des indicateurs sont en brun foncé. Une valeur en alerte passe en rouge, avec un filet rouge en haut de sa carte ; sur l'accueil, « En retard » est un bloc rouge.
+- L'orange reste aux actions et aux compteurs du menu.
+
 ## 3.1.0 (comptabilité, achats et immobilisations)
 
 - Nouvel espace « Comptabilité », sept rubriques : Trésorerie, Achats, Factures, Immobilisations, Écritures, Résultat, Comptes.

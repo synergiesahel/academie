@@ -406,13 +406,3 @@ table.saisie input:not([type="radio"]) {
     font-size: 17px;
   }
 }
-/* Sous 24 px, l'orange sur crème n'atteint pas le contraste de 4,5 : encre. */
-.tile .v small,
-.tile .v.texte {
-  color: var(--ink);
-}
-@media (max-width: 860px) {
-  .tile .v:has(small) {
-    color: var(--ink);
-  }
-}

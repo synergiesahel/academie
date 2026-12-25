@@ -104,7 +104,9 @@ main > .top-accueil {
   border-top: 2px solid var(--palier-1);
 }
 .top-accueil .compteur.alerte {
-  border-top-color: var(--orange-clair);
+  padding: 12px 14px;
+  background: var(--alerte);
+  border-top-color: var(--alerte);
 }
 .top-accueil .compteur .k {
   color: #fff;
@@ -115,9 +117,8 @@ main > .top-accueil {
 .top-accueil .compteur .v {
   color: #fff;
 }
-.top-accueil .compteur.alerte .v,
-.top-accueil .compteur.alerte .k {
-  color: var(--orange-clair);
+.top-accueil .compteur.alerte :is(.k, .v, .h) {
+  color: #fff;
 }
 .compteur .v,
 .tile .v {
@@ -131,8 +132,16 @@ main > .top-accueil {
 .tile .v {
   margin: 8px 0 6px;
   font-size: clamp(28px, 2.5vw, 40px);
-  color: var(--orange);
+  color: var(--brun-1);
   white-space: nowrap;
+}
+/* Couleur réservée au sens : l'orange aux actions et aux compteurs, le rouge aux retards et aux refus. */
+.tile.alerte {
+  border-top: 3px solid var(--alerte);
+}
+.tile.alerte .v {
+  color: var(--alerte);
+  font-weight: 600;
 }
 
 /* ---------- Menu ---------- */
@@ -326,6 +335,11 @@ main > .foot-sig {
   .top-accueil .compteur .k,
   .top-accueil .compteur .v,
   .top-accueil .compteur .h {
+    color: var(--ink);
+  }
+  .top-accueil .compteur.alerte,
+  .top-accueil .compteur.alerte :is(.k, .v, .h) {
+    background: none;
     color: var(--ink);
   }
 }
