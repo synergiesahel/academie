@@ -1022,6 +1022,466 @@
   "erreurs": []
  },
  {
+  "nom": "bailleurs-direction-1047-apres.png",
+  "role": "Direction",
+  "adresse": "/comptabilite/comptes",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 884/655"
+  ],
+  "vus": {
+   ".subtabs-liste [role=tab]": {
+    "nombre": 5,
+    "entiersAlEcran": 5,
+    "premier": {
+     "top": 206,
+     "bottom": 251,
+     "left": 306,
+     "right": 483
+    }
+   },
+   ".subtabs-pas": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "section.subsec:not([hidden]) > .subsuite": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "bailleurs-direction-1047-avant.png",
+  "role": "Direction",
+  "adresse": "/comptabilite/comptes",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 884/655"
+  ],
+  "vus": {
+   ".subtabs-liste [role=tab]": {
+    "nombre": 5,
+    "entiersAlEcran": 5,
+    "premier": {
+     "top": 206,
+     "bottom": 251,
+     "left": 263,
+     "right": 440
+    }
+   },
+   ".subtabs-pas": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 206,
+     "bottom": 250,
+     "left": 886,
+     "right": 1005
+    }
+   },
+   "section.subsec:not([hidden]) > .subsuite": {
+    "nombre": 1,
+    "entiersAlEcran": 0,
+    "premier": {
+     "top": 2767,
+     "bottom": 2809,
+     "left": 306,
+     "right": 1005
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "bailleurs-direction-1366-apres.png",
+  "role": "Direction",
+  "adresse": "/comptabilite/comptes",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".subtabs-liste [role=tab]": {
+    "nombre": 5,
+    "entiersAlEcran": 5,
+    "premier": {
+     "top": 244,
+     "bottom": 289,
+     "left": 319,
+     "right": 496
+    }
+   },
+   ".subtabs-pas": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "section.subsec:not([hidden]) > .subsuite": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "bailleurs-direction-1366-avant.png",
+  "role": "Direction",
+  "adresse": "/comptabilite/comptes",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".subtabs-liste [role=tab]": {
+    "nombre": 5,
+    "entiersAlEcran": 5,
+    "premier": {
+     "top": 244,
+     "bottom": 289,
+     "left": 319,
+     "right": 496
+    }
+   },
+   ".subtabs-pas": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 244,
+     "bottom": 288,
+     "left": 1192,
+     "right": 1311
+    }
+   },
+   "section.subsec:not([hidden]) > .subsuite": {
+    "nombre": 1,
+    "entiersAlEcran": 0,
+    "premier": {
+     "top": 2325,
+     "bottom": 2367,
+     "left": 319,
+     "right": 1311
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "bailleurs-direction-390-apres.png",
+  "role": "Direction",
+  "adresse": "/comptabilite/comptes",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 622/342",
+   "tw 884/298"
+  ],
+  "vus": {
+   ".subtabs-liste [role=tab]": {
+    "nombre": 5,
+    "entiersAlEcran": 2,
+    "premier": {
+     "top": 204,
+     "bottom": 249,
+     "left": -198,
+     "right": -21
+    }
+   },
+   ".subtabs-pas": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 204,
+     "bottom": 248,
+     "left": 289,
+     "right": 366
+    }
+   },
+   "section.subsec:not([hidden]) > .subsuite": {
+    "nombre": 1,
+    "entiersAlEcran": 0,
+    "premier": {
+     "top": 3723,
+     "bottom": 3764,
+     "left": 24,
+     "right": 366
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "bailleurs-direction-390-avant.png",
+  "role": "Direction",
+  "adresse": "/comptabilite/comptes",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 622/342",
+   "tw 884/298"
+  ],
+  "vus": {
+   ".subtabs-liste [role=tab]": {
+    "nombre": 5,
+    "entiersAlEcran": 2,
+    "premier": {
+     "top": 204,
+     "bottom": 249,
+     "left": -198,
+     "right": -21
+    }
+   },
+   ".subtabs-pas": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 204,
+     "bottom": 248,
+     "left": 289,
+     "right": 366
+    }
+   },
+   "section.subsec:not([hidden]) > .subsuite": {
+    "nombre": 1,
+    "entiersAlEcran": 0,
+    "premier": {
+     "top": 3723,
+     "bottom": 3764,
+     "left": 24,
+     "right": 366
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "bailleurs-gerante-1047-apres.png",
+  "role": "Gérante",
+  "adresse": "/comptabilite/comptes",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 884/655"
+  ],
+  "vus": {
+   ".subtabs-liste [role=tab]": {
+    "nombre": 5,
+    "entiersAlEcran": 5,
+    "premier": {
+     "top": 206,
+     "bottom": 251,
+     "left": 306,
+     "right": 483
+    }
+   },
+   ".subtabs-pas": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "section.subsec:not([hidden]) > .subsuite": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "bailleurs-gerante-1047-avant.png",
+  "role": "Gérante",
+  "adresse": "/comptabilite/comptes",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 884/655"
+  ],
+  "vus": {
+   ".subtabs-liste [role=tab]": {
+    "nombre": 5,
+    "entiersAlEcran": 5,
+    "premier": {
+     "top": 206,
+     "bottom": 251,
+     "left": 263,
+     "right": 440
+    }
+   },
+   ".subtabs-pas": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 206,
+     "bottom": 250,
+     "left": 886,
+     "right": 1005
+    }
+   },
+   "section.subsec:not([hidden]) > .subsuite": {
+    "nombre": 1,
+    "entiersAlEcran": 0,
+    "premier": {
+     "top": 2767,
+     "bottom": 2809,
+     "left": 306,
+     "right": 1005
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "bailleurs-gerante-1366-apres.png",
+  "role": "Gérante",
+  "adresse": "/comptabilite/comptes",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".subtabs-liste [role=tab]": {
+    "nombre": 5,
+    "entiersAlEcran": 5,
+    "premier": {
+     "top": 244,
+     "bottom": 289,
+     "left": 319,
+     "right": 496
+    }
+   },
+   ".subtabs-pas": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "section.subsec:not([hidden]) > .subsuite": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "bailleurs-gerante-1366-avant.png",
+  "role": "Gérante",
+  "adresse": "/comptabilite/comptes",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".subtabs-liste [role=tab]": {
+    "nombre": 5,
+    "entiersAlEcran": 5,
+    "premier": {
+     "top": 244,
+     "bottom": 289,
+     "left": 319,
+     "right": 496
+    }
+   },
+   ".subtabs-pas": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 244,
+     "bottom": 288,
+     "left": 1192,
+     "right": 1311
+    }
+   },
+   "section.subsec:not([hidden]) > .subsuite": {
+    "nombre": 1,
+    "entiersAlEcran": 0,
+    "premier": {
+     "top": 2325,
+     "bottom": 2367,
+     "left": 319,
+     "right": 1311
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "bailleurs-gerante-390-apres.png",
+  "role": "Gérante",
+  "adresse": "/comptabilite/comptes",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 622/342",
+   "tw 884/298"
+  ],
+  "vus": {
+   ".subtabs-liste [role=tab]": {
+    "nombre": 5,
+    "entiersAlEcran": 2,
+    "premier": {
+     "top": 204,
+     "bottom": 249,
+     "left": -198,
+     "right": -21
+    }
+   },
+   ".subtabs-pas": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 204,
+     "bottom": 248,
+     "left": 289,
+     "right": 366
+    }
+   },
+   "section.subsec:not([hidden]) > .subsuite": {
+    "nombre": 1,
+    "entiersAlEcran": 0,
+    "premier": {
+     "top": 3723,
+     "bottom": 3764,
+     "left": 24,
+     "right": 366
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "bailleurs-gerante-390-avant.png",
+  "role": "Gérante",
+  "adresse": "/comptabilite/comptes",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 622/342",
+   "tw 884/298"
+  ],
+  "vus": {
+   ".subtabs-liste [role=tab]": {
+    "nombre": 5,
+    "entiersAlEcran": 2,
+    "premier": {
+     "top": 204,
+     "bottom": 249,
+     "left": -198,
+     "right": -21
+    }
+   },
+   ".subtabs-pas": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 204,
+     "bottom": 248,
+     "left": 289,
+     "right": 366
+    }
+   },
+   "section.subsec:not([hidden]) > .subsuite": {
+    "nombre": 1,
+    "entiersAlEcran": 0,
+    "premier": {
+     "top": 3723,
+     "bottom": 3764,
+     "left": 24,
+     "right": 366
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
   "nom": "conges-direction-1047-apres.png",
   "role": "Direction",
   "adresse": "/conges",
@@ -1966,8 +2426,8 @@
   "tableauxQuiDefilent": [],
   "vus": {
    ".subtabs-liste [role=tab]": {
-    "nombre": 4,
-    "entiersAlEcran": 4,
+    "nombre": 5,
+    "entiersAlEcran": 5,
     "premier": {
      "top": 206,
      "bottom": 251,
@@ -1996,8 +2456,8 @@
   "tableauxQuiDefilent": [],
   "vus": {
    ".subtabs-liste [role=tab]": {
-    "nombre": 4,
-    "entiersAlEcran": 4,
+    "nombre": 5,
+    "entiersAlEcran": 5,
     "premier": {
      "top": 244,
      "bottom": 289,
@@ -2028,7 +2488,7 @@
   ],
   "vus": {
    ".subtabs-liste [role=tab]": {
-    "nombre": 4,
+    "nombre": 5,
     "entiersAlEcran": 2,
     "premier": {
      "top": 204,
@@ -2355,8 +2815,8 @@
     "nombre": 1,
     "entiersAlEcran": 0,
     "premier": {
-     "top": 2088,
-     "bottom": 2129,
+     "top": 2358,
+     "bottom": 2400,
      "left": 24,
      "right": 366
     }
@@ -2636,8 +3096,8 @@
     "nombre": 1,
     "entiersAlEcran": 0,
     "premier": {
-     "top": 938,
-     "bottom": 979,
+     "top": 1058,
+     "bottom": 1100,
      "left": 24,
      "right": 366
     }
@@ -4271,8 +4731,8 @@
     "nombre": 1,
     "entiersAlEcran": 0,
     "premier": {
-     "top": 1210,
-     "bottom": 1251,
+     "top": 1270,
+     "bottom": 1312,
      "left": 24,
      "right": 366
     }
@@ -4947,6 +5407,678 @@
     "premier": {
      "top": 637,
      "bottom": 679,
+     "left": 24,
+     "right": 366
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "prestataires-direction-1047-apres.png",
+  "role": "Direction",
+  "adresse": "/comptabilite/prestataires",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".subtabs-liste [role=tab]": {
+    "nombre": 2,
+    "entiersAlEcran": 2,
+    "premier": {
+     "top": 206,
+     "bottom": 251,
+     "left": 306,
+     "right": 369
+    }
+   },
+   ".subtabs-pas": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "section.subsec:not([hidden]) > .subsuite": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "prestataires-direction-1047-avant.png",
+  "role": "Direction",
+  "adresse": "/comptabilite/prestataires",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".subtabs-liste [role=tab]": {
+    "nombre": 2,
+    "entiersAlEcran": 2,
+    "premier": {
+     "top": 206,
+     "bottom": 251,
+     "left": 306,
+     "right": 369
+    }
+   },
+   ".subtabs-pas": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 206,
+     "bottom": 250,
+     "left": 886,
+     "right": 1005
+    }
+   },
+   "section.subsec:not([hidden]) > .subsuite": {
+    "nombre": 1,
+    "entiersAlEcran": 0,
+    "premier": {
+     "top": 1760,
+     "bottom": 1802,
+     "left": 306,
+     "right": 1005
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "prestataires-direction-1366-apres.png",
+  "role": "Direction",
+  "adresse": "/comptabilite/prestataires",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".subtabs-liste [role=tab]": {
+    "nombre": 2,
+    "entiersAlEcran": 2,
+    "premier": {
+     "top": 244,
+     "bottom": 289,
+     "left": 319,
+     "right": 382
+    }
+   },
+   ".subtabs-pas": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "section.subsec:not([hidden]) > .subsuite": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "prestataires-direction-1366-avant.png",
+  "role": "Direction",
+  "adresse": "/comptabilite/prestataires",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".subtabs-liste [role=tab]": {
+    "nombre": 2,
+    "entiersAlEcran": 2,
+    "premier": {
+     "top": 244,
+     "bottom": 289,
+     "left": 319,
+     "right": 382
+    }
+   },
+   ".subtabs-pas": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 244,
+     "bottom": 288,
+     "left": 1192,
+     "right": 1311
+    }
+   },
+   "section.subsec:not([hidden]) > .subsuite": {
+    "nombre": 1,
+    "entiersAlEcran": 0,
+    "premier": {
+     "top": 1705,
+     "bottom": 1747,
+     "left": 319,
+     "right": 1311
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "prestataires-direction-390-apres.png",
+  "role": "Direction",
+  "adresse": "/comptabilite/prestataires",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 491/342"
+  ],
+  "vus": {
+   ".subtabs-liste [role=tab]": {
+    "nombre": 2,
+    "entiersAlEcran": 2,
+    "premier": {
+     "top": 204,
+     "bottom": 249,
+     "left": 24,
+     "right": 87
+    }
+   },
+   ".subtabs-pas": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 204,
+     "bottom": 248,
+     "left": 289,
+     "right": 366
+    }
+   },
+   "section.subsec:not([hidden]) > .subsuite": {
+    "nombre": 1,
+    "entiersAlEcran": 0,
+    "premier": {
+     "top": 2137,
+     "bottom": 2178,
+     "left": 24,
+     "right": 366
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "prestataires-direction-390-avant.png",
+  "role": "Direction",
+  "adresse": "/comptabilite/prestataires",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 491/342"
+  ],
+  "vus": {
+   ".subtabs-liste [role=tab]": {
+    "nombre": 2,
+    "entiersAlEcran": 2,
+    "premier": {
+     "top": 204,
+     "bottom": 249,
+     "left": 24,
+     "right": 87
+    }
+   },
+   ".subtabs-pas": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 204,
+     "bottom": 248,
+     "left": 289,
+     "right": 366
+    }
+   },
+   "section.subsec:not([hidden]) > .subsuite": {
+    "nombre": 1,
+    "entiersAlEcran": 0,
+    "premier": {
+     "top": 2137,
+     "bottom": 2178,
+     "left": 24,
+     "right": 366
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "prestataires-gerante-1047-apres.png",
+  "role": "Gérante",
+  "adresse": "/comptabilite/prestataires",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".subtabs-liste [role=tab]": {
+    "nombre": 2,
+    "entiersAlEcran": 2,
+    "premier": {
+     "top": 206,
+     "bottom": 251,
+     "left": 306,
+     "right": 369
+    }
+   },
+   ".subtabs-pas": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "section.subsec:not([hidden]) > .subsuite": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "prestataires-gerante-1047-avant.png",
+  "role": "Gérante",
+  "adresse": "/comptabilite/prestataires",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".subtabs-liste [role=tab]": {
+    "nombre": 2,
+    "entiersAlEcran": 2,
+    "premier": {
+     "top": 206,
+     "bottom": 251,
+     "left": 306,
+     "right": 369
+    }
+   },
+   ".subtabs-pas": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 206,
+     "bottom": 250,
+     "left": 886,
+     "right": 1005
+    }
+   },
+   "section.subsec:not([hidden]) > .subsuite": {
+    "nombre": 1,
+    "entiersAlEcran": 0,
+    "premier": {
+     "top": 1760,
+     "bottom": 1802,
+     "left": 306,
+     "right": 1005
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "prestataires-gerante-1366-apres.png",
+  "role": "Gérante",
+  "adresse": "/comptabilite/prestataires",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".subtabs-liste [role=tab]": {
+    "nombre": 2,
+    "entiersAlEcran": 2,
+    "premier": {
+     "top": 244,
+     "bottom": 289,
+     "left": 319,
+     "right": 382
+    }
+   },
+   ".subtabs-pas": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "section.subsec:not([hidden]) > .subsuite": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "prestataires-gerante-1366-avant.png",
+  "role": "Gérante",
+  "adresse": "/comptabilite/prestataires",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".subtabs-liste [role=tab]": {
+    "nombre": 2,
+    "entiersAlEcran": 2,
+    "premier": {
+     "top": 244,
+     "bottom": 289,
+     "left": 319,
+     "right": 382
+    }
+   },
+   ".subtabs-pas": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 244,
+     "bottom": 288,
+     "left": 1192,
+     "right": 1311
+    }
+   },
+   "section.subsec:not([hidden]) > .subsuite": {
+    "nombre": 1,
+    "entiersAlEcran": 0,
+    "premier": {
+     "top": 1705,
+     "bottom": 1747,
+     "left": 319,
+     "right": 1311
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "prestataires-gerante-390-apres.png",
+  "role": "Gérante",
+  "adresse": "/comptabilite/prestataires",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 491/342"
+  ],
+  "vus": {
+   ".subtabs-liste [role=tab]": {
+    "nombre": 2,
+    "entiersAlEcran": 2,
+    "premier": {
+     "top": 204,
+     "bottom": 249,
+     "left": 24,
+     "right": 87
+    }
+   },
+   ".subtabs-pas": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 204,
+     "bottom": 248,
+     "left": 289,
+     "right": 366
+    }
+   },
+   "section.subsec:not([hidden]) > .subsuite": {
+    "nombre": 1,
+    "entiersAlEcran": 0,
+    "premier": {
+     "top": 2137,
+     "bottom": 2178,
+     "left": 24,
+     "right": 366
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "prestataires-gerante-390-avant.png",
+  "role": "Gérante",
+  "adresse": "/comptabilite/prestataires",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 491/342"
+  ],
+  "vus": {
+   ".subtabs-liste [role=tab]": {
+    "nombre": 2,
+    "entiersAlEcran": 2,
+    "premier": {
+     "top": 204,
+     "bottom": 249,
+     "left": 24,
+     "right": 87
+    }
+   },
+   ".subtabs-pas": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 204,
+     "bottom": 248,
+     "left": 289,
+     "right": 366
+    }
+   },
+   "section.subsec:not([hidden]) > .subsuite": {
+    "nombre": 1,
+    "entiersAlEcran": 0,
+    "premier": {
+     "top": 2137,
+     "bottom": 2178,
+     "left": 24,
+     "right": 366
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "prestataires-rh-1047-apres.png",
+  "role": "RH et support",
+  "adresse": "/comptabilite/prestataires",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".subtabs-liste [role=tab]": {
+    "nombre": 2,
+    "entiersAlEcran": 2,
+    "premier": {
+     "top": 204,
+     "bottom": 249,
+     "left": 306,
+     "right": 369
+    }
+   },
+   ".subtabs-pas": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "section.subsec:not([hidden]) > .subsuite": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "prestataires-rh-1047-avant.png",
+  "role": "RH et support",
+  "adresse": "/comptabilite/prestataires",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".subtabs-liste [role=tab]": {
+    "nombre": 2,
+    "entiersAlEcran": 2,
+    "premier": {
+     "top": 204,
+     "bottom": 249,
+     "left": 306,
+     "right": 369
+    }
+   },
+   ".subtabs-pas": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 204,
+     "bottom": 248,
+     "left": 886,
+     "right": 1005
+    }
+   },
+   "section.subsec:not([hidden]) > .subsuite": {
+    "nombre": 1,
+    "entiersAlEcran": 0,
+    "premier": {
+     "top": 1758,
+     "bottom": 1800,
+     "left": 306,
+     "right": 1005
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "prestataires-rh-1366-apres.png",
+  "role": "RH et support",
+  "adresse": "/comptabilite/prestataires",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".subtabs-liste [role=tab]": {
+    "nombre": 2,
+    "entiersAlEcran": 2,
+    "premier": {
+     "top": 244,
+     "bottom": 289,
+     "left": 319,
+     "right": 382
+    }
+   },
+   ".subtabs-pas": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "section.subsec:not([hidden]) > .subsuite": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "prestataires-rh-1366-avant.png",
+  "role": "RH et support",
+  "adresse": "/comptabilite/prestataires",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".subtabs-liste [role=tab]": {
+    "nombre": 2,
+    "entiersAlEcran": 2,
+    "premier": {
+     "top": 244,
+     "bottom": 289,
+     "left": 319,
+     "right": 382
+    }
+   },
+   ".subtabs-pas": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 244,
+     "bottom": 288,
+     "left": 1192,
+     "right": 1311
+    }
+   },
+   "section.subsec:not([hidden]) > .subsuite": {
+    "nombre": 1,
+    "entiersAlEcran": 0,
+    "premier": {
+     "top": 1705,
+     "bottom": 1747,
+     "left": 319,
+     "right": 1311
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "prestataires-rh-390-apres.png",
+  "role": "RH et support",
+  "adresse": "/comptabilite/prestataires",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 491/342"
+  ],
+  "vus": {
+   ".subtabs-liste [role=tab]": {
+    "nombre": 2,
+    "entiersAlEcran": 2,
+    "premier": {
+     "top": 203,
+     "bottom": 248,
+     "left": 24,
+     "right": 87
+    }
+   },
+   ".subtabs-pas": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 203,
+     "bottom": 247,
+     "left": 289,
+     "right": 366
+    }
+   },
+   "section.subsec:not([hidden]) > .subsuite": {
+    "nombre": 1,
+    "entiersAlEcran": 0,
+    "premier": {
+     "top": 2135,
+     "bottom": 2177,
+     "left": 24,
+     "right": 366
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "prestataires-rh-390-avant.png",
+  "role": "RH et support",
+  "adresse": "/comptabilite/prestataires",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 491/342"
+  ],
+  "vus": {
+   ".subtabs-liste [role=tab]": {
+    "nombre": 2,
+    "entiersAlEcran": 2,
+    "premier": {
+     "top": 203,
+     "bottom": 248,
+     "left": 24,
+     "right": 87
+    }
+   },
+   ".subtabs-pas": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 203,
+     "bottom": 247,
+     "left": 289,
+     "right": 366
+    }
+   },
+   "section.subsec:not([hidden]) > .subsuite": {
+    "nombre": 1,
+    "entiersAlEcran": 0,
+    "premier": {
+     "top": 2135,
+     "bottom": 2177,
      "left": 24,
      "right": 366
     }
