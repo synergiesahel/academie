@@ -23,6 +23,8 @@ export const S = {
   decisions: {},
   rh: {},
   week: null,
+  /** Personne ouverte dans le panneau de la rubrique Personnes. */
+  eqEdit: null,
   csel: null,
   /** Rubrique d'équipe ouverte depuis « Mon espace », filtrée sur soi-même (vueMoi). */
   moi: "",

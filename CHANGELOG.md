@@ -31,6 +31,11 @@
 - « Reporter » une action ancienne la place dans la première semaine qui n'est pas finie, au lieu de la semaine qui suivait la sienne.
 - Une action partagée modifiée par une personne qui a un compte ne s'affiche plus deux fois.
 - Formulaire : un intitulé au-dessus de chaque champ ; lien et courriel, facultatifs, sont repliés.
+## Tableaux lisibles sans défilement (à paraître)
+
+- Tableau de bord : nom, score, feu, achèvement, retards et coach. La ponctualité, la note, les heures, le rang, le grade et le bureau se lisent dans la fiche.
+- Personnes : liste en lecture (nom, grade, bureau, manager direct) ; « Modifier » ouvre un panneau à droite, avec un intitulé par champ.
+- Sur téléphone, ces listes, et les synthèses par bureau, par grade et par coach, se lisent en cartes.
 
 ## 3.1.0 (comptabilité, achats et immobilisations)
 
