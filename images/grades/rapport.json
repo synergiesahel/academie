@@ -179,7 +179,18 @@
   "adresse": "/formation/parcours",
   "debordementPage": 0,
   "tableauxQuiDefilent": [],
-  "vus": {},
+  "vus": {
+   ".precision": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 118,
+     "bottom": 141,
+     "left": 306,
+     "right": 739
+    }
+   }
+  },
   "erreurs": []
  },
  {
@@ -188,7 +199,13 @@
   "adresse": "/formation/parcours",
   "debordementPage": 0,
   "tableauxQuiDefilent": [],
-  "vus": {},
+  "vus": {
+   ".precision": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
   "erreurs": []
  },
  {
@@ -197,7 +214,18 @@
   "adresse": "/formation/parcours",
   "debordementPage": 0,
   "tableauxQuiDefilent": [],
-  "vus": {},
+  "vus": {
+   ".precision": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 130,
+     "bottom": 153,
+     "left": 319,
+     "right": 824
+    }
+   }
+  },
   "erreurs": []
  },
  {
@@ -206,7 +234,13 @@
   "adresse": "/formation/parcours",
   "debordementPage": 0,
   "tableauxQuiDefilent": [],
-  "vus": {},
+  "vus": {
+   ".precision": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
   "erreurs": []
  },
  {
@@ -215,7 +249,18 @@
   "adresse": "/formation/parcours",
   "debordementPage": 0,
   "tableauxQuiDefilent": [],
-  "vus": {},
+  "vus": {
+   ".precision": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 124,
+     "bottom": 171,
+     "left": 24,
+     "right": 366
+    }
+   }
+  },
   "erreurs": []
  },
  {
@@ -224,7 +269,13 @@
   "adresse": "/formation/parcours",
   "debordementPage": 0,
   "tableauxQuiDefilent": [],
-  "vus": {},
+  "vus": {
+   ".precision": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
   "erreurs": []
  },
  {
