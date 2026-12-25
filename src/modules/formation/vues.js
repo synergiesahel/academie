@@ -5,6 +5,7 @@
  */
 import { $ } from "../../core/dom.js";
 import { render } from "../../core/router.js";
+import { gradeSenior, parcoursDe } from "../../config/constants.js";
 import { pathOf } from "../../config/navigation.js";
 import { cap, ech, esc, fr, monthLabel, n1, todayIso } from "../../core/format.js";
 import { meCid, teamView } from "../../core/permissions.js";
@@ -15,15 +16,19 @@ import { applies, load, theme } from "../performance/service.js";
 import { head } from "../../ui/page-header.js";
 
 export function vParcours() {
+  /* L'encadrement voit les deux parcours ; les autres, le leur. */
+  const moi = S.team.find((t) => t.id === meCid()),
+    suivi = moi ? parcoursDe(moi.grade) : "";
   let h = head(
     "Parcours mois par mois",
     `Deux jours par mois : jour 1 pour les formations en ligne, jour 2 pour l'atelier interne du toolkit. Capacité : ${cap()} heures par mois.`,
+    "",
+    false,
+    moi && suivi !== moi.grade ? `Votre grade, ${esc(moi.grade)}, suit le parcours ${esc(suivi)}.` : "",
   );
-  /* L'encadrement voit les deux parcours ; les autres, le leur. */
-  const moi = S.team.find((t) => t.id === meCid()),
-    pistes = ["Associate", "Senior Associate"].filter(
-      (g) => !moi || teamView("tableau") || (g === "Senior Associate") === (moi.grade === "Senior Associate"),
-    );
+  const pistes = ["Associate", "Senior Associate"].filter(
+    (g) => !moi || teamView("tableau") || (g === "Senior Associate") === gradeSenior(moi.grade),
+  );
   for (let m = 1; m <= 12; m++) {
     h += `<h2 data-onglet="${esc(monthLabel(m).split(" ")[0])}"${ech(m) >= todayIso() && (m === 1 || ech(m - 1) < todayIso()) ? " data-defaut" : ""}>Mois ${m} · ${monthLabel(m)} <span class="muted small">échéance ${fr(ech(m))}</span></h2><p class="mois">Mois ${m} · ${monthLabel(m)}, échéance le ${fr(ech(m))}</p><div class="grid2">`;
     for (const g of pistes) {
@@ -45,7 +50,7 @@ export function vToolkits() {
       : "Toolkit Senior Associate&nbsp;: Manage performance and team",
     t === "Associate"
       ? "Douze ateliers pour apprendre le métier, du problème posé à la recommandation défendue. Chaque atelier se valide par un livrable sur une mission réelle, noté de 1 à 4."
-      : "Douze ateliers de délivrologie appliquée. Dès le mois 1, chaque senior associate porte une priorité réelle et chaque atelier y ajoute une pièce : chaîne de livraison, trajectoire, plan et premortem, routines, résolution de problèmes, jugement de probabilité, revues avec les décideurs, transfert au client. Apport court, puis travail sur sa propre priorité.",
+      : "Douze ateliers de délivrologie appliquée. Dès le mois 1, chaque participant porte une priorité réelle et chaque atelier y ajoute une pièce : chaîne de livraison, trajectoire, plan et premortem, routines, résolution de problèmes, jugement de probabilité, revues avec les décideurs, transfert au client. Apport court, puis travail sur sa propre priorité.",
     `<div class="row"><button type="button" class="btn ${t === "Associate" ? "" : "ghost"}" data-track="Associate">Associate</button><button type="button" class="btn ${t !== "Associate" ? "" : "ghost"}" data-track="Senior Associate">Senior Associate</button></div>`,
   );
   for (const md of mods) {
