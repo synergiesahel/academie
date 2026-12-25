@@ -1,5 +1,11 @@
 # Journal des modifications
 
+## Tableaux lisibles sans défilement (à paraître)
+
+- Tableau de bord : nom, score, feu, achèvement, retards et coach. La ponctualité, la note, les heures, le rang, le grade et le bureau se lisent dans la fiche.
+- Personnes : liste en lecture (nom, grade, bureau, manager direct) ; « Modifier » ouvre un panneau à droite, avec un intitulé par champ.
+- Sur téléphone, ces deux listes se lisent en cartes.
+
 ## 3.1.0 (comptabilité, achats et immobilisations)
 
 - Nouvel espace « Comptabilité », sept rubriques : Trésorerie, Achats, Factures, Immobilisations, Écritures, Résultat, Comptes.

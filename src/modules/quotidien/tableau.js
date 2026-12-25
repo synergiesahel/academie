@@ -3,7 +3,7 @@
  * Vue d'ensemble : demandes à traiter, indicateurs de l'équipe, notes par module.
  */
 import { BUREAUX, GRADES } from "../../config/constants.js";
-import { pathOf } from "../../config/navigation.js";
+import { adresseDe, pathOf } from "../../config/navigation.js";
 import { avg, ech, esc, fr, monday, monthLabel, n0, n1, pct, sit, todayIso } from "../../core/format.js";
 import { PLAN_INDEX } from "../../core/plan-index.js";
 import { PLANBY } from "../../core/plan.js";
@@ -45,14 +45,14 @@ export function vTableau() {
    ${tile("Feux", `${cnt("Vert")} · ${cnt("Orange")} · ${cnt("Rouge")}`, "", "vert · orange · rouge")}
    ${tile("Contrôle qualité", `${ok}/${q.length}`, ok === q.length ? "Vert" : "Orange", "contrôles sans anomalie")}
   </div>`;
-  h += `<h2>Consultants</h2><div class="tw"><table><thead><tr><th>ID</th><th>Nom</th><th>Grade</th><th>Bureau</th><th class="num">Achèvement</th><th class="num">Ponctualité</th><th class="num">Note</th><th class="num">Retards</th><th class="num">Heures</th><th class="num">Score</th><th class="num">Rang</th><th>Feu</th><th>Coach</th></tr></thead><tbody>`;
+  h += `<h2>Consultants</h2><div class="tw cartes"><table><thead><tr><th>Nom</th><th class="num">Score</th><th>Feu</th><th class="num">Achèvement</th><th class="num">Retards</th><th>Coach</th></tr></thead><tbody>`;
   for (const r of [...rows].sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99))) {
-    const m = r.m;
-    h += `<tr class="click" data-fiche="${esc(r.c.id)}"><td class="tag">${esc(r.c.id)}</td><td>${esc(r.c.nom)}</td><td>${esc(r.c.grade)}</td><td class="small">${esc(r.c.bureau || "–")}</td>
-    <td class="num cell-${feu(m.ach, "ach")}">${pct(m.ach)}</td><td class="num cell-${feu(m.ponc, "pon")}">${pct(m.ponc)}</td><td class="num cell-${feu(m.note, "note")}">${n1(m.note)}</td>
-    <td class="num cell-${feu(m.late, "ret", true)}">${m.late}</td><td class="num">${n1(m.hours)}</td><td class="num">${n0(m.score)}</td><td class="num">${r.rank ?? "–"}</td><td>${pill(r.feu)}</td><td class="small">${esc(coachName(r.c.coach))}</td></tr>`;
+    const m = r.m,
+      id = esc(r.c.id);
+    h += `<tr class="click" data-fiche="${id}"><td class="entier"><a href="${adresseDe("fiche", r.c.id)}" data-jump="fiche|sel|${id}">${esc(r.c.nom)}</a></td><td class="num" data-label="Score">${n0(m.score)}</td><td data-label="Feu">${pill(r.feu)}</td>
+    <td class="num cell-${feu(m.ach, "ach")}" data-label="Achèvement">${pct(m.ach)}</td><td class="num cell-${feu(m.late, "ret", true)}" data-label="Retards">${m.late}</td><td class="entier" data-label="Coach">${esc(coachName(r.c.coach))}</td></tr>`;
   }
-  h += `</tbody></table></div><p class="small muted">Cliquez sur une ligne pour ouvrir la fiche et le deep dive du consultant.</p>`;
+  h += `</tbody></table></div><p class="small muted">Du meilleur score au plus bas. La fiche donne aussi la ponctualité, la note, les heures, le rang, le grade et le bureau.</p>`;
   h += `<div class="grid2"><div><h2>Par grade</h2><div class="tw"><table><thead><tr><th>Grade</th><th class="num">Effectif</th><th class="num">Achèvement</th><th class="num">Note</th><th class="num">Score moyen</th></tr></thead><tbody>`;
   for (const g of GRADES) {
     const R = rows.filter((r) => r.c.grade === g);

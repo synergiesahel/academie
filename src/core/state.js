@@ -23,6 +23,8 @@ export const S = {
   decisions: {},
   rh: {},
   week: null,
+  /** Personne ouverte dans le panneau de la rubrique Personnes. */
+  eqEdit: null,
   csel: null,
   cands: {},
   postes: [],
