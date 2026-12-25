@@ -3910,5 +3910,272 @@
         ]
       }
     ]
+  },
+  "grades": {
+    "avant": "main",
+    "apres": "equipe/grades",
+    "scenarios": [
+      {
+        "nom": "personnes-gerante",
+        "role": "Gérante",
+        "url": "/administration/equipe",
+        "etapes": [
+          {
+            "clic": "[data-tedit='C05']"
+          }
+        ],
+        "apres": {
+          "docs": [
+            {
+              "path": "team/C05",
+              "data": {
+                "id": "C05",
+                "civ": "Mme",
+                "nom": "Salma Démo",
+                "grade": "Chef de projet",
+                "bureau": "Responsable des programmes numériques",
+                "coach": "C03",
+                "email": "salma.demo@exemple.org",
+                "entree": "2026-07-01",
+                "pole": "Programmes"
+              }
+            },
+            {
+              "path": "team/C10",
+              "data": {
+                "id": "C10",
+                "civ": "M.",
+                "nom": "Ousmane Démo",
+                "grade": "Responsable de programme",
+                "bureau": "Responsable des programmes",
+                "coach": "C02",
+                "email": "ousmane.demo@exemple.org",
+                "entree": "2026-07-01",
+                "pole": "Programmes"
+              }
+            }
+          ]
+        },
+        "mesurer": [
+          "[data-f='grade']"
+        ],
+        "axe": true
+      },
+      {
+        "nom": "ajouter-gerante",
+        "role": "Gérante",
+        "url": "/administration/equipe",
+        "apres": {
+          "docs": [
+            {
+              "path": "team/C05",
+              "data": {
+                "id": "C05",
+                "civ": "Mme",
+                "nom": "Salma Démo",
+                "grade": "Chef de projet",
+                "bureau": "Responsable des programmes numériques",
+                "coach": "C03",
+                "email": "salma.demo@exemple.org",
+                "entree": "2026-07-01",
+                "pole": "Programmes"
+              }
+            },
+            {
+              "path": "team/C10",
+              "data": {
+                "id": "C10",
+                "civ": "M.",
+                "nom": "Ousmane Démo",
+                "grade": "Responsable de programme",
+                "bureau": "Responsable des programmes",
+                "coach": "C02",
+                "email": "ousmane.demo@exemple.org",
+                "entree": "2026-07-01",
+                "pole": "Programmes"
+              }
+            }
+          ],
+          "etapes": [
+            {
+              "choisir": [
+                "#nGrade",
+                "Chef de projet"
+              ]
+            }
+          ]
+        },
+        "entiere": true
+      },
+      {
+        "nom": "poste-gerante",
+        "role": "Gérante",
+        "url": "/talents/recrutement",
+        "apres": {
+          "etapes": [
+            {
+              "choisir": [
+                "#npG",
+                "Responsable de programme"
+              ]
+            }
+          ]
+        },
+        "mesurer": [
+          "#npG"
+        ],
+        "entiere": true
+      },
+      {
+        "nom": "tableau-direction",
+        "role": "Direction",
+        "url": "/tableau-de-bord",
+        "apres": {
+          "docs": [
+            {
+              "path": "team/C05",
+              "data": {
+                "id": "C05",
+                "civ": "Mme",
+                "nom": "Salma Démo",
+                "grade": "Chef de projet",
+                "bureau": "Responsable des programmes numériques",
+                "coach": "C03",
+                "email": "salma.demo@exemple.org",
+                "entree": "2026-07-01",
+                "pole": "Programmes"
+              }
+            },
+            {
+              "path": "team/C10",
+              "data": {
+                "id": "C10",
+                "civ": "M.",
+                "nom": "Ousmane Démo",
+                "grade": "Responsable de programme",
+                "bureau": "Responsable des programmes",
+                "coach": "C02",
+                "email": "ousmane.demo@exemple.org",
+                "entree": "2026-07-01",
+                "pole": "Programmes"
+              }
+            }
+          ]
+        },
+        "entiere": true
+      },
+      {
+        "nom": "livraison-direction",
+        "role": "Direction",
+        "url": "/performance/livraison",
+        "apres": {
+          "docs": [
+            {
+              "path": "team/C05",
+              "data": {
+                "id": "C05",
+                "civ": "Mme",
+                "nom": "Salma Démo",
+                "grade": "Chef de projet",
+                "bureau": "Responsable des programmes numériques",
+                "coach": "C03",
+                "email": "salma.demo@exemple.org",
+                "entree": "2026-07-01",
+                "pole": "Programmes"
+              }
+            },
+            {
+              "path": "team/C10",
+              "data": {
+                "id": "C10",
+                "civ": "M.",
+                "nom": "Ousmane Démo",
+                "grade": "Responsable de programme",
+                "bureau": "Responsable des programmes",
+                "coach": "C02",
+                "email": "ousmane.demo@exemple.org",
+                "entree": "2026-07-01",
+                "pole": "Programmes"
+              }
+            }
+          ]
+        },
+        "entiere": true
+      },
+      {
+        "nom": "fiche-senior-associate",
+        "role": "Senior Associate",
+        "url": "/performance/fiche",
+        "apres": {
+          "docs": [
+            {
+              "path": "team/C05",
+              "data": {
+                "id": "C05",
+                "civ": "Mme",
+                "nom": "Salma Démo",
+                "grade": "Chef de projet",
+                "bureau": "Responsable des programmes numériques",
+                "coach": "C03",
+                "email": "salma.demo@exemple.org",
+                "entree": "2026-07-01",
+                "pole": "Programmes"
+              }
+            },
+            {
+              "path": "team/C10",
+              "data": {
+                "id": "C10",
+                "civ": "M.",
+                "nom": "Ousmane Démo",
+                "grade": "Responsable de programme",
+                "bureau": "Responsable des programmes",
+                "coach": "C02",
+                "email": "ousmane.demo@exemple.org",
+                "entree": "2026-07-01",
+                "pole": "Programmes"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nom": "parcours-senior-associate",
+        "role": "Senior Associate",
+        "url": "/formation/parcours",
+        "apres": {
+          "docs": [
+            {
+              "path": "team/C05",
+              "data": {
+                "id": "C05",
+                "civ": "Mme",
+                "nom": "Salma Démo",
+                "grade": "Chef de projet",
+                "bureau": "Responsable des programmes numériques",
+                "coach": "C03",
+                "email": "salma.demo@exemple.org",
+                "entree": "2026-07-01",
+                "pole": "Programmes"
+              }
+            },
+            {
+              "path": "team/C10",
+              "data": {
+                "id": "C10",
+                "civ": "M.",
+                "nom": "Ousmane Démo",
+                "grade": "Responsable de programme",
+                "bureau": "Responsable des programmes",
+                "coach": "C02",
+                "email": "ousmane.demo@exemple.org",
+                "entree": "2026-07-01",
+                "pole": "Programmes"
+              }
+            }
+          ]
+        }
+      }
+    ]
   }
 }
