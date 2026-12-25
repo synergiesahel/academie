@@ -4365,5 +4365,194 @@
         "entiere": true
       }
     ]
+  },
+  "parcours-grades": {
+    "avant": "00368fa",
+    "apres": "formation/parcours-grades",
+    "scenarios": [
+      {
+        "nom": "parcours-chef",
+        "role": "Senior Associate",
+        "url": "/formation/parcours",
+        "docs": [
+          {
+            "path": "team/C05",
+            "data": {
+              "id": "C05",
+              "civ": "Mme",
+              "nom": "Salma Démo",
+              "grade": "Chef de projet",
+              "bureau": "Responsable des programmes numériques",
+              "coach": "C03",
+              "email": "salma.demo@exemple.org",
+              "entree": "2026-07-01",
+              "pole": "Programmes"
+            }
+          }
+        ],
+        "mesurer": [
+          "[role=tab]",
+          "[data-piste]",
+          "[data-track]",
+          ".mois-elements a"
+        ],
+        "axe": true
+      },
+      {
+        "nom": "parcours-responsable",
+        "role": "Senior Associate",
+        "url": "/formation/parcours",
+        "docs": [
+          {
+            "path": "team/C05",
+            "data": {
+              "id": "C05",
+              "civ": "Mme",
+              "nom": "Salma Démo",
+              "grade": "Responsable de programme",
+              "bureau": "Responsable des programmes numériques",
+              "coach": "C03",
+              "email": "salma.demo@exemple.org",
+              "entree": "2026-07-01",
+              "pole": "Programmes"
+            }
+          }
+        ],
+        "mesurer": [
+          "[role=tab]",
+          "[data-piste]",
+          "[data-track]",
+          ".mois-elements a"
+        ],
+        "axe": true
+      },
+      {
+        "nom": "parcours-direction-chef",
+        "role": "Direction",
+        "url": "/formation/parcours",
+        "cote": "apres",
+        "etapes": [
+          {
+            "clic": "[data-piste='Chef de projet']"
+          }
+        ],
+        "mesurer": [
+          "[role=tab]",
+          "[data-piste]",
+          "[data-track]",
+          ".mois-elements a"
+        ],
+        "axe": true
+      },
+      {
+        "nom": "parcours-senior",
+        "role": "Senior Associate",
+        "url": "/formation/parcours",
+        "largeurs": [
+          1366
+        ],
+        "mesurer": [
+          "[role=tab]",
+          "[data-piste]",
+          "[data-track]",
+          ".mois-elements a"
+        ]
+      },
+      {
+        "nom": "toolkits-chef",
+        "role": "Senior Associate",
+        "url": "/formation/toolkits",
+        "docs": [
+          {
+            "path": "team/C05",
+            "data": {
+              "id": "C05",
+              "civ": "Mme",
+              "nom": "Salma Démo",
+              "grade": "Chef de projet",
+              "bureau": "Responsable des programmes numériques",
+              "coach": "C03",
+              "email": "salma.demo@exemple.org",
+              "entree": "2026-07-01",
+              "pole": "Programmes"
+            }
+          }
+        ],
+        "cote": "apres",
+        "etapes": [
+          {
+            "clic": "#m-C01 summary"
+          }
+        ],
+        "entiere": true,
+        "mesurer": [
+          "[role=tab]",
+          "[data-piste]",
+          "[data-track]",
+          ".mois-elements a"
+        ],
+        "axe": true
+      },
+      {
+        "nom": "toolkits-responsable",
+        "role": "Senior Associate",
+        "url": "/formation/toolkits",
+        "docs": [
+          {
+            "path": "team/C05",
+            "data": {
+              "id": "C05",
+              "civ": "Mme",
+              "nom": "Salma Démo",
+              "grade": "Responsable de programme",
+              "bureau": "Responsable des programmes numériques",
+              "coach": "C03",
+              "email": "salma.demo@exemple.org",
+              "entree": "2026-07-01",
+              "pole": "Programmes"
+            }
+          }
+        ],
+        "cote": "apres",
+        "etapes": [
+          {
+            "clic": "#m-R02 summary"
+          }
+        ],
+        "entiere": true,
+        "mesurer": [
+          "[role=tab]",
+          "[data-piste]",
+          "[data-track]",
+          ".mois-elements a"
+        ]
+      },
+      {
+        "nom": "parcours-lien-atelier",
+        "role": "Direction",
+        "url": "/formation/parcours",
+        "cote": "apres",
+        "etapes": [
+          {
+            "clic": "[data-piste='Responsable de programme']"
+          },
+          {
+            "clic": "[role=tab][data-sub='8']"
+          },
+          {
+            "clic": "[data-mod='R02']"
+          }
+        ],
+        "largeurs": [
+          1366
+        ],
+        "mesurer": [
+          "[role=tab]",
+          "[data-piste]",
+          "[data-track]",
+          ".mois-elements a"
+        ]
+      }
+    ]
   }
 }
