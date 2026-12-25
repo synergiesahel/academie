@@ -22,7 +22,7 @@ test("plan identique depuis l'index et depuis le catalogue", () => {
   );
 });
 
-test("l'index garde l'ordre, l'intitulé, la piste et les outils des 24 modules", () => {
+test("l'index garde l'ordre, l'intitulé, la piste et les outils des 25 modules", () => {
   const index = json("plan-index.json"),
     toolkits = json("toolkits.json");
   assert.deepEqual(Object.keys(index.mods), Object.keys(toolkits));

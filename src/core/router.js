@@ -4,6 +4,7 @@
  * #main puis branche les gestionnaires d'événements. Une rubrique a une
  * adresse lisible (config/navigation.js), avec l'élément ouvert.
  */
+import { gradeSenior } from "../config/constants.js";
 import {
   adresseDe,
   adresseInconnue,
@@ -218,7 +219,11 @@ registerBinder(ORDRE_LIAISONS.moduleToolkit, function bindModuleToolkit() {
         loadView("toolkits").then(
           () => {
             S.mod = mod;
-            S.track = PLAN_INDEX.mods[S.mod].track;
+            /* Un atelier commun figure dans les deux pistes : on garde celle du grade. */
+            const piste = PLAN_INDEX.mods[S.mod].track,
+              moi = S.team.find((t) => t.id === meCid());
+            S.track =
+              piste !== "Commun" ? piste : moi ? (gradeSenior(moi.grade) ? "Senior Associate" : "Associate") : S.track;
             go("toolkits");
             const t = document.getElementById("m-" + S.mod);
             if (t) t.scrollIntoView();

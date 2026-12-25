@@ -24,8 +24,10 @@ export function feu(x, key, low = false) {
   const [v, o] = S.settings.thr[key];
   return low ? (x <= v ? "Vert" : x <= o ? "Orange" : "Rouge") : x >= v ? "Vert" : x >= o ? "Orange" : "Rouge";
 }
+/** Thème du mois : l'atelier du parcours, à défaut celui du tronc commun. */
 export function theme(m, grade) {
-  const e = PLAN.find((x) => x.m === m && x.type === "Module toolkit" && x.p === parcoursDe(grade));
+  const L = PLAN.filter((x) => x.m === m && x.type === "Module toolkit" && applies(x, grade)),
+    e = L.find((x) => x.p !== "Commun") || L[0];
   return e ? e.title : "";
 }
 export function metrics(c) {

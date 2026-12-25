@@ -58,6 +58,13 @@
 
 - Aide : nouvelle rubrique « Procédures », en lecture pour tous les rôles. Une sous-page pour les achats, les missions, le courrier, les biens et les formations. Le manuel de procédures fait foi.
 
+## Module de formation aux procédures (à paraître)
+
+- Un atelier de plus dans le parcours, P01 « Acheter, justifier, partir en mission », quatre heures, au mois 4. Il est commun à tous les grades et figure dans les deux pistes de la rubrique Toolkits.
+- Il compte dans l'avancement de chacun comme les autres étapes. Tant que l'échéance du mois 4 n'est pas passée, il ne crée aucun retard.
+- La fiche ne porte ni montant ni corrigé. Les supports de la séance restent hors de l'Académie.
+- Aucun changement de la base ni des droits.
+
 ## Fiches de poste (à paraître)
 
 - Aide : nouvelle rubrique « Fiches de poste », en lecture pour tous les rôles. Une sous-page pour chacun des cinq postes de direction : mission, responsabilités, décisions prises seul, accords à obtenir, résultats suivis.

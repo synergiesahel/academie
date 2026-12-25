@@ -35,7 +35,7 @@ export function vParcours() {
       const L = load(m, g),
         items = PLAN.filter((e) => e.m === m && applies(e, g));
       h += `<div class="panel"><h3>${g} · ${esc(theme(m, g))}</h3><div class="row small" style="margin:6px 0 10px"><div class="bar ${L.total > cap() ? "over" : ""}" style="flex:1"><i style="width:${Math.min(100, (L.total / cap()) * 100)}%"></i></div><span class="tag">${n1(L.total)} / ${cap()} h${L.ni ? ` · ${L.ni} sans durée` : ""}</span></div>
-      <table><tbody>${items.map((e) => `<tr><td class="tag">${e.code}</td><td>${e.u ? `<a href="${esc(e.u)}" target="_blank" rel="noopener">${esc(e.title)}</a>` : `<a href="${pathOf("toolkits")}" data-mod="${e.code}">${esc(e.title)}</a>`}<div class="small muted">${e.p === "Commun" ? "Tronc commun" : e.type === "Module toolkit" ? "Atelier interne" : "Formation en ligne"}</div></td><td class="num">${typeof e.h === "number" ? n1(e.h) + " h" : "n.i."}</td></tr>`).join("")}</tbody></table></div>`;
+      <table><tbody>${items.map((e) => `<tr><td class="tag">${e.code}</td><td>${e.u ? `<a href="${esc(e.u)}" target="_blank" rel="noopener">${esc(e.title)}</a>` : `<a href="${pathOf("toolkits")}" data-mod="${e.code}">${esc(e.title)}</a>`}<div class="small muted">${e.type === "Module toolkit" ? (e.p === "Commun" ? "Tronc commun, atelier interne" : "Atelier interne") : e.p === "Commun" ? "Tronc commun" : "Formation en ligne"}</div></td><td class="num">${typeof e.h === "number" ? n1(e.h) + " h" : "n.i."}</td></tr>`).join("")}</tbody></table></div>`;
     }
     h += `</div>`;
   }
@@ -43,23 +43,25 @@ export function vParcours() {
 }
 export function vToolkits() {
   const t = S.track,
-    mods = Object.values(TOOLKITS).filter((m) => m.track === t);
+    mods = Object.values(TOOLKITS)
+      .filter((m) => m.track === t || m.track === "Commun")
+      .sort((a, b) => a.mois - b.mois);
   let h = head(
     t === "Associate"
       ? "Toolkit Associate&nbsp;: Learn to consult"
       : "Toolkit Senior Associate&nbsp;: Manage performance and team",
     t === "Associate"
-      ? "Douze ateliers pour apprendre le métier, du problème posé à la recommandation défendue. Chaque atelier se valide par un livrable sur une mission réelle, noté de 1 à 4."
-      : "Douze ateliers de délivrologie appliquée. Dès le mois 1, chaque participant porte une priorité réelle et chaque atelier y ajoute une pièce : chaîne de livraison, trajectoire, plan et premortem, routines, résolution de problèmes, jugement de probabilité, revues avec les décideurs, transfert au client. Apport court, puis travail sur sa propre priorité.",
+      ? "Douze ateliers pour apprendre le métier, du problème posé à la recommandation défendue. Chaque atelier se valide par un livrable sur une mission réelle, noté de 1 à 4. Un atelier de procédures, commun aux deux pistes, s'y ajoute au mois 4."
+      : "Douze ateliers de délivrologie appliquée. Dès le mois 1, chaque participant porte une priorité réelle et chaque atelier y ajoute une pièce : chaîne de livraison, trajectoire, plan et premortem, routines, résolution de problèmes, jugement de probabilité, revues avec les décideurs, transfert au client. Apport court, puis travail sur sa propre priorité. Un atelier de procédures, commun aux deux pistes, s'y ajoute au mois 4.",
     `<div class="row"><button type="button" class="btn ${t === "Associate" ? "" : "ghost"}" data-track="Associate">Associate</button><button type="button" class="btn ${t !== "Associate" ? "" : "ghost"}" data-track="Senior Associate">Senior Associate</button></div>`,
   );
   for (const md of mods) {
     const on = PLAN.filter((e) => e.m === md.mois && e.type === "Formation en ligne" && applies(e, t));
-    h += `<details class="mod" id="m-${md.code}" ${S.mod === md.code ? "open" : ""}><summary><span class="code">${md.code}</span><span class="t">${esc(md.t)}</span><span class="muted small">mois ${md.mois} · atelier ${md.h} h</span></summary><div class="modbody">
+    h += `<details class="mod" id="m-${md.code}" ${S.mod === md.code ? "open" : ""}><summary><span class="code">${md.code}</span><span class="t">${esc(md.t)}</span><span class="muted small">mois ${md.mois} · ${md.track === "Commun" ? "tronc commun, " : ""}atelier ${md.h} h</span></summary><div class="modbody">
      <div class="full"><div class="lbl">Objectif</div><p><b>${esc(md.obj)}</b></p></div>
      <div class="full"><div class="lbl">Contenus clés</div><p>${esc(md.cont)}</p></div>
      <div><div class="lbl">Cas pratique de l'atelier (fictif)</div><p>${esc(md.cas)}</p></div>
-     <div><div class="lbl">Déroulé de la journée</div><ul class="agenda">${md.der
+     <div><div class="lbl">Déroulé de la ${md.h > 4 ? "journée" : "demi-journée"}</div><ul class="agenda">${md.der
        .split(" ; ")
        .map((x) => {
          const i = x.indexOf(" ");

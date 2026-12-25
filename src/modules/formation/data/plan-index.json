@@ -185,6 +185,14 @@
    "h": 8
   },
   {
+   "code": "P01",
+   "type": "Module toolkit",
+   "n": null,
+   "p": "Commun",
+   "m": 4,
+   "h": 4
+  },
+  {
    "code": "F043",
    "type": "Formation en ligne",
    "n": 43,
@@ -871,6 +879,12 @@
    "t": "Bilan de livraison et performance de l'équipe",
    "track": "Senior Associate",
    "outils": "T27 Feedback SBI ; T40 Trajectoire ; T44 Cadre d'évaluation de la probabilité de livraison"
+  },
+  "P01": {
+   "code": "P01",
+   "t": "Acheter, justifier, partir en mission",
+   "track": "Commun",
+   "outils": "Page Procédures de l'Académie ; Manuel de procédures, annexe B"
   }
  }
 }

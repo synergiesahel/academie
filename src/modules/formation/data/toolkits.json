@@ -526,5 +526,27 @@
   "cas": "Soutenance devant la direction : 15 minutes sur la trajectoire prévue et réalisée de votre priorité, puis remise des évaluations de l'équipe et séance de calibration entre seniors.",
   "der": "8h30 Point de livraison : trajectoires en 5 minutes ; 9h00 Apport court : Bilan de livraison, évaluation sur faits et calibration ; 9h45 Application à sa propre priorité ; 12h00 Revue croisée et engagements",
   "qs": "1. Votre priorité a-t-elle été livrée, et qu'est-ce qui le prouve ? 2. Quelle décision a le plus compté ? 3. Sur quels faits repose chaque évaluation ?"
+ },
+ "P01": {
+  "code": "P01",
+  "track": "Commun",
+  "mois": 4,
+  "h": 4,
+  "t": "Acheter, justifier, partir en mission",
+  "obj": "Conduire un achat ou une mission dont chaque étape laisse une pièce recevable, et reconnaître un dossier qui ne l'est pas.",
+  "cont": "Un achat part d'un besoin écrit et entier. Les fournisseurs reçoivent la même demande, le même jour. Une personne liée à un fournisseur le déclare et se retire. Les soumissionnaires sont informés, et la commande attend la fin du délai de contestation. Une pièce porte son numéro et sa vraie date ; un retard se régularise, il ne s'antidate pas. Une mission commence par un ordre signé et les briefings, et se termine par un rapport et des originaux.",
+  "outils": "Page Procédures de l'Académie ; Manuel de procédures, annexe B",
+  "exo": "Prendre un dossier d'achat ou de mission en cours sur son projet et vérifier que chaque étape a sa pièce, numérotée et datée.",
+  "liv": "Relevé des écarts du cas fictif et liste des pièces manquantes du dossier réel, remis sous cinq jours ouvrables.",
+  "n4": "Au moins treize écarts repérés, chacun rattaché à sa règle, avec une correction datée du jour où elle est faite.",
+  "n3": "Dix à douze écarts repérés ; règles justes, une ou deux corrections vagues.",
+  "n2": "Six à neuf écarts repérés ; règles citées de façon approximative.",
+  "n1": "Moins de six écarts, ou une correction qui fabrique ou antidate une pièce.",
+  "err": "Déclarer un lien et rester dans la commission ; vérifier la présence des pièces sans comparer leurs dates ; confondre le bon de livraison et le contrôle de la livraison.",
+  "ref": "Manuel de procédures ; Règlement intérieur ; Code de bonne conduite. La sauvegarde est traitée par le module A01 et le cours en ligne sur la protection contre l'exploitation et les abus sexuels.",
+  "form": "Aucune",
+  "cas": "Cas fictif : l'achat du mobilier d'une salle de formation et une mission de trois jours. Les deux dossiers contiennent quinze écarts. Les repérer, citer la règle et proposer une correction.",
+  "der": "8h30 Questionnaire d'entrée ; 8h45 Achats et indépendance ; 9h30 Pièces et dates ; 10h00 Missions ; 10h30 Pause ; 10h45 Dossiers fictifs en binômes ; 11h45 Correction commune ; 12h15 Questionnaire de sortie et choix du dossier réel à vérifier",
+  "qs": "1. Que faites-vous d'une pièce oubliée depuis trois semaines ? 2. Qui peut réceptionner une livraison ? 3. À partir de quand la commande peut-elle être signée ?"
  }
 }
