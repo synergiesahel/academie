@@ -295,8 +295,8 @@
 }
 /* Ligne ouverte depuis l'échelle du bandeau */
 .liste-echeances li.visee {
-  background: var(--creme);
-  box-shadow: 0 0 0 6px var(--creme);
+  background: #fff;
+  box-shadow: 0 0 0 6px #fff;
 }
 .liste-echeances .date {
   font-weight: 600;
