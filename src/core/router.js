@@ -167,6 +167,19 @@ export function render() {
 document.addEventListener("input", (e) => {
   if (e.target.closest && e.target.closest("#main")) S.dirty = true;
 });
+/* Une donnée reçue ne referme pas un volet que la personne a ouvert (details[data-garder]) et ne déplace pas la page. */
+function garderVolets() {
+  const V = document.querySelectorAll("#main details[data-garder]");
+  if (!V.length) return () => {};
+  const ouverts = new Map([...V].map((d) => [d.dataset.garder, d.open])),
+    y = window.scrollY;
+  return () => {
+    document.querySelectorAll("#main details[data-garder]").forEach((d) => {
+      if (ouverts.has(d.dataset.garder)) d.open = ouverts.get(d.dataset.garder);
+    });
+    window.scrollTo(0, y);
+  };
+}
 let pending = false;
 export function rerender() {
   if (pending) return;
@@ -185,7 +198,9 @@ export function rerender() {
       staleChip(true);
       return;
     }
+    const remettre = garderVolets();
     render();
+    remettre();
   });
 }
 

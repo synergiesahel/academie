@@ -37,6 +37,7 @@ import { endFeu } from "../talents/service.js";
 import { pill } from "../../ui/badge.js";
 import { tile } from "../../ui/indicator-card.js";
 import { head } from "../../ui/page-header.js";
+import { dire, suivre } from "../../ui/retour.js";
 
 function diagnostic(c, m, gradeAvg) {
   const d = [],
@@ -176,7 +177,7 @@ export function vFiche() {
     const items = PLAN.filter((e) => e.m === mo && applies(e, c.grade));
     const x = m.months[mo - 1];
     const t = x.due && x.a ? x.d / x.a : null;
-    h += `<details class="mod" ${x.due && x.d < x.a ? "open" : ""}><summary><span class="code">M${mo}</span><span class="t">${esc(theme(mo, c.grade))}</span><span class="muted small">${monthLabel(mo)} · échéance ${fr(ech(mo))}</span>${x.due ? pill(feu(t, "mois")) : ""}</summary><div class="tw" style="border:0;border-radius:0"><table><thead><tr><th>Élément</th><th>Statut</th><th>Achevé le</th><th>Attestation / livrable</th><th>Note</th><th>Commentaire</th><th></th></tr></thead><tbody>`;
+    h += `<details class="mod" data-garder="mois-${mo}" ${x.due && x.d < x.a ? "open" : ""}><summary><span class="code">M${mo}</span><span class="t">${esc(theme(mo, c.grade))}</span><span class="muted small">${monthLabel(mo)} · échéance ${fr(ech(mo))}</span>${x.due ? pill(feu(t, "mois")) : ""}</summary><div class="tw" style="border:0;border-radius:0"><table><thead><tr><th>Élément</th><th>Statut</th><th>Achevé le</th><th>Attestation / livrable</th><th>Note</th><th>Commentaire</th><th></th></tr></thead><tbody>`;
     for (const e of items) {
       const r = P[e.code] || {},
         on = e.type === "Formation en ligne",
@@ -196,59 +197,47 @@ export function vFiche() {
 const writing = {};
 async function saveRow(k) {
   const [cid, code] = k.split("|"),
-    tr = document.querySelector(`tr[data-row="${CSS.escape(k)}"]`),
-    msg = document.querySelector(`[data-msg="${CSS.escape(k)}"]`);
-  const r = {};
-  tr.querySelectorAll("[data-f]").forEach((el) => {
+    ligne = `tr[data-row="${CSS.escape(k)}"]`,
+    zone = `[data-msg="${CSS.escape(k)}"]`,
+    r = {};
+  document.querySelectorAll(`${ligne} [data-f]`).forEach((el) => {
     const v = el.value;
     if (v === "") return;
     r[el.dataset.f] = el.dataset.f === "n" ? Number(v) : v;
   });
-  if (r.s === "Terminé" && !r.d) {
-    msg.className = "err";
-    msg.textContent = "Saisir la date d'achèvement.";
-    return;
-  }
-  if (r.d && r.s !== "Terminé") {
-    msg.className = "err";
-    msg.textContent = "Une date suppose le statut Terminé.";
-    return;
-  }
-  if (r.n != null && r.l !== "Oui") {
-    msg.className = "err";
-    msg.textContent = "Une note suppose un livrable rendu.";
-    return;
-  }
-  if (writing[cid]) {
-    msg.textContent = "Patientez…";
-    return;
-  }
-  writing[cid] = true;
-  msg.className = "small";
-  msg.textContent = "Enregistrement…";
-  try {
-    const at = nowIso();
-    if (peut("equipe.ecrire")) {
-      const vide = { s: null, d: null, a: null, l: null, c: null, n: null, nat: null };
-      await patchDoc(
-        "progress/" + cid,
-        { items: { [code]: { ...vide, ...r, at, ...(r.n != null ? { nat: at } : {}) } } },
-        {},
-      );
-    } else if (cid === meCid()) {
-      const full = { s: null, d: null, a: null, l: null, c: null };
-      const { n, ...own } = r;
-      await selfPatch("suivi", { prog: { [code]: { ...full, ...own, at } } });
-    } else if (isCoachOf(cid)) {
-      const coach = meCid();
-      await patchDoc(
-        cheminNotes(cid, coach),
-        { items: { [code]: r.n != null ? { n: r.n, at } : null } },
-        { cid, coach },
-      );
-    } else throw { code: "forbidden" };
-    msg.className = "saved";
-    msg.textContent = "Enregistré";
+  if (r.s === "Terminé" && !r.d) return dire(zone, "Saisir la date d'achèvement.");
+  if (r.d && r.s !== "Terminé") return dire(zone, "Une date suppose le statut Terminé.");
+  if (r.n != null && r.l !== "Oui") return dire(zone, "Une note suppose un livrable rendu.");
+  if (writing[cid]) return dire(zone, "Une autre ligne s'enregistre : patientez, puis recommencez.");
+  const ecrire = async () => {
+    writing[cid] = true;
+    try {
+      const at = nowIso();
+      if (peut("equipe.ecrire")) {
+        const vide = { s: null, d: null, a: null, l: null, c: null, n: null, nat: null };
+        await patchDoc(
+          "progress/" + cid,
+          { items: { [code]: { ...vide, ...r, at, ...(r.n != null ? { nat: at } : {}) } } },
+          {},
+        );
+      } else if (cid === meCid()) {
+        const full = { s: null, d: null, a: null, l: null, c: null };
+        const { n, ...own } = r;
+        await selfPatch("suivi", { prog: { [code]: { ...full, ...own, at } } });
+      } else if (isCoachOf(cid)) {
+        const coach = meCid();
+        await patchDoc(
+          cheminNotes(cid, coach),
+          { items: { [code]: r.n != null ? { n: r.n, at } : null } },
+          { cid, coach },
+        );
+      } else throw { code: "forbidden" };
+    } catch (e) {
+      if (e && e.code === "invalid_argument") S.canWrite = false;
+      throw e;
+    } finally {
+      writing[cid] = false;
+    }
     if ((peut("equipe.ecrire") || isCoachOf(cid)) && cid !== meCid() && (r.s === "Terminé" || r.n != null))
       logFormation(
         planLabel(code),
@@ -260,18 +249,16 @@ async function saveRow(k) {
           .filter(Boolean)
           .join(" · "),
       );
-  } catch (e) {
-    msg.className = "err";
-    msg.textContent =
-      e && e.code === "forbidden"
-        ? "Vous ne pouvez modifier que votre propre suivi, ou les notes des associates que vous coachez."
-        : e && e.code === "invalid_argument"
-          ? "Enregistrement refusé : accès non activé ou droits insuffisants."
-          : "Échec de l'enregistrement, réessayez.";
-    if (e && e.code === "invalid_argument") S.canWrite = false;
-  } finally {
-    writing[cid] = false;
-  }
+  };
+  return suivre(ecrire, {
+    zone,
+    ligne,
+    focus: `[data-save="${CSS.escape(k)}"]`,
+    refus:
+      cid === meCid() || isCoachOf(cid)
+        ? "accès non activé ou droits insuffisants"
+        : "vous ne modifiez que votre suivi et les notes des personnes que vous encadrez",
+  });
 }
 
 /** Choix du consultant affiché dans la fiche. */

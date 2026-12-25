@@ -11,12 +11,12 @@
 import { addDays, ech, esc, fcfa, lastDay, moisLab, monday, pluriel as pl, todayIso } from "../../core/format.js";
 import { adresseDe, pathOf } from "../../config/navigation.js";
 import { meCid, myNom, peut } from "../../core/permissions.js";
-import { messageErreur } from "../../core/errors.js";
 import { PLAN, planLabel } from "../../core/plan.js";
 import { render } from "../../core/router.js";
 import { S } from "../../core/state.js";
 import { documentsAValider } from "../../core/signature.js";
 import { quinzaine, rendreQuinzaine } from "./quinzaine.js";
+import { emplacementPage, suivre } from "../../ui/retour.js";
 import { deciderConge } from "../quotidien/decision-conge.js";
 import {
   achatsAAutoriser,
@@ -545,17 +545,18 @@ export function bindDecisions() {
   document.querySelectorAll(".decider").forEach((d) => {
     const li = d.closest("li"),
       id = d.dataset.conge;
-    const ecrire = async (statut, comment) => {
-      d.querySelectorAll("button, input").forEach((x) => (x.disabled = true));
-      /* Le motif part avec la décision : plus de saisie en cours, la page peut se rafraîchir. */
-      S.dirty = false;
-      try {
-        await deciderConge(id, statut, { comment });
-        d.innerHTML = `<span class="saved">${statut}</span>`;
-      } catch (e) {
-        d.innerHTML = `<span class="err">${esc(messageErreur(e, "Réservé au manager direct."))}</span>`;
-      }
-    };
+    const cle = `.decider[data-conge="${CSS.escape(id)}"]`,
+      demande = S.leaves.find((l) => l.id === id),
+      ecrire = (statut, comment) =>
+        suivre(() => deciderConge(id, statut, { comment }), {
+          zone: `${cle} + [data-decmsg]`,
+          ligne: `.priorites li:has(> ${cle})`,
+          eclairer: "",
+          liste: d.closest(".autres") ? ".priorites .autres > .liste-priorites" : ".priorites > .liste-priorites",
+          fait: statut,
+          secours: (h) => `Demande de ${coachName(demande ? demande.cid : "")} ${statut.toLowerCase()} à ${h}`,
+          refus: "validation réservée au manager direct",
+        });
     d.querySelector('[data-dec="Approuvée"]').onclick = () => ecrire("Approuvée", "");
     d.querySelector('[data-dec="Refusée"]').onclick = () => {
       li.classList.add("refus");
@@ -582,7 +583,7 @@ function lien(e) {
       : `data-go="${esc(e.vue)}"`;
   const verbe = e.vue === "signature" ? "Valider" : e.nature === "decision" ? "Décider" : "Ouvrir";
   if (e.conge)
-    return `<div class="decider" data-conge="${esc(e.conge)}"><button type="button" class="btn" data-dec="Approuvée" aria-label="Approuver : ${esc(e.titre)}">Approuver</button><button type="button" class="btn ghost" data-dec="Refusée" aria-label="Refuser : ${esc(e.titre)}">Refuser</button></div>`;
+    return `<div class="decider" data-conge="${esc(e.conge)}"><button type="button" class="btn" data-dec="Approuvée" aria-label="Approuver : ${esc(e.titre)}">Approuver</button><button type="button" class="btn ghost" data-dec="Refusée" aria-label="Refuser : ${esc(e.titre)}">Refuser</button></div><span class="small" data-decmsg></span>`;
   return `<a href="${e.de ? adresseDe(e.vue, e.de) : pathOf(e.vue)}" ${attr} aria-label="${verbe} : ${esc(e.titre)}">${verbe}</a>`;
 }
 function quand(e, t) {
@@ -672,11 +673,11 @@ export function rendrePilotage(peutOuvrir) {
     ligne = (e) =>
       `<li class="${[e.date && e.date < t && "en-retard", e === E[0] && "premiere"].filter(Boolean).join(" ")}"><div class="quoi"><p class="titre">${esc(e.titre)}</p><p class="small muted">${esc(e.detail || "")}${e.detail && e.date ? " · " : ""}${quand(e, t)}</p></div>${lien(e)}</li>`,
     liste = (L) => `<ol class="liste-priorites">${L.map(ligne).join("")}</ol>`;
-  h += `<section class="panel priorites" aria-label="À traiter en priorité">${
+  h += `<section class="panel priorites" aria-label="À traiter en priorité">${emplacementPage()}${
     E.length
       ? liste(E.slice(0, PRIO)) +
         (E.length > PRIO
-          ? `<details class="autres"><summary>Voir ${pl(E.length - PRIO, "autre élément", "autres éléments")}</summary>${liste(E.slice(PRIO))}</details>`
+          ? `<details class="autres" data-garder="autres"><summary>Voir ${pl(E.length - PRIO, "autre élément", "autres éléments")}</summary>${liste(E.slice(PRIO))}</details>`
           : "")
       : `<p class="muted">Rien n'attend votre décision ou votre action.</p>`
   }</section>`;

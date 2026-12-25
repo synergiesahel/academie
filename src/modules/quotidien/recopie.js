@@ -4,6 +4,10 @@
  */
 import { addDays, fr } from "../../core/format.js";
 import { S } from "../../core/state.js";
+import { dire } from "../../ui/retour.js";
+
+/** Emplacement du message d'une personne. Il porte la semaine : un message ne passe pas à la suivante. */
+export const zonePresence = (cid, semaine) => `[data-pmsg="${CSS.escape(`${cid}_${semaine}`)}"]`;
 
 /**
  * Reprend dans la page la semaine précédente d'une personne, sans l'enregistrer. Un jour de congé
@@ -12,7 +16,6 @@ import { S } from "../../core/state.js";
  */
 export function recopierSemaine(cid) {
   const tr = document.querySelector(`tr[data-pres="${CSS.escape(cid)}"]`),
-    msg = document.querySelector(`[data-pmsg="${CSS.escape(cid)}"]`),
     avant = addDays(S.week, -7),
     jours = (S.presence[`${cid}_${avant}`] || {}).days || {};
   let n = 0;
@@ -23,8 +26,11 @@ export function recopierSemaine(cid) {
     n++;
   });
   if (n) S.dirty = true;
-  msg.className = n ? "small" : "err";
-  msg.textContent = n
-    ? `Semaine du ${fr(avant)} reprise : vérifiez, puis enregistrez.`
-    : `Rien n'est déclaré pour la semaine du ${fr(avant)}.`;
+  dire(
+    zonePresence(cid, S.week),
+    n
+      ? `Semaine du ${fr(avant)} reprise : vérifiez, puis enregistrez.`
+      : `Rien n'est déclaré pour la semaine du ${fr(avant)}.`,
+    !n,
+  );
 }

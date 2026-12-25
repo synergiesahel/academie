@@ -30,7 +30,7 @@ import { aEnregistrer, avancement, creer, DECLINEE, pourReport, PROPOSEE, sousAc
 import { tile } from "../../ui/indicator-card.js";
 import { gmailLink, okUrl, outlookLink } from "../../ui/mail-links.js";
 import { head } from "../../ui/page-header.js";
-import { messageErreur } from "../../core/errors.js";
+import { dire, emplacementPage, saisieEnCours, suivre } from "../../ui/retour.js";
 
 const ASTAT = ["À faire", "En cours", "Bloqué", "Terminé", "Reporté"];
 const AFEU = { "À faire": "", "En cours": "Orange", Bloqué: "Rouge", Terminé: "Vert", Reporté: "" };
@@ -53,7 +53,7 @@ function carteProposition({ a, x }) {
   const t = esc(x.titre);
   return `<li data-prop="${esc(a.id)}|${esc(x.id)}"><div><p class="titre"><b>${t}</b></p>
    <p class="small">Pour l'action « ${esc(a.titre)} », semaine du ${fr(a.week)}${x.par ? ` · proposée par ${esc(x.par)}` : ""}</p></div>
-   <div class="row"><button type="button" class="btn" data-prep="oui" aria-label="Accepter la sous-action : ${t}">Accepter</button><button type="button" class="btn ghost" data-prep="non" aria-label="Décliner la sous-action : ${t}">Décliner</button><span class="small" data-pmsg role="status"></span></div></li>`;
+   <div class="row"><button type="button" class="btn" data-prep="oui" aria-label="Accepter la sous-action : ${t}">Accepter</button><button type="button" class="btn ghost" data-prep="non" aria-label="Décliner la sous-action : ${t}">Décliner</button><span class="small" data-pmsg></span></div></li>`;
 }
 /** Manager direct sans droit d'écrire l'action : il propose par ses notes (core/notes.js). */
 const parNotes = (a) => !canEditFor(a.cid) && isCoachOf(a.cid) && !!uidOf(a.cid);
@@ -79,7 +79,7 @@ function blocSous(a, ro, manager) {
     (ro && !manager) || !ouverte
       ? ""
       : `<details ${S.saOuvert === a.id ? "open" : ""}><summary>${propose ? "Proposer sous-action" : "Ajouter sous-action"}</summary><div class="row"><input data-stitre maxlength="200" aria-label="Sous-action"><button type="button" class="btn ghost" data-sadd>${propose ? "Proposer" : "Ajouter"}</button></div></details>`
-  }<span data-smsg role="status"></span></div>`;
+  }<span data-smsg></span></div>`;
 }
 export function vActions() {
   if (!S.aweek) S.aweek = monday(todayIso());
@@ -111,6 +111,7 @@ export function vActions() {
     `<div class="row"><button type="button" class="btn ghost" data-awk="-7" aria-label="Semaine précédente">‹</button><b>${semaine(S.aweek)}</b><button type="button" class="btn ghost" data-awk="7" aria-label="Semaine suivante">›</button>${S.aweek === monday(todayIso()) ? "" : `<button type="button" class="btn ghost" data-awk="0">Cette semaine</button>`}</div>`,
   );
   const props = RO0 ? [] : mesPropositions();
+  h += emplacementPage();
   if (props.length)
     h += `<section class="panel a-decider" aria-labelledby="acProp"><h3 id="acProp">Sous-actions proposées (${props.length})</h3><ul>${props.map(carteProposition).join("")}</ul></section>`;
   const cnt = (s) => all.filter((a) => a.statut === s).length;
@@ -125,7 +126,7 @@ export function vActions() {
       },
     ).join("")}</tbody></table></div>`;
   if (!ro)
-    suite += `<h2>Nouvelle action</h2><div class="panel"><div class="champs">
+    suite += `<h2>Nouvelle action</h2><div class="panel" id="naForm"><div class="champs">
     <label>Personne <select id="naC">${S.team
       .filter((c) => (!moi && peut("equipe.ecrire")) || c.id === meCid())
       .map((c) => `<option value="${esc(c.id)}" ${c.id === (fc || meCid()) ? "selected" : ""}>${esc(c.nom)}</option>`)
@@ -138,7 +139,7 @@ export function vActions() {
     <details class="autres" style="margin-top:18px"><summary>Lien et courriel (facultatif)</summary><div class="champs" style="margin-top:12px">
     <label>Nom du document <input id="naL1"></label><label>Lien du document <input id="naU1" type="url" placeholder="https://"></label>
     <label>Destinataire du courriel <input id="naM" type="email"></label><label>Objet du courriel <input id="naMS"></label></div></details>
-    <div class="row" style="margin-top:14px"><button type="button" class="btn" id="naAdd">Ajouter</button><span class="small" id="naMsg" role="status"></span></div></div>`;
+    <div class="row" style="margin-top:14px"><button type="button" class="btn" id="naAdd">Ajouter</button><span class="small" id="naMsg"></span></div></div>`;
   h += `<h2>Liste</h2><div class="toolbar"><select id="afB" aria-label="Bureau" ${tva ? "" : "hidden"}><option value="">Tous les bureaux</option>${BUREAUX.map((b) => `<option ${fb === b ? "selected" : ""}>${esc(b)}</option>`).join("")}</select><select id="afC" aria-label="Personne" ${tva || sc.length > 1 ? "" : "hidden"}><option value="">${tva ? "Tous les consultants" : "Moi et mon équipe"}</option>${S.team
     .filter((c) => tva || sc.includes(c.id))
     .map((c) => `<option value="${esc(c.id)}" ${fc === c.id ? "selected" : ""}>${esc(c.nom)}</option>`)
@@ -175,58 +176,44 @@ export function vActions() {
     suite
   );
 }
-async function actWrite(a, tr, m = tr ? tr.querySelector("[data-amsg]") : $("#naMsg")) {
-  try {
-    if (!canEditFor(a.cid)) throw 0;
-    const { _self, ...x } = aEnregistrer(a),
-      u = _self || uidOf(a.cid);
-    if (!peut("equipe.ecrire")) {
-      const { id, cid, ...body } = x;
-      await selfPatch("suivi", { actions: { [a.id]: body } });
-    } else if (u) {
-      const { id, cid, ...body } = x;
-      await patchDoc("suivi/" + u, { actions: { [a.id]: body } }, { uid: u, cid: a.cid });
-    } else await S.db.doc("actions/" + a.id).set(x);
-    if (m) {
-      m.className = "saved";
-      m.textContent = "Enregistré";
-    }
-    return true;
-  } catch (e) {
-    if (m) {
-      m.className = "err";
-      m.textContent = messageErreur(e, "Refusé : droits insuffisants.");
-    }
-    return false;
-  }
+const ligneDe = (id) => `tr[data-act="${CSS.escape(id)}"]`;
+/** Écrit une action là où la personne a le droit de l'écrire. */
+async function ecrireAction(a) {
+  if (!canEditFor(a.cid)) throw { code: "permission_denied" };
+  const { _self, ...x } = aEnregistrer(a),
+    u = _self || uidOf(a.cid),
+    { id, cid, ...body } = x;
+  if (!peut("equipe.ecrire")) await selfPatch("suivi", { actions: { [a.id]: body } });
+  else if (u) await patchDoc("suivi/" + u, { actions: { [a.id]: body } }, { uid: u, cid: a.cid });
+  else await S.db.doc("actions/" + a.id).set(x);
 }
-/** Un champ de la page porte-t-il une saisie non enregistrée ? */
-const saisieEnCours = () =>
-  [...document.querySelectorAll("#main input, #main select, #main textarea")].some((e) => {
-    if (e.tagName !== "SELECT") return e.value !== e.defaultValue;
-    const defaut = [...e.options].findIndex((o) => o.defaultSelected);
-    return e.selectedIndex !== Math.max(defaut, 0);
+/** Enregistre une ligne de la liste. Terminée, une action en retard quitte la liste : le message la nomme. */
+const enregistrer = (a, { ecrire = () => ecrireAction(a), ...options } = {}) =>
+  suivre(ecrire, {
+    zone: `${ligneDe(a.id)} [data-amsg]`,
+    ligne: ligneDe(a.id),
+    focus: `${ligneDe(a.id)} [data-asave]`,
+    secours: (h) => `« ${a.titre} » enregistrée à ${h}`,
+    ...options,
   });
 /** Écrit une action dont les sous-actions changent ; le rendu suivant remet le curseur sur l'élément « focus ». */
-async function ecrireSous(a, m, focus, champ) {
-  if (!(await actWrite(a, null, m))) return false;
-  apresSous(focus, champ);
-  return true;
-}
+const ecrireSous = (a, zone, focus, champ, options) =>
+  suivre(() => ecrireAction(a), {
+    zone,
+    eclairer: ligneDe(a.id),
+    apres: () => apresSous(focus, champ),
+    ...options,
+  });
 /** Propose ou retire (null) des sous-actions dans les notes du manager direct. */
-async function ecrireNotes(a, sous, m, focus, champ) {
+function ecrireNotes(a, sous, zone, focus, champ) {
   const coach = meCid();
-  try {
-    if (!parNotes(a)) throw { code: "permission_denied" };
-    await patchDoc(cheminNotes(a.cid, coach), { sous: { [a.id]: sous } }, { cid: a.cid, coach });
-  } catch (e) {
-    m.className = "err";
-    m.textContent = messageErreur(e, "Refusé : droits insuffisants.");
-    return;
-  }
-  m.className = "saved";
-  m.textContent = "Enregistré";
-  apresSous(focus, champ);
+  return suivre(
+    async () => {
+      if (!parNotes(a)) throw { code: "permission_denied" };
+      await patchDoc(cheminNotes(a.cid, coach), { sous: { [a.id]: sous } }, { cid: a.cid, coach });
+    },
+    { zone, eclairer: ligneDe(a.id), apres: () => apresSous(focus, champ) },
+  );
 }
 function apresSous(focus, champ) {
   S.saFocus = focus;
@@ -238,10 +225,9 @@ function apresSous(focus, champ) {
   }
 }
 /** La sous-action affichée a pu être retirée ailleurs pendant une saisie, avant que la page se réaffiche. */
-function presente(a, sid, m) {
+function presente(a, sid, zone) {
   if ((a.sousActions || {})[sid]) return true;
-  m.className = "err";
-  m.textContent = "Sous-action retirée entre-temps : actualisez la page.";
+  dire(zone, "Sous-action retirée entre-temps : actualisez la page.");
   return false;
 }
 function bindSous() {
@@ -257,17 +243,25 @@ function bindSous() {
       (b) =>
         (b.onclick = () => {
           const a = action(aid),
-            m = li.querySelector("[data-pmsg]");
-          if (!presente(a, sid, m)) return;
-          a.sousActions[sid].etat = b.dataset.prep === "oui" ? "" : DECLINEE;
-          ecrireSous(a, m, "[data-prep]");
+            ligne = `[data-prop="${CSS.escape(li.dataset.prop)}"]`,
+            zone = `${ligne} [data-pmsg]`,
+            oui = b.dataset.prep === "oui";
+          if (!presente(a, sid, zone)) return;
+          a.sousActions[sid].etat = oui ? "" : DECLINEE;
+          const { titre } = a.sousActions[sid];
+          ecrireSous(a, zone, "", null, {
+            ligne,
+            liste: ".a-decider ul",
+            fait: oui ? "Acceptée" : "Déclinée",
+            secours: (h) => `« ${titre} » ${oui ? "acceptée" : "déclinée"} à ${h}`,
+          });
         }),
     );
   });
   document.querySelectorAll("tr[data-act]").forEach((tr) => {
     const id = tr.dataset.act,
-      ici = `tr[data-act="${CSS.escape(id)}"] `,
-      m = tr.querySelector("[data-smsg]");
+      ici = ligneDe(id) + " ",
+      m = ici + "[data-smsg]";
     tr.querySelectorAll("[data-sfait]").forEach(
       (b) =>
         (b.onclick = async () => {
@@ -275,9 +269,11 @@ function bindSous() {
           if (!presente(a, b.dataset.sfait, m)) return;
           const x = a.sousActions[b.dataset.sfait];
           x.fait = !x.fait;
-          b.setAttribute("aria-checked", String(x.fait));
-          if (!(await ecrireSous(a, m, ici + `[data-sfait="${CSS.escape(b.dataset.sfait)}"]`)))
-            b.setAttribute("aria-checked", String(!x.fait));
+          const montrer = (v) => b.setAttribute("aria-checked", String(v));
+          montrer(x.fait);
+          const focus = ici + `[data-sfait="${CSS.escape(b.dataset.sfait)}"]`,
+            apres = () => (montrer(x.fait), apresSous(focus));
+          if (!(await ecrireSous(a, m, focus, null, { apres }))) montrer(!x.fait);
         }),
     );
     tr.querySelectorAll("[data-sdel]").forEach(
@@ -304,8 +300,7 @@ function bindSous() {
     add.onclick = () => {
       const a = action(id);
       if (!champ.value.trim()) {
-        m.className = "err";
-        m.textContent = "Décrivez la sous-action.";
+        dire(m, "Décrivez la sous-action.");
         return;
       }
       S.saOuvert = id;
@@ -350,25 +345,12 @@ export function bindActs() {
   const add = $("#naAdd");
   if (add)
     add.onclick = async () => {
-      const m = $("#naMsg"),
-        t = $("#naT").value.trim(),
+      const t = $("#naT").value.trim(),
         u = $("#naU1").value.trim(),
         to = $("#naM").value.trim();
-      if (!t) {
-        m.className = "err";
-        m.textContent = "Décrivez l'action.";
-        return;
-      }
-      if (u && !okUrl(u)) {
-        m.className = "err";
-        m.textContent = "Le lien doit commencer par https://";
-        return;
-      }
-      if (to && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)) {
-        m.className = "err";
-        m.textContent = "Adresse de courriel invalide.";
-        return;
-      }
+      if (!t) return dire("#naMsg", "Décrivez l'action.");
+      if (u && !okUrl(u)) return dire("#naMsg", "Le lien doit commencer par https://");
+      if (to && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)) return dire("#naMsg", "Adresse de courriel invalide.");
       const ref = S.db.collection("actions").doc();
       const a = {
         id: ref.id,
@@ -384,10 +366,12 @@ export function bindActs() {
         mail: to ? { to, subject: $("#naMS").value.trim() || t, body: "" } : null,
         createdAt: new Date().toISOString(),
       };
-      if (await actWrite(a)) {
-        m.className = "saved";
-        m.textContent = "Action ajoutée";
-      }
+      return suivre(() => ecrireAction(a), {
+        zone: "#naMsg",
+        ligne: "#naForm",
+        eclairer: ligneDe(a.id),
+        fait: "Action ajoutée",
+      });
     };
   document.querySelectorAll("tr[data-act]").forEach((tr) => {
     const a = () => JSON.parse(JSON.stringify(S.actions.find((x) => x.id === tr.dataset.act)));
@@ -397,7 +381,7 @@ export function bindActs() {
         const x = a();
         x.statut = tr.querySelector("[data-ast]").value;
         x.note = tr.querySelector("[data-anote]").value.trim();
-        actWrite(x, tr);
+        enregistrer(x);
       };
     const st = tr.querySelector("[data-ast]");
     if (st && !sv) st.disabled = true;
@@ -405,29 +389,23 @@ export function bindActs() {
     if (al)
       al.onclick = () => {
         const x = a(),
-          u = tr.querySelector("[data-au]").value.trim(),
-          m = tr.querySelector("[data-amsg]");
-        if (!okUrl(u)) {
-          m.className = "err";
-          m.textContent = "Lien https:// requis.";
-          return;
-        }
+          u = tr.querySelector("[data-au]").value.trim();
+        if (!okUrl(u)) return dire(`${ligneDe(x.id)} [data-amsg]`, "Lien https:// requis.");
         x.liens = [...(x.liens || []), { label: tr.querySelector("[data-al]").value.trim() || "Document", url: u }];
-        actWrite(x, tr);
+        enregistrer(x);
       };
     tr.querySelectorAll("[data-adel]").forEach(
       (b) =>
         (b.onclick = () => {
           const x = a();
           x.liens.splice(Number(b.dataset.adel), 1);
-          actWrite(x, tr);
+          enregistrer(x);
         }),
     );
     const nx = tr.querySelector("[data-anext]");
     if (nx)
-      nx.onclick = async () => {
-        const x = a(),
-          m = tr.querySelector("[data-amsg]");
+      nx.onclick = () => {
+        const x = a();
         const ref = S.db.collection("actions").doc();
         const { week, echeance } = report(x);
         const copy = {
@@ -441,9 +419,21 @@ export function bindActs() {
           createdAt: new Date().toISOString(),
         };
         x.statut = "Reporté";
-        if (await actWrite(copy, tr)) await actWrite(x, tr);
-        m.className = "saved";
-        m.textContent = `Reportée à la semaine du ${fr(week)}`;
+        enregistrer(x, {
+          fait: (h) => `Reportée à la semaine du ${fr(week)}, à ${h}`,
+          secours: (h) => `« ${x.titre} » reportée à la semaine du ${fr(week)}, à ${h}`,
+          ecrire: async () => {
+            await ecrireAction(copy);
+            try {
+              await ecrireAction(x);
+            } catch (e) {
+              throw {
+                code: "partiel",
+                message: `La copie est créée pour la semaine du ${fr(week)}, mais cette action n'est pas encore marquée « Reporté ».`,
+              };
+            }
+          },
+        });
       };
     const cp = tr.querySelector("[data-acopy]");
     if (cp)

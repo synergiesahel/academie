@@ -57,7 +57,7 @@ export function vPresence() {
     const f = tele <= r.maxTele ? "Vert" : tele === r.maxTele + 1 ? "Orange" : "Rouge";
     if (f !== "Vert") over++;
     if (miss) missTeam++;
-    rows += `<tr data-pres="${esc(c.id)}"${c.id === meCid() ? ' class="moi"' : ""}><td class="entier" style="white-space:nowrap"><span class="tag">${esc(c.id)}</span> ${esc(c.nom)}</td>${cells}<td class="num" data-label="Télétravail">${tele} j</td><td data-label="Règle">${pill(f)}${miss ? ' <span class="pill Rouge">jour d\'équipe</span>' : ""}</td><td class="entier">${ro ? "" : `<div class="row"><button type="button" class="btn ghost" data-pcopie="${esc(c.id)}" title="Reprendre la semaine précédente, sans l'enregistrer">Recopier semaine</button><button type="button" class="btn ghost" data-psave="${esc(c.id)}">Enregistrer</button></div><span class="small" data-pmsg="${esc(c.id)}" role="status"></span>`}</td></tr>`;
+    rows += `<tr data-pres="${esc(c.id)}"${c.id === meCid() ? ' class="moi"' : ""}><td class="entier" style="white-space:nowrap"><span class="tag">${esc(c.id)}</span> ${esc(c.nom)}</td>${cells}<td class="num" data-label="Télétravail">${tele} j</td><td data-label="Règle">${pill(f)}${miss ? ' <span class="pill Rouge">jour d\'équipe</span>' : ""}</td><td class="entier">${ro ? "" : `<div class="row"><button type="button" class="btn ghost" data-pcopie="${esc(c.id)}" title="Reprendre la semaine précédente, sans l'enregistrer">Recopier semaine</button><button type="button" class="btn ghost" data-psave="${esc(c.id)}">Enregistrer</button></div><span class="small" data-pmsg="${esc(c.id)}_${esc(S.week)}"></span>`}</td></tr>`;
   }
   if (!moi)
     h += `<div class="tiles">${tile(

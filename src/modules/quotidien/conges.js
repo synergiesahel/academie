@@ -20,6 +20,7 @@ import {
 } from "./service.js";
 import { pill } from "../../ui/badge.js";
 import { head } from "../../ui/page-header.js";
+import { emplacementPage } from "../../ui/retour.js";
 
 const LTYPES = [
   "Congé annuel",
@@ -44,7 +45,7 @@ function carteDecision(l) {
     champ = `commentaire-${esc(l.id)}`;
   return `<li data-leave="${esc(l.id)}"><div><p class="titre"><b>${nom}</b> · ${esc(l.type)}${reserves(l)}</p>
    <p class="small">${l.from === l.to ? `Le ${fr(l.from)}` : `Du ${fr(l.from)} au ${fr(l.to)}`} · ${l.heures ? `${esc(l.heures)} h` : jours(workDays(l.from, l.to))}${l.permission ? ` · ${esc(l.permission)}` : ""}</p>${l.motif ? `<p class="small muted">${esc(l.motif)}</p>` : ""}${relais ? `<p class="small muted">Relais : ${esc(mg.nom)} n'a pas répondu depuis ${jours(joursDAttente(l))}.</p>` : ""}</div>
-   <div class="reponse"><label for="${champ}">Commentaire <input id="${champ}" data-lcom></label>${l.type === "Arrêt maladie" ? '<label class="small coche"><input type="checkbox" data-ljus> certificat reçu</label>' : ""}<div class="row"><button type="button" class="btn" data-ldec="Approuvée" aria-label="Approuver la demande de ${nom}">Approuver</button><button type="button" class="btn ghost" data-ldec="Refusée" aria-label="Refuser la demande de ${nom}">Refuser</button><span class="small" data-lmsg role="status"></span></div></div></li>`;
+   <div class="reponse"><label for="${champ}">Commentaire <input id="${champ}" data-lcom></label>${l.type === "Arrêt maladie" ? '<label class="small coche"><input type="checkbox" data-ljus> certificat reçu</label>' : ""}<div class="row"><button type="button" class="btn" data-ldec="Approuvée" aria-label="Approuver la demande de ${nom}">Approuver</button><button type="button" class="btn ghost" data-ldec="Refusée" aria-label="Refuser la demande de ${nom}">Refuser</button><span class="small" data-lmsg></span></div></div></li>`;
 }
 export function vConges() {
   const r = rhs(),
@@ -56,11 +57,12 @@ export function vConges() {
     `Le consultant dépose sa demande, son manager direct l'approuve ou la refuse. Sans réponse après ${jours(r.relaisConge)}, la gérante décide. Une demande décidée ne change plus. Les demandes approuvées apparaissent dans le planning de présence.`,
   );
   const aDecider = ro || moi ? [] : congesADecider().sort((a, b) => a.from.localeCompare(b.from));
+  h += emplacementPage();
   if (aDecider.length)
     h += `<section class="panel a-decider" aria-labelledby="lDecT"><h3 id="lDecT">À décider (${aDecider.length})</h3><ul>${aDecider.map(carteDecision).join("")}</ul></section>`;
   let formulaire = "";
   if (!ro && (adm || meCid()))
-    formulaire = `<h2>Nouvelle demande</h2><div class="panel"><div class="champs">
+    formulaire = `<h2>Nouvelle demande</h2><div class="panel" id="lForm"><div class="champs">
    ${adm ? `<label>Personne <select id="lC">${S.team.map((t) => `<option value="${esc(t.id)}" ${t.id === meCid() ? "selected" : ""}>${esc(t.nom)}</option>`).join("")}</select></label>` : `<input type="hidden" id="lC" value="${esc(meCid())}">`}
    <label>Type <select id="lT">${LTYPES.map((t) => `<option>${t}</option>`).join("")}</select></label>
    <label id="lPbloc" hidden>Motif de permission (art. 17) <select id="lP"><option value="">choisir</option>${PERMS.map(([m, d]) => `<option value="${esc(m)}">${esc(m)} · ${d} j</option>`).join("")}</select></label>
