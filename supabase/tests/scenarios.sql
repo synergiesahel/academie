@@ -55,3 +55,22 @@ insert into tests.scenarios values ('S22','C06 ne lit plus les notes de son anci
 insert into tests.scenarios values ('S23','C05 ne lit plus ni ne modifie les notes de C06','0 refusé',
   tests.agir('senior', $$select count(*)::text from academie.docs where path='notes/C06_C05'$$) || ' ' ||
   tests.essai('senior', 'ecrire', $$update academie.docs set data = data || '{"items":{}}' where path='notes/C06_C05'$$));
+
+-- Sous-actions proposées par le manager direct, dans ses notes (champ « sous », src/core/notes.js). Aucun droit nouveau.
+select tests.agir('impl', $$insert into academie.docs (path,data) values ('suivi/00000000-0000-4000-8000-000000000007','{"cid":"C07","actions":{"a1":{"titre":"Rapport"}}}') on conflict (path) do nothing returning 'ok'$$) \g /dev/null
+insert into tests.scenarios values ('S24','C06, manager direct de C07, propose une sous-action','ok',
+  tests.agir('associate', $$update academie.docs set data = data || '{"sous":{"a1":{"s1":{"titre":"Relire","par":"Personne C06"}}}}' where path='notes/C07_C06' returning 'ok'$$));
+insert into tests.scenarios values ('S25','C07 lit la proposition de son manager','Relire',
+  tests.agir('impl', $$select data->'sous'->'a1'->'s1'->>'titre' from academie.docs where path='notes/C07_C06'$$));
+insert into tests.scenarios values ('S26','C07 ne change pas la proposition, et C06 n''écrit pas dans le suivi de C07','refusé refusé',
+  tests.essai('impl', 'ecrire', $$update academie.docs set data = data || '{"sous":{}}' where path='notes/C07_C06'$$) || ' ' ||
+  tests.essai('associate', 'ecrire', $$update academie.docs set data = data || '{"actions":{}}' where path='suivi/00000000-0000-4000-8000-000000000007'$$));
+insert into tests.scenarios values ('S27','Une personne qui n''encadre pas C07 ne lui propose rien (C08, C05)','refusé refusé',
+  tests.essai('stagiaire', 'ecrire', $$insert into academie.docs (path,data) values ('notes/C07_C08','{"cid":"C07","coach":"C08","sous":{}}')$$) || ' ' ||
+  tests.essai('senior', 'ecrire', $$insert into academie.docs (path,data) values ('notes/C07_C05','{"cid":"C07","coach":"C05","sous":{}}')$$));
+-- Personne ne lit la proposition sans lire déjà le suivi de C07, donc ses actions.
+insert into tests.scenarios select 'S28', 'Lecteurs de la proposition qui ne lisent pas le suivi de C07', '',
+  coalesce(string_agg(cle, ', '), '') from tests.personas
+  where cle <> 'hors'
+    and tests.essai(cle, 'lire', $$select count(*)::text from academie.docs where path='notes/C07_C06'$$) = '1'
+    and tests.essai(cle, 'lire', $$select count(*)::text from academie.docs where path='suivi/00000000-0000-4000-8000-000000000007'$$) <> '1';

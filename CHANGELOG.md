@@ -1,5 +1,11 @@
 # Journal des modifications
 
+## Sous-actions proposées par le manager (à paraître)
+
+- Le manager direct propose une sous-action aux personnes qu'il encadre, depuis la page Actions, sans autre droit sur l'action. La personne répond « Accepter » ou « Décliner » comme pour une proposition de la direction ; le manager voit la réponse et retire une proposition tant qu'elle est en attente.
+- La proposition est rangée dans ses notes de manager (`notes`, champ `sous`), que la base lui ouvre déjà. La réponse s'écrit dans l'action de la personne. Aucun changement de la base ni des droits.
+- Après un changement de manager, les propositions sans réponse de l'ancien ne s'affichent plus.
+
 ## Comptabilité : les tableaux sur téléphone (à paraître)
 
 - Prestataires, Bailleurs et les autres listes de la Comptabilité qui portent un bouton : sur téléphone, chaque ligne se lit en carte, avec l'intitulé de chaque valeur. Les montants ne passent plus sous les boutons.
@@ -31,7 +37,7 @@
 - La gérante, la direction et RH et support proposent une sous-action à une autre personne. La proposition apparaît en haut de la page Actions de cette personne et dans son accueil ; elle répond « Accepter » ou « Décliner ». Une proposition déclinée reste visible de l'administration, qui peut la retirer.
 - « Reporter » reprend les sous-actions, faites ou non, et les propositions sans réponse.
 - Sur téléphone, chaque action se lit en carte, sans défilement de côté.
-- Aucun changement de la base ni des droits : les sous-actions sont rangées dans l'action. Un manager direct sans rôle d'administration les lit, sans pouvoir en proposer.
+- Aucun changement de la base ni des droits : les sous-actions sont rangées dans l'action.
 
 ## Accueil : la quinzaine sur une échelle (à paraître)
 

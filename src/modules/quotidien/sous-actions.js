@@ -4,6 +4,7 @@
  * sousActions: { <id>: { titre, fait, etat, par, at } }. etat vide : retenue ;
  * « proposée » : attend la réponse de la personne responsable ; « déclinée ».
  * Une sous-action retirée vaut null, car l'écriture partielle fusionne les objets.
+ * manager : proposition lue dans les notes du manager direct (core/notes.js), pas encore dans l'action.
  * Module sans dépendance, testé par tests/sous-actions.test.js.
  */
 export const PROPOSEE = "proposée",
@@ -40,10 +41,30 @@ export function creer(titres, { par = "", at = new Date().toISOString() } = {}) 
   );
 }
 
+/**
+ * Action telle qu'on l'enregistre : les propositions du manager restent dans ses notes tant que la
+ * personne n'a pas répondu ; une fois tranchées, elles entrent dans l'action.
+ */
+export function aEnregistrer(a) {
+  if (!a.sousActions) return a;
+  return {
+    ...a,
+    sousActions: Object.fromEntries(
+      Object.entries(a.sousActions)
+        .filter(([, x]) => !(x && x.manager && x.etat === PROPOSEE))
+        .map(([id, x]) => {
+          if (!x || !x.manager) return [id, x];
+          const { manager, ...reste } = x;
+          return [id, reste];
+        }),
+    ),
+  };
+}
+
 /** Sous-actions reprises par une action reportée : faites, à faire et proposées, sans les déclinées. */
 export const pourReport = (a) =>
   Object.fromEntries(
     sousActions(a)
       .filter((x) => x.etat !== DECLINEE)
-      .map(({ id, ...x }) => [id, x]),
+      .map(({ id, manager, ...x }) => [id, x]),
   );

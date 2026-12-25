@@ -7,15 +7,26 @@
  */
 import { BUREAUX } from "../../config/constants.js";
 import { patchDoc, selfPatch } from "../../core/data.js";
+import { cheminNotes } from "../../core/notes.js";
 import { $ } from "../../core/dom.js";
 import { addDays, esc, fr, monday, pct, semaine, todayIso } from "../../core/format.js";
-import { canEditFor, meCid, myNom, peut, scopeIds, teamView, uidOf, vueMoi } from "../../core/permissions.js";
+import {
+  canEditFor,
+  isCoachOf,
+  meCid,
+  myNom,
+  peut,
+  scopeIds,
+  teamView,
+  uidOf,
+  vueMoi,
+} from "../../core/permissions.js";
 import { render } from "../../core/router.js";
 import { S } from "../../core/state.js";
 import { coachName, feu } from "../performance/service.js";
 import { actionEnRetard, report } from "./retards.js";
 import { bureauOf, mesPropositions } from "./service.js";
-import { avancement, creer, DECLINEE, pourReport, PROPOSEE, sousActions } from "./sous-actions.js";
+import { aEnregistrer, avancement, creer, DECLINEE, pourReport, PROPOSEE, sousActions } from "./sous-actions.js";
 import { tile } from "../../ui/indicator-card.js";
 import { gmailLink, okUrl, outlookLink } from "../../ui/mail-links.js";
 import { head } from "../../ui/page-header.js";
@@ -44,27 +55,28 @@ function carteProposition({ a, x }) {
    <p class="small">Pour l'action « ${esc(a.titre)} », semaine du ${fr(a.week)}${x.par ? ` · proposée par ${esc(x.par)}` : ""}</p></div>
    <div class="row"><button type="button" class="btn" data-prep="oui" aria-label="Accepter la sous-action : ${t}">Accepter</button><button type="button" class="btn ghost" data-prep="non" aria-label="Décliner la sous-action : ${t}">Décliner</button><span class="small" data-pmsg role="status"></span></div></li>`;
 }
-/** Sous-actions d'une action : cases à cocher, propositions, ajout. */
-function blocSous(a, ro) {
+/** Manager direct sans droit d'écrire l'action : il propose par ses notes (core/notes.js). */
+const parNotes = (a) => !canEditFor(a.cid) && isCoachOf(a.cid) && !!uidOf(a.cid);
+/** Sous-actions d'une action : cases à cocher, propositions, ajout. « manager » : proposer sans rien modifier d'autre. */
+function blocSous(a, ro, manager) {
   const ouverte = a.statut !== "Terminé" && a.statut !== "Reporté",
-    propose = aProposer(a),
+    propose = manager || (!ro && aProposer(a)),
     L = sousActions(a).filter(
-      (x) => !x.etat || (x.etat === PROPOSEE && ouverte) || (x.etat === DECLINEE && ouverte && !ro && propose),
+      (x) => !x.etat || (x.etat === PROPOSEE && ouverte) || (x.etat === DECLINEE && ouverte && propose),
     ),
     { fait, total } = avancement(a);
-  if (!L.length && (ro || !ouverte)) return "";
+  if (!L.length && ((ro && !manager) || !ouverte)) return "";
   const ligne = (x) => {
     const t = esc(x.titre),
-      retirer =
-        ro || (x.etat && !propose)
-          ? ""
-          : ` <button type="button" class="btn ghost" data-sdel="${esc(x.id)}" title="Retirer" aria-label="Retirer la sous-action : ${t}">×</button>`;
+      retirer = (manager ? !x.manager : ro || (x.etat && !propose))
+        ? ""
+        : ` <button type="button" class="btn ghost" data-sdel="${esc(x.id)}" title="Retirer" aria-label="Retirer la sous-action : ${t}">×</button>`;
     return x.etat
       ? `<li><span class="attente">${t} <span class="pill ${x.etat === PROPOSEE ? "Orange" : ""}">${esc(x.etat)}</span>${x.par ? ` <span class="muted">par ${esc(x.par)}</span>` : ""}</span>${retirer}</li>`
       : `<li><button type="button" class="case" role="checkbox" aria-checked="${!!x.fait}" data-sfait="${esc(x.id)}" ${ro ? "disabled" : ""}><span>${t}</span></button>${retirer}</li>`;
   };
   return `<div class="sous">${total ? `<div class="compte">Sous-actions faites : ${fait} sur ${total}</div>` : ""}${L.length ? `<ul>${L.map(ligne).join("")}</ul>` : ""}${
-    ro || !ouverte
+    (ro && !manager) || !ouverte
       ? ""
       : `<details ${S.saOuvert === a.id ? "open" : ""}><summary>${propose ? "Proposer sous-action" : "Ajouter sous-action"}</summary><div class="row"><input data-stitre maxlength="200" aria-label="Sous-action"><button type="button" class="btn ghost" data-sadd>${propose ? "Proposer" : "Ajouter"}</button></div></details>`
   }<span data-smsg role="status"></span></div>`;
@@ -137,7 +149,7 @@ export function vActions() {
     `<div class="tw cartes"><table><thead><tr><th>Action</th><th>Responsable</th><th>Échéance</th><th>Statut</th><th></th></tr></thead><tbody>${L.map(
       (a) => {
         const ro = RO0 || !canEditFor(a.cid);
-        return `<tr data-act="${esc(a.id)}"><td class="entier" style="min-width:200px"><b>${esc(a.titre)}</b>${a.priorite === "Haute" ? ' <span class="pill Rouge">priorité haute</span>' : ""}${late(a) ? ' <span class="pill Rouge">en retard</span>' : ""}${dansRetards ? `<div class="small muted">Semaine du ${fr(a.week)}</div>` : ""}${a.note ? `<div class="small muted">${esc(a.note)}</div>` : ""}${blocSous(a, ro)}${mailBlock(a)}
+        return `<tr data-act="${esc(a.id)}"><td class="entier" style="min-width:200px"><b>${esc(a.titre)}</b>${a.priorite === "Haute" ? ' <span class="pill Rouge">priorité haute</span>' : ""}${late(a) ? ' <span class="pill Rouge">en retard</span>' : ""}${dansRetards ? `<div class="small muted">Semaine du ${fr(a.week)}</div>` : ""}${a.note ? `<div class="small muted">${esc(a.note)}</div>` : ""}${blocSous(a, ro, !RO0 && parNotes(a))}${mailBlock(a)}
         ${(a.liens || []).map((l, i) => `<div class="small"><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label || "Document")}</a>${ro ? "" : ` <button type="button" class="btn ghost" style="padding:0 6px" data-adel="${i}" title="Retirer ce lien" aria-label="Retirer ce lien">×</button>`}</div>`).join("")}
         ${ro ? "" : `<details class="small" style="margin-top:6px"><summary>Ajouter lien</summary><div class="row" style="gap:4px;margin-top:6px"><input data-al aria-label="Libellé du lien" placeholder="libellé" style="width:90px"><input data-au aria-label="Adresse du lien" placeholder="https://…" style="width:150px"><button type="button" class="btn ghost" style="padding:1px 8px" data-aaddl>Joindre</button></div></details>`}</td>
       <td class="small" style="white-space:nowrap" data-label="Responsable">${esc(coachName(a.cid))}</td><td data-label="Échéance">${fr(a.echeance)}</td>
@@ -166,7 +178,7 @@ export function vActions() {
 async function actWrite(a, tr, m = tr ? tr.querySelector("[data-amsg]") : $("#naMsg")) {
   try {
     if (!canEditFor(a.cid)) throw 0;
-    const { _self, ...x } = a,
+    const { _self, ...x } = aEnregistrer(a),
       u = _self || uidOf(a.cid);
     if (!peut("equipe.ecrire")) {
       const { id, cid, ...body } = x;
@@ -198,6 +210,25 @@ const saisieEnCours = () =>
 /** Écrit une action dont les sous-actions changent ; le rendu suivant remet le curseur sur l'élément « focus ». */
 async function ecrireSous(a, m, focus, champ) {
   if (!(await actWrite(a, null, m))) return false;
+  apresSous(focus, champ);
+  return true;
+}
+/** Propose ou retire (null) des sous-actions dans les notes du manager direct. */
+async function ecrireNotes(a, sous, m, focus, champ) {
+  const coach = meCid();
+  try {
+    if (!parNotes(a)) throw { code: "permission_denied" };
+    await patchDoc(cheminNotes(a.cid, coach), { sous: { [a.id]: sous } }, { cid: a.cid, coach });
+  } catch (e) {
+    m.className = "err";
+    m.textContent = messageErreur(e, "Refusé : droits insuffisants.");
+    return;
+  }
+  m.className = "saved";
+  m.textContent = "Enregistré";
+  apresSous(focus, champ);
+}
+function apresSous(focus, champ) {
   S.saFocus = focus;
   if (champ) champ.value = "";
   /* La liste se réaffiche tout de suite, sauf si une saisie de la page serait perdue. */
@@ -205,7 +236,6 @@ async function ecrireSous(a, m, focus, champ) {
     S.dirty = false;
     if (document.activeElement) document.activeElement.blur();
   }
-  return true;
 }
 /** La sous-action affichée a pu être retirée ailleurs pendant une saisie, avant que la page se réaffiche. */
 function presente(a, sid, m) {
@@ -255,6 +285,7 @@ function bindSous() {
         (b.onclick = () => {
           const a = action(id);
           if (!presente(a, b.dataset.sdel, m)) return;
+          if (parNotes(a)) return ecrireNotes(a, { [b.dataset.sdel]: null }, m, ici + ".sous summary");
           a.sousActions[b.dataset.sdel] = null;
           ecrireSous(a, m, ici + ".sous summary");
         }),
@@ -277,8 +308,10 @@ function bindSous() {
         m.textContent = "Décrivez la sous-action.";
         return;
       }
-      a.sousActions = { ...a.sousActions, ...creer([champ.value], { par: aProposer(a) ? myNom() : "" }) };
       S.saOuvert = id;
+      const neuve = creer([champ.value], { par: aProposer(a) ? myNom() : "" });
+      if (parNotes(a)) return ecrireNotes(a, neuve, m, ici + "[data-stitre]", champ);
+      a.sousActions = { ...a.sousActions, ...neuve };
       ecrireSous(a, m, ici + "[data-stitre]", champ);
     };
   });
