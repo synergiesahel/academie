@@ -2127,7 +2127,7 @@
     ]
   },
   "t8": {
-    "avant": "400d537",
+    "avant": "8832bc1",
     "apres": "parcours/t8-sous-pages-allegees",
     "scenarios": [
       {
@@ -2694,6 +2694,66 @@
         "url": "/references/mode-d-emploi",
         "cote": "apres",
         "sansImage": true,
+        "mesurer": [
+          ".subtabs-liste [role=tab]",
+          ".subtabs-pas",
+          "section.subsec:not([hidden]) > .subsuite"
+        ]
+      },
+      {
+        "nom": "prestataires-gerante",
+        "role": "Gérante",
+        "url": "/comptabilite/prestataires",
+        "mesurer": [
+          ".subtabs-liste [role=tab]",
+          ".subtabs-pas",
+          "section.subsec:not([hidden]) > .subsuite"
+        ]
+      },
+      {
+        "nom": "prestataires-direction",
+        "role": "Direction",
+        "url": "/comptabilite/prestataires",
+        "mesurer": [
+          ".subtabs-liste [role=tab]",
+          ".subtabs-pas",
+          "section.subsec:not([hidden]) > .subsuite"
+        ]
+      },
+      {
+        "nom": "prestataires-rh",
+        "role": "RH et support",
+        "url": "/comptabilite/prestataires",
+        "mesurer": [
+          ".subtabs-liste [role=tab]",
+          ".subtabs-pas",
+          "section.subsec:not([hidden]) > .subsuite"
+        ]
+      },
+      {
+        "nom": "bailleurs-gerante",
+        "role": "Gérante",
+        "url": "/comptabilite/comptes",
+        "etapes": [
+          {
+            "clic": ".subtabs-liste button:has-text(\"Bailleurs\")"
+          }
+        ],
+        "mesurer": [
+          ".subtabs-liste [role=tab]",
+          ".subtabs-pas",
+          "section.subsec:not([hidden]) > .subsuite"
+        ]
+      },
+      {
+        "nom": "bailleurs-direction",
+        "role": "Direction",
+        "url": "/comptabilite/comptes",
+        "etapes": [
+          {
+            "clic": ".subtabs-liste button:has-text(\"Bailleurs\")"
+          }
+        ],
         "mesurer": [
           ".subtabs-liste [role=tab]",
           ".subtabs-pas",
