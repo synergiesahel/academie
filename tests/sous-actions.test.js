@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { register } from "node:module";
 import {
+  aEnregistrer,
   avancement,
   creer,
   DECLINEE,
@@ -13,6 +14,7 @@ import {
   retenues,
   sousActions,
 } from "../src/modules/quotidien/sous-actions.js";
+import { fusionnerPropositions } from "../src/core/notes.js";
 import { clientSimule } from "./profils/client-simule.mjs";
 
 const lire = (f) => readFileSync(new URL("../src/" + f, import.meta.url), "utf8");
@@ -108,4 +110,60 @@ test("deux saisies simultanées sur la même action se gardent toutes les deux",
 test("l'accueil et la page Actions lisent les propositions avec la même fonction", () => {
   assert.match(lire("modules/accueil/pilotage.js"), /const props = mesPropositions\(\)/);
   assert.match(lire("modules/quotidien/actions.js"), /mesPropositions\(\)/);
+});
+
+const equipe = [{ id: "C05", coach: "C02" }];
+const note = (x) => ({
+  cid: "C05",
+  coach: "C02",
+  sous: { a1: { m1: { titre: "Synthèse", par: "M. Démo", at: AT } } },
+  ...x,
+});
+
+test("manager : sa proposition s'ajoute à l'action de la personne, sans la modifier", () => {
+  const a = exemple(),
+    [b] = fusionnerPropositions([a], equipe, [note()]);
+  assert.equal("m1" in a.sousActions, false);
+  assert.deepEqual(b.sousActions.m1, {
+    titre: "Synthèse",
+    fait: false,
+    etat: PROPOSEE,
+    par: "M. Démo",
+    at: AT,
+    manager: true,
+  });
+  assert.equal(proposees(b).length, 2);
+  assert.deepEqual(avancement(b), { fait: 1, total: 2 });
+});
+
+test("manager : ni l'ancien manager, ni l'action d'une autre personne, ni une proposition retirée", () => {
+  const sans = (sources, a = action()) => proposees(fusionnerPropositions([a], equipe, sources)[0]).length;
+  assert.equal(sans([note()]), 1);
+  assert.equal(sans([note({ coach: "C09" })]), 0);
+  assert.equal(sans([note()], action({ cid: "C06" })), 0);
+  assert.equal(sans([note({ sous: { a1: { m1: null } } })]), 0);
+  assert.equal(sans([{ cid: "C05", coach: "C02", items: {} }]), 0);
+});
+
+test("manager : une réponse, même suivie d'un retrait, ferme la proposition", () => {
+  for (const x of [{ titre: "Synthèse", etat: "", fait: true }, { titre: "Synthèse", etat: DECLINEE }, null]) {
+    const [b] = fusionnerPropositions([action({ sousActions: { m1: x } })], equipe, [note()]);
+    assert.deepEqual(b.sousActions, { m1: x });
+  }
+});
+
+test("manager : sans réponse, la proposition reste dans ses notes ; acceptée ou reportée, elle entre dans l'action", () => {
+  const [b] = fusionnerPropositions([exemple()], equipe, [note()]);
+  assert.equal("m1" in aEnregistrer(b).sousActions, false);
+  assert.equal(aEnregistrer(b).sousActions.s5, null);
+  b.sousActions.m1.etat = "";
+  assert.deepEqual(aEnregistrer(b).sousActions.m1, {
+    titre: "Synthèse",
+    fait: false,
+    etat: "",
+    par: "M. Démo",
+    at: AT,
+  });
+  const [c] = fusionnerPropositions([exemple()], equipe, [note()]);
+  assert.deepEqual(pourReport(c).m1, { titre: "Synthèse", fait: false, etat: PROPOSEE, par: "M. Démo", at: AT });
 });

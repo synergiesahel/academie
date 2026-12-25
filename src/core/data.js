@@ -6,7 +6,7 @@
  * (announce, collections demandes et suivi).
  */
 import { nowIso, todayIso } from "./format.js";
-import { fusionnerNotes } from "./notes.js";
+import { fusionnerNotes, fusionnerPropositions } from "./notes.js";
 import { meCid, peut } from "./permissions.js";
 import { S } from "./state.js";
 
@@ -79,7 +79,11 @@ export function remerge() {
   }
   /* Une action partagée, reprise ensuite dans l'espace de la personne, garde son identifiant : la version
      de l'espace personnel, plus récente, remplace la première au lieu de s'ajouter. */
-  S.actions = [...new Map(acts.map((a) => [a.id, a])).values()];
+  S.actions = fusionnerPropositions(
+    [...new Map(acts.map((a) => [a.id, a])).values()],
+    S.team,
+    Object.values(R.notes || {}),
+  );
   const livr = { ...(R.livr || {}) };
   for (const [u, d] of Object.entries(S.sv)) {
     const cid = cidOf(u);
