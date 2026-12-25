@@ -107,6 +107,10 @@ main > .top > :not(.top-photo) {
     height: 140px;
     margin: 0;
   }
+  /* À cette taille, la légende couvrirait la photo ; le texte de remplacement la reprend. */
+  main > .top-accueil .top-photo figcaption {
+    display: none;
+  }
   .top-accueil .compteur .v {
     font-size: 30px;
   }
