@@ -1,0 +1,917 @@
+[
+ {
+  "nom": "achats-associate-1047-apres.png",
+  "role": "Associate",
+  "adresse": "/references/procedures",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".procedure": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 304,
+     "bottom": 680,
+     "left": 306,
+     "right": 1005
+    }
+   },
+   ".procedure dt": {
+    "nombre": 5,
+    "entiersAlEcran": 5,
+    "premier": {
+     "top": 453,
+     "bottom": 499,
+     "left": 306,
+     "right": 441
+    }
+   },
+   ".subtabs button": {
+    "nombre": 5,
+    "entiersAlEcran": 5,
+    "premier": {
+     "top": 239,
+     "bottom": 284,
+     "left": 306,
+     "right": 384
+    }
+   }
+  },
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "achats-associate-1366-apres.png",
+  "role": "Associate",
+  "adresse": "/references/procedures",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".procedure": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 316,
+     "bottom": 697,
+     "left": 319,
+     "right": 1069
+    }
+   },
+   ".procedure dt": {
+    "nombre": 5,
+    "entiersAlEcran": 5,
+    "premier": {
+     "top": 471,
+     "bottom": 517,
+     "left": 319,
+     "right": 454
+    }
+   },
+   ".subtabs button": {
+    "nombre": 5,
+    "entiersAlEcran": 5,
+    "premier": {
+     "top": 251,
+     "bottom": 296,
+     "left": 319,
+     "right": 396
+    }
+   }
+  },
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "achats-associate-390-apres.png",
+  "role": "Associate",
+  "adresse": "/references/procedures",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".procedure": {
+    "nombre": 1,
+    "entiersAlEcran": 0,
+    "premier": {
+     "top": 302,
+     "bottom": 952,
+     "left": 24,
+     "right": 366
+    }
+   },
+   ".procedure dt": {
+    "nombre": 5,
+    "entiersAlEcran": 4,
+    "premier": {
+     "top": 492,
+     "bottom": 515,
+     "left": 24,
+     "right": 366
+    }
+   },
+   ".subtabs button": {
+    "nombre": 7,
+    "entiersAlEcran": 5,
+    "premier": {
+     "top": 237,
+     "bottom": 282,
+     "left": 24,
+     "right": 102
+    }
+   }
+  },
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "achats-gerante-1047-apres.png",
+  "role": "Gérante",
+  "adresse": "/references/procedures",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".procedure": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 304,
+     "bottom": 680,
+     "left": 306,
+     "right": 1005
+    }
+   },
+   ".procedure dt": {
+    "nombre": 5,
+    "entiersAlEcran": 5,
+    "premier": {
+     "top": 453,
+     "bottom": 499,
+     "left": 306,
+     "right": 441
+    }
+   },
+   ".subtabs button": {
+    "nombre": 5,
+    "entiersAlEcran": 5,
+    "premier": {
+     "top": 239,
+     "bottom": 284,
+     "left": 306,
+     "right": 384
+    }
+   }
+  },
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "achats-gerante-1366-apres.png",
+  "role": "Gérante",
+  "adresse": "/references/procedures",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".procedure": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 316,
+     "bottom": 697,
+     "left": 319,
+     "right": 1069
+    }
+   },
+   ".procedure dt": {
+    "nombre": 5,
+    "entiersAlEcran": 5,
+    "premier": {
+     "top": 471,
+     "bottom": 517,
+     "left": 319,
+     "right": 454
+    }
+   },
+   ".subtabs button": {
+    "nombre": 5,
+    "entiersAlEcran": 5,
+    "premier": {
+     "top": 251,
+     "bottom": 296,
+     "left": 319,
+     "right": 396
+    }
+   }
+  },
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "achats-gerante-390-apres.png",
+  "role": "Gérante",
+  "adresse": "/references/procedures",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".procedure": {
+    "nombre": 1,
+    "entiersAlEcran": 0,
+    "premier": {
+     "top": 302,
+     "bottom": 952,
+     "left": 24,
+     "right": 366
+    }
+   },
+   ".procedure dt": {
+    "nombre": 5,
+    "entiersAlEcran": 4,
+    "premier": {
+     "top": 492,
+     "bottom": 515,
+     "left": 24,
+     "right": 366
+    }
+   },
+   ".subtabs button": {
+    "nombre": 7,
+    "entiersAlEcran": 5,
+    "premier": {
+     "top": 237,
+     "bottom": 282,
+     "left": 24,
+     "right": 102
+    }
+   }
+  },
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "achats-stagiaire-1047-apres.png",
+  "role": "Stagiaire",
+  "adresse": "/references/procedures",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".procedure": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 304,
+     "bottom": 680,
+     "left": 306,
+     "right": 1005
+    }
+   },
+   ".procedure dt": {
+    "nombre": 5,
+    "entiersAlEcran": 5,
+    "premier": {
+     "top": 453,
+     "bottom": 499,
+     "left": 306,
+     "right": 441
+    }
+   },
+   ".subtabs button": {
+    "nombre": 5,
+    "entiersAlEcran": 5,
+    "premier": {
+     "top": 239,
+     "bottom": 284,
+     "left": 306,
+     "right": 384
+    }
+   }
+  },
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "achats-stagiaire-1366-apres.png",
+  "role": "Stagiaire",
+  "adresse": "/references/procedures",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".procedure": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 316,
+     "bottom": 697,
+     "left": 319,
+     "right": 1069
+    }
+   },
+   ".procedure dt": {
+    "nombre": 5,
+    "entiersAlEcran": 5,
+    "premier": {
+     "top": 471,
+     "bottom": 517,
+     "left": 319,
+     "right": 454
+    }
+   },
+   ".subtabs button": {
+    "nombre": 5,
+    "entiersAlEcran": 5,
+    "premier": {
+     "top": 251,
+     "bottom": 296,
+     "left": 319,
+     "right": 396
+    }
+   }
+  },
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "achats-stagiaire-390-apres.png",
+  "role": "Stagiaire",
+  "adresse": "/references/procedures",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".procedure": {
+    "nombre": 1,
+    "entiersAlEcran": 0,
+    "premier": {
+     "top": 302,
+     "bottom": 952,
+     "left": 24,
+     "right": 366
+    }
+   },
+   ".procedure dt": {
+    "nombre": 5,
+    "entiersAlEcran": 4,
+    "premier": {
+     "top": 492,
+     "bottom": 515,
+     "left": 24,
+     "right": 366
+    }
+   },
+   ".subtabs button": {
+    "nombre": 7,
+    "entiersAlEcran": 5,
+    "premier": {
+     "top": 237,
+     "bottom": 282,
+     "left": 24,
+     "right": 102
+    }
+   }
+  },
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "biens-associate-1047-apres.png",
+  "role": "Associate",
+  "adresse": "/references/procedures",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".procedure": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 304,
+     "bottom": 506,
+     "left": 306,
+     "right": 1005
+    }
+   },
+   ".procedure dt": {
+    "nombre": 3,
+    "entiersAlEcran": 3,
+    "premier": {
+     "top": 357,
+     "bottom": 404,
+     "left": 306,
+     "right": 441
+    }
+   },
+   ".subtabs button": {
+    "nombre": 5,
+    "entiersAlEcran": 5,
+    "premier": {
+     "top": 239,
+     "bottom": 284,
+     "left": 306,
+     "right": 382
+    }
+   }
+  },
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "biens-associate-1366-apres.png",
+  "role": "Associate",
+  "adresse": "/references/procedures",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".procedure": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 316,
+     "bottom": 523,
+     "left": 319,
+     "right": 1069
+    }
+   },
+   ".procedure dt": {
+    "nombre": 3,
+    "entiersAlEcran": 3,
+    "premier": {
+     "top": 375,
+     "bottom": 422,
+     "left": 319,
+     "right": 454
+    }
+   },
+   ".subtabs button": {
+    "nombre": 5,
+    "entiersAlEcran": 5,
+    "premier": {
+     "top": 251,
+     "bottom": 296,
+     "left": 319,
+     "right": 395
+    }
+   }
+  },
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "biens-associate-390-apres.png",
+  "role": "Associate",
+  "adresse": "/references/procedures",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".procedure": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 302,
+     "bottom": 657,
+     "left": 24,
+     "right": 366
+    }
+   },
+   ".procedure dt": {
+    "nombre": 3,
+    "entiersAlEcran": 3,
+    "premier": {
+     "top": 350,
+     "bottom": 373,
+     "left": 24,
+     "right": 366
+    }
+   },
+   ".subtabs button": {
+    "nombre": 7,
+    "entiersAlEcran": 5,
+    "premier": {
+     "top": 237,
+     "bottom": 282,
+     "left": -162,
+     "right": -86
+    }
+   }
+  },
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "courrier-associate-1047-apres.png",
+  "role": "Associate",
+  "adresse": "/references/procedures",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".procedure": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 304,
+     "bottom": 535,
+     "left": 306,
+     "right": 1005
+    }
+   },
+   ".procedure dt": {
+    "nombre": 2,
+    "entiersAlEcran": 2,
+    "premier": {
+     "top": 426,
+     "bottom": 472,
+     "left": 306,
+     "right": 441
+    }
+   },
+   ".subtabs button": {
+    "nombre": 5,
+    "entiersAlEcran": 5,
+    "premier": {
+     "top": 239,
+     "bottom": 284,
+     "left": 306,
+     "right": 382
+    }
+   }
+  },
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "courrier-associate-1366-apres.png",
+  "role": "Associate",
+  "adresse": "/references/procedures",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".procedure": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 316,
+     "bottom": 553,
+     "left": 319,
+     "right": 1069
+    }
+   },
+   ".procedure dt": {
+    "nombre": 2,
+    "entiersAlEcran": 2,
+    "premier": {
+     "top": 444,
+     "bottom": 490,
+     "left": 319,
+     "right": 454
+    }
+   },
+   ".subtabs button": {
+    "nombre": 5,
+    "entiersAlEcran": 5,
+    "premier": {
+     "top": 251,
+     "bottom": 296,
+     "left": 319,
+     "right": 395
+    }
+   }
+  },
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "courrier-associate-390-apres.png",
+  "role": "Associate",
+  "adresse": "/references/procedures",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".procedure": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 302,
+     "bottom": 663,
+     "left": 24,
+     "right": 366
+    }
+   },
+   ".procedure dt": {
+    "nombre": 2,
+    "entiersAlEcran": 2,
+    "premier": {
+     "top": 466,
+     "bottom": 489,
+     "left": 24,
+     "right": 366
+    }
+   },
+   ".subtabs button": {
+    "nombre": 7,
+    "entiersAlEcran": 5,
+    "premier": {
+     "top": 237,
+     "bottom": 282,
+     "left": -56,
+     "right": 20
+    }
+   }
+  },
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "formations-associate-1047-apres.png",
+  "role": "Associate",
+  "adresse": "/references/procedures",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".procedure": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 304,
+     "bottom": 482,
+     "left": 306,
+     "right": 1005
+    }
+   },
+   ".procedure dt": {
+    "nombre": 3,
+    "entiersAlEcran": 3,
+    "premier": {
+     "top": 357,
+     "bottom": 404,
+     "left": 306,
+     "right": 441
+    }
+   },
+   ".subtabs button": {
+    "nombre": 5,
+    "entiersAlEcran": 5,
+    "premier": {
+     "top": 239,
+     "bottom": 284,
+     "left": 306,
+     "right": 382
+    }
+   }
+  },
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "formations-associate-1366-apres.png",
+  "role": "Associate",
+  "adresse": "/references/procedures",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".procedure": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 316,
+     "bottom": 500,
+     "left": 319,
+     "right": 1069
+    }
+   },
+   ".procedure dt": {
+    "nombre": 3,
+    "entiersAlEcran": 3,
+    "premier": {
+     "top": 375,
+     "bottom": 422,
+     "left": 319,
+     "right": 454
+    }
+   },
+   ".subtabs button": {
+    "nombre": 5,
+    "entiersAlEcran": 5,
+    "premier": {
+     "top": 251,
+     "bottom": 296,
+     "left": 319,
+     "right": 395
+    }
+   }
+  },
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "formations-associate-390-apres.png",
+  "role": "Associate",
+  "adresse": "/references/procedures",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".procedure": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 315,
+     "bottom": 600,
+     "left": 24,
+     "right": 366
+    }
+   },
+   ".procedure dt": {
+    "nombre": 3,
+    "entiersAlEcran": 3,
+    "premier": {
+     "top": 362,
+     "bottom": 386,
+     "left": 24,
+     "right": 366
+    }
+   },
+   ".subtabs button": {
+    "nombre": 7,
+    "entiersAlEcran": 4,
+    "premier": {
+     "top": 250,
+     "bottom": 295,
+     "left": -205,
+     "right": -129
+    }
+   }
+  },
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "missions-associate-1047-apres.png",
+  "role": "Associate",
+  "adresse": "/references/procedures",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".procedure": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 304,
+     "bottom": 547,
+     "left": 306,
+     "right": 1005
+    }
+   },
+   ".procedure dt": {
+    "nombre": 3,
+    "entiersAlEcran": 3,
+    "premier": {
+     "top": 399,
+     "bottom": 445,
+     "left": 306,
+     "right": 441
+    }
+   },
+   ".subtabs button": {
+    "nombre": 5,
+    "entiersAlEcran": 5,
+    "premier": {
+     "top": 239,
+     "bottom": 284,
+     "left": 306,
+     "right": 382
+    }
+   }
+  },
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "missions-associate-1366-apres.png",
+  "role": "Associate",
+  "adresse": "/references/procedures",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".procedure": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 316,
+     "bottom": 541,
+     "left": 319,
+     "right": 1069
+    }
+   },
+   ".procedure dt": {
+    "nombre": 3,
+    "entiersAlEcran": 3,
+    "premier": {
+     "top": 416,
+     "bottom": 440,
+     "left": 319,
+     "right": 454
+    }
+   },
+   ".subtabs button": {
+    "nombre": 5,
+    "entiersAlEcran": 5,
+    "premier": {
+     "top": 251,
+     "bottom": 296,
+     "left": 319,
+     "right": 395
+    }
+   }
+  },
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "missions-associate-390-apres.png",
+  "role": "Associate",
+  "adresse": "/references/procedures",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".procedure": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 302,
+     "bottom": 699,
+     "left": 24,
+     "right": 366
+    }
+   },
+   ".procedure dt": {
+    "nombre": 3,
+    "entiersAlEcran": 3,
+    "premier": {
+     "top": 415,
+     "bottom": 438,
+     "left": 24,
+     "right": 366
+    }
+   },
+   ".subtabs button": {
+    "nombre": 7,
+    "entiersAlEcran": 5,
+    "premier": {
+     "top": 237,
+     "bottom": 282,
+     "left": 24,
+     "right": 100
+    }
+   }
+  },
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "reglement-associate-1047-apres.png",
+  "role": "Associate",
+  "adresse": "/references/reglement-interieur",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "reglement-associate-1047-avant.png",
+  "role": "Associate",
+  "adresse": "/references/reglement-interieur",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "reglement-associate-1366-apres.png",
+  "role": "Associate",
+  "adresse": "/references/reglement-interieur",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "reglement-associate-1366-avant.png",
+  "role": "Associate",
+  "adresse": "/references/reglement-interieur",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "reglement-associate-390-apres.png",
+  "role": "Associate",
+  "adresse": "/references/reglement-interieur",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "reglement-associate-390-avant.png",
+  "role": "Associate",
+  "adresse": "/references/reglement-interieur",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ }
+]
