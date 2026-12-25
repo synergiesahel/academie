@@ -3649,7 +3649,7 @@
     ]
   },
   "e0": {
-    "avant": "ca7241f",
+    "avant": "715cf3d",
     "apres": "design/e0-tableaux",
     "scenarios": [
       {
@@ -3874,21 +3874,6 @@
         "entiere": true
       },
       {
-        "nom": "resultat-entier",
-        "role": "Gérante",
-        "url": "/comptabilite/resultat",
-        "mesurer": [
-          ".tw.cartes tbody tr",
-          ".tw.cartes button",
-          ".tile .v"
-        ],
-        "largeurs": [
-          390,
-          1047
-        ],
-        "entiere": true
-      },
-      {
         "nom": "operations-entier",
         "role": "Gérante",
         "url": "/comptabilite/tresorerie",
@@ -3905,6 +3890,23 @@
           {
             "clic": ".subtabs-liste button:has-text(\"Opérations\")"
           }
+        ]
+      },
+      {
+        "nom": "valider-tresorerie-entier",
+        "role": "Gérante",
+        "url": "/comptabilite/tresorerie",
+        "largeurs": [
+          390
+        ],
+        "entiere": true,
+        "etapes": [
+          {
+            "clic": ".subtabs-liste button:has-text(\"À valider\")"
+          }
+        ],
+        "mesurer": [
+          ".tw.cartes tbody tr"
         ]
       }
     ]
