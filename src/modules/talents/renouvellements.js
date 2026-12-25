@@ -77,7 +77,8 @@ export function vRenouv() {
     choisie = L.find((x) => x.t.id === S.rnPers),
     ren = L.filter((x) => x.k.decision === "Renouveler");
   const entete = `<thead><tr><th>Consultant</th><th>Échéance</th><th>Suite</th><th>Décision</th></tr></thead>`;
-  const rang = ({ t, k }) => {
+  /** Contenu commun à la ligne du tableau et à la fiche de la personne ouverte. */
+  const contenu = ({ t, k }) => {
     const dec = k.decision || "À décider",
       open = enAttenteDeDecision(k),
       opt = optDe(t, k),
@@ -110,14 +111,26 @@ export function vRenouv() {
           (k.decision === "Renouveler"
             ? `<a href="${adresseDe("contrats", t.id)}" data-jump="contrats|csel|${esc(t.id)}">Produire l'avenant</a>`
             : `<a href="${pathOf("fins")}" data-go="fins">Préparer sortie</a>`);
-    return `<tr data-rn="${esc(t.id)}"><td>${esc(t.nom)}<div class="small muted">${ctShort(k.type)}</div></td><td style="white-space:nowrap">${fr(k.end)}<div class="small muted">nouvelle fin : <span data-rnfin>${fin}</span></div></td><td>${suite}</td><td>${pill(dec === "Renouveler" ? "Vert" : dec === "Ne pas renouveler" ? "Rouge" : "Orange", esc(dec))}${k.decidePar ? `<div class="small muted">${esc(k.decidePar)} · ${fr(k.decideLe)}</div>` : ""}<div class="row" style="margin-top:6px">${actions} <span class="small" data-rnmsg></span></div></td></tr>`;
+    return {
+      fin: `<span data-rnfin>${fin}</span>`,
+      suite,
+      etat: `${pill(dec === "Renouveler" ? "Vert" : dec === "Ne pas renouveler" ? "Rouge" : "Orange", esc(dec))}${k.decidePar ? `<div class="small muted">${esc(k.decidePar)} · ${fr(k.decideLe)}</div>` : ""}`,
+      actions: `<div class="row" style="margin-top:6px">${actions} <span class="small" data-rnmsg></span></div>`,
+    };
   };
-  const tableau = (X, plus = "") =>
-    `<div class="tw"${plus}><table>${entete}<tbody>${X.map(rang).join("")}</tbody></table></div>`;
+  const rang = (x) => {
+    const c = contenu(x);
+    return `<tr data-rn="${esc(x.t.id)}"><td>${esc(x.t.nom)}<div class="small muted">${ctShort(x.k.type)}</div></td><td style="white-space:nowrap">${fr(x.k.end)}<div class="small muted">nouvelle fin : ${c.fin}</div></td><td>${c.suite}</td><td>${c.etat}${c.actions}</td></tr>`;
+  };
+  const fiche = (x) => {
+    const c = contenu(x);
+    return `<dl class="diag"><dt>Contrat</dt><dd>${esc(x.k.type || "")}, fin le ${fr(x.k.end)}</dd><dt>Suite</dt><dd>${c.suite}</dd><dt>Nouvelle fin</dt><dd>${c.fin}</dd><dt>Décision</dt><dd>${c.etat}</dd></dl>${c.actions}`;
+  };
+  const tableau = (X) => `<div class="tw"><table>${entete}<tbody>${X.map(rang).join("")}</tbody></table></div>`;
   let h = head("Renouvellements");
   /* La personne ouverte depuis l'accueil passe en tête ; elle n'est pas répétée dans la liste. */
   if (choisie)
-    h += `<section class="panel" id="rnChoisie" aria-labelledby="rnTitre" style="margin:0 0 20px"><div class="row" style="justify-content:space-between"><h3 id="rnTitre" style="margin:0">Contrat de ${esc(choisie.t.nom)}</h3><button type="button" class="btn ghost" id="rnFermer">Voir tout</button></div>${tableau([choisie], ' style="margin-top:12px"')}</section>`;
+    h += `<section class="panel" id="rnChoisie" data-rn="${esc(choisie.t.id)}" aria-labelledby="rnTitre" style="margin:0 0 20px"><div class="row" style="justify-content:space-between"><h3 id="rnTitre" style="margin:0">Contrat de ${esc(choisie.t.nom)}</h3><button type="button" class="btn ghost" id="rnFermer">Voir tout</button></div>${fiche(choisie)}</section>`;
   h += `<div class="tiles">${tile("À décider", String(att.length), att.length ? "Orange" : "Vert", "contrats")}${tile("Renouvelés en CDD", String(ren.filter((x) => !x.k.renewForme || x.k.renewForme === "CDD").length), "", "")}${tile("En contrat de prestation", String(ren.filter((x) => x.k.renewForme === "Prestation" || x.k.renewForme === "Consultant").length), "", "")}${tile("Passés en CDI", String(ren.filter((x) => x.k.renewForme === "CDI").length), "", "")}${tile("Non renouvelés", String(L.filter((x) => x.k.decision === "Ne pas renouveler").length), "", "")}</div>`;
   if (ok && att.length)
     h += `<div class="row" style="margin:16px 0 14px"><select id="rnBulk">${rnOptions(bulk)}</select><button type="button" class="btn" id="rnAll" title="Appliquer aux ${att.length} contrats en attente">Tout appliquer (${att.length})</button><span class="small" id="rnMsg" role="status">${esc(S.rnBilan || "")}</span></div>`;
@@ -227,7 +240,7 @@ export function bindRenouv() {
         S.rnSel[cid] = sel.value;
         /* La liste à confirmer suit le choix affiché. */
         if (S.rnConf) return render();
-        const td = sel.closest("tr").querySelector("[data-rnfin]");
+        const td = sel.closest("[data-rn]").querySelector("[data-rnfin]");
         if (td) td.textContent = p.fin ? fr(p.fin) : "sans terme";
       }),
   );
