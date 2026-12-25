@@ -3053,5 +3053,386 @@
         ]
       }
     ]
+  },
+  "sous-actions": {
+    "avant": "9c3fc53",
+    "apres": "actions/sous-actions",
+    "scenarios": [
+      {
+        "nom": "actions-associate",
+        "role": "Associate",
+        "url": "/actions",
+        "docs": [
+          {
+            "path": "actions/aC060",
+            "data": {
+              "id": "aC060",
+              "cid": "C06",
+              "week": "2026-12-21",
+              "titre": "Relire le rapport de mission",
+              "statut": "En cours",
+              "echeance": "2026-12-28",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "sousActions": {
+                "s1": {
+                  "titre": "Relire les annexes",
+                  "fait": true,
+                  "etat": "",
+                  "par": "",
+                  "at": "2026-12-21T08:00:00Z"
+                },
+                "s2": {
+                  "titre": "Vérifier les chiffres du tableau 3",
+                  "fait": false,
+                  "etat": "",
+                  "par": "",
+                  "at": "2026-12-22T08:00:00Z"
+                },
+                "s3": {
+                  "titre": "Ajouter une synthèse d'une page",
+                  "fait": false,
+                  "etat": "proposée",
+                  "par": "Hawa Démo",
+                  "at": "2026-12-23T08:00:00Z"
+                }
+              }
+            }
+          }
+        ],
+        "mesurer": [
+          ".a-decider li",
+          ".sous .case",
+          ".sous summary"
+        ],
+        "axe": true,
+        "entiere": true
+      },
+      {
+        "nom": "accepter-associate",
+        "role": "Associate",
+        "url": "/actions",
+        "cote": "apres",
+        "docs": [
+          {
+            "path": "actions/aC060",
+            "data": {
+              "id": "aC060",
+              "cid": "C06",
+              "week": "2026-12-21",
+              "titre": "Relire le rapport de mission",
+              "statut": "En cours",
+              "echeance": "2026-12-28",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "sousActions": {
+                "s1": {
+                  "titre": "Relire les annexes",
+                  "fait": true,
+                  "etat": "",
+                  "par": "",
+                  "at": "2026-12-21T08:00:00Z"
+                },
+                "s2": {
+                  "titre": "Vérifier les chiffres du tableau 3",
+                  "fait": false,
+                  "etat": "",
+                  "par": "",
+                  "at": "2026-12-22T08:00:00Z"
+                },
+                "s3": {
+                  "titre": "Ajouter une synthèse d'une page",
+                  "fait": false,
+                  "etat": "proposée",
+                  "par": "Hawa Démo",
+                  "at": "2026-12-23T08:00:00Z"
+                }
+              }
+            }
+          }
+        ],
+        "etapes": [
+          {
+            "clic": "[data-prep='oui']"
+          },
+          {
+            "clic": "tr[data-act='aC060'] .case[aria-checked='false']"
+          }
+        ],
+        "mesurer": [
+          ".a-decider li",
+          ".sous .case",
+          ".sous summary"
+        ]
+      },
+      {
+        "nom": "nouvelle-associate",
+        "role": "Associate",
+        "url": "/actions",
+        "etapes": [
+          {
+            "clic": "#main .subtabs button:has-text('Nouvelle action')"
+          }
+        ],
+        "apres": {
+          "etapes": [
+            {
+              "clic": "#main .subtabs button:has-text('Nouvelle action')"
+            },
+            {
+              "clic": "summary:has-text('Sous-actions')"
+            },
+            {
+              "ecrire": [
+                "#naS",
+                "Collecter les pièces\nRédiger la note\nFaire relire"
+              ]
+            }
+          ]
+        },
+        "axe": true
+      },
+      {
+        "nom": "accueil-associate",
+        "role": "Associate",
+        "docs": [
+          {
+            "path": "actions/aC060",
+            "data": {
+              "id": "aC060",
+              "cid": "C06",
+              "week": "2026-12-21",
+              "titre": "Relire le rapport de mission",
+              "statut": "En cours",
+              "echeance": "2026-12-28",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "sousActions": {
+                "s1": {
+                  "titre": "Relire les annexes",
+                  "fait": true,
+                  "etat": "",
+                  "par": "",
+                  "at": "2026-12-21T08:00:00Z"
+                },
+                "s2": {
+                  "titre": "Vérifier les chiffres du tableau 3",
+                  "fait": false,
+                  "etat": "",
+                  "par": "",
+                  "at": "2026-12-22T08:00:00Z"
+                },
+                "s3": {
+                  "titre": "Ajouter une synthèse d'une page",
+                  "fait": false,
+                  "etat": "proposée",
+                  "par": "Hawa Démo",
+                  "at": "2026-12-23T08:00:00Z"
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "nom": "proposer-gerante",
+        "role": "Gérante",
+        "url": "/actions",
+        "docs": [
+          {
+            "path": "actions/aC060",
+            "data": {
+              "id": "aC060",
+              "cid": "C06",
+              "week": "2026-12-21",
+              "titre": "Relire le rapport de mission",
+              "statut": "En cours",
+              "echeance": "2026-12-28",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "sousActions": {
+                "s1": {
+                  "titre": "Relire les annexes",
+                  "fait": true,
+                  "etat": "",
+                  "par": "",
+                  "at": "2026-12-21T08:00:00Z"
+                },
+                "s2": {
+                  "titre": "Vérifier les chiffres du tableau 3",
+                  "fait": false,
+                  "etat": "",
+                  "par": "",
+                  "at": "2026-12-22T08:00:00Z"
+                }
+              }
+            }
+          }
+        ],
+        "etapes": [
+          {
+            "choisir": [
+              "#afC",
+              "C06"
+            ]
+          }
+        ],
+        "apres": {
+          "etapes": [
+            {
+              "choisir": [
+                "#afC",
+                "C06"
+              ]
+            },
+            {
+              "clic": "tr[data-act='aC060'] .sous summary"
+            },
+            {
+              "ecrire": [
+                "tr[data-act='aC060'] [data-stitre]",
+                "Ajouter une synthèse d'une page"
+              ]
+            },
+            {
+              "clic": "tr[data-act='aC060'] [data-sadd]"
+            }
+          ]
+        },
+        "mesurer": [
+          ".sous .attente"
+        ],
+        "axe": true,
+        "entiere": true
+      },
+      {
+        "nom": "declinee-direction",
+        "role": "Direction",
+        "url": "/actions",
+        "cote": "apres",
+        "docs": [
+          {
+            "path": "actions/aC060",
+            "data": {
+              "id": "aC060",
+              "cid": "C06",
+              "week": "2026-12-21",
+              "titre": "Relire le rapport de mission",
+              "statut": "En cours",
+              "echeance": "2026-12-28",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "sousActions": {
+                "s1": {
+                  "titre": "Relire les annexes",
+                  "fait": true,
+                  "etat": "",
+                  "par": "",
+                  "at": "2026-12-21T08:00:00Z"
+                },
+                "s2": {
+                  "titre": "Vérifier les chiffres du tableau 3",
+                  "fait": false,
+                  "etat": "",
+                  "par": "",
+                  "at": "2026-12-22T08:00:00Z"
+                },
+                "s3": {
+                  "titre": "Ajouter une synthèse d'une page",
+                  "fait": false,
+                  "etat": "déclinée",
+                  "par": "Hawa Démo",
+                  "at": "2026-12-23T08:00:00Z"
+                }
+              }
+            }
+          }
+        ],
+        "etapes": [
+          {
+            "choisir": [
+              "#afC",
+              "C06"
+            ]
+          }
+        ],
+        "largeurs": [
+          1366
+        ],
+        "entiere": true
+      },
+      {
+        "nom": "lecture-manager",
+        "role": "Senior Associate",
+        "url": "/actions",
+        "cote": "apres",
+        "docs": [
+          {
+            "path": "actions/aC060",
+            "data": {
+              "id": "aC060",
+              "cid": "C06",
+              "week": "2026-12-21",
+              "titre": "Relire le rapport de mission",
+              "statut": "En cours",
+              "echeance": "2026-12-28",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "sousActions": {
+                "s1": {
+                  "titre": "Relire les annexes",
+                  "fait": true,
+                  "etat": "",
+                  "par": "",
+                  "at": "2026-12-21T08:00:00Z"
+                },
+                "s2": {
+                  "titre": "Vérifier les chiffres du tableau 3",
+                  "fait": false,
+                  "etat": "",
+                  "par": "",
+                  "at": "2026-12-22T08:00:00Z"
+                },
+                "s3": {
+                  "titre": "Ajouter une synthèse d'une page",
+                  "fait": false,
+                  "etat": "proposée",
+                  "par": "Hawa Démo",
+                  "at": "2026-12-23T08:00:00Z"
+                }
+              }
+            }
+          }
+        ],
+        "etapes": [
+          {
+            "choisir": [
+              "#afC",
+              "C06"
+            ]
+          }
+        ],
+        "mesurer": [
+          ".sous .case:not(:disabled)",
+          ".sous summary"
+        ],
+        "largeurs": [
+          1366
+        ],
+        "entiere": true
+      }
+    ]
   }
 }
