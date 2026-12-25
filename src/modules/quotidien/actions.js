@@ -1,19 +1,21 @@
 /**
  * Au quotidien · actions de la semaine
- * Actions par personne et par semaine, retards de toutes les semaines, report,
- * liens, messages préparés. La page s'ouvre sur la liste.
+ * Actions par personne et par semaine, sous-actions ajoutées ou proposées,
+ * retards de toutes les semaines, report, liens, messages préparés. La page
+ * s'ouvre sur la liste.
  * Écrit dans actions et suivi.
  */
 import { BUREAUX } from "../../config/constants.js";
 import { patchDoc, selfPatch } from "../../core/data.js";
 import { $ } from "../../core/dom.js";
 import { addDays, esc, fr, monday, pct, semaine, todayIso } from "../../core/format.js";
-import { canEditFor, meCid, peut, scopeIds, teamView, uidOf, vueMoi } from "../../core/permissions.js";
+import { canEditFor, meCid, myNom, peut, scopeIds, teamView, uidOf, vueMoi } from "../../core/permissions.js";
 import { render } from "../../core/router.js";
 import { S } from "../../core/state.js";
 import { coachName, feu } from "../performance/service.js";
 import { actionEnRetard, report } from "./retards.js";
-import { bureauOf } from "./service.js";
+import { bureauOf, mesPropositions } from "./service.js";
+import { avancement, creer, DECLINEE, pourReport, PROPOSEE, sousActions } from "./sous-actions.js";
 import { tile } from "../../ui/indicator-card.js";
 import { gmailLink, okUrl, outlookLink } from "../../ui/mail-links.js";
 import { head } from "../../ui/page-header.js";
@@ -32,6 +34,40 @@ function mailBlock(a) {
    <a href="${esc(outlookLink(m.to, m.subject || a.titre, body))}" target="_blank" rel="noopener">Outlook</a> ·
    <a href="mailto:${esc(m.to)}?subject=${encodeURIComponent(m.subject || a.titre)}&body=${encodeURIComponent(body)}">Autre messagerie</a> ·
    <button type="button" class="btn ghost" style="padding:1px 8px" data-acopy="${esc(a.id)}" title="Copier le courriel">Copier</button> <span class="small" data-acmsg="${esc(a.id)}"></span></div>`;
+}
+/** Action d'une autre personne, qui a un compte pour répondre : la sous-action lui est proposée. */
+const aProposer = (a) => a.cid !== meCid() && !!uidOf(a.cid);
+/** Une proposition à trancher : la sous-action, l'action concernée, qui la propose. */
+function carteProposition({ a, x }) {
+  const t = esc(x.titre);
+  return `<li data-prop="${esc(a.id)}|${esc(x.id)}"><div><p class="titre"><b>${t}</b></p>
+   <p class="small">Pour l'action « ${esc(a.titre)} », semaine du ${fr(a.week)}${x.par ? ` · proposée par ${esc(x.par)}` : ""}</p></div>
+   <div class="row"><button type="button" class="btn" data-prep="oui" aria-label="Accepter la sous-action : ${t}">Accepter</button><button type="button" class="btn ghost" data-prep="non" aria-label="Décliner la sous-action : ${t}">Décliner</button><span class="small" data-pmsg role="status"></span></div></li>`;
+}
+/** Sous-actions d'une action : cases à cocher, propositions, ajout. */
+function blocSous(a, ro) {
+  const ouverte = a.statut !== "Terminé" && a.statut !== "Reporté",
+    propose = aProposer(a),
+    L = sousActions(a).filter(
+      (x) => !x.etat || (x.etat === PROPOSEE && ouverte) || (x.etat === DECLINEE && ouverte && !ro && propose),
+    ),
+    { fait, total } = avancement(a);
+  if (!L.length && (ro || !ouverte)) return "";
+  const ligne = (x) => {
+    const t = esc(x.titre),
+      retirer =
+        ro || (x.etat && !propose)
+          ? ""
+          : ` <button type="button" class="btn ghost" data-sdel="${esc(x.id)}" title="Retirer" aria-label="Retirer la sous-action : ${t}">×</button>`;
+    return x.etat
+      ? `<li><span class="attente">${t} <span class="pill ${x.etat === PROPOSEE ? "Orange" : ""}">${esc(x.etat)}</span>${x.par ? ` <span class="muted">par ${esc(x.par)}</span>` : ""}</span>${retirer}</li>`
+      : `<li><button type="button" class="case" role="checkbox" aria-checked="${!!x.fait}" data-sfait="${esc(x.id)}" ${ro ? "disabled" : ""}><span>${t}</span></button>${retirer}</li>`;
+  };
+  return `<div class="sous">${total ? `<div class="compte">Sous-actions faites : ${fait} sur ${total}</div>` : ""}${L.length ? `<ul>${L.map(ligne).join("")}</ul>` : ""}${
+    ro || !ouverte
+      ? ""
+      : `<details ${S.saOuvert === a.id ? "open" : ""}><summary>${propose ? "Proposer sous-action" : "Ajouter sous-action"}</summary><div class="row"><input data-stitre maxlength="200" aria-label="Sous-action"><button type="button" class="btn ghost" data-sadd>${propose ? "Proposer" : "Ajouter"}</button></div></details>`
+  }<span data-smsg role="status"></span></div>`;
 }
 export function vActions() {
   if (!S.aweek) S.aweek = monday(todayIso());
@@ -62,6 +98,9 @@ export function vActions() {
     `Semaine du ${fr(S.aweek)} au ${fr(addDays(S.aweek, 4))}. Chaque consultant inscrit ses actions, met à jour le statut et joint les liens vers les documents de travail.`,
     `<div class="row"><button type="button" class="btn ghost" data-awk="-7" aria-label="Semaine précédente">‹</button><b>${semaine(S.aweek)}</b><button type="button" class="btn ghost" data-awk="7" aria-label="Semaine suivante">›</button>${S.aweek === monday(todayIso()) ? "" : `<button type="button" class="btn ghost" data-awk="0">Cette semaine</button>`}</div>`,
   );
+  const props = RO0 ? [] : mesPropositions();
+  if (props.length)
+    h += `<section class="panel a-decider" aria-labelledby="acProp"><h3 id="acProp">Sous-actions proposées (${props.length})</h3><ul>${props.map(carteProposition).join("")}</ul></section>`;
   const cnt = (s) => all.filter((a) => a.statut === s).length;
   h += `<div class="tiles">${tile("Actions", String(all.length), "", "cette semaine")}${tile("Terminées", String(cnt("Terminé")), "Vert", all.length ? pct(cnt("Terminé") / all.length) : "")}${tile("En cours", String(cnt("En cours")), "Orange", "à terminer")}${tile("Bloquées", String(cnt("Bloqué")), cnt("Bloqué") ? "Rouge" : "", "à débloquer")}${tile("En retard", String(visibles.length), visibles.length ? "Rouge" : "Vert", "toutes semaines")}</div>`;
   let suite = "";
@@ -82,6 +121,8 @@ export function vActions() {
     <label>Priorité <select id="naP"><option>Normale</option><option>Haute</option><option>Basse</option></select></label>
     <label>Échéance <input type="date" id="naE" value="${esc(addDays(S.aweek, 4))}"></label>
     <label class="large">Action, avec le résultat attendu <input id="naT"></label></div>
+    <details class="autres" style="margin-top:18px"><summary>Sous-actions (facultatif)</summary><div class="champs" style="margin-top:12px">
+    <label class="large">Une sous-action par ligne <textarea id="naS" rows="4"></textarea></label></div></details>
     <details class="autres" style="margin-top:18px"><summary>Lien et courriel (facultatif)</summary><div class="champs" style="margin-top:12px">
     <label>Nom du document <input id="naL1"></label><label>Lien du document <input id="naU1" type="url" placeholder="https://"></label>
     <label>Destinataire du courriel <input id="naM" type="email"></label><label>Objet du courriel <input id="naMS"></label></div></details>
@@ -93,15 +134,15 @@ export function vActions() {
       "",
     )}</select><select id="afS" aria-label="Statut"><option value="">Tous les statuts</option>${ASTAT.map((s) => `<option ${fs === s ? "selected" : ""}>${s}</option>`).join("")}</select></div>`;
   const tableau = (L, dansRetards) =>
-    `<div class="tw"><table><thead><tr><th>Action</th><th>Responsable</th><th>Échéance</th><th>Statut</th><th></th></tr></thead><tbody>${L.map(
+    `<div class="tw cartes"><table><thead><tr><th>Action</th><th>Responsable</th><th>Échéance</th><th>Statut</th><th></th></tr></thead><tbody>${L.map(
       (a) => {
         const ro = RO0 || !canEditFor(a.cid);
-        return `<tr data-act="${esc(a.id)}"><td style="min-width:200px"><b>${esc(a.titre)}</b>${a.priorite === "Haute" ? ' <span class="pill Rouge">priorité haute</span>' : ""}${late(a) ? ' <span class="pill Rouge">en retard</span>' : ""}${dansRetards ? `<div class="small muted">Semaine du ${fr(a.week)}</div>` : ""}${a.note ? `<div class="small muted">${esc(a.note)}</div>` : ""}${mailBlock(a)}
+        return `<tr data-act="${esc(a.id)}"><td class="entier" style="min-width:200px"><b>${esc(a.titre)}</b>${a.priorite === "Haute" ? ' <span class="pill Rouge">priorité haute</span>' : ""}${late(a) ? ' <span class="pill Rouge">en retard</span>' : ""}${dansRetards ? `<div class="small muted">Semaine du ${fr(a.week)}</div>` : ""}${a.note ? `<div class="small muted">${esc(a.note)}</div>` : ""}${blocSous(a, ro)}${mailBlock(a)}
         ${(a.liens || []).map((l, i) => `<div class="small"><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label || "Document")}</a>${ro ? "" : ` <button type="button" class="btn ghost" style="padding:0 6px" data-adel="${i}" title="Retirer ce lien" aria-label="Retirer ce lien">×</button>`}</div>`).join("")}
         ${ro ? "" : `<details class="small" style="margin-top:6px"><summary>Ajouter lien</summary><div class="row" style="gap:4px;margin-top:6px"><input data-al aria-label="Libellé du lien" placeholder="libellé" style="width:90px"><input data-au aria-label="Adresse du lien" placeholder="https://…" style="width:150px"><button type="button" class="btn ghost" style="padding:1px 8px" data-aaddl>Joindre</button></div></details>`}</td>
-      <td class="small" style="white-space:nowrap">${esc(coachName(a.cid))}</td><td>${fr(a.echeance)}</td>
-      <td><select data-ast aria-label="Statut de l'action" ${ro ? "disabled" : ""}>${ASTAT.map((s) => `<option ${a.statut === s ? "selected" : ""}>${s}</option>`).join("")}</select> ${AFEU[a.statut] ? `<span class="dot" style="background:var(--${AFEU[a.statut] === "Vert" ? "ok" : AFEU[a.statut] === "Orange" ? "warn" : "bad"})"></span>` : ""}</td>
-      <td>${ro ? "" : `<input data-anote aria-label="Commentaire" placeholder="commentaire" value="${esc(a.note || "")}" style="width:140px"> <button type="button" class="btn ghost" data-asave>Enregistrer</button> <button type="button" class="btn ghost" data-anext title="Copier l'action dans la prochaine semaine ouverte">Reporter</button> <span class="small" data-amsg></span>`}</td></tr>`;
+      <td class="small" style="white-space:nowrap" data-label="Responsable">${esc(coachName(a.cid))}</td><td data-label="Échéance">${fr(a.echeance)}</td>
+      <td class="entier" data-label="Statut"><select data-ast aria-label="Statut de l'action" ${ro ? "disabled" : ""}>${ASTAT.map((s) => `<option ${a.statut === s ? "selected" : ""}>${s}</option>`).join("")}</select> ${AFEU[a.statut] ? `<span class="dot" style="background:var(--${AFEU[a.statut] === "Vert" ? "ok" : AFEU[a.statut] === "Orange" ? "warn" : "bad"})"></span>` : ""}</td>
+      <td class="entier"${ro ? "" : ' data-label="Commentaire"'}>${ro ? "" : `<input data-anote aria-label="Commentaire" placeholder="commentaire" value="${esc(a.note || "")}" style="width:140px"> <button type="button" class="btn ghost" data-asave>Enregistrer</button> <button type="button" class="btn ghost" data-anext title="Copier l'action dans la prochaine semaine ouverte">Reporter</button> <span class="small" data-amsg></span>`}</td></tr>`;
       },
     ).join("")}</tbody></table></div>`;
   /* Semaine en cours : les retards d'abord, toutes semaines confondues, puis le reste de la semaine. */
@@ -122,8 +163,7 @@ export function vActions() {
     suite
   );
 }
-async function actWrite(a, tr) {
-  const m = tr ? tr.querySelector("[data-amsg]") : $("#naMsg");
+async function actWrite(a, tr, m = tr ? tr.querySelector("[data-amsg]") : $("#naMsg")) {
   try {
     if (!canEditFor(a.cid)) throw 0;
     const { _self, ...x } = a,
@@ -148,7 +188,103 @@ async function actWrite(a, tr) {
     return false;
   }
 }
+/** Un champ de la page porte-t-il une saisie non enregistrée ? */
+const saisieEnCours = () =>
+  [...document.querySelectorAll("#main input, #main select, #main textarea")].some((e) => {
+    if (e.tagName !== "SELECT") return e.value !== e.defaultValue;
+    const defaut = [...e.options].findIndex((o) => o.defaultSelected);
+    return e.selectedIndex !== Math.max(defaut, 0);
+  });
+/** Écrit une action dont les sous-actions changent ; le rendu suivant remet le curseur sur l'élément « focus ». */
+async function ecrireSous(a, m, focus, champ) {
+  if (!(await actWrite(a, null, m))) return false;
+  S.saFocus = focus;
+  if (champ) champ.value = "";
+  /* La liste se réaffiche tout de suite, sauf si une saisie de la page serait perdue. */
+  if (!saisieEnCours()) {
+    S.dirty = false;
+    if (document.activeElement) document.activeElement.blur();
+  }
+  return true;
+}
+/** La sous-action affichée a pu être retirée ailleurs pendant une saisie, avant que la page se réaffiche. */
+function presente(a, sid, m) {
+  if ((a.sousActions || {})[sid]) return true;
+  m.className = "err";
+  m.textContent = "Sous-action retirée entre-temps : actualisez la page.";
+  return false;
+}
+function bindSous() {
+  const action = (id) => JSON.parse(JSON.stringify(S.actions.find((x) => x.id === id) || {}));
+  if (S.saFocus) {
+    const el = document.querySelector(S.saFocus);
+    S.saFocus = "";
+    if (el) el.focus({ preventScroll: true });
+  }
+  document.querySelectorAll("[data-prop]").forEach((li) => {
+    const [aid, sid] = li.dataset.prop.split("|");
+    li.querySelectorAll("[data-prep]").forEach(
+      (b) =>
+        (b.onclick = () => {
+          const a = action(aid),
+            m = li.querySelector("[data-pmsg]");
+          if (!presente(a, sid, m)) return;
+          a.sousActions[sid].etat = b.dataset.prep === "oui" ? "" : DECLINEE;
+          ecrireSous(a, m, "[data-prep]");
+        }),
+    );
+  });
+  document.querySelectorAll("tr[data-act]").forEach((tr) => {
+    const id = tr.dataset.act,
+      ici = `tr[data-act="${CSS.escape(id)}"] `,
+      m = tr.querySelector("[data-smsg]");
+    tr.querySelectorAll("[data-sfait]").forEach(
+      (b) =>
+        (b.onclick = async () => {
+          const a = action(id);
+          if (!presente(a, b.dataset.sfait, m)) return;
+          const x = a.sousActions[b.dataset.sfait];
+          x.fait = !x.fait;
+          b.setAttribute("aria-checked", String(x.fait));
+          if (!(await ecrireSous(a, m, ici + `[data-sfait="${CSS.escape(b.dataset.sfait)}"]`)))
+            b.setAttribute("aria-checked", String(!x.fait));
+        }),
+    );
+    tr.querySelectorAll("[data-sdel]").forEach(
+      (b) =>
+        (b.onclick = () => {
+          const a = action(id);
+          if (!presente(a, b.dataset.sdel, m)) return;
+          a.sousActions[b.dataset.sdel] = null;
+          ecrireSous(a, m, ici + ".sous summary");
+        }),
+    );
+    const add = tr.querySelector("[data-sadd]"),
+      champ = tr.querySelector("[data-stitre]");
+    if (!add) return;
+    const bloc = add.closest("details");
+    bloc.ontoggle = () => {
+      if (bloc.open) S.saOuvert = id;
+      else if (S.saOuvert === id) S.saOuvert = "";
+    };
+    champ.onkeydown = (e) => {
+      if (e.key === "Enter") add.click();
+    };
+    add.onclick = () => {
+      const a = action(id);
+      if (!champ.value.trim()) {
+        m.className = "err";
+        m.textContent = "Décrivez la sous-action.";
+        return;
+      }
+      a.sousActions = { ...a.sousActions, ...creer([champ.value], { par: aProposer(a) ? myNom() : "" }) };
+      S.saOuvert = id;
+      ecrireSous(a, m, ici + "[data-stitre]", champ);
+    };
+  });
+}
 export function bindActs() {
+  bindSous();
   document.querySelectorAll("[data-awk]").forEach(
     (b) =>
       (b.onclick = () => {
@@ -210,6 +346,7 @@ export function bindActs() {
         echeance: $("#naE").value,
         statut: "À faire",
         note: "",
+        sousActions: creer($("#naS").value.split("\n")),
         liens: u ? [{ label: $("#naL1").value.trim() || "Document", url: u }] : [],
         mail: to ? { to, subject: $("#naMS").value.trim() || t, body: "" } : null,
         createdAt: new Date().toISOString(),
@@ -266,6 +403,7 @@ export function bindActs() {
           week,
           statut: x.statut === "Terminé" ? "Terminé" : "À faire",
           echeance,
+          sousActions: pourReport(x),
           reportDe: x.id,
           createdAt: new Date().toISOString(),
         };

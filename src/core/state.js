@@ -40,6 +40,9 @@ export const S = {
   candSel: null,
   actions: [],
   aweek: null,
+  /** Action dont l'ajout de sous-action est ouvert, et élément à reprendre après l'enregistrement. */
+  saOuvert: "",
+  saFocus: "",
   registre: [],
   /** Documents numérotés (collection edites) et délégations de signature (collection delegation). */
   edites: {},
