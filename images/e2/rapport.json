@@ -10,8 +10,8 @@
     "nombre": 1,
     "entiersAlEcran": 0,
     "premier": {
-     "top": 884,
-     "bottom": 926,
+     "top": 903,
+     "bottom": 945,
      "left": 901,
      "right": 1005
     }
@@ -30,8 +30,8 @@
     "nombre": 1,
     "entiersAlEcran": 0,
     "premier": {
-     "top": 884,
-     "bottom": 926,
+     "top": 903,
+     "bottom": 945,
      "left": 306,
      "right": 1005
     }
@@ -65,8 +65,8 @@
     "nombre": 1,
     "entiersAlEcran": 1,
     "premier": {
-     "top": 836,
-     "bottom": 854,
+     "top": 855,
+     "bottom": 874,
      "left": 851,
      "right": 1005
     }
@@ -1644,7 +1644,7 @@
      "top": 468,
      "bottom": 505,
      "left": 902,
-     "right": 994
+     "right": 976
     }
    },
    ".err": {
@@ -1735,7 +1735,7 @@
      "top": 469,
      "bottom": 506,
      "left": 1208,
-     "right": 1300
+     "right": 1282
     }
    },
    ".err": {
@@ -1826,7 +1826,7 @@
      "top": 441,
      "bottom": 478,
      "left": 263,
-     "right": 355
+     "right": 337
     }
    },
    ".err": {
@@ -2139,7 +2139,7 @@
      "top": 636,
      "bottom": 672,
      "left": 902,
-     "right": 994
+     "right": 976
     }
    },
    ".err": {
@@ -2213,7 +2213,7 @@
      "top": 687,
      "bottom": 724,
      "left": 1208,
-     "right": 1300
+     "right": 1282
     }
    },
    ".err": {
