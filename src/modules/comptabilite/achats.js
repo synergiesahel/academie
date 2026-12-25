@@ -1,0 +1,494 @@
+/**
+ * Comptabilité · achats
+ * Biens, consommables et services : demande, offres, autorisation selon le
+ * montant, commande, réception, facture, paiement. Les règles du cabinet et du
+ * bailleur s'affichent à chaque étape ; la base les applique. Écrit dans
+ * achats, factures, immobilisations et pieces.
+ */
+import { $ } from "../../core/dom.js";
+import { addDays } from "../../core/format.js";
+import { myNom } from "../../core/permissions.js";
+import { S } from "../../core/state.js";
+import { pill } from "../../ui/badge.js";
+import { ecranTactile, imprimer } from "../documents/export.js";
+import { achatsAAutoriser, profil } from "./attente.js";
+import { reste, somme } from "./calculs.js";
+import { MODELES, affichage, documentsDe, editer } from "./documents-achat.js";
+import { TYPES_BIENS } from "./plan-comptes.js";
+import {
+  MODES,
+  NIVEAUX,
+  PIECES_INTERNES,
+  biensDe,
+  empreinte,
+  exigences,
+  lireCode,
+  offreRetenue,
+  peutAutoriser,
+  totalLignes,
+} from "./regles-achats.js";
+import {
+  actions,
+  argent,
+  bouton,
+  champ,
+  choix,
+  coche,
+  date,
+  ecrire,
+  esc,
+  exiger,
+  fcfa,
+  flash,
+  form,
+  fr,
+  libelleDe,
+  lien,
+  lire,
+  nomDe,
+  nu,
+  num,
+  optionsCategories,
+  optionsDe,
+  page,
+  parId,
+  projet,
+  supprimer,
+  table,
+  telecharger,
+  texte,
+  todayIso,
+  tuile,
+  vide,
+} from "./service.js";
+
+const FEU = { Demande: "Orange", Autorisée: "Orange", Commandée: "Orange", Reçue: "Vert", Refusée: "Rouge" };
+const regles = () => S.compta.cfg.regles || {};
+const bailleurs = () => regles().bailleurs || [];
+const facturesDe = (a) => S.compta.factures.filter((f) => f.achat === a.id);
+const biensInscrits = (a) => S.compta.biens.filter((b) => b.achat === a.id);
+const paye = (a) => {
+  const F = facturesDe(a);
+  return F.length > 0 && !F.some((f) => reste(f, S.compta.ops)) && somme(F, (f) => f.ht + f.tva) >= a.montant;
+};
+const estBien = (a) => /^2/.test(a.categorie);
+/** Ce qui reste à faire sur un dossier, en une ligne. */
+function suite(a) {
+  if (a.statut === "Demande") return `Autorisation par ${NIVEAUX[exigences(regles(), a).qui]}`;
+  if (a.statut === "Refusée") return "Refusé : " + (a.motifRefus || "");
+  if (a.statut === "Autorisée") return "Passer la commande";
+  if (a.statut === "Commandée")
+    return `Réception${a.commande.livraison ? " avant le " + fr(a.commande.livraison) : ""}`;
+  if (!facturesDe(a).length) return "Enregistrer la facture";
+  if (estBien(a) && !biensInscrits(a).length) return "Inscrire les biens";
+  return paye(a) ? "Terminé" : "Payer la facture";
+}
+
+/* ---------- Demande ---------- */
+const NB_LIGNES = 5;
+function demande(a = {}) {
+  const L = a.lignes || [],
+    O = a.offres || [],
+    rang = (i, plein) => (i < Math.max(plein, 1) + 1 ? "" : " hidden");
+  return `<div class="panel" id="cxAch"><div class="champs">${[
+    texte("Objet", "objet", a.objet, { plus: 'placeholder="Ce qui est acheté"' }),
+    choix(
+      "Catégorie",
+      "categorie",
+      optionsCategories("decaissement", (n) => /^(2|6)/.test(n) && !/^(63[18]|64|65|66|67|614)/.test(n)),
+      a.categorie,
+    ),
+    texte("Demandé par", "demandeur", a.demandeur || myNom()),
+    date("Souhaité pour le", "pourLe", a.pourLe || ""),
+    projet(a.projet),
+    choix(
+      "Bailleur",
+      "bailleur",
+      [["", "Fonds propres"], ...bailleurs().map((b) => [b.id, b.nom])],
+      a.bailleur,
+      'data-regle="1"',
+    ),
+    choix("Mode de paiement", "mode", MODES, a.mode || "Virement", 'data-regle="1"'),
+    texte("Besoin", "motif", a.motif, { large: true, plus: 'placeholder="Pourquoi cet achat est nécessaire"' }),
+  ].join(
+    "",
+  )}</div><h3>Articles</h3><div class="tw"><table class="saisie"><thead><tr><th>Désignation</th><th class="num">Quantité</th><th class="num">Prix unitaire (FCFA)</th></tr></thead><tbody>${Array.from(
+    { length: 12 },
+    (_, i) => {
+      const l = L[i] || {};
+      return `<tr data-rang="l"${rang(i, Math.max(L.length, NB_LIGNES - 3))}><td><input name="l${i}" value="${esc(l.lib || "")}" aria-label="Article ${i + 1}"></td><td class="num"><input name="q${i}" inputmode="decimal" data-regle="1" value="${esc(l.qte ?? "")}" aria-label="Quantité ${i + 1}" style="width:90px"></td><td class="num"><input name="p${i}" inputmode="numeric" data-type="argent" data-regle="1" value="${l.pu == null ? "" : nu(l.pu)}" aria-label="Prix unitaire ${i + 1}" style="width:140px"></td></tr>`;
+    },
+  ).join(
+    "",
+  )}</tbody></table></div><div class="row"><button type="button" class="btn ghost" data-plus="l">Ajouter ligne</button><b data-total></b></div><h3>Offres reçues</h3><div class="tw"><table class="saisie"><thead><tr><th>Retenue</th><th>Fournisseur</th><th>Détails</th><th class="num">Prix total TTC</th></tr></thead><tbody>${Array.from(
+    { length: 6 },
+    (_, i) => {
+      const o = O[i] || {};
+      return `<tr data-rang="o"${rang(i, Math.max(O.length, 2))}><td><input type="radio" name="retenue" value="${i}" data-regle="1" aria-label="Retenir l'offre ${i + 1}" ${a.retenue === i ? "checked" : ""}></td><td><input name="f${i}" value="${esc(o.fournisseur || "")}" data-regle="1" aria-label="Fournisseur ${i + 1}"></td><td><input name="d${i}" value="${esc(o.details || "")}" aria-label="Détails ${i + 1}"></td><td class="num"><input name="m${i}" inputmode="numeric" data-type="argent" data-regle="1" value="${o.montant == null ? "" : nu(o.montant)}" aria-label="Prix ${i + 1}" style="width:140px"></td></tr>`;
+    },
+  ).join(
+    "",
+  )}</tbody></table></div><div class="row"><button type="button" class="btn ghost" data-plus="o">Ajouter offre</button></div><div class="champs" style="margin-top:14px">${[
+    texte("Raison du choix, si l'offre retenue n'est pas la moins chère", "justification", a.justification, {
+      large: true,
+      plus: 'data-regle="1"',
+    }),
+    texte("Dérogation : pourquoi il manque des offres (accordée par la gérante)", "derogation", a.derogation, {
+      large: true,
+      plus: 'data-regle="1"',
+    }),
+    coche("Avance au fournisseur avant la livraison", "avance", a.avance),
+  ].join(
+    "",
+  )}</div><div data-exigences aria-live="polite"></div><div class="row" style="margin-top:16px">${bouton("Enregistrer", "achEnregistrer", a.id || "")}${a.id ? bouton("Abandonner", "achEdition", "", { ghost: true }) : ""}<span class="small" data-msg role="status"></span></div></div>`;
+}
+/** Saisie du formulaire de demande, dans la forme enregistrée. */
+function lireDemande() {
+  const r = $("#cxAch"),
+    v = lire(r),
+    R = r.querySelector('[name="retenue"]:checked'),
+    a = { lignes: [], offres: [] };
+  for (const k of [
+    "objet",
+    "categorie",
+    "demandeur",
+    "pourLe",
+    "projet",
+    "bailleur",
+    "mode",
+    "motif",
+    "justification",
+    "derogation",
+    "avance",
+  ])
+    a[k] = v[k];
+  for (let i = 0; i < 12; i++)
+    if (v["l" + i] || v["p" + i] != null)
+      a.lignes.push({ lib: v["l" + i], qte: Number(String(v["q" + i] || "1").replace(",", ".")), pu: v["p" + i] ?? 0 });
+  for (let i = 0; i < 6; i++)
+    if (v["f" + i] || v["m" + i] != null) {
+      if (R && Number(R.value) === i) a.retenue = a.offres.length;
+      a.offres.push({ fournisseur: v["f" + i], details: v["d" + i], montant: v["m" + i] });
+    }
+  a.montant = a.retenue == null ? totalLignes(a.lignes) : a.offres[a.retenue].montant || 0;
+  return a;
+}
+function regleHtml(a) {
+  const E = exigences(regles(), a);
+  return `<div class="banner${E.blocages.length ? "" : " info"}"><b>${a.montant ? fcfa(a.montant) : "Montant à saisir"}</b> Autorisé par ${NIVEAUX[E.derogation ? "gerante" : E.qui]} · ${E.offres ? `${E.offres} offres au moins` : "une offre suffit"} · paiement : ${E.modes.join(", ").toLowerCase()}${E.pieces.length ? ` · pièces : ${E.pieces.join(", ")}` : ""}${E.blocages.length ? `<ul>${E.blocages.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}</div>`;
+}
+/** Règles recalculées pendant la saisie, lignes ajoutées à la demande. */
+export function lierAchats() {
+  const r = $("#cxAch");
+  if (!r) return;
+  const maj = () => {
+    let a;
+    try {
+      a = lireDemande();
+    } catch (e) {
+      return;
+    }
+    r.querySelector("[data-total]").textContent = `Total estimé : ${fcfa(totalLignes(a.lignes))}`;
+    r.querySelector("[data-exigences]").innerHTML = a.montant ? regleHtml(a) : "";
+  };
+  r.oninput = (e) => e.target.dataset.regle && maj();
+  r.onchange = maj;
+  r.querySelectorAll("[data-plus]").forEach(
+    (b) =>
+      (b.onclick = () => {
+        const x = r.querySelector(`tr[data-rang="${b.dataset.plus}"][hidden]`);
+        if (x) {
+          x.hidden = false;
+          x.querySelector("input:not([type=radio])").focus();
+        }
+        b.hidden = !r.querySelector(`tr[data-rang="${b.dataset.plus}"][hidden]`);
+      }),
+  );
+  maj();
+}
+
+/* ---------- Dossier ---------- */
+const ETAPES = ["Demande", "Autorisée", "Commandée", "Reçue"];
+function dossier(a) {
+  if (S.achEdit === a.id && a.statut === "Demande") return `<h2>Modifier : ${esc(a.numero)}</h2>${demande(a)}`;
+  const E = exigences(regles(), a),
+    o = offreRetenue(a),
+    F = facturesDe(a),
+    B = biensInscrits(a),
+    P = profil(),
+    t = todayIso(),
+    k = ETAPES.indexOf(a.statut);
+  let h = `<h2>Achat : ${esc(a.numero)}</h2><ol class="etapes">${[...ETAPES, "Payée"]
+    .map((e, i) => {
+      const fait = i < 4 ? i <= k : paye(a);
+      return `<li${fait ? ' class="fait"' : ""}>${e}</li>`;
+    })
+    .join(
+      "",
+    )}</ol><div class="tiles">${tuile(esc(a.objet), fcfa(a.montant), "", esc(libelleDe(a.categorie)))}${tuile("Bailleur", esc(E.bailleur ? E.bailleur.nom : "Fonds propres"), "", esc(a.projet || "sans projet"))}${tuile("Paiement", esc(a.mode), "", a.avance ? "avance prévue" : "après réception")}${tuile("Suite", esc(suite(a)), FEU[a.statut], a.autorisePar ? `autorisé par ${esc(nomDe(a.autorisePar))}` : `préparé par ${esc(nomDe(a.saisiPar))}`)}</div>`;
+  if (a.statut === "Demande") {
+    h += regleHtml(a);
+    const peut = peutAutoriser(E, a, P);
+    h += `<div class="panel"><div class="row">${peut ? bouton("Autoriser", "achAutoriser", a.id) + bouton("Refuser", "achRefuser", a.id, { ghost: true }) : ""}${bouton("Modifier", "achEdition", a.id, { ghost: true })}${bouton("Supprimer", "achSupprimer", a.id, { ghost: true })}<span class="small" data-msg role="status"></span></div>${peut ? "" : `<p class="small muted">${a.saisiPar === S.uid && E.qui !== "gerante" ? "Vous avez préparé cette demande : une autre personne l'autorise." : `Ce montant est autorisé par ${NIVEAUX[E.derogation ? "gerante" : E.qui]}.`}</p>`}</div>`;
+  }
+  if (a.statut === "Refusée")
+    h += `<div class="banner">Refusé : ${esc(a.motifRefus)}</div><div class="row">${bouton("Reprendre", "achReprendre", a.id, { ghost: true })}${bouton("Supprimer", "achSupprimer", a.id, { ghost: true })}</div>`;
+  if (a.statut === "Autorisée")
+    h += `<h3>Commander</h3>${form("cxCom", [date("Date de la commande", "date", t), date("Livraison au plus tard", "livraison", addDays(t, 15)), texte("Lieu de livraison", "lieu", "Bureau de N'Djamena"), texte("Garantie (facultatif)", "garantie", "", { plus: 'placeholder="12 mois"' })], bouton("Commander", "achCommander", a.id))}`;
+  if (a.statut === "Commandée")
+    h += `<h3>Réceptionner</h3>${form("cxRec", [date("Reçu le", "date", t), texte("Bon de livraison n°", "bl"), texte("Observations", "observations", "", { large: true }), coche("Quantités, qualité et conformité à la commande vérifiées", "conforme", false)], bouton("Réceptionner", "achRecevoir", a.id))}`;
+  const avance = a.avance && k >= 1 && k < 3;
+  if ((k === 3 || avance) && somme(F, (f) => f.ht + f.tva) < a.montant)
+    h += `<h3>${k === 3 ? "Facture du fournisseur" : "Facture d'avance"}</h3>${form("cxFA", [texte("Fournisseur", "tiers", (o || {}).fournisseur || a.fournisseur || ""), texte("Numéro", "numero"), date("Date", "date", t), date("Échéance", "echeance", addDays(t, 30)), argent("Total TTC", "ttc", k === 3 ? a.montant - somme(F, (f) => f.ht + f.tva) : ""), argent("Dont TVA", "tva", 0), texte("Pièce", "piece", "", { large: true, plus: 'placeholder="Lien https:// ou référence de classement"' })], bouton("Enregistrer", "achFacture", a.id))}`;
+  if (F.length)
+    h += `<h3>Factures</h3>${table(
+      ["Numéro", "Date", "#Montant", "#Reste", ""],
+      F.map(
+        (f) =>
+          `<tr><td>${esc(f.numero)}</td><td>${fr(f.date)}</td>${num(f.ht + f.tva)}${num(reste(f, S.compta.ops))}<td><button type="button" class="btn ghost" data-jump="factures|facSel|${esc(f.id)}">${reste(f, S.compta.ops, true) ? "Payer" : "Ouvrir"}</button></td></tr>`,
+      ),
+    )}`;
+  if (k === 3 && estBien(a))
+    h += B.length
+      ? `<h3>Biens inscrits</h3><p>${B.map((b) => `<button type="button" class="btn ghost" data-jump="immobilisations|immoSel|${esc(b.id)}">${esc(b.numero)}</button>`).join(" ")}</p>`
+      : F.length
+        ? `<h3>Registre des biens</h3><div class="panel"><p>${biensDe(a).length} bien(s) à inscrire, un par unité reçue, avec leur numéro et leur amortissement.</p><div class="row">${bouton("Inscrire", "achBiens", a.id)}<span class="small" data-msg role="status"></span></div></div>`
+        : "";
+  /* Pièces du dossier */
+  const attendues = [...new Set([...E.pieces, ...Object.keys(a.pieces || {})])];
+  h += `<h3>Pièces du dossier</h3>${
+    attendues.length
+      ? table(
+          ["Pièce", "État", "Classement", ""],
+          attendues.map((p) => {
+            const x = (a.pieces || {})[p],
+              interne = PIECES_INTERNES.includes(p);
+            return `<tr><td>${esc(p)}</td><td>${x ? pill("Vert", "au dossier") : pill("Orange", interne ? "à éditer" : "manquante")}</td><td class="small">${x ? (x.code ? `<span class="tag">${esc(x.code)}</span>` : lien(x.ref)) : ""}</td><td>${!x && !interne ? `<div class="row"><input name="ref" aria-label="Classement : ${esc(p)}" placeholder="Lien ou référence" style="width:170px">${bouton("Classer", "achPiece", a.id + "|" + p, { ghost: true })}</div>` : ""}</td></tr>`;
+          }),
+        )
+      : `<p class="small muted">Aucune pièce exigée par les règles enregistrées.</p>`
+  }`;
+  if (a.statut !== "Refusée")
+    h += `<h3>Éditer un document</h3><div class="panel"><div class="champs">${champ("Document", `<select name="modele" id="cxModele">${optionsDe(documentsDe(a), S.cxModele)}</select>`)}</div><div class="row" style="margin-top:16px">${bouton("Éditer", "achEditer", a.id)}<span class="small" data-msg role="status"></span></div><p class="small muted">Le document reçoit un code tiré au hasard et la mention « document électronique ». Le texte est gardé sous ce code et ne change plus.</p></div>`;
+  if (["Autorisée", "Commandée"].includes(a.statut) && P.dirigeant && !F.length)
+    h += `<div class="row" style="margin-top:14px">${bouton("Rouvrir demande", "achReprendre", a.id, { ghost: true })}</div>`;
+  const D = S.compta.pieces.filter((p) => p.achat === a.id);
+  if (D.length) h += listePieces(D);
+  return h;
+}
+
+/* ---------- Documents codés ---------- */
+const listePieces = (L) =>
+  table(
+    ["Code", "Document", "Édité le", "Par", ""],
+    [...L]
+      .sort((a, b) => b.le.localeCompare(a.le))
+      .map(
+        (p) =>
+          `<tr><td><span class="tag nb">${esc(p.id)}</span></td><td>${esc(p.titre)}</td><td>${fr(p.le.slice(0, 10))}</td><td>${esc(p.parNom)}</td><td>${bouton("Ouvrir", "pieceOuvrir", p.id, { ghost: true, titre: "Ouvrir le document " + p.id })}</td></tr>`,
+      ),
+  );
+function lecture() {
+  const p = parId(S.compta.pieces, S.pieceSel);
+  if (!p) return "";
+  const v = S.cxVerif && S.cxVerif.id === p.id ? S.cxVerif : null;
+  return `<h2>Document : ${esc(p.id)}</h2><div class="banner ${v && !v.ok ? "" : "info"}">${v ? (v.ok ? "Document authentique : le texte enregistré correspond à son empreinte. " : "Attention : le texte ne correspond pas à son empreinte. ") : ""}${esc(p.titre)}, édité le ${fr(p.le.slice(0, 10))} par ${esc(p.parNom)}.</div><div class="row" style="margin-bottom:12px">${bouton("Imprimer", "pieceImprimer", p.id)}<span class="small" data-msg role="status"></span></div><iframe title="Aperçu du document" sandbox="allow-same-origin" data-piece style="width:100%;max-width:1100px;height:900px;border:1px solid var(--line);background:#fff" srcdoc="${esc(affichage(p).html)}"></iframe>`;
+}
+
+export function vAchats() {
+  return page("Achats", "", () => {
+    const A = [...S.compta.achats].sort((a, b) => String(b.numero).localeCompare(String(a.numero))),
+      ouverts = A.filter((a) => suite(a) !== "Terminé" && a.statut !== "Refusée"),
+      attente = achatsAAutoriser(),
+      engage = somme(
+        A.filter((a) => ["Autorisée", "Commandée", "Reçue"].includes(a.statut) && !paye(a)),
+        (a) => a.montant,
+      ),
+      T = ["Dossier", "Objet", "Projet et bailleur", "#Montant", "État", "Suite", ""],
+      ligne = (a) =>
+        `<tr><td><b>${esc(a.numero)}</b></td><td>${esc(a.objet)}<div class="small muted">${esc(libelleDe(a.categorie))}</div></td><td>${esc(a.projet || "–")}<div class="small muted">${esc((bailleurs().find((b) => b.id === a.bailleur) || { nom: "Fonds propres" }).nom)}</div></td>${num(a.montant)}<td>${pill(FEU[a.statut], a.statut.toLowerCase())}</td><td class="small">${esc(suite(a))}</td><td>${bouton("Ouvrir", "achOuvrir", a.id, { ghost: true, titre: "Ouvrir l'achat " + a.numero })}</td></tr>`;
+    let h = `<div class="tiles">${tuile("À autoriser", String(attente.length), attente.length ? "Orange" : "", "par vous")}${tuile("En cours", String(ouverts.length), "", "dossiers ouverts")}${tuile("Engagé, non payé", fcfa(engage), "", "achats autorisés")}</div>`;
+    if (!(regles().paliers || []).length)
+      h += `<div class="banner">Aucune règle d'achat enregistrée : seule la gérante autorise. Les seuils, les modes de paiement et les bailleurs se fixent dans <a href="#" data-go="comptes">Comptes</a>.</div>`;
+    h += `<h2>En cours</h2>${ouverts.length ? table(T, ouverts.map(ligne)) : vide("Aucun achat en cours.")}`;
+    h += `<h2>Demander</h2>${S.achEdit ? vide("Une demande est en cours de modification.") : demande(S.achBrouillon)}`;
+    h += `<h2>Tous</h2><div class="toolbar">${bouton("Exporter", "achExport", "", { ghost: true })}</div>${A.length ? table(T, A.map(ligne)) : vide("Aucun achat.")}`;
+    h += `<h2>Vérifier un document</h2>${form("cxCode", [texte("Code du document", "code", "", { plus: 'placeholder="SS-XXXX-XXXX-XXXX" autocomplete="off"' })], bouton("Vérifier", "pieceVerifier"))}${S.compta.pieces.length ? listePieces(S.compta.pieces) : ""}`;
+    const a = parId(S.compta.achats, S.achSel);
+    if (a) h += dossier(a);
+    return h + lecture();
+  });
+}
+
+const ouvrir = (id) => {
+  S.achSel = id;
+  S.pieceSel = null;
+  S.subJump = true;
+};
+const change = async (id, v, message, trace) => {
+  const a = parId(S.compta.achats, id);
+  await ecrire("achats/" + id, { ...a, ...v }, message, trace && `${trace} · ${a.numero} · ${fcfa(a.montant)}`);
+  ouvrir(id);
+};
+actions({
+  achOuvrir: ouvrir,
+  achEdition: (id) => {
+    S.achEdit = id || null;
+    S.subJump = true;
+  },
+  achEnregistrer: async (id) => {
+    const a = lireDemande();
+    exiger(a.objet && a.motif && a.categorie, "Indiquez l'objet, la catégorie et le besoin.");
+    exiger(
+      a.lignes.length && a.lignes.every((l) => l.lib && l.qte > 0),
+      "Chaque article demande un nom et une quantité.",
+    );
+    exiger(a.montant > 0, "Indiquez les prix.");
+    exiger(
+      a.offres.every((o) => o.fournisseur && o.montant > 0),
+      "Chaque offre demande un fournisseur et un prix.",
+    );
+    if (id) {
+      const v = parId(S.compta.achats, id);
+      await ecrire("achats/" + id, { ...a, id, pieces: v.pieces || {} }, "Demande modifiée.");
+    } else
+      id = await ecrire("achats", { ...a, statut: "Demande" }, "Demande enregistrée : elle attend l'autorisation.");
+    S.achEdit = null;
+    ouvrir(id);
+  },
+  achAutoriser: (id) => change(id, { statut: "Autorisée" }, "Achat autorisé.", "Achat autorisé"),
+  achRefuser: async (id) => {
+    const motif = prompt("Motif du refus :");
+    if (!motif || !motif.trim()) return true;
+    await change(id, { statut: "Refusée", motifRefus: motif.trim() }, "Achat refusé.", "Achat refusé");
+  },
+  achReprendre: (id) => change(id, { statut: "Demande" }, "Le dossier est de nouveau une demande.", "Achat rouvert"),
+  achSupprimer: async (id) => {
+    const a = parId(S.compta.achats, id);
+    if (!confirm(`Supprimer la demande ${a.numero} ?`)) return true;
+    await supprimer("achats/" + id, "Demande supprimée.", `Demande d'achat supprimée · ${a.numero}`);
+    S.achSel = null;
+  },
+  achCommander: (id) => change(id, { statut: "Commandée", commande: lire("cxCom") }, "Commande enregistrée."),
+  achRecevoir: async (id) => {
+    const v = lire("cxRec");
+    exiger(v.conforme, "Cochez la vérification. Si la livraison n'est pas conforme, attendez le remplacement.");
+    await change(id, { statut: "Reçue", reception: v }, "Réception enregistrée.");
+  },
+  achFacture: async (id) => {
+    const a = parId(S.compta.achats, id),
+      { ttc, tva, ...v } = lire("cxFA");
+    exiger(v.tiers && v.numero && ttc > 0, "Indiquez le fournisseur, le numéro et le montant.");
+    exiger((tva || 0) < ttc, "La TVA dépasse le total.");
+    await ecrire(
+      "factures",
+      {
+        ...v,
+        type: "fournisseur",
+        ht: ttc - (tva || 0),
+        tva: tva || 0,
+        categorie: a.categorie,
+        projet: a.projet || "",
+        libelle: a.objet,
+        achat: id,
+      },
+      "Facture enregistrée au dossier.",
+    );
+    /* La facture reçue entre au dossier des pièces en même temps. */
+    await change(id, { pieces: { ...a.pieces, Facture: { le: todayIso(), ref: v.piece || v.numero } } });
+  },
+  achBiens: async (id) => {
+    const a = parId(S.compta.achats, id),
+      ht = somme(facturesDe(a), (f) => f.ht),
+      type = TYPES_BIENS.find((x) => x[0] === a.categorie);
+    for (const b of biensDe(a, ht))
+      await ecrire("immobilisations", {
+        ...b,
+        compte: a.categorie,
+        service: a.reception.date,
+        duree: type ? type[2] : 5,
+        lieu: a.commande.lieu || "",
+        etat: "Neuf",
+        achat: id,
+        projet: a.projet || "",
+        bailleur: a.bailleur || "",
+      });
+    flash("Biens inscrits au registre. Complétez leur détenteur dans Immobilisations.");
+    ouvrir(id);
+  },
+  achPiece: async (cle, el) => {
+    const [id, p] = cle.split("|"),
+      r = el.closest("td").querySelector('[name="ref"]').value.trim();
+    exiger(r, "Indiquez où la pièce est classée.");
+    const a = parId(S.compta.achats, id);
+    await change(id, { pieces: { ...a.pieces, [p]: { le: todayIso(), ref: r } } }, `${p} : pièce au dossier.`);
+  },
+  achEditer: async (id) => {
+    const a = parId(S.compta.achats, id),
+      m = $("#cxModele").value;
+    exiger(MODELES[m], "Choisissez un document.");
+    S.cxModele = m;
+    const code = await editer(a, m);
+    if (PIECES_INTERNES.includes(m))
+      await ecrire("achats/" + id, { ...a, pieces: { ...a.pieces, [m]: { le: todayIso(), code } } });
+    flash(`${m} édité, code ${code}.`);
+    S.achSel = id;
+    S.pieceSel = code;
+    S.subJump = true;
+  },
+  achExport: async () => {
+    await telecharger(`achats_${todayIso()}.csv`, [
+      [
+        "Dossier",
+        "Objet",
+        "Catégorie",
+        "Projet",
+        "Bailleur",
+        "Montant",
+        "Mode",
+        "État",
+        "Suite",
+        "Autorisé par",
+        "Autorisé le",
+      ],
+      ...S.compta.achats.map((a) => [
+        a.numero,
+        a.objet,
+        a.categorie,
+        a.projet || "",
+        (bailleurs().find((b) => b.id === a.bailleur) || { nom: "Fonds propres" }).nom,
+        a.montant,
+        a.mode,
+        a.statut,
+        suite(a),
+        a.autorisePar ? nomDe(a.autorisePar) : "",
+        (a.autoriseLe || "").slice(0, 10),
+      ]),
+    ]);
+    return true;
+  },
+  pieceOuvrir: (id) => {
+    S.pieceSel = id;
+    S.cxVerif = null;
+    S.subJump = true;
+  },
+  pieceVerifier: async () => {
+    const code = lireCode(lire("cxCode").code);
+    exiger(code, "Un code a trois groupes de quatre signes, par exemple SS-7K4Q-M2XR-9ABC.");
+    const p = parId(S.compta.pieces, code);
+    exiger(p, "Aucun document ne porte ce code : il ne vient pas de l'Académie, ou le code est mal recopié.");
+    S.cxVerif = { id: code, ok: (await empreinte(p.html)) === p.empreinte };
+    S.pieceSel = code;
+    S.subJump = true;
+  },
+  pieceImprimer: async (id) => {
+    const onglet = ecranTactile() ? window.open("", "_blank") : null;
+    try {
+      await imprimer(affichage(parId(S.compta.pieces, id)), onglet);
+    } catch (e) {
+      if (onglet) onglet.close();
+      throw { code: "regle", message: "Impression impossible dans ce navigateur." };
+    }
+    return true;
+  },
+});

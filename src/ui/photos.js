@@ -24,6 +24,12 @@ const ESPACES = {
     "Des femmes et des hommes en tenue de ville et traditionnelle posent dans une salle",
   ],
   "Documents et paie": ["documents-800", 800, 400, "Une main tient un rhizome fraîchement déterré"],
+  Comptabilité: [
+    "comptabilite-800",
+    800,
+    400,
+    "Des enquêteurs autour d'une balance posée sur un étal, sous un marché couvert",
+  ],
   Formation: ["formation-800", 800, 400, "Un formateur debout dans une salle de classe, devant des participants assis"],
   Réglages: ["reglages-800", 800, 400, "Un formateur dans une salle de réunion, à côté d'un écran"],
   Aide: ["aide-800", 800, 360, "Un formateur écrit au tableau devant des participants"],

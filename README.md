@@ -99,4 +99,4 @@ Chaque construction est contrôlée par `scripts/verifier-publication.mjs` avant
 
 - Le filtrage du menu par rôle (`src/config/roles.js`) ne protège aucune donnée : la protection est dans les politiques RLS de Supabase.
 - La clé publique Supabase (`sb_publishable_…`) peut figurer dans la page. Une clé `service_role` ou une clé Brevo ne doit jamais entrer dans ce dépôt ; un test le vérifie.
-- Les données du personnel ne sont pas dans ce dépôt public. La sauvegarde de la base du 19 décembre 2026 est conservée hors du dépôt (voir `backup/2026-12-19/README.md`).
+- Les données du personnel et de la comptabilité, dont les seuils d'achat, ne sont pas dans ce dépôt public. La sauvegarde de la base du 19 décembre 2026 est conservée hors du dépôt (voir `backup/2026-12-19/README.md`).

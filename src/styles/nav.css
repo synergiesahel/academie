@@ -151,6 +151,11 @@ main > .top .rubriques a {
   text-decoration: none;
   border: 0;
 }
+/* Sept rubriques (Comptabilité) : marges réduites pour tenir sans défiler. */
+main > .top .rubriques:has(a:nth-child(7)) a {
+  padding-inline: 10px;
+  font-size: 13.5px;
+}
 main > .top .rubriques a:hover {
   color: #fff;
   background: var(--marine-fonce);

@@ -21,6 +21,11 @@ export function clientSimule(lignes = {}) {
         return { data: [structuredClone(lignes[valeur.path])], error: null };
       }
       const vus = Object.values(lignes).filter((l) => filtres.every(([c, v]) => l[c] === v));
+      if (op === "delete")
+        for (const l of vus) {
+          ecrits.push(l.path);
+          delete lignes[l.path];
+        }
       if (op === "update")
         for (const l of vus) {
           ecrits.push(l.path);
@@ -41,6 +46,7 @@ export function clientSimule(lignes = {}) {
         select: () => requete("select"),
         insert: (v) => requete("insert", v),
         update: (v) => requete("update", v),
+        delete: () => requete("delete"),
       }),
     }),
   };

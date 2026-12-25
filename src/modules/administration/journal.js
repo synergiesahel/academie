@@ -16,6 +16,7 @@ const JTYPES = {
   conge: "Décision de congé",
   param: "Paramètres",
   identite: "Identité de l'employeur",
+  compta: "Comptabilité",
   export: "Export de la base",
 };
 export function vJournal() {

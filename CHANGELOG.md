@@ -1,5 +1,17 @@
 # Journal des modifications
 
+## 3.1.0 (comptabilité, achats et immobilisations)
+
+- Nouvel espace « Comptabilité », sept rubriques : Trésorerie, Achats, Factures, Immobilisations, Écritures, Résultat, Comptes.
+- Trésorerie : solde par compte, double validation des décaissements, rapprochement avec le relevé, prévision sur six mois.
+- Achats de biens et de consommables : demande, offres, autorisation selon le montant, commande, réception, facture, paiement. Mode de paiement obligatoire. Règles propres à chaque bailleur : modes acceptés, offres, espèces, pièces, conservation, clauses.
+- Six documents d'achat remplis depuis le dossier, avec mention électronique et code de vérification tiré au hasard. Le texte est gardé et ne change plus ; un onglet vérifie un code.
+- Immobilisations : numéro par bien, amortissement linéaire, constats d'inventaire, sortie du registre.
+- Écritures produites depuis les opérations, factures, paies et amortissements ; journal, balance, export, clôture. Plan de comptes SYSCOHADA à faire valider par l'expert-comptable.
+- Section d'accès « Comptabilité », attribuée par la gérante. Voir `docs/DROITS.md`.
+- Les milliers d'un montant sont séparés par une espace plus visible.
+- Mise en service : appliquer `supabase/migrations/20261225090000_comptabilite.sql` avant de publier la page.
+
 ## 3.0.0 (charte du site public)
 
 - Présentation reprise de www.synergiesahel.org : encre brune, crème, sables et orange, grands titres serrés, chiffres fins, liens fléchés, angles nets, progression en trame de points. Une seule police, Plus Jakarta Sans ; le rouge reste réservé aux retards et aux refus.

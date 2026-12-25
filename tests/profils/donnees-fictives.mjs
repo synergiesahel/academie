@@ -62,6 +62,8 @@ const PERSONNES = [
   ["C11", "Achta Démo", "Associate", "Responsable stratégie et partenariats", "C10", "Associate", true],
   ["C12", "Mahamat Démo", "Associate", "Responsable stratégie et partenariats", "C10", "Associate", false],
 ];
+/* C04 tient aussi la comptabilité : profil « RH et support » avec la section. */
+const SECTIONS = { C09: ["livraison"], C04: ["comptabilite"] };
 const uidDe = (cid) => "00000000-0000-4000-8000-0000000000" + cid.slice(1).padStart(2, "0");
 const mailDe = (nom) =>
   nom
@@ -110,9 +112,9 @@ function construire() {
         email: mailDe(nom),
         uid: relie ? uidDe(cid) : "",
         createdAt: "2026-11-02T09:00:00Z",
-        sections: cid === "C09" ? ["livraison"] : [],
+        sections: SECTIONS[cid] || [],
       });
-      if (relie) map[uidDe(cid)] = { cid, role, actif: true, sections: cid === "C09" ? ["livraison"] : [] };
+      if (relie) map[uidDe(cid)] = { cid, role, actif: true, sections: SECTIONS[cid] || [] };
     }
     /* Contrats : deux fins proches sans décision */
     const fin = { C06: jour(24), C11: jour(70) }[cid] || "2027-06-30";
@@ -326,7 +328,189 @@ function construire() {
       },
     },
   });
+  comptabilite(put);
   return D;
+}
+
+/** Comptabilité fictive : trois comptes, quatre mois d'opérations, factures, achats à chaque étape, biens. */
+function comptabilite(put) {
+  const compta = uidDe("C04"),
+    dir = uidDe("C02"),
+    ouverture = jour(-120);
+  put("compta/main", {
+    comptes: [
+      { id: "bq", nom: "Banque fictive", num: "521", solde: 6500000, du: ouverture },
+      { id: "ca", nom: "Caisse du bureau", num: "571", solde: 150000, du: ouverture },
+      { id: "mm", nom: "Mobile money", num: "552", solde: 80000, du: ouverture },
+    ],
+    plan: [],
+    seuil: 2000000,
+    clotureAu: "",
+    regles: {
+      paliers: [
+        { jusqua: 40000, qui: "comptable" },
+        { jusqua: 250000, qui: "direction" },
+        { jusqua: null, qui: "gerante" },
+      ],
+      especesMax: 40000,
+      offresDes: 250000,
+      offresNb: 3,
+      conservation: 10,
+      pieces: ["Facture", "PV de réception"],
+      bailleurs: [
+        {
+          id: "b1",
+          nom: "Bailleur fictif",
+          modes: ["Virement", "Chèque"],
+          offresDes: 100000,
+          offresNb: 3,
+          especesMax: null,
+          conservation: 10,
+          pieces: ["PV comparatif", "Autocertification"],
+          clauses: "Pénalité de retard fictive : 0,5 % par semaine.",
+        },
+      ],
+    },
+  });
+  let n = 0;
+  const op = (j, sens, compte, montant, categorie, libelle, plus = {}) =>
+    put("tresorerie/op" + ++n, {
+      date: jour(j),
+      sens,
+      compte,
+      montant,
+      categorie,
+      libelle,
+      statut: "Validée",
+      saisiPar: compta,
+      saisiLe: jour(j) + "T09:00:00Z",
+      validePar: dir,
+      valideLe: jour(j) + "T15:00:00Z",
+      ...(sens === "decaissement" ? { mode: { bq: "Virement", ca: "Espèces", mm: "Mobile money" }[compte] } : {}),
+      ...(j < -35 ? { pointeLe: jour(-30) } : {}),
+      ...plus,
+    });
+  for (const j of [-105, -75, -45, -15]) {
+    op(j, "encaissement", "bq", 2400000, "706", "Prestation fictive", { projet: "Projet Alpha" });
+    op(j + 4, "decaissement", "bq", 1650000, "422", "Salaires nets");
+    op(j + 5, "decaissement", "bq", 250000, "622", "Loyer du bureau");
+    op(j + 6, "decaissement", "ca", 18000, "614", "Taxis de mission", { projet: "Projet Beta" });
+    op(j + 7, "decaissement", "mm", 12000, "628", "Forfait internet");
+  }
+  op(-20, "virement", "bq", 60000, "", "Réapprovisionnement de la caisse", { vers: "ca" });
+  op(-2, "decaissement", "bq", 85000, "632", "Honoraires fictifs", { statut: "À valider", projet: "Projet Alpha" });
+  op(-1, "decaissement", "ca", 9000, "638", "Repas de réunion", { statut: "À valider" });
+  const fac = (id, type, numero, tiers, j, ech, ht, tva, categorie, plus = {}) =>
+    put("factures/" + id, {
+      type,
+      numero,
+      tiers,
+      date: jour(j),
+      echeance: jour(ech),
+      ht,
+      tva,
+      categorie,
+      libelle: "",
+      projet: "Projet Alpha",
+      ...plus,
+    });
+  fac("f1", "client", "FC-2026-014", "Client fictif A", -50, -12, 1800000, 0, "706");
+  fac("f2", "client", "FC-2026-015", "Client fictif B", -10, 20, 3200000, 0, "706", { projet: "Projet Beta" });
+  fac("f3", "fournisseur", "F-332", "Transport fictif", -8, 4, 140000, 0, "624");
+  fac("f4", "fournisseur", "F-871", "Informatique fictive", -28, 2, 900000, 0, "2442", { achat: "a1" });
+  op(-14, "encaissement", "bq", 800000, "", "Client fictif A · FC-2026-014", { facture: "f1" });
+  const ach = (id, k, objet, categorie, montant, statut, plus = {}) =>
+    put("achats/" + id, {
+      numero: `ACH-2026-00${k}`,
+      objet,
+      categorie,
+      montant,
+      statut,
+      motif: "Besoin fictif du bureau",
+      demandeur: "Youssouf Démo",
+      mode: "Virement",
+      projet: "Projet Alpha",
+      bailleur: "",
+      lignes: [{ lib: objet, qte: 1, pu: montant }],
+      offres: [],
+      pieces: {},
+      saisiPar: compta,
+      saisiLe: jour(-30) + "T09:00:00Z",
+      ...plus,
+    });
+  const code = "SS-7K4Q-M2XR-9ABC";
+  ach("a1", 1, "Ordinateurs portables", "2442", 900000, "Reçue", {
+    lignes: [{ lib: "Ordinateur portable", qte: 2, pu: 460000 }],
+    bailleur: "b1",
+    offres: [
+      { fournisseur: "Informatique fictive", details: "Garantie 12 mois", montant: 900000 },
+      { fournisseur: "Bureautique Démo", details: "Garantie 6 mois", montant: 960000 },
+      { fournisseur: "Matériel Exemple", details: "", montant: 1010000 },
+    ],
+    retenue: 0,
+    autorisePar: uidDe("C01"),
+    autoriseLe: jour(-32) + "T10:00:00Z",
+    commande: { date: jour(-31), livraison: jour(-24), lieu: "Bureau de N'Djamena", garantie: "12 mois" },
+    reception: { date: jour(-26), bl: "BL-45", conforme: true, observations: "", par: "Youssouf Démo" },
+    pieces: { Facture: { le: jour(-25), ref: "Classeur 4" }, "PV comparatif": { le: jour(-33), code } },
+  });
+  ach("a2", 2, "Papier et cartouches", "6055", 36000, "Commandée", {
+    autorisePar: dir,
+    autoriseLe: jour(-4) + "T10:00:00Z",
+    commande: { date: jour(-3), livraison: jour(5), lieu: "Bureau de N'Djamena" },
+  });
+  ach("a3", 3, "Bureau et chaises", "2444", 220000, "Demande");
+  ach("a4", 4, "Carburant du mois", "6053", 180000, "Demande", { bailleur: "b1", mode: "Espèces" });
+  put("pieces/" + code, {
+    titre: "PV comparatif ACH-2026-001",
+    modele: "PV comparatif",
+    achat: "a1",
+    dossier: "ACH-2026-001",
+    html: `<h1>PV comparatif</h1><p>Texte fictif.</p><p class="note">Code ${code}</p>`,
+    code,
+    par: compta,
+    parNom: "Youssouf Démo",
+    le: jour(-33) + "T11:00:00Z",
+    empreinte: "0".repeat(64),
+  });
+  const bien = (k, nom, compte, valeur, service, duree, plus = {}) =>
+    put("immobilisations/i" + k, {
+      numero: `IMM-2026-00${k}`,
+      nom,
+      compte,
+      valeur,
+      service,
+      duree,
+      lieu: "Bureau de N'Djamena",
+      detenteur: "Équipe programmes",
+      etat: "Bon",
+      ...plus,
+    });
+  bien(1, "Véhicule de terrain", "245", 12000000, "2024-03-15", 5, {
+    repriseLe: ouverture,
+    constats: [{ date: jour(-60), etat: "Bon", note: "" }],
+  });
+  bien(2, "Imprimante", "2442", 350000, "2025-06-01", 3, { repriseLe: ouverture, etat: "Usé" });
+  bien(3, "Groupe électrogène", "241", 1500000, "2023-01-10", 5, {
+    repriseLe: ouverture,
+    sortie: { date: jour(-10), motif: "Cession", note: "Acheteur fictif" },
+  });
+  put("previsions/p1", {
+    sens: "decaissement",
+    libelle: "Salaires nets",
+    montant: 1650000,
+    periode: "Chaque mois",
+    du: jour(5),
+    au: "",
+  });
+  put("previsions/p2", {
+    sens: "decaissement",
+    libelle: "Loyer du bureau",
+    montant: 250000,
+    periode: "Chaque mois",
+    du: jour(8),
+    au: "",
+  });
 }
 
 /* ---------- Règles de lecture (port de academie_prive.peut_lire) ---------- */
@@ -423,6 +607,15 @@ function lecteur(D, uid, email) {
       case "recrut":
       case "postes":
         return admin || sections.includes("recrutement");
+      case "compta":
+      case "tresorerie":
+      case "factures":
+      case "previsions":
+      case "ecritures":
+      case "immobilisations":
+      case "achats":
+      case "pieces":
+        return dirigeant || sections.includes("comptabilite");
       default:
         return admin;
     }

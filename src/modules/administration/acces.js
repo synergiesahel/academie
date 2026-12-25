@@ -303,6 +303,14 @@ const EXPORT_COLS = [
   "validations",
   "evaluations",
   "unaun",
+  "compta",
+  "tresorerie",
+  "factures",
+  "previsions",
+  "ecritures",
+  "immobilisations",
+  "achats",
+  "pieces",
 ];
 async function exportBase(btn, msg) {
   btn.disabled = true;

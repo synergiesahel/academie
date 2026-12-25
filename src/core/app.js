@@ -275,6 +275,29 @@ export function init() {
       },
       () => {},
     );
+    db.doc("compta/main").onSnapshot(
+      (s) => {
+        S.compta.cfg = s.exists ? s.data() : {};
+        rerender();
+      },
+      () => {},
+    );
+    for (const [col, cle] of [
+      ["tresorerie", "ops"],
+      ["factures", "factures"],
+      ["ecritures", "manuelles"],
+      ["immobilisations", "biens"],
+      ["previsions", "previsions"],
+      ["achats", "achats"],
+      ["pieces", "pieces"],
+    ])
+      db.collection(col).onSnapshot(
+        (s) => {
+          S.compta[cle] = s.docs.map((d) => ({ id: d.id, ...d.data() }));
+          rerender();
+        },
+        () => {},
+      );
     db.doc("settings/main").onSnapshot(
       (s) => {
         if (s.exists) S.settings = { ...DEFAULTS, ...s.data(), thr: { ...DEFAULTS.thr, ...(s.data().thr || {}) } };

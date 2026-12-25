@@ -79,6 +79,7 @@ export const SECTIONS_DELEG = [
   ["fiche", "Fiches de l'équipe"],
   ["feux", "Feux tricolores"],
   ["livraison", "Priorités de livraison"],
+  ["comptabilite", "Comptabilité"],
 ];
 
 /* ---------- Droits d'affichage (capacités) ---------- */
@@ -101,6 +102,12 @@ export const CAPACITES = {
   "taches.admin": ADMIN,
   /* Décider d'un renouvellement de contrat */
   "renouvellements.decider": DIRIGEANTS,
+  /* Comptabilité, achats et immobilisations : lire et saisir (ouvert aussi par la section du même nom) */
+  compta: DIRIGEANTS,
+  /* Valider un décaissement, clore une période, gérer les comptes, sortir un bien */
+  "compta.valider": DIRIGEANTS,
+  /* Fixer les règles d'achat, valider sa propre saisie, rouvrir une période close */
+  "compta.seul": GERANTE,
   /* Lire la page Accès et rôles */
   "acces.lire": DIRIGEANTS,
   /* Inscrire, changer un rôle ou une section, désactiver un accès */
@@ -119,7 +126,8 @@ export const CAPACITES = {
 };
 
 /** Capacités ouvertes par une section supplémentaire (en plus des rubriques du même nom). */
-export const CAPACITES_SECTIONS = { recrutement: ["recrutement"] };
+export const CAPACITES_SECTIONS = { recrutement: ["recrutement"], comptabilite: ["compta"] };
+const VUES_COMPTA = ["tresorerie", "achats", "factures", "immobilisations", "ecritures", "resultat", "comptes"];
 
 /** Rubriques visibles par toute personne reliée à une fiche consultant (sa fiche, ses actions). */
 export const VUES_PERSONNELLES = ["fiche", "actions"];
@@ -143,13 +151,15 @@ export const VUES_CAPACITE = {
   qualite: "equipe.ecrire",
   equipe: "equipe.ecrire",
   parametres: "equipe.ecrire",
+  ...Object.fromEntries(VUES_COMPTA.map((v) => [v, "compta"])),
 };
 
 /**
  * Rubriques ouvertes par leur seule capacité, quel que soit le rôle : la personne déléguée
- * pour signer peut avoir un rôle qui ne voit pas les documents (Associate, par exemple).
+ * pour signer peut avoir un rôle qui ne voit pas les documents (Associate, par exemple) ;
+ * la section Comptabilité ouvre ses sept rubriques.
  */
-export const VUES_CAPACITE_SEULE = ["signature"];
+export const VUES_CAPACITE_SEULE = ["signature", ...VUES_COMPTA];
 
 /** Rôle supposé d'un compte administrateur dont la fiche d'accès n'est pas lisible. */
 export const ROLE_PAR_DEFAUT_ADMIN = "Direction";
@@ -213,4 +223,6 @@ export const COMPTEURS = {
   acces: { compte: "connexionsARelier", capacite: "acces.gerer" },
   paie: { compte: "paieDue", capacite: "rh" },
   signature: { compte: "documentsAValider", capacite: "documents.valider" },
+  tresorerie: { compte: "decaissementsAValider", capacite: "compta.valider" },
+  achats: { compte: "achatsAAutoriser", capacite: "compta" },
 };

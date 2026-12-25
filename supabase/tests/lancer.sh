@@ -33,7 +33,12 @@ Q -v phase=apres -f "$ICI/test_droits.sql"
 Q -f "$ICI/scenarios.sql"
 Q -f "$ICI/scenarios_signature.sql"
 Q -f "$ICI/scenarios_metier.sql"
+Q -f "$ICI/scenarios_compta.sql"
 Q -f "$ICI/verification.sql"
+
+# Retour arrière de la comptabilité : déclencheur et fonctions retirés.
+Q -1 -f "$RACINE/supabase/retour_arriere/20261225_comptabilite.sql"
+Q -f "$ICI/retour_compta.sql"
 
 # Journal des mots de passe : événement accepté, puis retour arrière sans perdre la ligne.
 Q -c "set role service_role; insert into academie.journal_acces (evenement, cible) values ('reinitialisation_mdp', 'acces/exemple')"

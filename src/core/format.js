@@ -97,7 +97,7 @@ export function addMonths(d, n) {
 /* ---------- Registre des documents ---------- */
 export const fcfa = (n) => {
   const v = Math.round(Number(n) || 0);
-  return (v < 0 ? "-" : "") + String(Math.abs(v)).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " FCFA";
+  return (v < 0 ? "-" : "") + String(Math.abs(v)).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0") + "\u00a0FCFA";
 };
 /* ---------- Paie ---------- */
 export const deM = (m) => (/^[aeiouéèâ]/i.test(moisLab(m)) ? "d’" + moisLab(m) : "de " + moisLab(m));
