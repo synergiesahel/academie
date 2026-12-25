@@ -1,90 +1,42 @@
 {
   "Gérante · 390 px": {
     "rubriques": 44,
-    "ecarts": {
-      "/accueil": {
-        "debordement": 74,
-        "cause": "span.echelle-point",
-        "ecarts": []
-      }
-    },
+    "ecarts": {},
     "erreurs": []
   },
   "Direction · 390 px": {
     "rubriques": 42,
-    "ecarts": {
-      "/accueil": {
-        "debordement": 74,
-        "cause": "span.echelle-point",
-        "ecarts": []
-      }
-    },
+    "ecarts": {},
     "erreurs": []
   },
   "Responsable de bureau · 390 px": {
     "rubriques": 22,
-    "ecarts": {
-      "/accueil": {
-        "debordement": 74,
-        "cause": "span.echelle-point",
-        "ecarts": []
-      }
-    },
+    "ecarts": {},
     "erreurs": []
   },
   "RH et support · 390 px": {
     "rubriques": 37,
-    "ecarts": {
-      "/accueil": {
-        "debordement": 74,
-        "cause": "span.echelle-point",
-        "ecarts": []
-      }
-    },
+    "ecarts": {},
     "erreurs": []
   },
   "Senior Associate · 390 px": {
     "rubriques": 16,
-    "ecarts": {
-      "/accueil": {
-        "debordement": 74,
-        "cause": "span.echelle-point",
-        "ecarts": []
-      }
-    },
+    "ecarts": {},
     "erreurs": []
   },
   "Associate · 390 px": {
     "rubriques": 15,
-    "ecarts": {
-      "/accueil": {
-        "debordement": 74,
-        "cause": "span.echelle-point",
-        "ecarts": []
-      }
-    },
+    "ecarts": {},
     "erreurs": []
   },
   "Implementation Associate · 390 px": {
     "rubriques": 14,
-    "ecarts": {
-      "/accueil": {
-        "debordement": 74,
-        "cause": "span.echelle-point",
-        "ecarts": []
-      }
-    },
+    "ecarts": {},
     "erreurs": []
   },
   "Stagiaire · 390 px": {
     "rubriques": 14,
-    "ecarts": {
-      "/accueil": {
-        "debordement": 74,
-        "cause": "span.echelle-point",
-        "ecarts": []
-      }
-    },
+    "ecarts": {},
     "erreurs": []
   }
 }
