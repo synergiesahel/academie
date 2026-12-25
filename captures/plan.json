@@ -3,39 +3,403 @@
     "avant": "08c2030",
     "apres": "parcours/t1-decider-contrat",
     "scenarios": [
-      { "nom": "accueil-gerante", "role": "Gérante", "largeurs": [1366] },
+      {
+        "nom": "accueil-gerante",
+        "role": "Gérante",
+        "largeurs": [
+          1366
+        ]
+      },
       {
         "nom": "decider-gerante",
         "role": "Gérante",
-        "etapes": [{ "clic": ".liste-priorites a[aria-label*='fin de contrat de Achta']" }],
-        "mesurer": ["#rnChoisie", "[data-rnok='C11']", "[data-rnno='C11']"]
+        "etapes": [
+          {
+            "clic": ".liste-priorites a[aria-label*='fin de contrat de Achta']"
+          }
+        ],
+        "mesurer": [
+          "#rnChoisie",
+          "[data-rnok='C11']",
+          "[data-rnno='C11']"
+        ]
       },
       {
         "nom": "tout-appliquer-direction",
         "role": "Direction",
         "url": "/talents/renouvellements",
-        "apres": { "etapes": [{ "clic": "#rnAll" }] },
-        "mesurer": ["#rnConf", "#rnOui"]
+        "apres": {
+          "etapes": [
+            {
+              "clic": "#rnAll"
+            }
+          ]
+        },
+        "mesurer": [
+          "#rnConf",
+          "#rnOui"
+        ]
       },
       {
         "nom": "fins-direction",
         "role": "Direction",
         "url": "/talents/renouvellements",
-        "etapes": [{ "clic": "[data-rnno='C11']" }, { "clic": ".rubriques a[href$='fins-de-contrat']" }],
+        "etapes": [
+          {
+            "clic": "[data-rnno='C11']"
+          },
+          {
+            "clic": ".rubriques a[href$='fins-de-contrat']"
+          }
+        ],
         "entiere": true
       },
-      { "nom": "fins-rh", "role": "RH et support", "url": "/talents/fins-de-contrat", "entiere": true }
+      {
+        "nom": "fins-rh",
+        "role": "RH et support",
+        "url": "/talents/fins-de-contrat",
+        "entiere": true
+      }
     ]
   },
   "t2": {
     "avant": "08c2030",
     "apres": "parcours/t2-conges-a-decider",
     "scenarios": [
-      { "nom": "conges-gerante", "role": "Gérante", "url": "/conges", "mesurer": [".a-decider li", "[data-ldec]"] },
-      { "nom": "conges-direction", "role": "Direction", "url": "/conges", "mesurer": ["[data-ldec]"] },
-      { "nom": "conges-senior-associate", "role": "Senior Associate", "url": "/conges", "mesurer": [".a-decider li", "[data-ldec]"] },
-      { "nom": "conges-associate", "role": "Associate", "url": "/conges", "mesurer": [".a-decider li", "[data-ldec]"] },
-      { "nom": "conges-responsable", "role": "Responsable de bureau", "url": "/conges", "mesurer": [".a-decider li", "[data-ldec]"] }
+      {
+        "nom": "conges-gerante",
+        "role": "Gérante",
+        "url": "/conges",
+        "mesurer": [
+          ".a-decider li",
+          "[data-ldec]"
+        ]
+      },
+      {
+        "nom": "conges-direction",
+        "role": "Direction",
+        "url": "/conges",
+        "mesurer": [
+          "[data-ldec]"
+        ]
+      },
+      {
+        "nom": "conges-senior-associate",
+        "role": "Senior Associate",
+        "url": "/conges",
+        "mesurer": [
+          ".a-decider li",
+          "[data-ldec]"
+        ]
+      },
+      {
+        "nom": "conges-associate",
+        "role": "Associate",
+        "url": "/conges",
+        "mesurer": [
+          ".a-decider li",
+          "[data-ldec]"
+        ]
+      },
+      {
+        "nom": "conges-responsable",
+        "role": "Responsable de bureau",
+        "url": "/conges",
+        "mesurer": [
+          ".a-decider li",
+          "[data-ldec]"
+        ]
+      }
+    ]
+  },
+  "t3": {
+    "avant": "08c2030",
+    "apres": "parcours/t3-actions-en-retard",
+    "scenarios": [
+      {
+        "nom": "actions-direction",
+        "role": "Direction",
+        "url": "/actions",
+        "docs": [
+          {
+            "path": "actions/v1",
+            "data": {
+              "id": "v1",
+              "cid": "C06",
+              "week": "2026-12-14",
+              "titre": "Classer les pièces du dossier fictif",
+              "statut": "En cours",
+              "echeance": "2026-12-18",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-14T08:00:00Z"
+            }
+          },
+          {
+            "path": "actions/v2",
+            "data": {
+              "id": "v2",
+              "cid": "C02",
+              "week": "2026-12-07",
+              "titre": "Relire la note de cadrage fictive",
+              "statut": "À faire",
+              "echeance": "2026-12-11",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-07T08:00:00Z"
+            }
+          },
+          {
+            "path": "actions/v3",
+            "data": {
+              "id": "v3",
+              "cid": "C09",
+              "week": "2026-11-30",
+              "titre": "Rappeler le prestataire fictif",
+              "statut": "Bloqué",
+              "echeance": "",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-11-30T08:00:00Z"
+            }
+          }
+        ],
+        "mesurer": [
+          "#acRet",
+          "[data-asave]"
+        ]
+      },
+      {
+        "nom": "actions-associate",
+        "role": "Associate",
+        "url": "/actions",
+        "docs": [
+          {
+            "path": "actions/v1",
+            "data": {
+              "id": "v1",
+              "cid": "C06",
+              "week": "2026-12-14",
+              "titre": "Classer les pièces du dossier fictif",
+              "statut": "En cours",
+              "echeance": "2026-12-18",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-14T08:00:00Z"
+            }
+          },
+          {
+            "path": "actions/v2",
+            "data": {
+              "id": "v2",
+              "cid": "C02",
+              "week": "2026-12-07",
+              "titre": "Relire la note de cadrage fictive",
+              "statut": "À faire",
+              "echeance": "2026-12-11",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-07T08:00:00Z"
+            }
+          },
+          {
+            "path": "actions/v3",
+            "data": {
+              "id": "v3",
+              "cid": "C09",
+              "week": "2026-11-30",
+              "titre": "Rappeler le prestataire fictif",
+              "statut": "Bloqué",
+              "echeance": "",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-11-30T08:00:00Z"
+            }
+          }
+        ],
+        "mesurer": [
+          "#acRet",
+          "[data-asave]"
+        ]
+      },
+      {
+        "nom": "actions-senior-associate",
+        "role": "Senior Associate",
+        "url": "/actions",
+        "docs": [
+          {
+            "path": "actions/v1",
+            "data": {
+              "id": "v1",
+              "cid": "C06",
+              "week": "2026-12-14",
+              "titre": "Classer les pièces du dossier fictif",
+              "statut": "En cours",
+              "echeance": "2026-12-18",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-14T08:00:00Z"
+            }
+          },
+          {
+            "path": "actions/v2",
+            "data": {
+              "id": "v2",
+              "cid": "C02",
+              "week": "2026-12-07",
+              "titre": "Relire la note de cadrage fictive",
+              "statut": "À faire",
+              "echeance": "2026-12-11",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-07T08:00:00Z"
+            }
+          },
+          {
+            "path": "actions/v3",
+            "data": {
+              "id": "v3",
+              "cid": "C09",
+              "week": "2026-11-30",
+              "titre": "Rappeler le prestataire fictif",
+              "statut": "Bloqué",
+              "echeance": "",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-11-30T08:00:00Z"
+            }
+          }
+        ],
+        "mesurer": [
+          "#acRet",
+          "[data-asave]"
+        ]
+      },
+      {
+        "nom": "qualite-direction",
+        "role": "Direction",
+        "url": "/performance/controle-qualite",
+        "docs": [
+          {
+            "path": "actions/v1",
+            "data": {
+              "id": "v1",
+              "cid": "C06",
+              "week": "2026-12-14",
+              "titre": "Classer les pièces du dossier fictif",
+              "statut": "En cours",
+              "echeance": "2026-12-18",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-14T08:00:00Z"
+            }
+          },
+          {
+            "path": "actions/v2",
+            "data": {
+              "id": "v2",
+              "cid": "C02",
+              "week": "2026-12-07",
+              "titre": "Relire la note de cadrage fictive",
+              "statut": "À faire",
+              "echeance": "2026-12-11",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-07T08:00:00Z"
+            }
+          },
+          {
+            "path": "actions/v3",
+            "data": {
+              "id": "v3",
+              "cid": "C09",
+              "week": "2026-11-30",
+              "titre": "Rappeler le prestataire fictif",
+              "statut": "Bloqué",
+              "echeance": "",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-11-30T08:00:00Z"
+            }
+          }
+        ],
+        "largeurs": [
+          1366
+        ]
+      },
+      {
+        "nom": "nouvelle-action-associate",
+        "role": "Associate",
+        "url": "/actions",
+        "docs": [
+          {
+            "path": "actions/v1",
+            "data": {
+              "id": "v1",
+              "cid": "C06",
+              "week": "2026-12-14",
+              "titre": "Classer les pièces du dossier fictif",
+              "statut": "En cours",
+              "echeance": "2026-12-18",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-14T08:00:00Z"
+            }
+          },
+          {
+            "path": "actions/v2",
+            "data": {
+              "id": "v2",
+              "cid": "C02",
+              "week": "2026-12-07",
+              "titre": "Relire la note de cadrage fictive",
+              "statut": "À faire",
+              "echeance": "2026-12-11",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-07T08:00:00Z"
+            }
+          },
+          {
+            "path": "actions/v3",
+            "data": {
+              "id": "v3",
+              "cid": "C09",
+              "week": "2026-11-30",
+              "titre": "Rappeler le prestataire fictif",
+              "statut": "Bloqué",
+              "echeance": "",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-11-30T08:00:00Z"
+            }
+          }
+        ],
+        "etapes": [
+          {
+            "clic": "[role=tab]:has-text('Nouvelle action')"
+          }
+        ],
+        "mesurer": [
+          "#naAdd"
+        ],
+        "axe": true
+      }
     ]
   }
 }

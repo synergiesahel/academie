@@ -56,6 +56,18 @@ jobs:
       - run: node captures/capturer.mjs "$LOT"
         env:
           LOT: ${{ matrix.lot }}
+      - name: Contraste et débordement de toutes les rubriques (tests/profils/apparence.mjs)
+        if: always()
+        env:
+          LOT: ${{ matrix.lot }}
+          PLAYWRIGHT_CORE: ${{ github.workspace }}/node_modules/playwright-core/index.mjs
+          CHROMIUM: /usr/bin/google-chrome
+        run: |
+          for l in 1366 1047 390; do
+            (cd apres && LARGEURS=$l node tests/profils/apparence.mjs "$GITHUB_WORKSPACE/sortie/$LOT/apparence-$l.json" > "$GITHUB_WORKSPACE/sortie/$LOT/apparence-$l.txt" 2>&1 || true) &
+          done
+          wait
+          tail -n 1 sortie/"$LOT"/apparence-*.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
