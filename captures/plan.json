@@ -4143,6 +4143,9 @@
         "nom": "parcours-senior-associate",
         "role": "Senior Associate",
         "url": "/formation/parcours",
+        "mesurer": [
+          ".precision"
+        ],
         "apres": {
           "docs": [
             {
