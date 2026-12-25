@@ -3,7 +3,7 @@
  * Indicateurs de progression (metrics, allMetrics), feux, contrôle qualité
  * (qc), charge mensuelle et coach de chaque personne.
  */
-import { BUREAUX, COMPS, GRADES, STATUTS } from "../../config/constants.js";
+import { BUREAUX, COMPS, GRADES, gradeSenior, parcoursDe, STATUTS } from "../../config/constants.js";
 import { ROLE_LVL } from "../../config/roles.js";
 import { addDays, cap, daysTo, ech, moisLab, prevMonth, sit, todayIso, workDays } from "../../core/format.js";
 import { champsManquants } from "../../core/cabinet.js";
@@ -17,7 +17,7 @@ import { okUrl } from "../../ui/mail-links.js";
 import { peut } from "../../core/permissions.js";
 
 export function applies(e, grade) {
-  return e.p === "Commun" || e.p === grade;
+  return e.p === "Commun" || e.p === parcoursDe(grade);
 }
 export function feu(x, key, low = false) {
   if (x == null || isNaN(x)) return "";
@@ -25,7 +25,7 @@ export function feu(x, key, low = false) {
   return low ? (x <= v ? "Vert" : x <= o ? "Orange" : "Rouge") : x >= v ? "Vert" : x >= o ? "Orange" : "Rouge";
 }
 export function theme(m, grade) {
-  const e = PLAN.find((x) => x.m === m && x.type === "Module toolkit" && x.p === grade);
+  const e = PLAN.find((x) => x.m === m && x.type === "Module toolkit" && x.p === parcoursDe(grade));
   return e ? e.title : "";
 }
 export function metrics(c) {
@@ -159,9 +159,9 @@ export function qc() {
   }
   push("Livrables payés sur plusieurs mois", dupLiv(), "Paie");
   if (sit() >= S.settings.start) {
-    const sen = S.team.filter((t) => t.grade === "Senior Associate");
+    const sen = S.team.filter((t) => gradeSenior(t.grade));
     push(
-      "Senior associates sans priorité de livraison",
+      "Grades seniors sans priorité de livraison",
       sen.filter((t) => !(S.livr[t.id] && S.livr[t.id].priorite)).length,
       "Priorités de livraison",
     );

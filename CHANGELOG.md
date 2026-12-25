@@ -1,5 +1,12 @@
 # Journal des modifications
 
+## Grades (à paraître)
+
+- Deux grades de plus : Chef de projet et Responsable de programme. Ils se choisissent dans Personnes et à l'ouverture d'un poste, et ont leur ligne dans le tableau « Par grade » dès qu'une personne les porte.
+- Tous deux suivent le parcours de formation Senior Associate, avec une priorité de livraison à tenir. L'attestation de formation garde le grade exact et cite le parcours Senior Associate.
+- Les formulaires lisent une seule liste de grades (`GRADES`, `src/config/constants.js`) ; « Ajouter un consultant » propose donc aussi Implementation Associate.
+- Aucun changement de la base ni des droits : le rôle, qui ouvre les rubriques, se règle toujours dans Accès.
+
 ## Sous-actions (à paraître)
 
 - Actions de la semaine : une action se découpe en sous-actions, ajoutées à la création (une par ligne) ou ensuite avec « Ajouter sous-action ». Chacune se coche ; le compte (« 2 sur 3 ») s'affiche sous l'action. Le statut de l'action reste choisi à la main.

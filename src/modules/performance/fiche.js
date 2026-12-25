@@ -6,7 +6,7 @@
  */
 import { $ } from "../../core/dom.js";
 import { render } from "../../core/router.js";
-import { STATUTS } from "../../config/constants.js";
+import { gradeSenior, STATUTS } from "../../config/constants.js";
 import { patchDoc, selfPatch } from "../../core/data.js";
 import { cheminNotes } from "../../core/notes.js";
 import {
@@ -82,7 +82,7 @@ function diagnostic(c, m, gradeAvg) {
           : "Dans la moyenne du grade.",
     ]);
   }
-  if (c.grade === "Senior Associate") {
+  if (gradeSenior(c.grade)) {
     const R = allMetrics().filter((r) => r.c.coach === c.id);
     d.push([
       "Encadrement",
