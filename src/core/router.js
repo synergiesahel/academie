@@ -4,6 +4,7 @@
  * #main puis branche les gestionnaires d'événements. Une rubrique a une
  * adresse lisible (config/navigation.js), avec l'élément ouvert.
  */
+import { dansParcours, PISTES } from "../config/constants.js";
 import {
   adresseDe,
   adresseInconnue,
@@ -222,7 +223,12 @@ registerBinder(ORDRE_LIAISONS.moduleToolkit, function bindModuleToolkit() {
         loadView("toolkits").then(
           () => {
             S.mod = mod;
-            S.track = PLAN_INDEX.mods[S.mod].track;
+            /* Un atelier peut figurer dans plusieurs parcours : on garde celui qui est affiché, sinon celui du grade. */
+            const etape = PLAN_INDEX.plan.find((x) => x.code === mod),
+              moi = S.team.find((t) => t.id === meCid());
+            S.track = [S.piste, moi && moi.grade, S.track, ...PISTES].find(
+              (p) => PISTES.includes(p) && dansParcours(etape, p),
+            );
             go("toolkits");
             const t = document.getElementById("m-" + S.mod);
             if (t) t.scrollIntoView();

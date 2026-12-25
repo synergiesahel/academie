@@ -1,7 +1,7 @@
 /**
  * Génère src/modules/formation/data/plan-index.json, l'extrait du catalogue
- * dont le noyau a besoin au démarrage (plan de 62 étapes, intitulés, pistes).
- * Le catalogue complet (101 formations, 24 modules) reste dans le module
+ * dont le noyau a besoin au démarrage (plan de 66 étapes, intitulés, pistes).
+ * Le catalogue complet (101 formations, 28 modules) reste dans le module
  * Formation, chargé à la demande.
  *
  * Usage : node scripts/generer-index-plan.mjs          (écrit le fichier)
