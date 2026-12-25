@@ -1,5 +1,9 @@
 # Journal des modifications
 
+## Procédures (à paraître)
+
+- Aide : nouvelle rubrique « Procédures », en lecture pour tous les rôles. Une sous-page pour les achats, les missions, le courrier, les biens et les formations. Le manuel de procédures fait foi.
+
 ## Sous-pages allégées (à paraître)
 
 - Sur ordinateur, les sous-pages se parcourent par les onglets et les touches gauche et droite. Le compteur « 1 / 4 », ses flèches et le bouton « Suivant » n'y sont plus affichés.
