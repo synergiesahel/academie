@@ -1,0 +1,577 @@
+[
+ {
+  "nom": "accepter-associate-1047-apres.png",
+  "role": "Associate",
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".a-decider li": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".sous .case": {
+    "nombre": 3,
+    "entiersAlEcran": 3,
+    "premier": {
+     "top": 495,
+     "bottom": 526,
+     "left": 316,
+     "right": 469
+    }
+   },
+   ".sous summary": {
+    "nombre": 3,
+    "entiersAlEcran": 2,
+    "premier": {
+     "top": -87,
+     "bottom": -56,
+     "left": 316,
+     "right": 457
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accepter-associate-1366-apres.png",
+  "role": "Associate",
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".a-decider li": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".sous .case": {
+    "nombre": 3,
+    "entiersAlEcran": 3,
+    "premier": {
+     "top": 560,
+     "bottom": 591,
+     "left": 329,
+     "right": 574
+    }
+   },
+   ".sous summary": {
+    "nombre": 3,
+    "entiersAlEcran": 3,
+    "premier": {
+     "top": 82,
+     "bottom": 113,
+     "left": 329,
+     "right": 469
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accepter-associate-390-apres.png",
+  "role": "Associate",
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 670/342",
+   "tw 670/342"
+  ],
+  "vus": {
+   ".a-decider li": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".sous .case": {
+    "nombre": 3,
+    "entiersAlEcran": 3,
+    "premier": {
+     "top": 387,
+     "bottom": 418,
+     "left": 34,
+     "right": 178
+    }
+   },
+   ".sous summary": {
+    "nombre": 3,
+    "entiersAlEcran": 2,
+    "premier": {
+     "top": -196,
+     "bottom": -165,
+     "left": 34,
+     "right": 175
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-associate-1047-apres.png",
+  "role": "Associate",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-associate-1047-avant.png",
+  "role": "Associate",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-associate-1366-apres.png",
+  "role": "Associate",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-associate-1366-avant.png",
+  "role": "Associate",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-associate-390-apres.png",
+  "role": "Associate",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-associate-390-avant.png",
+  "role": "Associate",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "actions-associate-1047-apres.png",
+  "role": "Associate",
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".a-decider li": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 251,
+     "bottom": 368,
+     "left": 328,
+     "right": 983
+    }
+   },
+   ".sous .case": {
+    "nombre": 2,
+    "entiersAlEcran": 0,
+    "premier": {
+     "top": 1615,
+     "bottom": 1646,
+     "left": 316,
+     "right": 475
+    }
+   },
+   ".sous summary": {
+    "nombre": 3,
+    "entiersAlEcran": 0,
+    "premier": {
+     "top": 1033,
+     "bottom": 1064,
+     "left": 316,
+     "right": 457
+    }
+   }
+  },
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "actions-associate-1047-avant.png",
+  "role": "Associate",
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".a-decider li": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".sous .case": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".sous summary": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "actions-associate-1366-apres.png",
+  "role": "Associate",
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".a-decider li": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 316,
+     "bottom": 414,
+     "left": 341,
+     "right": 1289
+    }
+   },
+   ".sous .case": {
+    "nombre": 2,
+    "entiersAlEcran": 0,
+    "premier": {
+     "top": 1422,
+     "bottom": 1453,
+     "left": 329,
+     "right": 640
+    }
+   },
+   ".sous summary": {
+    "nombre": 3,
+    "entiersAlEcran": 0,
+    "premier": {
+     "top": 917,
+     "bottom": 948,
+     "left": 329,
+     "right": 469
+    }
+   }
+  },
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "actions-associate-1366-avant.png",
+  "role": "Associate",
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".a-decider li": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".sous .case": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".sous summary": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "actions-associate-390-apres.png",
+  "role": "Associate",
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 670/342",
+   "tw 670/342"
+  ],
+  "vus": {
+   ".a-decider li": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 303,
+     "bottom": 472,
+     "left": 46,
+     "right": 344
+    }
+   },
+   ".sous .case": {
+    "nombre": 2,
+    "entiersAlEcran": 0,
+    "premier": {
+     "top": 1838,
+     "bottom": 1869,
+     "left": 34,
+     "right": 178
+    }
+   },
+   ".sous summary": {
+    "nombre": 3,
+    "entiersAlEcran": 0,
+    "premier": {
+     "top": 1256,
+     "bottom": 1286,
+     "left": 34,
+     "right": 175
+    }
+   }
+  },
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "actions-associate-390-avant.png",
+  "role": "Associate",
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 670/342",
+   "tw 670/342"
+  ],
+  "vus": {
+   ".a-decider li": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".sous .case": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".sous summary": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "declinee-direction-1366-apres.png",
+  "role": "Direction",
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "lecture-manager-1366-apres.png",
+  "role": "Senior Associate",
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".sous .case:not(:disabled)": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".sous summary": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "nouvelle-associate-1047-apres.png",
+  "role": "Associate",
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "nouvelle-associate-1047-avant.png",
+  "role": "Associate",
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "nouvelle-associate-1366-apres.png",
+  "role": "Associate",
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "nouvelle-associate-1366-avant.png",
+  "role": "Associate",
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "nouvelle-associate-390-apres.png",
+  "role": "Associate",
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "nouvelle-associate-390-avant.png",
+  "role": "Associate",
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "proposer-gerante-1047-apres.png",
+  "role": "Gérante",
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".sous .attente": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 580,
+     "bottom": 654,
+     "left": 316,
+     "right": 482
+    }
+   }
+  },
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "proposer-gerante-1047-avant.png",
+  "role": "Gérante",
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".sous .attente": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "proposer-gerante-1366-apres.png",
+  "role": "Gérante",
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".sous .attente": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 603,
+     "bottom": 656,
+     "left": 329,
+     "right": 654
+    }
+   }
+  },
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "proposer-gerante-1366-avant.png",
+  "role": "Gérante",
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".sous .attente": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "proposer-gerante-390-apres.png",
+  "role": "Gérante",
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 670/342",
+   "tw 684/342"
+  ],
+  "vus": {
+   ".sous .attente": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 357,
+     "bottom": 431,
+     "left": 34,
+     "right": 192
+    }
+   }
+  },
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "proposer-gerante-390-avant.png",
+  "role": "Gérante",
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 670/342",
+   "tw 670/342"
+  ],
+  "vus": {
+   ".sous .attente": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "sansIntitule": [],
+  "erreurs": []
+ }
+]
