@@ -3647,5 +3647,266 @@
         "entiere": true
       }
     ]
+  },
+  "e0": {
+    "avant": "ca7241f",
+    "apres": "design/e0-tableaux",
+    "scenarios": [
+      {
+        "nom": "prestataires-gerante",
+        "role": "Gérante",
+        "url": "/comptabilite/prestataires",
+        "mesurer": [
+          ".tw.cartes tbody tr",
+          ".tw.cartes button",
+          ".tile .v"
+        ]
+      },
+      {
+        "nom": "prestataires-direction",
+        "role": "Direction",
+        "url": "/comptabilite/prestataires",
+        "mesurer": [
+          ".tw.cartes tbody tr",
+          ".tw.cartes button",
+          ".tile .v"
+        ]
+      },
+      {
+        "nom": "prestataires-rh",
+        "role": "RH et support",
+        "url": "/comptabilite/prestataires",
+        "mesurer": [
+          ".tw.cartes tbody tr",
+          ".tw.cartes button",
+          ".tile .v"
+        ]
+      },
+      {
+        "nom": "prestataires-entier",
+        "role": "Gérante",
+        "url": "/comptabilite/prestataires",
+        "mesurer": [
+          ".tw.cartes tbody tr",
+          ".tw.cartes button",
+          ".tile .v"
+        ],
+        "largeurs": [
+          390
+        ],
+        "entiere": true
+      },
+      {
+        "nom": "personnes-entier",
+        "role": "Gérante",
+        "url": "/comptabilite/prestataires",
+        "mesurer": [
+          ".tw.cartes tbody tr",
+          ".tw.cartes button",
+          ".tile .v"
+        ],
+        "largeurs": [
+          390
+        ],
+        "entiere": true,
+        "etapes": [
+          {
+            "clic": ".subtabs-liste button:has-text(\"Personnes\")"
+          }
+        ]
+      },
+      {
+        "nom": "prestataire-detail",
+        "role": "Gérante",
+        "url": "/comptabilite/prestataires",
+        "mesurer": [
+          ".tw.cartes tbody tr",
+          ".tw.cartes button",
+          ".tile .v"
+        ],
+        "largeurs": [
+          390
+        ],
+        "entiere": true,
+        "etapes": [
+          {
+            "clic": "[data-cx^='prOuvrir|']"
+          }
+        ]
+      },
+      {
+        "nom": "bailleurs-gerante",
+        "role": "Gérante",
+        "url": "/comptabilite/comptes",
+        "mesurer": [
+          ".tw.cartes tbody tr",
+          ".tw.cartes button",
+          ".tile .v"
+        ],
+        "etapes": [
+          {
+            "clic": ".subtabs-liste button:has-text(\"Bailleurs\")"
+          }
+        ]
+      },
+      {
+        "nom": "bailleurs-direction",
+        "role": "Direction",
+        "url": "/comptabilite/comptes",
+        "mesurer": [
+          ".tw.cartes tbody tr",
+          ".tw.cartes button",
+          ".tile .v"
+        ],
+        "etapes": [
+          {
+            "clic": ".subtabs-liste button:has-text(\"Bailleurs\")"
+          }
+        ]
+      },
+      {
+        "nom": "bailleurs-entier",
+        "role": "Gérante",
+        "url": "/comptabilite/comptes",
+        "mesurer": [
+          ".tw.cartes tbody tr",
+          ".tw.cartes button",
+          ".tile .v"
+        ],
+        "largeurs": [
+          390
+        ],
+        "entiere": true,
+        "etapes": [
+          {
+            "clic": ".subtabs-liste button:has-text(\"Bailleurs\")"
+          }
+        ]
+      },
+      {
+        "nom": "tresorerie-entier",
+        "role": "Gérante",
+        "url": "/comptabilite/tresorerie",
+        "mesurer": [
+          ".tw.cartes tbody tr",
+          ".tw.cartes button",
+          ".tile .v"
+        ],
+        "largeurs": [
+          390,
+          1047
+        ],
+        "entiere": true
+      },
+      {
+        "nom": "achats-entier",
+        "role": "Gérante",
+        "url": "/comptabilite/achats",
+        "mesurer": [
+          ".tw.cartes tbody tr",
+          ".tw.cartes button",
+          ".tile .v"
+        ],
+        "largeurs": [
+          390,
+          1047
+        ],
+        "entiere": true
+      },
+      {
+        "nom": "factures-entier",
+        "role": "Gérante",
+        "url": "/comptabilite/factures",
+        "mesurer": [
+          ".tw.cartes tbody tr",
+          ".tw.cartes button",
+          ".tile .v"
+        ],
+        "largeurs": [
+          390,
+          1047
+        ],
+        "entiere": true
+      },
+      {
+        "nom": "immobilisations-entier",
+        "role": "Gérante",
+        "url": "/comptabilite/immobilisations",
+        "mesurer": [
+          ".tw.cartes tbody tr",
+          ".tw.cartes button",
+          ".tile .v"
+        ],
+        "largeurs": [
+          390,
+          1047
+        ],
+        "entiere": true
+      },
+      {
+        "nom": "ecritures-entier",
+        "role": "Gérante",
+        "url": "/comptabilite/ecritures",
+        "mesurer": [
+          ".tw.cartes tbody tr",
+          ".tw.cartes button",
+          ".tile .v"
+        ],
+        "largeurs": [
+          390,
+          1047
+        ],
+        "entiere": true
+      },
+      {
+        "nom": "comptes-entier",
+        "role": "Gérante",
+        "url": "/comptabilite/comptes",
+        "mesurer": [
+          ".tw.cartes tbody tr",
+          ".tw.cartes button",
+          ".tile .v"
+        ],
+        "largeurs": [
+          390,
+          1047
+        ],
+        "entiere": true
+      },
+      {
+        "nom": "resultat-entier",
+        "role": "Gérante",
+        "url": "/comptabilite/resultat",
+        "mesurer": [
+          ".tw.cartes tbody tr",
+          ".tw.cartes button",
+          ".tile .v"
+        ],
+        "largeurs": [
+          390,
+          1047
+        ],
+        "entiere": true
+      },
+      {
+        "nom": "operations-entier",
+        "role": "Gérante",
+        "url": "/comptabilite/tresorerie",
+        "mesurer": [
+          ".tw.cartes tbody tr",
+          ".tw.cartes button",
+          ".tile .v"
+        ],
+        "largeurs": [
+          390
+        ],
+        "entiere": true,
+        "etapes": [
+          {
+            "clic": ".subtabs-liste button:has-text(\"Opérations\")"
+          }
+        ]
+      }
+    ]
   }
 }
