@@ -73,5 +73,7 @@
   --mono: var(--body);
 
   --rayon: 0px;
+  /* Mouvement (ui/mouvement.js) : une seule courbe, et la durée du point qui se déplace. */
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --duree-point: 400ms;
 }

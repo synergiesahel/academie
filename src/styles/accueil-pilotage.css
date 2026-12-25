@@ -50,7 +50,7 @@
 /* ---------- Compteurs ---------- */
 .compteurs {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
 }
 .compteur {
@@ -85,6 +85,123 @@
 .compteur.alerte .v,
 .compteur.alerte .k {
   color: var(--alerte);
+}
+
+/* ---------- Quinzaine : l'échelle du bandeau (modules/accueil/quinzaine.js) ----------
+ * Un seul grand point orange : aujourd'hui. Il est posé dans un calque de la
+ * largeur de l'échelle, qui avance de --rang quatorzièmes. */
+.quinzaine {
+  --rond: 24px;
+  color: #fff;
+}
+.quinzaine .k {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.echelle {
+  position: relative;
+}
+.echelle::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--rond);
+  background: radial-gradient(circle, var(--palier-1) 1.3px, transparent 1.8px) 0 50% / calc(100% / 42) 6px repeat-x;
+}
+.echelle ol {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.echelle li,
+.echelle button {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 6px;
+}
+.echelle button {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.echelle .rond {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: var(--rond);
+  height: var(--rond);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1;
+}
+.echelle .rond:empty::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--palier-1);
+}
+.echelle .passe .rond::before {
+  background: var(--orange-clair);
+}
+.echelle .auj .rond::before {
+  display: none;
+}
+.echelle .marque:not(.auj) .rond {
+  border: 2px solid var(--orange-clair);
+  border-radius: 50%;
+  background: var(--noir);
+}
+.echelle button:hover .rond {
+  background: var(--orange);
+}
+.echelle .jour-nom {
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--sable-moyen);
+}
+.echelle :is(.auj, .marque) .jour-nom {
+  color: #fff;
+  font-weight: 700;
+}
+.echelle-point {
+  position: absolute;
+  inset: 0;
+  transform: translateX(calc(var(--rang) * 100% / 14));
+}
+.echelle-point::before {
+  content: "";
+  position: absolute;
+  left: calc(100% / 28 - var(--rond) / 2);
+  width: var(--rond);
+  height: var(--rond);
+  border-radius: 50%;
+  background: var(--orange);
+}
+/* À l'arrivée seulement (ui/mouvement.js) : le point va du lundi à aujourd'hui. */
+.arrivee .echelle-point {
+  animation: echelle-avance var(--duree-point) var(--ease) var(--ecoule, 0ms) backwards;
+}
+@keyframes echelle-avance {
+  from {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arrivee .echelle-point {
+    animation: none;
+  }
 }
 
 /* ---------- Bande des 14 jours ---------- */
@@ -153,6 +270,11 @@
   grid-template-columns: 110px 1fr;
   gap: 12px;
   font-size: 14px;
+}
+/* Ligne ouverte depuis l'échelle du bandeau */
+.liste-echeances li.visee {
+  background: var(--creme);
+  box-shadow: 0 0 0 6px var(--creme);
 }
 .liste-echeances .date {
   font-weight: 600;
@@ -274,20 +396,12 @@
   color: var(--acier);
   white-space: nowrap;
 }
-.liste-attentes li {
-  padding-left: 12px;
-  border-left: 2px solid var(--palier-2);
-}
-
 @media (max-width: 900px) {
   .pilotage-bas {
     grid-template-columns: 1fr;
   }
 }
 @media (max-width: 700px) {
-  .compteurs {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   .compteur .v {
     font-size: 26px;
   }
@@ -304,6 +418,9 @@
   }
 }
 @media print {
+  .quinzaine {
+    display: none;
+  }
   .compteur,
   .pilotage .panel,
   .bande .jour {

@@ -6,7 +6,9 @@
  */
 import { ORDRE_LIAISONS, registerBinder, registerViews } from "../../core/registry.js";
 import { bindDecisions } from "./pilotage.js";
+import { bindQuinzaine } from "./quinzaine.js";
 import { vAccueil } from "./vue.js";
 
 registerViews({ accueil: vAccueil });
 registerBinder(ORDRE_LIAISONS.decisions, bindDecisions);
+registerBinder(ORDRE_LIAISONS.quinzaine, bindQuinzaine);
