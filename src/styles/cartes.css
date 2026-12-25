@@ -55,6 +55,10 @@
   .cartes td.entier {
     grid-column: 1 / -1;
   }
+  .cartes tbody td.entier:first-child {
+    font-size: 15px;
+    font-weight: 600;
+  }
   .cartes td[data-label]::before {
     content: attr(data-label);
     display: block;
