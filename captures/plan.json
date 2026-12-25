@@ -2933,5 +2933,125 @@
       }
     ],
     "version": "3"
+  },
+  "procedures": {
+    "avant": "eb649d9",
+    "apres": "aide/procedures",
+    "scenarios": [
+      {
+        "nom": "reglement-associate",
+        "role": "Associate",
+        "url": "/references/reglement-interieur"
+      },
+      {
+        "nom": "achats-associate",
+        "role": "Associate",
+        "url": "/references/procedures",
+        "cote": "apres",
+        "mesurer": [
+          ".procedure",
+          ".procedure dt",
+          ".subtabs button"
+        ],
+        "axe": true,
+        "entiere": true
+      },
+      {
+        "nom": "achats-gerante",
+        "role": "Gérante",
+        "url": "/references/procedures",
+        "cote": "apres",
+        "mesurer": [
+          ".procedure",
+          ".procedure dt",
+          ".subtabs button"
+        ],
+        "axe": true
+      },
+      {
+        "nom": "achats-stagiaire",
+        "role": "Stagiaire",
+        "url": "/references/procedures",
+        "cote": "apres",
+        "mesurer": [
+          ".procedure",
+          ".procedure dt",
+          ".subtabs button"
+        ],
+        "axe": true
+      },
+      {
+        "nom": "missions-associate",
+        "role": "Associate",
+        "url": "/references/procedures",
+        "cote": "apres",
+        "mesurer": [
+          ".procedure",
+          ".procedure dt",
+          ".subtabs button"
+        ],
+        "axe": true,
+        "entiere": true,
+        "etapes": [
+          {
+            "clic": "#onglet-1"
+          }
+        ]
+      },
+      {
+        "nom": "courrier-associate",
+        "role": "Associate",
+        "url": "/references/procedures",
+        "cote": "apres",
+        "mesurer": [
+          ".procedure",
+          ".procedure dt",
+          ".subtabs button"
+        ],
+        "axe": true,
+        "entiere": true,
+        "etapes": [
+          {
+            "clic": "#onglet-2"
+          }
+        ]
+      },
+      {
+        "nom": "biens-associate",
+        "role": "Associate",
+        "url": "/references/procedures",
+        "cote": "apres",
+        "mesurer": [
+          ".procedure",
+          ".procedure dt",
+          ".subtabs button"
+        ],
+        "axe": true,
+        "entiere": true,
+        "etapes": [
+          {
+            "clic": "#onglet-3"
+          }
+        ]
+      },
+      {
+        "nom": "formations-associate",
+        "role": "Associate",
+        "url": "/references/procedures",
+        "cote": "apres",
+        "mesurer": [
+          ".procedure",
+          ".procedure dt",
+          ".subtabs button"
+        ],
+        "axe": true,
+        "entiere": true,
+        "etapes": [
+          {
+            "clic": "#onglet-4"
+          }
+        ]
+      }
+    ]
   }
 }
