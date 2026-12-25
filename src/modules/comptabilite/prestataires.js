@@ -91,7 +91,7 @@ function leMois() {
   )}</select>${P.length > 1 ? `<select data-cx="prProjet|" aria-label="Projet">${optionsDe([["", "Tous les projets"], ...P], S.prProjet)}</select>` : ""}${L.length ? bouton("Exporter", "prExport", "", { ghost: true }) : ""}</div>
 <div class="tiles">${tuile("Rapports attendus", String(de("rapport").length), de("rapport").length ? "Orange" : "", `sur ${L.length}`)}${tuile("À valider", String(de("valider").length), de("valider").length ? "Orange" : "", "par la direction")}${tuile("Reste à payer", fcfa(somme([...de("facturer"), ...payer, ...de("attente")], (x) => x.montant)), "", "rapports validés")}${tuile("Total du mois", fcfa(somme(L, (x) => x.montant)), "", `${L.length} personne(s)`)}</div>`;
   if (absents.length)
-    h += `<div class="banner info">${absents.length} prestataire(s) en mission en ${moisLab(m)} sans suivi ouvert.</div><div class="row" style="margin-bottom:16px">${bouton("Préparer", "prPreparer", m)}<span class="small" data-msg role="status"></span></div>`;
+    h += `<div class="banner info" style="margin-top:14px">${absents.length} prestataire(s) en mission en ${moisLab(m)} sans suivi ouvert.</div><div class="row" style="margin-bottom:16px">${bouton("Préparer", "prPreparer", m)}<span class="small" data-msg role="status"></span></div>`;
   h += L.length
     ? table(
         ["Prestataire", "Projet et bailleur", "#Montant", "Étape", ""],

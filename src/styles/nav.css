@@ -158,7 +158,8 @@ main > .top .rubriques:has(a:nth-child(7)) a {
 }
 /* Huit rubriques, dont trois avec une pastille. */
 main > .top .rubriques:has(a:nth-child(8)) a {
-  padding-inline: 7px;
+  padding-inline: 5px;
+  font-size: 13px;
 }
 main > .top .rubriques a:hover {
   color: #fff;
