@@ -1,0 +1,2334 @@
+[
+ {
+  "nom": "accueil-refuse-1047-apres.png",
+  "role": "Gérante",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".reessayer": {
+    "nombre": 1,
+    "entiersAlEcran": 0,
+    "premier": {
+     "top": 884,
+     "bottom": 926,
+     "left": 901,
+     "right": 1005
+    }
+   },
+   "[data-retour-page]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".saved": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".err": {
+    "nombre": 1,
+    "entiersAlEcran": 0,
+    "premier": {
+     "top": 884,
+     "bottom": 926,
+     "left": 306,
+     "right": 1005
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-refuse-1047-avant.png",
+  "role": "Gérante",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".reessayer": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-retour-page]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".saved": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".err": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 836,
+     "bottom": 854,
+     "left": 851,
+     "right": 1005
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-refuse-1366-apres.png",
+  "role": "Gérante",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".reessayer": {
+    "nombre": 1,
+    "entiersAlEcran": 0,
+    "premier": {
+     "top": 898,
+     "bottom": 940,
+     "left": 1208,
+     "right": 1311
+    }
+   },
+   "[data-retour-page]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".saved": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".err": {
+    "nombre": 1,
+    "entiersAlEcran": 0,
+    "premier": {
+     "top": 898,
+     "bottom": 940,
+     "left": 319,
+     "right": 1311
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-refuse-1366-avant.png",
+  "role": "Gérante",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".reessayer": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-retour-page]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".saved": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".err": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 850,
+     "bottom": 869,
+     "left": 1157,
+     "right": 1311
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-refuse-390-apres.png",
+  "role": "Gérante",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".reessayer": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 479,
+     "bottom": 521,
+     "left": 73,
+     "right": 176
+    }
+   },
+   "[data-retour-page]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".saved": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".err": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 459,
+     "bottom": 521,
+     "left": 24,
+     "right": 366
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-refuse-390-avant.png",
+  "role": "Gérante",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".reessayer": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-retour-page]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".saved": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".err": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 401,
+     "bottom": 420,
+     "left": 24,
+     "right": 178
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-reussi-1047-apres.png",
+  "role": "Gérante",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".reessayer": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-retour-page]": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 507,
+     "bottom": 529,
+     "left": 306,
+     "right": 1005
+    }
+   },
+   ".saved": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 507,
+     "bottom": 529,
+     "left": 306,
+     "right": 1005
+    }
+   },
+   ".err": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-reussi-1047-avant.png",
+  "role": "Gérante",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".reessayer": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-retour-page]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".saved": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".err": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-reussi-1366-apres.png",
+  "role": "Gérante",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".reessayer": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-retour-page]": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 516,
+     "bottom": 538,
+     "left": 319,
+     "right": 1311
+    }
+   },
+   ".saved": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 516,
+     "bottom": 538,
+     "left": 319,
+     "right": 1311
+    }
+   },
+   ".err": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-reussi-1366-avant.png",
+  "role": "Gérante",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".reessayer": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-retour-page]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".saved": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".err": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-reussi-390-apres.png",
+  "role": "Gérante",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".reessayer": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-retour-page]": {
+    "nombre": 1,
+    "entiersAlEcran": 0,
+    "premier": {
+     "top": -148,
+     "bottom": -126,
+     "left": 24,
+     "right": 366
+    }
+   },
+   ".saved": {
+    "nombre": 1,
+    "entiersAlEcran": 0,
+    "premier": {
+     "top": -148,
+     "bottom": -126,
+     "left": 24,
+     "right": 366
+    }
+   },
+   ".err": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-reussi-390-avant.png",
+  "role": "Gérante",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".reessayer": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-retour-page]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".saved": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".err": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "actions-refuse-1047-apres.png",
+  "role": "Associate",
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".reessayer": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 821,
+     "bottom": 856,
+     "left": 833,
+     "right": 922
+    }
+   },
+   "[data-retour-page]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".saved": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".err": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 754,
+     "bottom": 846,
+     "left": 829,
+     "right": 973
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "actions-refuse-1047-avant.png",
+  "role": "Associate",
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".reessayer": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-retour-page]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".saved": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".err": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 755,
+     "bottom": 798,
+     "left": 831,
+     "right": 994
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "actions-refuse-1366-apres.png",
+  "role": "Associate",
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".reessayer": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 656,
+     "bottom": 690,
+     "left": 1075,
+     "right": 1164
+    }
+   },
+   "[data-retour-page]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".saved": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".err": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 628,
+     "bottom": 681,
+     "left": 880,
+     "right": 1260
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "actions-refuse-1366-avant.png",
+  "role": "Associate",
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".reessayer": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-retour-page]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".saved": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".err": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 629,
+     "bottom": 674,
+     "left": 899,
+     "right": 1300
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "actions-refuse-390-apres.png",
+  "role": "Associate",
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".reessayer": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 439,
+     "bottom": 473,
+     "left": 169,
+     "right": 258
+    }
+   },
+   "[data-retour-page]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".saved": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".err": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 414,
+     "bottom": 464,
+     "left": 40,
+     "right": 345
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "actions-refuse-390-avant.png",
+  "role": "Associate",
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".reessayer": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-retour-page]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".saved": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".err": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 415,
+     "bottom": 457,
+     "left": 40,
+     "right": 298
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "actions-reussi-1047-apres.png",
+  "role": "Associate",
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".reessayer": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-retour-page]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".saved": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 754,
+     "bottom": 798,
+     "left": 832,
+     "right": 988
+    }
+   },
+   ".err": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "actions-reussi-1047-avant.png",
+  "role": "Associate",
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".reessayer": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-retour-page]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".saved": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 755,
+     "bottom": 770,
+     "left": 915,
+     "right": 974
+    }
+   },
+   ".err": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "actions-reussi-1366-apres.png",
+  "role": "Associate",
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".reessayer": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-retour-page]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".saved": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 628,
+     "bottom": 674,
+     "left": 904,
+     "right": 1299
+    }
+   },
+   ".err": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "actions-reussi-1366-avant.png",
+  "role": "Associate",
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".reessayer": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-retour-page]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".saved": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 629,
+     "bottom": 644,
+     "left": 1240,
+     "right": 1298
+    }
+   },
+   ".err": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "actions-reussi-390-apres.png",
+  "role": "Associate",
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".reessayer": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-retour-page]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".saved": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 433,
+     "bottom": 449,
+     "left": 218,
+     "right": 337
+    }
+   },
+   ".err": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "actions-reussi-390-avant.png",
+  "role": "Associate",
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".reessayer": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-retour-page]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".saved": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 415,
+     "bottom": 430,
+     "left": 218,
+     "right": 276
+    }
+   },
+   ".err": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "conges-refuse-1047-apres.png",
+  "role": "Gérante",
+  "adresse": "/conges",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".reessayer": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 411,
+     "bottom": 452,
+     "left": 607,
+     "right": 711
+    }
+   },
+   "[data-retour-page]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".saved": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".err": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 391,
+     "bottom": 452,
+     "left": 603,
+     "right": 983
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "conges-refuse-1047-avant.png",
+  "role": "Gérante",
+  "adresse": "/conges",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".reessayer": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-retour-page]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".saved": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".err": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 391,
+     "bottom": 409,
+     "left": 603,
+     "right": 866
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "conges-refuse-1366-apres.png",
+  "role": "Gérante",
+  "adresse": "/conges",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".reessayer": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 448,
+     "bottom": 489,
+     "left": 913,
+     "right": 1017
+    }
+   },
+   "[data-retour-page]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".saved": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".err": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 428,
+     "bottom": 489,
+     "left": 909,
+     "right": 1289
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "conges-refuse-1366-avant.png",
+  "role": "Gérante",
+  "adresse": "/conges",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".reessayer": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-retour-page]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".saved": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".err": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 428,
+     "bottom": 446,
+     "left": 909,
+     "right": 1172
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "conges-refuse-390-apres.png",
+  "role": "Gérante",
+  "adresse": "/conges",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".reessayer": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 536,
+     "bottom": 577,
+     "left": 153,
+     "right": 256
+    }
+   },
+   "[data-retour-page]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".saved": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".err": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 516,
+     "bottom": 577,
+     "left": 46,
+     "right": 344
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "conges-refuse-390-avant.png",
+  "role": "Gérante",
+  "adresse": "/conges",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".reessayer": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-retour-page]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".saved": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".err": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 516,
+     "bottom": 534,
+     "left": 46,
+     "right": 309
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "conges-reussi-1047-apres.png",
+  "role": "Gérante",
+  "adresse": "/conges",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".reessayer": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-retour-page]": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 203,
+     "bottom": 225,
+     "left": 306,
+     "right": 1005
+    }
+   },
+   ".saved": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 203,
+     "bottom": 225,
+     "left": 306,
+     "right": 1005
+    }
+   },
+   ".err": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "conges-reussi-1047-avant.png",
+  "role": "Gérante",
+  "adresse": "/conges",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".reessayer": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-retour-page]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".saved": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".err": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "conges-reussi-1366-apres.png",
+  "role": "Gérante",
+  "adresse": "/conges",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".reessayer": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-retour-page]": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 240,
+     "bottom": 262,
+     "left": 319,
+     "right": 1311
+    }
+   },
+   ".saved": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 240,
+     "bottom": 262,
+     "left": 319,
+     "right": 1311
+    }
+   },
+   ".err": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "conges-reussi-1366-avant.png",
+  "role": "Gérante",
+  "adresse": "/conges",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".reessayer": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-retour-page]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".saved": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".err": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "conges-reussi-390-apres.png",
+  "role": "Gérante",
+  "adresse": "/conges",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".reessayer": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-retour-page]": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 201,
+     "bottom": 223,
+     "left": 24,
+     "right": 366
+    }
+   },
+   ".saved": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 201,
+     "bottom": 223,
+     "left": 24,
+     "right": 366
+    }
+   },
+   ".err": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "conges-reussi-390-avant.png",
+  "role": "Gérante",
+  "adresse": "/conges",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".reessayer": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-retour-page]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".saved": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".err": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-refuse-1047-apres.png",
+  "role": "Associate",
+  "adresse": "/performance/fiche?de=C06",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 1033/699",
+   "tw 1033/699",
+   "tw 1033/699",
+   "tw 1033/699",
+   "tw 1033/699",
+   "tw 1033/699",
+   "tw 1033/699",
+   "tw 1033/699",
+   "tw 1033/699",
+   "tw 1033/699",
+   "tw 1033/699",
+   "tw 1033/699"
+  ],
+  "vus": {
+   ".reessayer": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 591,
+     "bottom": 626,
+     "left": 906,
+     "right": 995
+    }
+   },
+   "[data-retour-page]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".saved": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".err": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 468,
+     "bottom": 616,
+     "left": 902,
+     "right": 995
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-refuse-1047-avant.png",
+  "role": "Associate",
+  "adresse": "/performance/fiche?de=C06",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 1033/699",
+   "tw 1033/699",
+   "tw 1033/699",
+   "tw 1033/699",
+   "tw 1037/699",
+   "tw 1033/699",
+   "tw 1033/699",
+   "tw 1033/699",
+   "tw 1033/699",
+   "tw 1033/699",
+   "tw 1033/699",
+   "tw 1033/699"
+  ],
+  "vus": {
+   ".reessayer": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-retour-page]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".saved": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".err": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 469,
+     "bottom": 526,
+     "left": 898,
+     "right": 995
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-refuse-1366-apres.png",
+  "role": "Associate",
+  "adresse": "/performance/fiche?de=C06",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 1033/993",
+   "tw 1033/993",
+   "tw 1033/993",
+   "tw 1033/993",
+   "tw 1033/993",
+   "tw 1033/993",
+   "tw 1033/993",
+   "tw 1033/993",
+   "tw 1033/993",
+   "tw 1033/993",
+   "tw 1033/993",
+   "tw 1033/993"
+  ],
+  "vus": {
+   ".reessayer": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 593,
+     "bottom": 627,
+     "left": 1212,
+     "right": 1301
+    }
+   },
+   "[data-retour-page]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".saved": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".err": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 469,
+     "bottom": 618,
+     "left": 1208,
+     "right": 1301
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-refuse-1366-avant.png",
+  "role": "Associate",
+  "adresse": "/performance/fiche?de=C06",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 1033/993",
+   "tw 1033/993",
+   "tw 1033/993",
+   "tw 1033/993",
+   "tw 1037/993",
+   "tw 1033/993",
+   "tw 1033/993",
+   "tw 1033/993",
+   "tw 1033/993",
+   "tw 1033/993",
+   "tw 1033/993",
+   "tw 1033/993"
+  ],
+  "vus": {
+   ".reessayer": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-retour-page]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".saved": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".err": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 470,
+     "bottom": 527,
+     "left": 1204,
+     "right": 1301
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-refuse-390-apres.png",
+  "role": "Associate",
+  "adresse": "/performance/fiche?de=C06",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 1033/342",
+   "tw 1033/342",
+   "tw 1033/342",
+   "tw 1033/342",
+   "tw 1033/342",
+   "tw 1033/342",
+   "tw 1033/342",
+   "tw 1033/342",
+   "tw 1033/342",
+   "tw 1033/342",
+   "tw 1033/342",
+   "tw 1033/342"
+  ],
+  "vus": {
+   ".reessayer": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 565,
+     "bottom": 599,
+     "left": 267,
+     "right": 356
+    }
+   },
+   "[data-retour-page]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".saved": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".err": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 441,
+     "bottom": 590,
+     "left": 263,
+     "right": 356
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-refuse-390-avant.png",
+  "role": "Associate",
+  "adresse": "/performance/fiche?de=C06",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 1033/342",
+   "tw 1033/342",
+   "tw 1033/342",
+   "tw 1033/342",
+   "tw 1037/342",
+   "tw 1033/342",
+   "tw 1033/342",
+   "tw 1033/342",
+   "tw 1033/342",
+   "tw 1033/342",
+   "tw 1033/342",
+   "tw 1033/342"
+  ],
+  "vus": {
+   ".reessayer": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-retour-page]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".saved": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".err": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 442,
+     "bottom": 499,
+     "left": 259,
+     "right": 356
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-reussi-1047-apres.png",
+  "role": "Associate",
+  "adresse": "/performance/fiche?de=C06",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 1033/699",
+   "tw 1033/699",
+   "tw 1033/699",
+   "tw 1033/699",
+   "tw 1033/699",
+   "tw 1033/699",
+   "tw 1033/699",
+   "tw 1033/699",
+   "tw 1033/699",
+   "tw 1033/699",
+   "tw 1033/699",
+   "tw 1033/699"
+  ],
+  "vus": {
+   ".reessayer": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-retour-page]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".saved": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 468,
+     "bottom": 505,
+     "left": 902,
+     "right": 994
+    }
+   },
+   ".err": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-reussi-1047-avant.png",
+  "role": "Associate",
+  "adresse": "/performance/fiche?de=C06",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 1033/699",
+   "tw 1033/699",
+   "tw 1033/699",
+   "tw 1033/699",
+   "tw 1033/699",
+   "tw 1033/699",
+   "tw 1033/699",
+   "tw 1033/699",
+   "tw 1033/699",
+   "tw 1033/699",
+   "tw 1033/699",
+   "tw 1033/699"
+  ],
+  "vus": {
+   ".reessayer": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-retour-page]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".saved": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".err": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-reussi-1366-apres.png",
+  "role": "Associate",
+  "adresse": "/performance/fiche?de=C06",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 1033/993",
+   "tw 1033/993",
+   "tw 1033/993",
+   "tw 1033/993",
+   "tw 1033/993",
+   "tw 1033/993",
+   "tw 1033/993",
+   "tw 1033/993",
+   "tw 1033/993",
+   "tw 1033/993",
+   "tw 1033/993",
+   "tw 1033/993"
+  ],
+  "vus": {
+   ".reessayer": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-retour-page]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".saved": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 469,
+     "bottom": 506,
+     "left": 1208,
+     "right": 1300
+    }
+   },
+   ".err": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-reussi-1366-avant.png",
+  "role": "Associate",
+  "adresse": "/performance/fiche?de=C06",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 1033/993",
+   "tw 1033/993",
+   "tw 1033/993",
+   "tw 1033/993",
+   "tw 1033/993",
+   "tw 1033/993",
+   "tw 1033/993",
+   "tw 1033/993",
+   "tw 1033/993",
+   "tw 1033/993",
+   "tw 1033/993",
+   "tw 1033/993"
+  ],
+  "vus": {
+   ".reessayer": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-retour-page]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".saved": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".err": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-reussi-390-apres.png",
+  "role": "Associate",
+  "adresse": "/performance/fiche?de=C06",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 1033/342",
+   "tw 1033/342",
+   "tw 1033/342",
+   "tw 1033/342",
+   "tw 1033/342",
+   "tw 1033/342",
+   "tw 1033/342",
+   "tw 1033/342",
+   "tw 1033/342",
+   "tw 1033/342",
+   "tw 1033/342",
+   "tw 1033/342"
+  ],
+  "vus": {
+   ".reessayer": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-retour-page]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".saved": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 441,
+     "bottom": 478,
+     "left": 263,
+     "right": 355
+    }
+   },
+   ".err": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-reussi-390-avant.png",
+  "role": "Associate",
+  "adresse": "/performance/fiche?de=C06",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 1033/342",
+   "tw 1033/342",
+   "tw 1033/342",
+   "tw 1033/342",
+   "tw 1033/342",
+   "tw 1033/342",
+   "tw 1033/342",
+   "tw 1033/342",
+   "tw 1033/342",
+   "tw 1033/342",
+   "tw 1033/342",
+   "tw 1033/342"
+  ],
+  "vus": {
+   ".reessayer": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-retour-page]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".saved": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".err": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "presence-refuse-1047-apres.png",
+  "role": "Associate",
+  "adresse": "/presence",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw cartes 1131/699"
+  ],
+  "vus": {
+   ".reessayer": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 717,
+     "bottom": 751,
+     "left": 906,
+     "right": 995
+    }
+   },
+   "[data-retour-page]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".saved": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".err": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 636,
+     "bottom": 742,
+     "left": 902,
+     "right": 995
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "presence-refuse-1047-avant.png",
+  "role": "Associate",
+  "adresse": "/presence",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw cartes 1131/699"
+  ],
+  "vus": {
+   ".reessayer": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-retour-page]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".saved": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".err": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 637,
+     "bottom": 652,
+     "left": 902,
+     "right": 942
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "presence-refuse-1366-apres.png",
+  "role": "Associate",
+  "adresse": "/presence",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw cartes 1131/993"
+  ],
+  "vus": {
+   ".reessayer": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 769,
+     "bottom": 803,
+     "left": 1212,
+     "right": 1301
+    }
+   },
+   "[data-retour-page]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".saved": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".err": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 687,
+     "bottom": 794,
+     "left": 1208,
+     "right": 1301
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "presence-refuse-1366-avant.png",
+  "role": "Associate",
+  "adresse": "/presence",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw cartes 1131/993"
+  ],
+  "vus": {
+   ".reessayer": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-retour-page]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".saved": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".err": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 688,
+     "bottom": 703,
+     "left": 1208,
+     "right": 1248
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "presence-refuse-390-apres.png",
+  "role": "Associate",
+  "adresse": "/presence",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".reessayer": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 460,
+     "bottom": 494,
+     "left": 44,
+     "right": 133
+    }
+   },
+   "[data-retour-page]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".saved": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".err": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 441,
+     "bottom": 485,
+     "left": 40,
+     "right": 292
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "presence-refuse-390-avant.png",
+  "role": "Associate",
+  "adresse": "/presence",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".reessayer": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-retour-page]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".saved": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".err": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 442,
+     "bottom": 457,
+     "left": 40,
+     "right": 80
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "presence-reussi-1047-apres.png",
+  "role": "Associate",
+  "adresse": "/presence",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw cartes 1131/699"
+  ],
+  "vus": {
+   ".reessayer": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-retour-page]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".saved": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 636,
+     "bottom": 672,
+     "left": 902,
+     "right": 994
+    }
+   },
+   ".err": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "presence-reussi-1047-avant.png",
+  "role": "Associate",
+  "adresse": "/presence",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw cartes 1131/699"
+  ],
+  "vus": {
+   ".reessayer": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-retour-page]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".saved": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 637,
+     "bottom": 652,
+     "left": 902,
+     "right": 961
+    }
+   },
+   ".err": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "presence-reussi-1366-apres.png",
+  "role": "Associate",
+  "adresse": "/presence",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw cartes 1131/993"
+  ],
+  "vus": {
+   ".reessayer": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-retour-page]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".saved": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 687,
+     "bottom": 724,
+     "left": 1208,
+     "right": 1300
+    }
+   },
+   ".err": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "presence-reussi-1366-avant.png",
+  "role": "Associate",
+  "adresse": "/presence",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw cartes 1131/993"
+  ],
+  "vus": {
+   ".reessayer": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-retour-page]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".saved": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 688,
+     "bottom": 703,
+     "left": 1208,
+     "right": 1267
+    }
+   },
+   ".err": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "presence-reussi-390-apres.png",
+  "role": "Associate",
+  "adresse": "/presence",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".reessayer": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-retour-page]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".saved": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 441,
+     "bottom": 457,
+     "left": 40,
+     "right": 160
+    }
+   },
+   ".err": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "presence-reussi-390-avant.png",
+  "role": "Associate",
+  "adresse": "/presence",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".reessayer": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-retour-page]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".saved": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 442,
+     "bottom": 457,
+     "left": 40,
+     "right": 99
+    }
+   },
+   ".err": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ }
+]
