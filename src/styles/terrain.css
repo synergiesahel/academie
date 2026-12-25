@@ -265,6 +265,7 @@ main > .top button.btn:hover {
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.025em;
+  margin-bottom: 4px;
 }
 .liste-priorites .premiere > a {
   padding: 11px 22px;

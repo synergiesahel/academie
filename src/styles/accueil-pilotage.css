@@ -88,10 +88,11 @@
 }
 
 /* ---------- Quinzaine : l'échelle du bandeau (modules/accueil/quinzaine.js) ----------
- * Un seul grand point orange : aujourd'hui. Il est posé dans un calque de la
- * largeur de l'échelle, qui avance de --rang quatorzièmes. */
+ * Un seul grand point orange : aujourd'hui. Il est posé dans une colonne large
+ * d'un jour, qui avance de --rang colonnes. */
 .quinzaine {
   --rond: 24px;
+  container-type: inline-size;
   color: #fff;
 }
 .quinzaine .k {
@@ -158,6 +159,9 @@
   display: none;
 }
 .echelle .marque:not(.auj) .rond {
+  width: calc(var(--rond) - 2px);
+  height: calc(var(--rond) - 2px);
+  margin: 1px;
   border: 2px solid var(--orange-clair);
   border-radius: 50%;
   background: var(--noir);
@@ -177,17 +181,35 @@
 }
 .echelle-point {
   position: absolute;
-  inset: 0;
-  transform: translateX(calc(var(--rang) * 100% / 14));
+  top: 0;
+  left: 0;
+  width: calc(100% / 14);
+  transform: translateX(calc(var(--rang) * 100%));
 }
 .echelle-point::before {
   content: "";
   position: absolute;
-  left: calc(100% / 28 - var(--rond) / 2);
+  left: calc(50% - var(--rond) / 2);
   width: var(--rond);
   height: var(--rond);
   border-radius: 50%;
   background: var(--orange);
+}
+/* Large : l'intitulé tient à gauche de l'échelle. Étroit : les numéros des jours suffisent. */
+@container (min-width: 520px) {
+  .quinzaine .k {
+    float: left;
+    margin: 0;
+    line-height: var(--rond);
+  }
+  .echelle {
+    margin-left: 84px;
+  }
+}
+@container (max-width: 459px) {
+  .echelle .initiale {
+    display: none;
+  }
 }
 /* À l'arrivée seulement (ui/mouvement.js) : le point va du lundi à aujourd'hui. */
 .arrivee .echelle-point {
