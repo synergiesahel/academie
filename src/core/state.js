@@ -26,6 +26,9 @@ export const S = {
   csel: null,
   /** Filtre par statut de la liste des congés. */
   lfS: "",
+  /** Personne ouverte dans Renouvellements, liste « Tout appliquer » à confirmer. */
+  rnPers: null,
+  rnConf: false,
   cands: {},
   postes: [],
   candSel: null,

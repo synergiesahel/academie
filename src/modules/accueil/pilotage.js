@@ -8,7 +8,7 @@
  * réservés à une capacité (peut) le restent ici. Aucune donnée n'est écrite.
  */
 import { addDays, ech, esc, fcfa, lastDay, moisLab, monday, todayIso } from "../../core/format.js";
-import { pathOf } from "../../config/navigation.js";
+import { adresseDe, pathOf } from "../../config/navigation.js";
 import { meCid, myNom, peut } from "../../core/permissions.js";
 import { messageErreur } from "../../core/errors.js";
 import { PLAN } from "../../core/plan.js";
@@ -77,7 +77,7 @@ function moisCourant(ref) {
 /**
  * Chaque élément : titre, détail, date limite (ISO ou null), nature
  * (« decision » : la personne décide ; « action » : la personne fait), et la
- * rubrique à ouvrir (vue, plus jump ou fiche).
+ * rubrique à ouvrir (vue, plus jump ou fiche ; de : personne inscrite dans l'adresse).
  */
 export function elementsATraiter(t = todayIso()) {
   const E = [],
@@ -236,23 +236,27 @@ export function elementsATraiter(t = todayIso()) {
   }
 
   if (admin) {
-    const r = rhs();
-    /* Fins de contrat et préavis, une ligne par personne, datées */
+    const r = rhs(),
+      decide = peut("renouvellements.decider");
+    /* Fins de contrat et préavis, une ligne par personne, datées. La décision se prend dans
+       Renouvellements ; qui ne décide pas (RH et support) suit l'échéance dans Fins de contrat. */
     for (const p of S.team) {
       const k = S.rh[p.id],
         fin = effEnd(k);
       if (!k || !fin) continue;
-      if (!k.decision && addDays(t, r.alertOrange) >= fin)
+      const preavis = addDays(fin, -(Number(k.preavis) || 0)),
+        discussion = k.decision === "En discussion";
+      if (discussion ? addDays(t, 7) >= preavis : !k.decision && addDays(t, r.alertOrange) >= fin)
         E.push({
           cle: "fin-" + p.id,
-          titre: `Décider de la fin de contrat de ${p.nom}`,
-          detail: "Aucune décision de renouvellement",
+          titre: decide ? `Décider de la fin de contrat de ${p.nom}` : `Suivre la fin de contrat de ${p.nom}`,
+          detail: discussion ? "Discussion en cours" : "Aucune décision de renouvellement",
           date: fin,
-          nature: "decision",
-          vue: "fins",
+          ...(decide
+            ? { nature: "decision", vue: "renouvellement", jump: `renouvellement|rnPers|${p.id}`, de: p.id }
+            : { nature: "action", vue: "fins" }),
         });
-      const preavis = addDays(fin, -(Number(k.preavis) || 0));
-      if (k.decision && k.decision !== "Renouveler" && !k.notifiedAt && addDays(t, 7) >= preavis)
+      if (k.decision === "Ne pas renouveler" && !k.notifiedAt && addDays(t, 7) >= preavis)
         E.push({
           cle: "preavis-" + p.id,
           titre: `Notifier le préavis de ${p.nom}`,
@@ -514,7 +518,7 @@ function lien(e) {
   const verbe = e.vue === "signature" ? "Valider" : e.nature === "decision" ? "Décider" : "Ouvrir";
   if (e.conge)
     return `<div class="decider" data-conge="${esc(e.conge)}"><button type="button" class="btn" data-dec="Approuvée" aria-label="Approuver : ${esc(e.titre)}">Approuver</button><button type="button" class="btn ghost" data-dec="Refusée" aria-label="Refuser : ${esc(e.titre)}">Refuser</button></div>`;
-  return `<a href="${pathOf(e.vue)}" ${attr} aria-label="${verbe} : ${esc(e.titre)}">${verbe}</a>`;
+  return `<a href="${e.de ? adresseDe(e.vue, e.de) : pathOf(e.vue)}" ${attr} aria-label="${verbe} : ${esc(e.titre)}">${verbe}</a>`;
 }
 function quand(e, t) {
   if (!e.date) return "";
