@@ -98,6 +98,9 @@ export function espaceCourant(L = espaces()) {
 }
 const badge = (n, lab) => (n ? ` <span class="pill Rouge" aria-label="${n} ${lab}">${n}</span>` : "");
 
+/** Rubrique ouverte par le bouton d'un espace : la dernière vue, sinon la première. */
+const cible = (x) => x.items.find((i) => i.k === derniere[x.g]) || x.items[0];
+const vueDe = (it) => (it.k === "equipe-moi" ? "fiche" : it.k);
 function ouvrir(it) {
   const me = meCid();
   filtre = "";
@@ -148,14 +151,14 @@ export function renderNav() {
   if (ici) derniere[ici.g] = ici.items.find((i) => i.cur).k;
   const bouton = (x) => {
     const n = x.items.reduce((a, i) => a + i.n, 0);
-    return `<button type="button" class="espace" data-g="${attr(x.g)}" ${x === ici ? 'aria-current="page"' : ""}>${icone(x.g)}<span>${x.g}</span>${badge(n, "à traiter")}</button>`;
+    return `<button type="button" class="espace" data-g="${attr(x.g)}" data-vue="${vueDe(cible(x))}" ${x === ici ? 'aria-current="page"' : ""}>${icone(x.g)}<span>${x.g}</span>${badge(n, "à traiter")}</button>`;
   };
   nav.innerHTML = `<div class="navfind"><input type="search" id="navq" placeholder="Rechercher" aria-label="Rechercher une rubrique ou une personne" autocomplete="off" value="${attr(filtre)}"><kbd aria-hidden="true">/</kbd></div><div class="navresultats" hidden></div><div class="navespaces">${L.map(bouton).join("")}</div><button type="button" class="espace navplus" aria-expanded="false">${icone("Menu")}<span>Menu</span></button>`;
   nav.querySelectorAll(".espace[data-g]").forEach(
     (b) =>
       (b.onclick = () => {
         const x = L.find((e) => e.g === b.dataset.g);
-        ouvrir(x.items.find((i) => i.k === derniere[x.g]) || x.items[0]);
+        ouvrir(cible(x));
       }),
   );
   const plus = nav.querySelector(".navplus");
@@ -222,7 +225,7 @@ export function poserRubriques() {
   n.innerHTML = ici.items
     .map(
       (it, i) =>
-        `<a href="${pathOf(it.k === "equipe-moi" ? "fiche" : it.k)}${it.perso && teamView("tableau") && VUES_MOI.includes(it.k) ? "?de=moi" : ""}" data-i="${i}" ${it.cur ? 'aria-current="page"' : ""}>${it.l}${badge(it.n, "à traiter")}</a>`,
+        `<a href="${pathOf(vueDe(it))}${it.perso && teamView("tableau") && VUES_MOI.includes(it.k) ? "?de=moi" : ""}" data-i="${i}" data-vue="${vueDe(it)}" ${it.cur ? 'aria-current="page"' : ""}>${it.l}${badge(it.n, "à traiter")}</a>`,
     )
     .join("");
   n.querySelectorAll("a").forEach(

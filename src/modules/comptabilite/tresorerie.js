@@ -57,7 +57,16 @@ const objet = (o) => {
       : libelleDe(o.categorie);
 };
 const signe = (o) => (o.sens === "virement" ? "" : o.sens === "encaissement" ? "+" : "−");
-const annulee = (o) => S.compta.ops.some((x) => x.annule === o.id);
+/* Opérations annulées, recalculées seulement quand la liste change. */
+let vues = null,
+  annulees = new Set();
+const annulee = (o) => {
+  if (vues !== S.compta.ops) {
+    vues = S.compta.ops;
+    annulees = new Set(vues.map((x) => x.annule).filter(Boolean));
+  }
+  return annulees.has(o.id);
+};
 
 function saisie() {
   const s = S.cxSens || "decaissement",

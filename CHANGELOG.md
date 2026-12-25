@@ -1,5 +1,14 @@
 # Journal des modifications
 
+## Rapidité et mémoire (à paraître)
+
+- Documents édités, pièces d'achat, écritures, immobilisations et prévisions : lus à l'ouverture d'un espace qui s'en sert, et non plus à l'entrée dans l'Académie. L'accueil et les compteurs du menu ne lisent que les documents en attente de validation (`src/core/lots.js`, clé `lot` de `src/config/navigation.js`).
+- Une rubrique se prépare dès que la souris s'arrête sur son lien, que le doigt se pose ou que le clavier l'atteint. Au repos, l'espace le plus ouvert sur l'appareil est préparé aussi. Rien de cela en mode économie de données ou en 2G (`src/core/anticipation.js`).
+- À l'ouverture, les documents et la première rubrique se chargent pendant la vérification du compte, et non plus après.
+- Les fichiers de l'Académie restent sur le disque de l'appareil d'une visite à l'autre. Aucune donnée du cabinet n'y est gardée (`scripts/sw-modele.js`, produit `sw.js`). Pour retirer ce mécanisme, publier un `sw.js` qui vide les copies et appelle `self.registration.unregister()` : supprimer le fichier ne suffit pas.
+- Les changements reçus au même moment donnent une seule relecture par collection. Les longs tableaux sont repliés avant la mise en page.
+- Aucun changement de la base, des droits ni des écrans.
+
 ## Sous-actions (à paraître)
 
 - Actions de la semaine : une action se découpe en sous-actions, ajoutées à la création (une par ligne) ou ensuite avec « Ajouter sous-action ». Chacune se coche ; le compte (« 2 sur 3 ») s'affiche sous l'action. Le statut de l'action reste choisi à la main.
