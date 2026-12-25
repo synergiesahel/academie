@@ -81,7 +81,7 @@ export function vActions() {
     <label>Priorité <select id="naP"><option>Normale</option><option>Haute</option><option>Basse</option></select></label>
     <label>Échéance <input type="date" id="naE" value="${esc(addDays(S.aweek, 4))}"></label>
     <label class="large">Action, avec le résultat attendu <input id="naT"></label></div>
-    <details class="autres"><summary>Lien et courriel (facultatif)</summary><div class="champs" style="margin-top:12px">
+    <details class="autres" style="margin-top:18px"><summary>Lien et courriel (facultatif)</summary><div class="champs" style="margin-top:12px">
     <label>Nom du document <input id="naL1"></label><label>Lien du document <input id="naU1" type="url" placeholder="https://"></label>
     <label>Destinataire du courriel <input id="naM" type="email"></label><label>Objet du courriel <input id="naMS"></label></div></details>
     <div class="row" style="margin-top:14px"><button type="button" class="btn" id="naAdd">Ajouter</button><span class="small" id="naMsg" role="status"></span></div></div>`;
@@ -92,14 +92,14 @@ export function vActions() {
       "",
     )}</select><select id="afS" aria-label="Statut"><option value="">Tous les statuts</option>${ASTAT.map((s) => `<option ${fs === s ? "selected" : ""}>${s}</option>`).join("")}</select></div>`;
   const tableau = (L, dansRetards) =>
-    `<div class="tw"><table><thead><tr><th>Action</th><th>Responsable</th><th>Échéance</th><th>Statut</th><th>Documents</th><th></th></tr></thead><tbody>${L.map(
+    `<div class="tw"><table><thead><tr><th>Action</th><th>Responsable</th><th>Échéance</th><th>Statut</th><th></th></tr></thead><tbody>${L.map(
       (a) => {
         const ro = RO0 || !canEditFor(a.cid);
-        return `<tr data-act="${esc(a.id)}"><td style="min-width:240px"><b>${esc(a.titre)}</b>${a.priorite === "Haute" ? ' <span class="pill Rouge">priorité haute</span>' : ""}${late(a) ? ' <span class="pill Rouge">en retard</span>' : ""}${dansRetards ? `<div class="small muted">Semaine du ${fr(a.week)}</div>` : ""}${a.note ? `<div class="small muted">${esc(a.note)}</div>` : ""}${mailBlock(a)}</td>
+        return `<tr data-act="${esc(a.id)}"><td style="min-width:200px"><b>${esc(a.titre)}</b>${a.priorite === "Haute" ? ' <span class="pill Rouge">priorité haute</span>' : ""}${late(a) ? ' <span class="pill Rouge">en retard</span>' : ""}${dansRetards ? `<div class="small muted">Semaine du ${fr(a.week)}</div>` : ""}${a.note ? `<div class="small muted">${esc(a.note)}</div>` : ""}${mailBlock(a)}
+        ${(a.liens || []).map((l, i) => `<div class="small"><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label || "Document")}</a>${ro ? "" : ` <button type="button" class="btn ghost" style="padding:0 6px" data-adel="${i}" title="Retirer ce lien" aria-label="Retirer ce lien">×</button>`}</div>`).join("")}
+        ${ro ? "" : `<details class="small" style="margin-top:6px"><summary>Ajouter lien</summary><div class="row" style="gap:4px;margin-top:6px"><input data-al aria-label="Libellé du lien" placeholder="libellé" style="width:90px"><input data-au aria-label="Adresse du lien" placeholder="https://…" style="width:150px"><button type="button" class="btn ghost" style="padding:1px 8px" data-aaddl>Joindre</button></div></details>`}</td>
       <td class="small" style="white-space:nowrap">${esc(coachName(a.cid))}</td><td>${fr(a.echeance)}</td>
       <td><select data-ast aria-label="Statut de l'action" ${ro ? "disabled" : ""}>${ASTAT.map((s) => `<option ${a.statut === s ? "selected" : ""}>${s}</option>`).join("")}</select> ${AFEU[a.statut] ? `<span class="dot" style="background:var(--${AFEU[a.statut] === "Vert" ? "ok" : AFEU[a.statut] === "Orange" ? "warn" : "bad"})"></span>` : ""}</td>
-      <td class="small">${(a.liens || []).map((l, i) => `<div><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label || "Document")}</a>${ro ? "" : ` <button type="button" class="btn ghost" style="padding:0 6px" data-adel="${i}" title="Retirer ce lien" aria-label="Retirer ce lien">×</button>`}</div>`).join("")}
-        ${ro ? "" : `<div class="row" style="gap:4px;margin-top:4px"><input data-al aria-label="Libellé du lien" placeholder="libellé" style="width:90px"><input data-au aria-label="Adresse du lien" placeholder="https://…" style="width:150px"><button type="button" class="btn ghost" style="padding:1px 8px" data-aaddl>+ lien</button></div>`}</td>
       <td>${ro ? "" : `<input data-anote aria-label="Commentaire" placeholder="commentaire" value="${esc(a.note || "")}" style="width:140px"> <button type="button" class="btn ghost" data-asave>Enregistrer</button> <button type="button" class="btn ghost" data-anext title="Copier l'action dans la prochaine semaine ouverte">Reporter</button> <span class="small" data-amsg></span>`}</td></tr>`;
       },
     ).join("")}</tbody></table></div>`;
