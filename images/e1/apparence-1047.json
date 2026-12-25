@@ -1,0 +1,90 @@
+{
+  "Gérante · 1047 px": {
+    "rubriques": 44,
+    "ecarts": {
+      "/accueil": {
+        "debordement": 158,
+        "cause": "span.echelle-point",
+        "ecarts": []
+      }
+    },
+    "erreurs": []
+  },
+  "Direction · 1047 px": {
+    "rubriques": 42,
+    "ecarts": {
+      "/accueil": {
+        "debordement": 158,
+        "cause": "span.echelle-point",
+        "ecarts": []
+      }
+    },
+    "erreurs": []
+  },
+  "Responsable de bureau · 1047 px": {
+    "rubriques": 22,
+    "ecarts": {
+      "/accueil": {
+        "debordement": 158,
+        "cause": "span.echelle-point",
+        "ecarts": []
+      }
+    },
+    "erreurs": []
+  },
+  "RH et support · 1047 px": {
+    "rubriques": 37,
+    "ecarts": {
+      "/accueil": {
+        "debordement": 158,
+        "cause": "span.echelle-point",
+        "ecarts": []
+      }
+    },
+    "erreurs": []
+  },
+  "Senior Associate · 1047 px": {
+    "rubriques": 16,
+    "ecarts": {
+      "/accueil": {
+        "debordement": 158,
+        "cause": "span.echelle-point",
+        "ecarts": []
+      }
+    },
+    "erreurs": []
+  },
+  "Associate · 1047 px": {
+    "rubriques": 15,
+    "ecarts": {
+      "/accueil": {
+        "debordement": 158,
+        "cause": "span.echelle-point",
+        "ecarts": []
+      }
+    },
+    "erreurs": []
+  },
+  "Implementation Associate · 1047 px": {
+    "rubriques": 14,
+    "ecarts": {
+      "/accueil": {
+        "debordement": 158,
+        "cause": "span.echelle-point",
+        "ecarts": []
+      }
+    },
+    "erreurs": []
+  },
+  "Stagiaire · 1047 px": {
+    "rubriques": 14,
+    "ecarts": {
+      "/accueil": {
+        "debordement": 158,
+        "cause": "span.echelle-point",
+        "ecarts": []
+      }
+    },
+    "erreurs": []
+  }
+}
