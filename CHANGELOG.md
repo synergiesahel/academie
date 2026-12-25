@@ -29,6 +29,10 @@
 - Les onglets passent à la ligne quand ils sont nombreux (Parcours, Accès et rôles) : tous restent visibles, en un clic.
 - Sur téléphone, rien ne change : glissement horizontal, flèches et « Suivant ».
 
+## Procédures (à paraître)
+
+- Aide : nouvelle rubrique « Procédures », en lecture pour tous les rôles. Une sous-page pour les achats, les missions, le courrier, les biens et les formations. Le manuel de procédures fait foi.
+
 ## Fiches de poste (à paraître)
 
 - Aide : nouvelle rubrique « Fiches de poste », en lecture pour tous les rôles. Une sous-page pour chacun des cinq postes de direction : mission, responsabilités, décisions prises seul, accords à obtenir, résultats suivis.
