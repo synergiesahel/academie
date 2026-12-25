@@ -1,0 +1,100 @@
+[
+  {
+    "onglet": "Direction générale",
+    "titre": "Directrice générale",
+    "lien": "Encadre les quatre autres directions.",
+    "mission": "Elle fixe les priorités de l'année et représente Synergie Sahel auprès de ses clients et de ses bailleurs. Elle répond des résultats de l'organisation.",
+    "seul": "Décide seule",
+    "taches": [
+      "Arrêter le plan d'action et le budget de l'année avec les quatre directions, puis en suivre l'exécution chaque semaine.",
+      "Conduire les négociations avec les autorités, les clients et les bailleurs.",
+      "Choisir les appels auxquels répondre.",
+      "Recruter, et lancer les deux cycles d'évaluation de l'année.",
+      "Préparer les rapports annuels remis à l'Assemblée générale."
+    ],
+    "decide": "Priorités de l'année, réponse à un appel, recrutements.",
+    "accords": ["Du Bureau exécutif : ouvrir ou fermer une antenne, engager l'association hors du budget approuvé."],
+    "resultats": ["Plan d'action et budget exécutés", "Partenariats actifs", "Évaluations closes à la date prévue"]
+  },
+  {
+    "onglet": "Programmes",
+    "titre": "Directeur des programmes",
+    "lien": "Rend compte à la Directrice générale.",
+    "mission": "Il conduit les mandats signés jusqu'à leur réception par le client. Il répond de la qualité des livrables, des délais et de la sécurité des équipes sur le terrain.",
+    "seul": "Décide seul",
+    "taches": [
+      "Établir le calendrier, l'équipe et la liste des livrables de chaque mandat, puis suivre l'avancement chaque semaine.",
+      "Arrêter les méthodes d'enquête et contrôler les données avant tout usage.",
+      "Organiser la relecture croisée et valider chaque livrable avant sa remise.",
+      "Superviser le centre d'incubation du Salamat et les équipes de terrain.",
+      "Vérifier avant chaque départ que les briefings de sécurité et de sauvegarde ont eu lieu."
+    ],
+    "decide": "Méthodes, affectation des consultants déjà sous contrat, validation des livrables, congés de son équipe.",
+    "accords": [
+      "De la Directrice générale : changer le périmètre, le calendrier contractuel ou un expert clé.",
+      "De la Directrice des opérations : dépense hors du budget du mandat, déplacement en zone à risque."
+    ],
+    "resultats": ["Livrables remis dans les délais", "Livrables acceptés sans reprise majeure", "Budget tenu pour chaque mandat"]
+  },
+  {
+    "onglet": "Numérique",
+    "titre": "Directrice des programmes numériques",
+    "lien": "Rend compte à la Directrice générale.",
+    "mission": "Elle conduit les mandats numériques et développe les plateformes de Synergie Sahel. Elle répond aussi de la communication de l'organisation.",
+    "seul": "Décide seule",
+    "taches": [
+      "Piloter les mandats numériques, de la conception des contenus à l'évaluation des résultats.",
+      "Fixer les priorités de développement des plateformes et contrôler chaque version avant sa mise en ligne.",
+      "Garantir les sauvegardes et l'usage hors ligne des outils destinés aux zones peu connectées.",
+      "Livrer aux missions les formulaires de collecte et les tableaux de bord.",
+      "Établir le plan de communication et veiller à la charte graphique."
+    ],
+    "decide": "Calendrier de production, choix éditoriaux et graphiques, publications courantes, congés de son équipe.",
+    "accords": [
+      "De la Directrice générale : engager un prestataire, s'exprimer dans la presse, publier une donnée d'un client.",
+      "Du Directeur des programmes : publier un chiffre tiré d'une étude."
+    ],
+    "resultats": ["Livrables numériques remis à la date prévue", "Comptes actifs", "Disponibilité des plateformes"]
+  },
+  {
+    "onglet": "Partenariats",
+    "titre": "Directeur des partenariats",
+    "lien": "Rend compte à la Directrice générale.",
+    "mission": "Il apporte à Synergie Sahel des mandats et des alliances. Il conduit les réponses aux appels d'offres et entretient la relation avec les bailleurs.",
+    "seul": "Décide seul",
+    "taches": [
+      "Assurer une veille hebdomadaire et recommander, pour chaque appel, de répondre ou non.",
+      "Conduire la préparation des offres, de la répartition des rédactions au dépôt.",
+      "Proposer les partenaires de groupement et négocier le partage des rôles.",
+      "Tenir à jour les références et les CV, sans prêter à un expert l'expérience d'un autre.",
+      "Transmettre le mandat signé à la direction qui l'exécute, lors d'une réunion de passation."
+    ],
+    "decide": "Organisation de la veille, calendrier interne d'une offre, demandes d'éclaircissement au client, premiers contacts.",
+    "accords": [
+      "De la Directrice générale : déposer une offre, arrêter un montant, entrer dans un groupement.",
+      "De l'expert concerné : utiliser son CV."
+    ],
+    "resultats": ["Offres complètes déposées dans les délais", "Part des offres retenues", "Dossier de références à jour"]
+  },
+  {
+    "onglet": "Opérations",
+    "titre": "Directrice des opérations",
+    "lien": "Rend compte à la Directrice générale.",
+    "mission": "Elle donne aux équipes les moyens de travailler et tient la comptabilité. Une autre personne contrôle les comptes qu'elle tient.",
+    "seul": "Décide seule",
+    "taches": [
+      "Tenir les comptes selon le SYSCOHADA et les clore chaque mois.",
+      "Suivre les dépenses par mandat et alerter la direction concernée avant un dépassement.",
+      "Produire les rapports financiers destinés aux bailleurs.",
+      "Préparer les contrats, suivre les congés et les fins de contrat.",
+      "Organiser les achats, la logistique et la sécurité des missions."
+    ],
+    "decide": "Organisation des services, calendrier de clôture, renvoi d'un dossier incomplet, congés de son équipe.",
+    "accords": ["De la Directrice générale : recruter, engager une dépense selon le manuel de procédures."],
+    "resultats": [
+      "Comptes clos à la date prévue",
+      "Rapports financiers acceptés sans réserve",
+      "Dépenses appuyées de toutes leurs pièces"
+    ]
+  }
+]

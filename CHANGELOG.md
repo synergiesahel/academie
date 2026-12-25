@@ -1,5 +1,9 @@
 # Journal des modifications
 
+## Fiches de poste (à paraître)
+
+- Aide : nouvelle rubrique « Fiches de poste », en lecture pour tous les rôles. Une sous-page pour chacun des cinq postes de direction : mission, responsabilités, décisions prises seul, accords à obtenir, résultats suivis.
+
 ## 3.2.0 (bailleurs extensibles et prestataires)
 
 - Bailleurs : une fiche par bailleur ou par projet (Comptes, onglet Bailleurs). Autant de seuils que nécessaire, selon la nature du marché et le montant : nombre d'offres, procédure, accord écrit préalable, pièces. Pièces libres, source et date de vérification des règles, délais, clauses. Ajouter un bailleur ne demande aucun changement du code ; une fiche se duplique, se suspend et s'essaie sur un montant.

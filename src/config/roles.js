@@ -46,6 +46,7 @@ const BASE_VIEWS = [
   "catalogue",
   "programmes",
   "reglement",
+  "fichesPoste",
   "guide",
 ];
 export const ROLE_VIEWS = {

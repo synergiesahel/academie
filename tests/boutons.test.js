@@ -27,6 +27,7 @@ const EXCEPTIONS = new Set([
   "Tableau de bord",
   "Formations en ligne",
   "Fins de contrat",
+  "Fiches de poste",
 ]);
 
 /** Un mot = un groupe séparé par une espace ; « l'offre » compte pour un, un nombre ou un symbole ne compte pas. */
