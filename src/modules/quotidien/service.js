@@ -4,7 +4,7 @@
  * fin de contrat effective, bureau d'une personne.
  */
 import { PERMS } from "../../config/constants.js";
-import { addDays, daysTo, moisLab, todayIso } from "../../core/format.js";
+import { addDays, daysTo, moisLab, todayIso, workDays } from "../../core/format.js";
 import { meCid, peut, uidOf } from "../../core/permissions.js";
 import { S } from "../../core/state.js";
 import { payables } from "../documents/service.js";
@@ -146,7 +146,15 @@ export function permMax(l) {
   return p ? p[1] : null;
 }
 export function rhs() {
-  return { maxTele: 2, teamDay: "mar", alertRouge: 30, alertOrange: 90, congeAnnuel: 24, ...(S.settings.rh || {}) };
+  return {
+    maxTele: 2,
+    teamDay: "mar",
+    alertRouge: 30,
+    alertOrange: 90,
+    congeAnnuel: 24,
+    relaisConge: 3,
+    ...(S.settings.rh || {}),
+  };
 }
 export function managerOf(cid) {
   const t = S.team.find((x) => x.id === cid);
@@ -159,11 +167,25 @@ export function activeManagerOf(cid) {
   const inscrit = Object.values(S.acces || {}).some((a) => a.cid === mg.id && a.actif !== false);
   return inscrit || uidOf(mg.id) ? mg : null;
 }
+/** Rôle d'une personne, d'après l'annuaire des comptes actifs. */
+export const roleDuCid = (cid) =>
+  (Object.values(S.annu || {}).find((x) => x.cid === cid && x.actif !== false) || {}).role || "";
+/** Jours ouvrables écoulés depuis le dépôt d'une demande. */
+export const joursDAttente = (l) => (l.createdAt ? workDays(addDays(l.createdAt.slice(0, 10), 1), todayIso()) : 0);
+/** La personne connectée est la gérante, et aucun autre compte n'a un rôle de direction. */
+export const seuleADiriger = () =>
+  peut("signer") &&
+  !Object.entries(S.annu || {}).some(
+    ([u, x]) => u !== S.uid && x.actif !== false && ["Gérante", "Direction"].includes(x.role),
+  );
+/** Qui décide d'un congé, même règle que la base (peut_valider_conge et controler_circuits). */
 export function canDecideLeave(l) {
   if (!S.live || S.canWrite === false) return false;
+  if (l.cid === meCid()) return seuleADiriger();
   const mg = activeManagerOf(l.cid);
-  if (mg) return mg.id === meCid();
-  return peut("conges.sans-manager") && l.cid !== meCid();
+  if (mg && mg.id === meCid()) return true;
+  if (peut("conges.sans-manager")) return !mg || joursDAttente(l) > rhs().relaisConge;
+  return !mg && peut("conges.gerante") && roleDuCid(l.cid) === "Gérante";
 }
 export function leaveStatus(l) {
   const d = S.decisions[l.id];

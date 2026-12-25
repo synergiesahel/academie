@@ -6,8 +6,8 @@
 import { addDays, pluriel } from "../../core/format.js";
 import { S } from "../../core/state.js";
 import { pill } from "../../ui/badge.js";
-import { reste, somme, ttc, validee } from "./calculs.js";
-import { achatRequis } from "./plan-comptes.js";
+import { refusee, reste, somme, ttc, validee } from "./calculs.js";
+import { achatRequis, serviceRequis } from "./plan-comptes.js";
 import { MODES } from "./regles-achats.js";
 import {
   actions,
@@ -78,7 +78,7 @@ function nouvelle() {
           "Catégorie",
           "categorie",
           optionsCategories(ty === "client" ? "encaissement" : "decaissement", (n) =>
-            ty === "client" ? /^[78]/.test(n) : /^6/.test(n) && !achatRequis(n),
+            ty === "client" ? /^[78]/.test(n) : /^6/.test(n) && !achatRequis(n) && !serviceRequis(n),
           ),
         ),
         projet(),
@@ -87,16 +87,19 @@ function nouvelle() {
       ],
       bouton("Enregistrer", "facAjouter"),
     ) +
-    `<p class="small muted">Montant négatif : avoir. ${ty === "fournisseur" ? "La facture d'un bien ou d'un consommable se crée depuis son dossier, dans Achats." : ""}</p>`
+    `<p class="small muted">Montant négatif : avoir. ${ty === "fournisseur" ? "La facture d'un bien, d'un consommable ou d'un service se crée depuis son dossier, dans Achats ; celle d'une personne payée au mois, dans Prestataires." : ""}</p>`
   );
 }
 function fiche(f, t) {
   const r = reste(f, S.compta.ops, true),
     R = S.compta.ops.filter((o) => o.facture === f.id),
     a = f.achat && parId(S.compta.achats, f.achat),
-    recoit = (f.type === "client") === r > 0;
+    recoit = (f.type === "client") === r > 0,
+    receveur = !recoit && a && (a.reception || {}).parUid === S.uid;
   let h = `<h2>${nature(f)} : ${esc(f.numero)}</h2><div class="tiles">${tuile(esc(f.tiers), fcfa(ttc(f)), "", `dont TVA ${fcfa(f.tva)}`)}${tuile("Reste à régler", fcfa(reste(f, S.compta.ops)), "", `échéance ${fr(f.echeance)}`)}${tuile("Catégorie", esc(libelleDe(f.categorie)), "", esc(f.projet || "sans projet"))}</div><p>${esc(f.libelle || "")} ${f.piece ? lien(f.piece) : ""}${a ? ` · Achat ${esc(a.numero)}` : ""}</p>`;
-  if (r)
+  if (r && receveur)
+    h += `<h3>Payer</h3><p class="small muted">Vous avez réceptionné cet achat : une autre personne prépare son paiement.</p>`;
+  else if (r)
     h += `<h3>${recoit ? "Encaisser" : "Payer"}</h3>${form(
       "cxReg",
       [
@@ -113,7 +116,7 @@ function fiche(f, t) {
       ["Date", "Compte", "#Montant", "État"],
       R.map(
         (o) =>
-          `<tr><td>${fr(o.date)}</td><td>${esc(nomCompte(o.compte))}</td><td class="num nb">${o.sens === "encaissement" ? "+" : "−"} ${nu(o.montant)}</td><td>${validee(o) ? "Validé" : pill("Orange", "à valider")}</td></tr>`,
+          `<tr><td>${fr(o.date)}</td><td>${esc(nomCompte(o.compte))}</td><td class="num nb">${o.sens === "encaissement" ? "+" : "−"} ${nu(o.montant)}</td><td>${validee(o) ? "Validé" : refusee(o) ? pill("Rouge", "refusé") : pill("Orange", "à valider")}</td></tr>`,
       ),
     )}`;
   const relance = `Bonjour,\n\nSauf erreur de notre part, la facture ${f.numero} du ${fr(f.date)}, d'un montant de ${fcfa(reste(f, S.compta.ops))}, était à régler au ${fr(f.echeance)}.\n\nPouvez-vous nous indiquer la date de votre règlement ?\n\nCordialement,\nSynergie Sahel`;
@@ -121,7 +124,7 @@ function fiche(f, t) {
     f.type === "client" && f.echeance < t && r > 0
       ? `<a class="btn ghost" href="mailto:?subject=${encodeURIComponent("Facture " + f.numero)}&body=${encodeURIComponent(relance)}">Préparer relance</a>${bouton("Relance faite", "facRelance", f.id, { ghost: true })}`
       : ""
-  }${R.length ? "" : bouton("Supprimer", "facSupprimer", f.id, { ghost: true })}${f.relanceLe ? `<span class="small muted">Dernière relance le ${fr(f.relanceLe)}.</span>` : ""}</div>`;
+  }${R.some((o) => !refusee(o)) ? "" : bouton("Supprimer", "facSupprimer", f.id, { ghost: true })}${f.relanceLe ? `<span class="small muted">Dernière relance le ${fr(f.relanceLe)}.</span>` : ""}</div>`;
   return h;
 }
 
@@ -186,7 +189,7 @@ actions({
         projet: f.projet || "",
         libelle: `${f.tiers} · ${f.numero}`,
       },
-      recoit ? "Encaissement enregistré." : "Paiement enregistré : il attend la validation.",
+      recoit ? "Encaissement enregistré." : "Paiement enregistré : il attend une signature.",
     );
     S.subJump = true;
   },

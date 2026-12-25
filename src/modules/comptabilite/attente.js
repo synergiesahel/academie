@@ -4,16 +4,36 @@
  * rapports de prestataires à valider, factures clients en retard. Aucune écriture.
  */
 import { todayIso } from "../../core/format.js";
-import { meCid, peut } from "../../core/permissions.js";
+import { meCid, peut, roleNow } from "../../core/permissions.js";
 import { S } from "../../core/state.js";
-import { reste, validee } from "./calculs.js";
+import { reste } from "./calculs.js";
+import { honorairesEnAttente, peutSigner } from "./circuits.js";
 import { exigences, peutAutoriser } from "./regles-achats.js";
+import { roleDuCid } from "../quotidien/service.js";
 
-export const profil = () => ({ uid: S.uid, dirigeant: peut("compta.valider"), gerante: peut("compta.seul") });
+/** Rôle d'un compte, d'après l'annuaire. */
+export const roleDe = (uid) => ((S.annu || {})[uid] || {}).role || "";
+export const seuilDouble = () => (S.compta.cfg.regles || {}).doubleDes ?? null;
+/** Personne payée par une opération sur facture de prestataire : { cid, role }, ou null. */
+export function payeeDe(o) {
+  const f = o.sens === "decaissement" && !o.annule && S.compta.factures.find((x) => x.id === o.facture),
+    m = f && S.compta.prestations.find((x) => x.id === f.prestation),
+    p = m && S.compta.prestataires.find((x) => x.id === m.prestataire);
+  return p && p.cid ? { cid: p.cid, role: roleDuCid(p.cid) } : null;
+}
+export const profil = () => ({
+  uid: S.uid,
+  cid: meCid(),
+  payeeDe,
+  role: roleNow(),
+  roleDe,
+  seuil: seuilDouble(),
+  dirigeant: peut("compta.valider"),
+  gerante: peut("compta.seul"),
+});
+/** Paiements, virements et annulations que la personne connectée doit signer. */
 export const decaissementsAValider = () =>
-  S.live && peut("compta.valider")
-    ? S.compta.ops.filter((o) => !validee(o) && (peut("compta.seul") || o.saisiPar !== S.uid))
-    : [];
+  S.live && peut("compta.valider") ? S.compta.ops.filter((o) => peutSigner(o, profil())) : [];
 export const achatsAAutoriser = () =>
   S.live && peut("compta")
     ? S.compta.achats.filter(
@@ -35,6 +55,9 @@ export const propositionsAValider = () =>
   S.live && peut("compta.seul")
     ? ((S.compta.cfg.regles || {}).propositions || []).filter((p) => !p.refus && p.proposePar !== S.uid)
     : [];
+/** Honoraires nouveaux ou changés : la gérante les valide avant tout paiement au nouveau montant. */
+export const honorairesAValider = () =>
+  S.live && peut("compta.seul") ? S.compta.prestataires.filter(honorairesEnAttente) : [];
 export const facturesEnRetard = (t = todayIso()) =>
   S.live && peut("compta")
     ? S.compta.factures.filter((f) => f.type === "client" && f.echeance < t && reste(f, S.compta.ops) > 0)

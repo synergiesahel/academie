@@ -15,12 +15,13 @@ import { messageErreur } from "../../core/errors.js";
 import { PLAN, planLabel } from "../../core/plan.js";
 import { render } from "../../core/router.js";
 import { S } from "../../core/state.js";
-import { documentsEnAttente } from "../../core/signature.js";
+import { documentsAValider } from "../../core/signature.js";
 import { quinzaine, rendreQuinzaine } from "./quinzaine.js";
 import { deciderConge } from "../quotidien/decision-conge.js";
 import {
   achatsAAutoriser,
   decaissementsAValider,
+  honorairesAValider,
   facturesAPayer,
   facturesEnRetard,
   prestationsAValider,
@@ -33,6 +34,7 @@ import { applies, coachName, metrics } from "../performance/service.js";
 import {
   activeManagerOf,
   canDecideLeave,
+  seuleADiriger,
   congesADecider,
   effEnd,
   leaveStatus,
@@ -40,6 +42,7 @@ import {
   mesPropositions,
   rhs,
   todo,
+  roleDuCid,
 } from "../quotidien/service.js";
 
 /** Cycle d'évaluation en cours : le premier dont la dernière étape n'est pas passée, sinon le dernier daté. */
@@ -122,7 +125,7 @@ export function elementsATraiter(t = todayIso()) {
     });
 
   /* Documents numérotés qui attendent la validation de la gérante ou de la personne déléguée */
-  const aValider = S.live && peut("documents.valider") ? documentsEnAttente() : [];
+  const aValider = S.live && peut("documents.valider") ? documentsAValider() : [];
   if (aValider.length)
     E.push({
       cle: "signature",
@@ -151,19 +154,19 @@ export function elementsATraiter(t = todayIso()) {
     });
   const du = (f) => reste(f, S.compta.ops),
     decision = { nature: "decision" };
-  compta(
-    "decaissements",
-    decaissementsAValider(),
-    "Valider un décaissement",
-    ["Valider", "décaissements"],
-    (o) => o.montant,
-    { ...decision, vue: "tresorerie" },
-  );
+  compta("decaissements", decaissementsAValider(), "Signer un paiement", ["Signer", "paiements"], (o) => o.montant, {
+    ...decision,
+    vue: "tresorerie",
+  });
   compta("achats", achatsAAutoriser(), "Autoriser un achat", ["Autoriser", "achats"], (a) => a.montant, {
     ...decision,
     vue: "achats",
   });
   compta("rapports", prestationsAValider(), "Valider un rapport", ["Valider", "rapports"], (x) => x.montant, {
+    ...decision,
+    vue: "prestataires",
+  });
+  compta("honoraires", honorairesAValider(), "Valider des honoraires", ["Valider", "honoraires"], (x) => x.montant, {
     ...decision,
     vue: "prestataires",
   });
@@ -289,6 +292,7 @@ export function elementsATraiter(t = todayIso()) {
       decide = peut("renouvellements.decider");
     /* Fins de contrat et préavis, une ligne par personne, datées. La décision se prend dans
        Renouvellements ; qui ne décide pas (RH et support) suit l'échéance dans Fins de contrat. */
+    const decideDe = (cid) => decide && (cid !== me || seuleADiriger());
     for (const p of S.team) {
       const k = S.rh[p.id],
         fin = effEnd(k);
@@ -298,10 +302,10 @@ export function elementsATraiter(t = todayIso()) {
       if (discussion ? addDays(t, 7) >= preavis : !k.decision && addDays(t, r.alertOrange) >= fin)
         E.push({
           cle: "fin-" + p.id,
-          titre: decide ? `Décider de la fin de contrat de ${p.nom}` : `Suivre la fin de contrat de ${p.nom}`,
+          titre: decideDe(p.id) ? `Décider de la fin de contrat de ${p.nom}` : `Suivre la fin de contrat de ${p.nom}`,
           detail: discussion ? "Discussion en cours" : "Aucune décision de renouvellement",
           date: fin,
-          ...(decide
+          ...(decideDe(p.id)
             ? { nature: "decision", vue: "renouvellement", jump: `renouvellement|rnPers|${p.id}`, de: p.id }
             : { nature: "action", vue: "fins" }),
         });
@@ -435,7 +439,7 @@ export function attentes(t = todayIso()) {
   for (const l of S.leaves) {
     if (leaveStatus(l) !== "En attente" || canDecideLeave(l)) continue;
     const mg = activeManagerOf(l.cid),
-      qui = mg ? (mg.id === me ? "Vous" : mg.nom) : "La gérante";
+      qui = mg ? (mg.id === me ? "Vous" : mg.nom) : roleDuCid(l.cid) === "Gérante" ? "La direction" : "La gérante";
     A.push({
       qui,
       quoi:
@@ -467,7 +471,16 @@ const TYPES_VALIDATION = {
   evaluation: "évaluation",
   renouvellement: "renouvellement",
   fin: "fin de contrat",
+  contrat: "contrat",
+  paie: "paie",
+  reglage: "réglage comptable",
+  paiement: "paiement",
+  achat: "achat",
+  prestataire: "prestataire",
+  document: "document numéroté",
 };
+/* Décisions déjà lues dans le journal des actions, avec leur montant, par qui peut le lire. */
+const AUSSI_AU_JOURNAL = ["paiement", "achat", "prestataire", "paie", "document", "reglage"];
 const TYPES_JOURNAL = {
   paie: "paie",
   registre: "document numéroté",
@@ -495,7 +508,11 @@ export function activite(t = todayIso(), n = 6) {
     };
   for (const [u, d] of Object.entries(S.valids || {}))
     for (const e of Object.values((d && d.e) || {}))
-      if (e && String(e.at).slice(0, 10) >= depuis)
+      if (
+        e &&
+        String(e.at).slice(0, 10) >= depuis &&
+        !(AUSSI_AU_JOURNAL.includes(e.type) && (u === S.uid || peut("journal")))
+      )
         L.push({
           at: String(e.at),
           qui: u === S.uid ? "Vous" : e.par || nomDe(u),

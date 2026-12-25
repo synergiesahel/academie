@@ -12,7 +12,7 @@ import { vComptes } from "./reglages.js";
 import { vPrestataires } from "./prestataires.js";
 import { vResultat } from "./resultat.js";
 import { brancher, lierProjets } from "./service.js";
-import { vTresorerie } from "./tresorerie.js";
+import { lierTresorerie, vTresorerie } from "./tresorerie.js";
 
 registerViews({
   tresorerie: vTresorerie,
@@ -28,3 +28,4 @@ registerBinder(ORDRE_LIAISONS.comptabilite, brancher);
 registerBinder(ORDRE_LIAISONS.comptabilite, lierAchats);
 registerBinder(ORDRE_LIAISONS.comptabilite, lierBailleurs);
 registerBinder(ORDRE_LIAISONS.comptabilite, lierProjets);
+registerBinder(ORDRE_LIAISONS.comptabilite, lierTresorerie);

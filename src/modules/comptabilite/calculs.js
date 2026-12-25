@@ -22,6 +22,9 @@ export const moisPlus = (m, n) => {
 const lendemain = (d) => isoUtc(jour(d) + 864e5);
 export const somme = (L, f = (x) => x) => L.reduce((s, x) => s + (Number(f(x)) || 0), 0);
 export const validee = (o) => o.statut === "Validée";
+export const refusee = (o) => o.statut === "Refusée";
+/** Saisie, ni validée ni refusée : elle ne compte pas encore dans les soldes. */
+export const enAttente = (o) => !validee(o) && !refusee(o);
 
 /* ---------- Trésorerie ---------- */
 
@@ -44,11 +47,11 @@ export function solde(c, ops, au, pointe = false) {
 
 /* ---------- Factures ---------- */
 export const ttc = (f) => f.ht + (f.tva || 0);
-/** Montant réglé, dans le sens de la facture (négatif pour un avoir remboursé). */
+/** Montant réglé, dans le sens de la facture (négatif pour un avoir remboursé). Une annulation compte une fois validée. */
 export function regle(f, ops, avecAttente = false) {
   const plus = f.type === "client" ? "encaissement" : "decaissement";
   return somme(
-    ops.filter((o) => o.facture === f.id && (validee(o) || avecAttente)),
+    ops.filter((o) => o.facture === f.id && (validee(o) || (avecAttente && enAttente(o) && !o.annule))),
     (o) => (o.sens === plus ? o.montant : -o.montant),
   );
 }
@@ -290,7 +293,7 @@ export function prevision(D, t, nbMois = 6) {
     m.detail.push({ date: d, montant, libelle });
   };
   for (const o of D.ops)
-    if (o.sens !== "virement" && (!validee(o) || o.date > t))
+    if (o.sens !== "virement" && !refusee(o) && (!validee(o) || o.date > t))
       poser(o.date, o.sens === "encaissement" ? o.montant : -o.montant, o.libelle || "Règlement");
   for (const f of D.factures) {
     const r = reste(f, D.ops, true);

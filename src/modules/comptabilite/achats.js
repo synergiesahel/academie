@@ -11,15 +11,15 @@ import { myNom } from "../../core/permissions.js";
 import { S } from "../../core/state.js";
 import { pill } from "../../ui/badge.js";
 import { ecranTactile, imprimer } from "../documents/export.js";
-import { achatsAAutoriser, profil } from "./attente.js";
+import { achatsAAutoriser, profil, roleDe } from "./attente.js";
 import { reste, somme } from "./calculs.js";
+import { aEngage, delaiContestation, joursOuvrables, semblables } from "./circuits.js";
 import { MODELES, affichage, documentsDe, editer } from "./documents-achat.js";
 import { TYPES_BIENS } from "./plan-comptes.js";
 import {
   ACCORD,
   MODES,
   NATURES,
-  NIVEAUX,
   PIECES_INTERNES,
   biensDe,
   empreinte,
@@ -27,6 +27,7 @@ import {
   lireCode,
   offreRetenue,
   peutAutoriser,
+  quiAutorise,
   totalLignes,
 } from "./regles-achats.js";
 import {
@@ -77,7 +78,7 @@ const paye = (a) => {
 const estBien = (a) => /^2/.test(a.categorie);
 /** Ce qui reste à faire sur un dossier, en une ligne. */
 function suite(a) {
-  if (a.statut === "Demande") return `Autorisation par ${NIVEAUX[exigences(regles(), a).qui]}`;
+  if (a.statut === "Demande") return `Autorisation par ${quiAutorise(exigences(regles(), a), a, roleDe)}`;
   if (a.statut === "Refusée") return "Refusé : " + (a.motifRefus || "");
   if (a.statut === "Autorisée")
     return exigences(regles(), a).accordManque ? "Obtenir l'accord du bailleur" : "Passer la commande";
@@ -143,10 +144,15 @@ function demande(a = {}) {
       large: true,
       plus: 'data-regle="1"',
     }),
-    texte("Dérogation : pourquoi il manque des offres (accordée par la gérante)", "derogation", a.derogation, {
-      large: true,
-      plus: 'data-regle="1"',
-    }),
+    texte(
+      "Dérogation : pourquoi il manque des offres (accordée par la gérante, ou visée par la direction si la demande est la sienne)",
+      "derogation",
+      a.derogation,
+      {
+        large: true,
+        plus: 'data-regle="1"',
+      },
+    ),
     coche("Avance au fournisseur avant la livraison", "avance", a.avance),
   ].join(
     "",
@@ -186,7 +192,7 @@ function lireDemande() {
 }
 function regleHtml(a) {
   const E = exigences(regles(), a);
-  return `<div class="banner${E.blocages.length ? "" : " info"}"><b>${a.montant ? fcfa(a.montant) : "Montant à saisir"}</b> Autorisé par ${NIVEAUX[E.derogation ? "gerante" : E.qui]} · ${E.offres ? `${E.offres} offres au moins` : "une offre suffit"}${E.procedures.map((p) => ` · ${esc(p)}`).join("")}${E.accord ? " · accord écrit du bailleur avant la commande" : ""} · paiement : ${E.modes.join(", ").toLowerCase()}${E.pieces.length ? ` · pièces : ${E.pieces.map(esc).join(", ")}` : ""}${E.blocages.length ? `<ul>${E.blocages.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}</div>`;
+  return `<div class="banner${E.blocages.length ? "" : " info"}"><b>${a.montant ? fcfa(a.montant) : "Montant à saisir"}</b> Autorisé par ${quiAutorise(E, { saisiPar: S.uid, ...a }, roleDe)} · ${E.offres ? `${E.offres} offres au moins` : "une offre suffit"}${E.procedures.map((p) => ` · ${esc(p)}`).join("")}${E.accord ? " · accord écrit du bailleur avant la commande" : ""} · paiement : ${E.modes.join(", ").toLowerCase()}${E.pieces.length ? ` · pièces : ${E.pieces.map(esc).join(", ")}` : ""}${E.blocages.length ? `<ul>${E.blocages.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}</div>`;
 }
 /** Règles recalculées pendant la saisie, lignes ajoutées à la demande. */
 export function lierAchats() {
@@ -209,6 +215,24 @@ export function lierAchats() {
 }
 
 /* ---------- Dossier ---------- */
+/** Achats de même catégorie dans le trimestre : un même besoin ne se partage pas en plusieurs achats. */
+function alerteSemblables(a) {
+  const X = semblables(regles(), a, S.compta.achats);
+  if (!X.liste.length) return "";
+  return `<div class="banner${X.seuil ? "" : " info"}" style="margin-top:14px"><b>${pluriel(X.liste.length, "achat semblable", "achats semblables")} ce trimestre, ${fcfa(X.total)} avec celui-ci.</b> ${X.liste.map((x) => `${esc(x.numero)} · ${esc(x.objet)} · ${fcfa(x.montant)}`).join(" ; ")}.${X.seuil ? ` Réunis, ces achats demandent ${X.seuil} : vérifiez qu'il ne s'agit pas d'un seul besoin.` : ""}</div>`;
+}
+/** Commande : avis aux soumissionnaires et délai de contestation quand les règles en demandent un. */
+function commander(a, t) {
+  const n = delaiContestation(regles(), a);
+  return `<h3>Commander</h3>${form("cxCom", [...(n ? [date("Avis aux soumissionnaires envoyé le", "avis", "")] : []), date("Date de la commande", "date", t), date("Livraison au plus tard", "livraison", addDays(t, 15)), texte("Lieu de livraison", "lieu", "Bureau de N'Djamena"), texte("Garantie (facultatif)", "garantie", "", { plus: 'placeholder="12 mois"' })], bouton("Commander", "achCommander", a.id))}${n ? `<p class="small muted">Informez tous les fournisseurs du résultat le même jour. La commande se signe après ${pluriel(n, "jour ouvrable complet", "jours ouvrables complets")}, le temps des contestations.</p>` : ""}`;
+}
+/** Réception : réservée à une personne qui n'a ni autorisé ni commandé, sauf dérogation écrite de la gérante. */
+function receptionner(a, t, P) {
+  const engage = aEngage(a, S.uid);
+  if (engage && !P.gerante)
+    return `<h3>Réceptionner</h3><p class="small muted">Vous avez autorisé ou commandé cet achat : une autre personne contrôle la livraison.</p>`;
+  return `<h3>Réceptionner</h3>${form("cxRec", [date("Reçu le", "date", t), texte("Bon de livraison n°", "bl"), texte("Observations", "observations", "", { large: true }), ...(engage ? [texte("Dérogation : pourquoi vous réceptionnez vous-même", "derogation", "", { large: true })] : []), coche("Quantités, qualité et conformité à la commande vérifiées", "conforme", false)], bouton("Réceptionner", "achRecevoir", a.id))}<p class="small muted">La personne qui réceptionne ne prépare pas le paiement.</p>`;
+}
 const ETAPES = ["Demande", "Autorisée", "Commandée", "Reçue"];
 function dossier(a) {
   if (S.achEdit === a.id && a.statut === "Demande") return `<h2>Modifier : ${esc(a.numero)}</h2>${demande(a)}`;
@@ -228,18 +252,16 @@ function dossier(a) {
       "",
     )}</ol><div class="tiles">${tuile(esc(a.objet), fcfa(a.montant), "", esc(libelleDe(a.categorie)))}${tuile("Bailleur", esc(E.bailleur ? E.bailleur.nom : "Fonds propres"), "", esc(a.projet || "sans projet"))}${tuile("Paiement", esc(a.mode), "", a.avance ? "avance prévue" : "après réception")}${tuile("Suite", esc(suite(a)), FEU[a.statut], a.autorisePar ? `autorisé par ${esc(nomDe(a.autorisePar))}` : `préparé par ${esc(nomDe(a.saisiPar))}`)}</div>`;
   if (a.statut === "Demande") {
-    h += regleHtml(a);
+    h += regleHtml(a) + alerteSemblables(a);
     const peut = peutAutoriser(E, a, P);
-    h += `<div class="panel"><div class="row">${peut ? bouton("Autoriser", "achAutoriser", a.id) + bouton("Refuser", "achRefuser", a.id, { ghost: true }) : ""}${bouton("Modifier", "achEdition", a.id, { ghost: true })}${bouton("Supprimer", "achSupprimer", a.id, { ghost: true })}<span class="small" data-msg role="status"></span></div>${peut ? "" : `<p class="small muted">${a.saisiPar === S.uid && E.qui !== "gerante" ? "Vous avez préparé cette demande : une autre personne l'autorise." : `Ce montant est autorisé par ${NIVEAUX[E.derogation ? "gerante" : E.qui]}.`}</p>`}</div>`;
+    h += `<div class="panel"><div class="row">${peut ? bouton("Autoriser", "achAutoriser", a.id) + bouton("Refuser", "achRefuser", a.id, { ghost: true }) : ""}${bouton("Modifier", "achEdition", a.id, { ghost: true })}${bouton("Supprimer", "achSupprimer", a.id, { ghost: true })}<span class="small" data-msg role="status"></span></div>${peut ? "" : `<p class="small muted">${a.saisiPar === S.uid ? "Vous avez préparé cette demande : une autre personne l'autorise." : `Cet achat est autorisé par ${quiAutorise(E, a, roleDe)}.`}</p>`}</div>`;
   }
   if (a.statut === "Refusée")
     h += `<div class="banner">Refusé : ${esc(a.motifRefus)}</div><div class="row">${bouton("Reprendre", "achReprendre", a.id, { ghost: true })}${bouton("Supprimer", "achSupprimer", a.id, { ghost: true })}</div>`;
   if (a.statut === "Autorisée" && E.accordManque)
     h += `<div class="banner" style="margin-top:14px">${esc(E.bailleur.nom)} demande son accord écrit (avis de non-objection) pour ce montant. Classez-le dans les pièces du dossier, ligne « ${ACCORD} » : la commande s'ouvre ensuite.</div>`;
-  else if (a.statut === "Autorisée")
-    h += `<h3>Commander</h3>${form("cxCom", [date("Date de la commande", "date", t), date("Livraison au plus tard", "livraison", addDays(t, 15)), texte("Lieu de livraison", "lieu", "Bureau de N'Djamena"), texte("Garantie (facultatif)", "garantie", "", { plus: 'placeholder="12 mois"' })], bouton("Commander", "achCommander", a.id))}`;
-  if (a.statut === "Commandée")
-    h += `<h3>Réceptionner</h3>${form("cxRec", [date("Reçu le", "date", t), texte("Bon de livraison n°", "bl"), texte("Observations", "observations", "", { large: true }), coche("Quantités, qualité et conformité à la commande vérifiées", "conforme", false)], bouton("Réceptionner", "achRecevoir", a.id))}`;
+  else if (a.statut === "Autorisée") h += commander(a, t);
+  if (a.statut === "Commandée") h += receptionner(a, t, P);
   const avance = a.avance && k >= 1 && k < 3;
   if ((k === 3 || avance) && somme(F, (f) => f.ht + f.tva) < a.montant)
     h += `<h3>${k === 3 ? "Facture du fournisseur" : "Facture d'avance"}</h3>${form("cxFA", [texte("Fournisseur", "tiers", (o || {}).fournisseur || a.fournisseur || ""), texte("Numéro", "numero"), date("Date", "date", t), date("Échéance", "echeance", addDays(t, 30)), argent("Total TTC", "ttc", k === 3 ? a.montant - somme(F, (f) => f.ht + f.tva) : ""), argent("Dont TVA", "tva", 0), texte("Pièce", "piece", "", { large: true, plus: 'placeholder="Lien https:// ou référence de classement"' })], bouton("Enregistrer", "achFacture", a.id))}`;
@@ -373,10 +395,21 @@ actions({
     await supprimer("achats/" + id, "Demande supprimée.", `Demande d'achat supprimée · ${a.numero}`);
     S.achSel = null;
   },
-  achCommander: (id) => change(id, { statut: "Commandée", commande: lire("cxCom") }, "Commande enregistrée."),
+  achCommander: async (id) => {
+    const v = lire("cxCom"),
+      n = delaiContestation(regles(), parId(S.compta.achats, id));
+    exiger(v.date && v.date <= todayIso(), "La commande porte la date du jour ou une date passée.");
+    exiger(!n || v.avis, "Indiquez la date de l'avis envoyé aux soumissionnaires.");
+    exiger(
+      !n || joursOuvrables(v.avis, v.date) > n,
+      `Le délai de contestation court encore : ${pluriel(n, "jour ouvrable", "jours ouvrables")} après l'avis.`,
+    );
+    await change(id, { statut: "Commandée", commande: v }, "Commande enregistrée.");
+  },
   achRecevoir: async (id) => {
     const v = lire("cxRec");
     exiger(v.conforme, "Cochez la vérification. Si la livraison n'est pas conforme, attendez le remplacement.");
+    exiger(v.derogation !== "", "Écrivez pourquoi vous réceptionnez vous-même cet achat.");
     await change(id, { statut: "Reçue", reception: v }, "Réception enregistrée.");
   },
   achFacture: async (id) => {

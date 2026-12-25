@@ -20,6 +20,7 @@ import {
   idEdite,
   maDelegation,
   maValidation,
+  peutValiderDocument,
 } from "../../core/signature.js";
 import { S } from "../../core/state.js";
 import { recevoir } from "../../core/store.js";
@@ -140,7 +141,7 @@ export function vSignature() {
   h += `<div class="tiles">${tile("À valider", String(A.length), A.length ? "Orange" : "", "documents en attente")}${tile("Validés", String(V.length), "", "depuis la mise en place")}${tile("Par délégation", String(V.filter((e) => (e.validation || {}).delegation).length), "", "parmi les validés")}</div>`;
   h += `<h2>Documents à valider</h2>`;
   h += A.length
-    ? `<div class="tw"><table><thead><tr><th>Référence</th><th>Document</th><th>Bénéficiaire</th><th>Préparé par</th><th>Soumis le</th><th></th></tr></thead><tbody>${A.map((e) => ligneDoc(e, `<button type="button" class="btn ghost" data-sigopen="${esc(idEdite(e.ref))}">Ouvrir</button>`)).join("")}</tbody></table></div>`
+    ? `<div class="tw"><table><thead><tr><th>Référence</th><th>Document</th><th>Bénéficiaire</th><th>Préparé par</th><th>Soumis le</th><th></th></tr></thead><tbody>${A.map((e) => ligneDoc(e, peutValiderDocument(e, gerante) ? `<button type="button" class="btn ghost" data-sigopen="${esc(idEdite(e.ref))}">Ouvrir</button>` : '<span class="small muted">revient à la gérante</span>')).join("")}</tbody></table></div>`
     : `<div class="panel empty">Aucun document en attente.</div>`;
   const sel = S.sigSel && (S.edites || {})[S.sigSel];
   if (sel) h += apercu(sel);
