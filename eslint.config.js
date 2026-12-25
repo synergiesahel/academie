@@ -13,6 +13,14 @@ export default [
     },
   },
   {
+    files: ["scripts/sw-modele.js"],
+    languageOptions: {
+      ecmaVersion: 2022,
+      sourceType: "script",
+      globals: { ...globals.serviceworker, __FICHIERS__: "readonly" },
+    },
+  },
+  {
     files: ["supabase/functions/**/*.js", "scripts/**/*.mjs", "tests/**/*.js", "*.config.js"],
     languageOptions: { ecmaVersion: 2022, sourceType: "module", globals: { ...globals.node } },
   },

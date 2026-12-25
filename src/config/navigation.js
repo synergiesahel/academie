@@ -101,6 +101,7 @@ export const PERSO = [
 /**
  * Module chargé à la demande pour chaque rubrique. Le découpage du code reste
  * celui des dossiers de src/modules ; il ne suit pas les espaces du menu.
+ * lot : collections lues seulement à l'ouverture de ce module (core/lots.js).
  * Chaque module s'enregistre lui-même (vues et liaisons) dans core/registry.js.
  */
 const MODULES = [
@@ -123,16 +124,19 @@ const MODULES = [
   {
     id: "talents",
     vues: "recrutement contrats fins renouvellement",
+    lot: ["edites"],
     charger: () => import("../modules/talents/index.js"),
   },
   {
     id: "documents",
     vues: "attestations registre signature paie",
+    lot: ["edites"],
     charger: () => import("../modules/documents/index.js"),
   },
   {
     id: "comptabilite",
     vues: "tresorerie achats factures prestataires immobilisations ecritures resultat comptes",
+    lot: ["pieces", "ecritures", "immobilisations", "previsions"],
     charger: () => import("../modules/comptabilite/index.js"),
   },
   {
