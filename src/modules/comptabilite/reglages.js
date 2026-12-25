@@ -6,7 +6,7 @@
 import { pluriel } from "../../core/format.js";
 import { peut } from "../../core/permissions.js";
 import { S } from "../../core/state.js";
-import { ecritures, finDeMois, moisPlus, solde, validee } from "./calculs.js";
+import { ecritures, enAttente, finDeMois, moisPlus, solde, validee } from "./calculs.js";
 import { bailleurs } from "./bailleurs.js";
 import { TYPES_TRESORERIE, planDe } from "./plan-comptes.js";
 import { delaisDe, lireDelais } from "./prestations.js";
@@ -52,6 +52,11 @@ function regles() {
             ["Au-delà", "la gérante"],
             ["Paiement en espèces, au plus", ou(r.especesMax, fcfa)],
             ["Offres demandées", r.offresDes == null ? "–" : `${r.offresNb} à partir de ${fcfa(r.offresDes)}`],
+            [
+              "Contestation avant la commande",
+              ou(r.contestation, (n) => pluriel(n, "jour ouvrable", "jours ouvrables")),
+            ],
+            ["Deux signatures au-dessus de", ou(r.doubleDes, fcfa)],
             ["Pièces avant paiement", ou((r.pieces || []).join(", "), esc)],
           ].map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`),
         )
@@ -64,6 +69,11 @@ function regles() {
       argent("Paiement en espèces, au plus", "especesMax", r.especesMax),
       argent("Plusieurs offres à partir de", "offresDes", r.offresDes),
       texte("Nombre d'offres", "offresNb", r.offresNb || 3, { type: "number", plus: 'min="1" max="6"' }),
+      texte("Contestation avant la commande (jours ouvrables)", "contestation", r.contestation || "", {
+        type: "number",
+        plus: 'min="0" max="60"',
+      }),
+      argent("Deux signatures sur un paiement au-dessus de", "doubleDes", r.doubleDes),
       texte("Conservation des pièces (années)", "conservation", r.conservation || 10, {
         type: "number",
         plus: 'min="1" max="30"',
@@ -83,19 +93,20 @@ function regles() {
       cases("Pièces exigées avant tout paiement", "piece", PIECES, r.pieces),
     ],
     bouton("Enregistrer", "regEnregistrer"),
-  )}<p class="small muted">Au-delà du second montant, la gérante autorise. La personne qui prépare une demande ne l'autorise pas, sauf la gérante.</p>`;
+  )}<p class="small muted">Au-delà du second montant, la gérante autorise. Personne n'autorise sa propre demande : celle de la gérante revient à la direction. La gérante signe chaque paiement ; au-dessus du montant des deux signatures, la direction signe aussi. Le délai de contestation vaut pour les achats à plusieurs offres.</p>`;
 }
 
 function cloture() {
   const c = S.compta.cfg.clotureAu || "",
     t = todayIso(),
     propose = finDeMois(c ? moisPlus(c.slice(0, 7), 1) : moisPlus(t.slice(0, 7), -1)),
-    attente = S.compta.ops.filter((o) => !validee(o) && o.date <= propose).length,
+    attente = S.compta.ops.filter((o) => enAttente(o) && o.date <= propose).length,
+    manuelles = S.compta.manuelles.filter((e) => !e.paie && e.date > c && e.date <= propose).length,
     pointer = S.compta.ops.filter((o) => validee(o) && !o.pointeLe && o.date <= propose).length;
   return `<div class="banner info">${c ? `Comptes clos jusqu'au ${fr(c)} : plus rien ne s'y saisit ni ne s'y corrige.` : "Aucune période close."}</div>${
-    peut("compta.valider")
-      ? `${form("cxClot", [date("Clore jusqu'au", "au", propose < t ? propose : c)], bouton("Clore", "cloture"))}<ul><li>${attente ? `${pluriel(attente, "décaissement")} à valider avant de clore.` : "Aucun décaissement en attente."}</li><li>${pointer ? `${pluriel(pointer, "opération pas encore retrouvée", "opérations pas encore retrouvées")} sur un relevé.` : "Toutes les opérations sont rapprochées."}</li></ul><p class="small muted">Seule la gérante peut revenir à une date antérieure.</p>`
-      : ""
+    peut("compta.seul")
+      ? `${form("cxClot", [date("Clore jusqu'au", "au", propose < t ? propose : c)], bouton("Clore", "cloture"))}<ul><li>${attente ? `${pluriel(attente, "opération")} à valider avant de clore.` : "Aucune opération en attente."}</li><li>${pointer ? `${pluriel(pointer, "opération pas encore retrouvée", "opérations pas encore retrouvées")} sur un relevé.` : "Toutes les opérations sont rapprochées."}</li><li>${manuelles ? `${pluriel(manuelles, "écriture saisie à la main", "écritures saisies à la main")} à relire dans Écritures.` : "Aucune écriture saisie à la main."}</li></ul>`
+      : `<p class="small muted">La gérante clôt chaque mois, après avoir relu le rapprochement, les écritures saisies à la main et la balance.</p>`
   }`;
 }
 
@@ -196,6 +207,8 @@ actions({
           especesMax: v.especesMax,
           offresDes: v.offresDes,
           offresNb: Number(v.offresNb) || 3,
+          contestation: Number(v.contestation) || null,
+          doubleDes: v.doubleDes,
           conservation: Number(v.conservation) || 10,
           delais: lireDelais(v),
           pieces: cochees(v, "piece", PIECES),

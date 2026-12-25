@@ -1,7 +1,8 @@
 /**
  * Administration · validations
- * Historique des validations : renouvellements, fins de contrat, congés,
- * formations, évaluations.
+ * Historique des décisions, écrit par la base au moment où elles sont prises :
+ * contrats, congés, évaluations, paie, achats, paiements, prestataires,
+ * documents, réglages. Aucun montant n'y figure.
  */
 import { dateHeure, esc, pluriel } from "../../core/format.js";
 import { planLabel } from "../../core/plan.js";
@@ -17,6 +18,13 @@ const VTYPES = {
   conge: "Congé",
   formation: "Formation",
   evaluation: "Évaluation",
+  contrat: "Contrat",
+  paie: "Paie",
+  achat: "Achat",
+  paiement: "Paiement",
+  prestataire: "Prestataire",
+  document: "Document",
+  reglage: "Réglage comptable",
 };
 export function vValid() {
   if (!(S.live && peut("rh"))) return rhOnly("Validations");
@@ -30,7 +38,7 @@ export function vValid() {
   const F = E.filter((e) => (!fT || e.type === fT) && (!fP || (e.par || "–") === fP));
   let h = head(
     "Validations",
-    "Qui a validé quoi : renouvellements et fins de contrat, décisions de congé, formations terminées ou notées. Chaque validation est enregistrée au nom de la personne connectée ; personne ne peut modifier celles d'un autre.",
+    "Qui a décidé quoi, et quand : contrats, congés, évaluations, paie, achats, paiements, prestataires et documents. La base inscrit chaque décision avec son auteur ; personne ne peut en ajouter, en changer ni en retirer. Les montants restent dans Comptabilité et Paie.",
   );
   if (people.length)
     h += `<div class="tiles">${people

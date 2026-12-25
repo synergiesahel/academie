@@ -17,7 +17,7 @@ import {
   totauxLignes,
   valeurNette,
 } from "../src/modules/comptabilite/calculs.js";
-import { achatRequis, categories, planDe } from "../src/modules/comptabilite/plan-comptes.js";
+import { achatRequis, categories, planDe, serviceRequis } from "../src/modules/comptabilite/plan-comptes.js";
 import {
   biensDe,
   codeAuHasard,
@@ -27,6 +27,7 @@ import {
   modeVaAvec,
   montantEnLettres,
   peutAutoriser,
+  quiAutorise,
 } from "../src/modules/comptabilite/regles-achats.js";
 import { donneesFictives, lecteurFictif } from "./profils/donnees-fictives.mjs";
 
@@ -161,7 +162,9 @@ test("écriture de paie équilibrée, sans nom", () => {
 test("export : point-virgule, guillemets, formule neutralisée", () => {
   assert.equal(csv([["a;b", '"', "=1+1", -5]]), '\ufeff"a;b";"""";\'=1+1;-5\r\n');
 });
-test("biens et consommables passent par la procédure d'achat, pas les services", () => {
+test("biens et consommables passent par la procédure d'achat ; les services aussi, sauf prestataire au mois", () => {
+  for (const n of ["621", "624", "627", "632", "633", "634"]) assert.ok(serviceRequis(n) && !achatRequis(n), n);
+  for (const n of ["622", "6051", "628", "631", "64", "422", "40111", ""]) assert.ok(!serviceRequis(n), n);
   for (const n of ["2442", "213", "6053", "6055", "601"]) assert.ok(achatRequis(n), n);
   for (const n of ["6051", "6052", "622", "422", "281", ""]) assert.ok(!achatRequis(n), n);
   assert.ok(planDe({})["28442"]);
@@ -195,15 +198,25 @@ test("règles d'achat : la plus exigeante du cabinet et du bailleur", () => {
   assert.equal(exigences(regles, cher).blocages.length, 1);
   assert.equal(exigences(regles, { ...cher, justification: "délai" }).blocages.length, 0);
 });
-test("autorisation : jamais sa propre demande, sauf la gérante ; dérogation réservée à la gérante", () => {
+test("autorisation : jamais sa propre demande ; celle de la gérante revient à la direction ; dérogation réservée", () => {
   const a = { saisiPar: "u" },
-    E = { qui: "comptable" };
+    E = { qui: "comptable" },
+    roleDe = (u) => (u === "g" ? "Gérante" : "");
   assert.equal(peutAutoriser(E, a, { uid: "u" }), false);
   assert.equal(peutAutoriser(E, a, { uid: "v" }), true);
   assert.equal(peutAutoriser({ qui: "direction" }, a, { uid: "v" }), false);
   assert.equal(peutAutoriser({ qui: "direction" }, a, { uid: "v", dirigeant: true }), true);
   assert.equal(peutAutoriser({ qui: "direction", derogation: true }, a, { uid: "v", dirigeant: true }), false);
-  assert.equal(peutAutoriser({ qui: "gerante" }, a, { uid: "u", gerante: true }), true);
+  assert.equal(peutAutoriser({ qui: "gerante" }, a, { uid: "g", gerante: true }), true);
+  assert.equal(peutAutoriser(E, a, { uid: "u", gerante: true, dirigeant: true }), false);
+  const repris = { saisiPar: "v", auteurs: ["d", "v"] };
+  assert.equal(peutAutoriser({ qui: "direction" }, repris, { uid: "d", dirigeant: true, roleDe }), false);
+  assert.equal(peutAutoriser({ qui: "direction" }, repris, { uid: "g", dirigeant: true, gerante: true, roleDe }), true);
+  const g = { saisiPar: "g" };
+  assert.equal(peutAutoriser({ qui: "gerante" }, g, { uid: "d", dirigeant: true, roleDe }), true);
+  assert.equal(peutAutoriser({ qui: "gerante", derogation: true }, g, { uid: "d", dirigeant: true, roleDe }), true);
+  assert.equal(peutAutoriser({ qui: "gerante" }, g, { uid: "v", roleDe }), false);
+  assert.equal(quiAutorise({ qui: "gerante" }, g, roleDe), "la direction");
 });
 test("mode de paiement et compte vont ensemble", () => {
   assert.ok(modeVaAvec("Virement", "5211"));

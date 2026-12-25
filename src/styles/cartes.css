@@ -30,6 +30,10 @@
     padding: 16px;
     background: var(--teinte);
   }
+  /* Saisie dans un panneau : la carte se détache sur fond blanc. */
+  .cartes .saisie tr {
+    background: #fff;
+  }
   .cartes tr[hidden] {
     display: none;
   }

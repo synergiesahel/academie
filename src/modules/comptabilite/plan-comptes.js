@@ -105,6 +105,10 @@ export const compteAmortissement = (num) => "28" + String(num).slice(1);
 
 /** Dépense soumise à la procédure d'achat : biens et consommables (même règle dans la base, academie_prive.achat_requis). */
 export const achatRequis = (num) => /^(2[1-4]|60[1-4]|605[3-6])/.test(num || "");
+/** Prestation de service, payée sur un achat ou sur le mois d'un prestataire (academie_prive.service_requis). */
+export const serviceRequis = (num) => /^(621|624|627|632|633|634)/.test(num || "");
+/** Versement de la paie : limité aux bulletins validés du mois. */
+export const estPaie = (num) => /^(422|40111)/.test(num || "");
 
 /** Numéro -> libellé : base, puis ajouts et corrections du cabinet. */
 export function planDe(cfg) {

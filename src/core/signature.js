@@ -52,6 +52,16 @@ export function documentsEnAttente() {
     .sort((a, b) => String((a.prepare || {}).at).localeCompare(String((b.prepare || {}).at)));
 }
 
+/**
+ * La personne connectée peut-elle valider ce document ? La gérante, tous. La personne déléguée,
+ * ni ceux qu'elle a préparés, ni ceux qui la concernent (même règle dans la base).
+ */
+export const peutValiderDocument = (e, gerante) =>
+  gerante || ((e.prepare || {}).uid !== S.uid && !(e.cid && S.me && e.cid === S.me.cid));
+
+/** Documents en attente que la personne connectée peut valider, comme gérante ou par délégation. */
+export const documentsAValider = () => documentsEnAttente().filter((e) => peutValiderDocument(e, !maDelegation()));
+
 /* ---------- Blocs signature ---------- */
 const MENTION = "Pour la gérante et par délégation";
 
