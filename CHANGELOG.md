@@ -1,5 +1,10 @@
 # Journal des modifications
 
+## Présence : cartes sur téléphone et recopie (à paraître)
+
+- Sous 700 px, une carte par personne, la sienne en premier, sans défilement de côté.
+- « Recopier semaine » reprend la semaine précédente dans la page ; rien n'est enregistré avant « Enregistrer ». Les jours de congé approuvé ne sont pas remplacés.
+
 ## 3.1.0 (comptabilité, achats et immobilisations)
 
 - Nouvel espace « Comptabilité », sept rubriques : Trésorerie, Achats, Factures, Immobilisations, Écritures, Résultat, Comptes.
