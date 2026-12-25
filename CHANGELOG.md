@@ -43,6 +43,10 @@
 
 - Les chiffres des indicateurs sont en brun foncé. Une valeur en alerte passe en rouge, avec un filet rouge en haut de sa carte ; sur l'accueil, « En retard » est un bloc rouge.
 - L'orange reste aux actions et aux compteurs du menu.
+## Un seul total à traiter (à paraître)
+
+- L'accueil et le menu affichent le même nombre d'éléments à traiter ; l'accueil précise « dont 4 en retard ». Jusqu'ici, l'accueil retirait les retards de son total.
+- La liste de l'accueil reprend toutes les actions que le menu compte en retard.
 
 ## 3.1.0 (comptabilité, achats et immobilisations)
 

@@ -27,6 +27,7 @@ import {
   congesADecider,
   effEnd,
   leaveStatus,
+  mesActionsEnRetard,
   rhs,
   todo,
 } from "../quotidien/service.js";
@@ -148,16 +149,19 @@ export function elementsATraiter(t = todayIso()) {
   compta("payer", facturesAPayer(addDays(t, 7)), "Payer une facture", ["Payer", "factures"], du, { vue: "factures" });
 
   if (me) {
-    /* Mes actions de la semaine, non terminées, avec une échéance */
-    const wk = monday(t);
+    /* Mes actions de la semaine, non terminées, avec une échéance, et celles que le menu compte en retard */
+    const wk = monday(t),
+      retards = mesActionsEnRetard();
     for (const a of S.actions.filter(
-      (a) => a.cid === me && a.week === wk && a.echeance && a.statut !== "Terminé" && a.statut !== "Reporté",
+      (a) =>
+        retards.includes(a) ||
+        (a.cid === me && a.week === wk && a.echeance && a.statut !== "Terminé" && a.statut !== "Reporté"),
     ))
       E.push({
         cle: "action-" + a.id,
         titre: a.titre || "Action sans titre",
-        detail: `Action de la semaine, ${String(a.statut || "À faire").toLowerCase()}`,
-        date: a.echeance,
+        detail: `Action de la semaine${a.week === wk ? "" : " du " + dateCourte(a.week)}, ${String(a.statut || "À faire").toLowerCase()}`,
+        date: a.echeance || addDays(a.week, 4),
         nature: "action",
         vue: "actions",
         jump: `actions|afC|${me}`,
@@ -309,11 +313,12 @@ export function faitesCetteSemaine(t = todayIso()) {
   if (v) n += Object.values(v.e || {}).filter((e) => e && String(e.at).slice(0, 10) >= wk).length;
   return n;
 }
+/** « À traiter » compte tous les éléments, retards compris : c'est le nombre affiché par le menu (ui/nav.js). */
 export function compteurs(E, t = todayIso()) {
   const fin7 = addDays(t, 7);
   return {
-    aTraiter: E.filter((e) => !(e.date && e.date < t)).length,
-    decisions: E.filter((e) => e.nature === "decision" && !(e.date && e.date < t)).length,
+    aTraiter: E.length,
+    decisions: E.filter((e) => e.nature === "decision").length,
     enRetard: E.filter((e) => e.date && e.date < t).length,
     prochains: E.filter((e) => e.date && e.date >= t && e.date <= fin7).length,
     faites: faitesCetteSemaine(t),
@@ -562,7 +567,7 @@ export function rendrePilotage(peutOuvrir) {
   const tuile = (k, v, sous, cls = "") =>
     `<div class="compteur${cls}"><p class="k">${k}</p><p class="v">${v}</p><p class="h">${sous}</p></div>`;
   h += `<section class="compteurs" aria-label="Situation en chiffres">
-    ${tuile("À traiter", C.aTraiter, C.decisions ? `dont ${pl(C.decisions, "décision", "décisions")} à prendre` : C.aTraiter ? "votre action est attendue" : "rien d'autre en attente")}
+    ${tuile("À traiter", C.aTraiter, C.enRetard ? `dont ${C.enRetard} en retard` : C.decisions ? `dont ${pl(C.decisions, "décision", "décisions")} à prendre` : C.aTraiter ? "votre action est attendue" : "rien d'autre en attente")}
     ${tuile("En retard", C.enRetard, "date limite dépassée", C.enRetard ? " alerte" : "")}
     ${tuile("7 prochains jours", C.prochains, "échéances à venir")}
     ${tuile("Faites", C.faites, "depuis lundi")}
