@@ -290,6 +290,8 @@ export function init() {
       ["previsions", "previsions"],
       ["achats", "achats"],
       ["pieces", "pieces"],
+      ["prestataires", "prestataires"],
+      ["prestations", "prestations"],
     ])
       db.collection(col).onSnapshot(
         (s) => {

@@ -311,6 +311,8 @@ const EXPORT_COLS = [
   "immobilisations",
   "achats",
   "pieces",
+  "prestataires",
+  "prestations",
 ];
 async function exportBase(btn, msg) {
   btn.disabled = true;

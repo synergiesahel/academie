@@ -336,7 +336,7 @@ td.num {
 table.saisie td {
   vertical-align: middle;
 }
-table.saisie input:not([type="radio"]) {
+table.saisie input:not([type="radio"], [type="checkbox"]) {
   width: 100%;
   min-width: 130px;
   box-sizing: border-box;

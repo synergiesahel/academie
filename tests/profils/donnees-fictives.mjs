@@ -369,6 +369,26 @@ function comptabilite(put) {
           pieces: ["PV comparatif", "Autocertification"],
           clauses: "Pénalité de retard fictive : 0,5 % par semaine.",
         },
+        {
+          id: "b2",
+          nom: "Fondation fictive",
+          programme: "Projet Beta",
+          source: "Manuel fictif, annexe 2",
+          verifieLe: jour(-40),
+          modes: [],
+          bareme: [
+            { nature: "", des: 200000, offres: 3, procedure: "Demande de cotations" },
+            { nature: "Fournitures", des: 2000000, offres: 3, procedure: "Appel d'offres fictif", accord: true },
+            { nature: "Services", des: 500000, offres: 0, accord: true, pieces: ["Termes de référence"] },
+          ],
+          especesMax: 30000,
+          pieces: ["Autocertification", "Fiche projet"],
+          piecesPrestation: ["Listes de présence"],
+          destinataire: "Consortium fictif",
+          prefixe: "BETA",
+          delais: { rapport: 5, validation: 3, paiement: 15 },
+          clauses: "",
+        },
       ],
     },
   });
@@ -495,6 +515,71 @@ function comptabilite(put) {
     repriseLe: ouverture,
     sortie: { date: jour(-10), motif: "Cession", note: "Acheteur fictif" },
   });
+  /* Prestataires : un mois à chaque étape */
+  const passe = jour(-31).slice(0, 7);
+  const prest = (k, nom, fonction, montant, plus = {}) =>
+    put("prestataires/q" + k, {
+      nom,
+      initiales: "DE",
+      fonction,
+      montant,
+      projet: "Projet Beta",
+      bailleur: "b2",
+      mode: "Virement",
+      categorie: "632",
+      du: jour(-150).slice(0, 7) + "-01",
+      au: "",
+      tel: "00 00 00 00",
+      adresse: "Adresse fictive",
+      saisiPar: compta,
+      ...plus,
+    });
+  const moisDe = (k, nom, fonction, montant, statut, plus = {}) =>
+    put(`prestations/${passe}_q${k}`, {
+      mois: passe,
+      prestataire: "q" + k,
+      nom,
+      fonction,
+      forfait: montant,
+      montant,
+      projet: "Projet Beta",
+      bailleur: "b2",
+      mode: "Virement",
+      categorie: "632",
+      statut,
+      ...plus,
+    });
+  const rapport = { le: jour(-3), ref: "Classeur 7", par: compta },
+    recu = { rapport, pieces: { "Listes de présence": { le: jour(-3), ref: "Classeur 7" } } },
+    valide = { ...recu, validation: { par: dir, le: jour(-2) + "T10:00:00Z" } };
+  [
+    ["Fatimé Exemple", "Cheffe de projet", 420000, "À recevoir", {}],
+    ["Djibrine Exemple", "Superviseur", 250000, "Reçu", recu],
+    ["Zara Exemple", "Coach", 250000, "Validé", valide],
+    ["Moussa Exemple", "Coach", 250000, "Validé", valide],
+    ["Halimé Exemple", "Coach", 250000, "Validé", valide],
+  ].forEach(([nom, fonction, m, statut, plus], k) => {
+    prest(k, nom, fonction, m);
+    moisDe(k, nom, fonction, m, statut, plus);
+    if (k > 2)
+      fac(
+        `p_${passe}_q${k}`,
+        "fournisseur",
+        `BETA-DE-${passe.slice(2).replace("-", "")}-00${k}`,
+        nom,
+        -2,
+        13,
+        m,
+        0,
+        "632",
+        {
+          projet: "Projet Beta",
+          prestation: `${passe}_q${k}`,
+        },
+      );
+  });
+  prest(5, "Brahim Exemple", "Coach", 250000);
+  op(-1, "decaissement", "bq", 250000, "", "Halimé Exemple", { facture: `p_${passe}_q4`, projet: "Projet Beta" });
   put("previsions/p1", {
     sens: "decaissement",
     libelle: "Salaires nets",
@@ -615,6 +700,8 @@ function lecteur(D, uid, email) {
       case "immobilisations":
       case "achats":
       case "pieces":
+      case "prestataires":
+      case "prestations":
         return dirigeant || sections.includes("comptabilite");
       default:
         return admin;

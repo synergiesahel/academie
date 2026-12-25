@@ -51,6 +51,7 @@ export const VIEWS = [
       ["tresorerie", "Trésorerie"],
       ["achats", "Achats"],
       ["factures", "Factures"],
+      ["prestataires", "Prestataires"],
       ["immobilisations", "Immobilisations"],
       ["ecritures", "Écritures"],
       ["resultat", "Résultat"],
@@ -129,7 +130,7 @@ const MODULES = [
   },
   {
     id: "comptabilite",
-    vues: "tresorerie achats factures immobilisations ecritures resultat comptes",
+    vues: "tresorerie achats factures prestataires immobilisations ecritures resultat comptes",
     charger: () => import("../modules/comptabilite/index.js"),
   },
   {
@@ -168,6 +169,7 @@ export const CHEMINS = {
   tresorerie: "comptabilite/tresorerie",
   achats: "comptabilite/achats",
   factures: "comptabilite/factures",
+  prestataires: "comptabilite/prestataires",
   immobilisations: "comptabilite/immobilisations",
   ecritures: "comptabilite/ecritures",
   resultat: "comptabilite/resultat",
@@ -224,6 +226,7 @@ export const SELECTION = {
   signature: "sigSel",
   achats: "achSel",
   factures: "facSel",
+  prestataires: "prSel",
   immobilisations: "immoSel",
 };
 

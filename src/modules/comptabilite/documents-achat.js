@@ -9,15 +9,15 @@
 import { S } from "../../core/state.js";
 import { docShell, titre } from "../documents/generation.js";
 import { org } from "../talents/service.js";
-import { codeAuHasard, exigences, montantEnLettres, offreRetenue, totalLignes } from "./regles-achats.js";
+import { ACCORD, codeAuHasard, exigences, montantEnLettres, offreRetenue, totalLignes } from "./regles-achats.js";
 import { esc, fcfa, fr, libelleDe, nomCompte, nomDe, nu, todayIso } from "./service.js";
 
-const kv = (L) =>
+export const kv = (L) =>
   `<table class="kv"><tbody>${L.filter((x) => x[1])
     .map(([k, v]) => `<tr><td class="k">${k}</td><td>${esc(v)}</td></tr>`)
     .join("")}</tbody></table>`;
 const nb = (n) => nu(n);
-const somme = (m) => `${montantEnLettres(m)} francs CFA (${fcfa(m)})`;
+export const somme = (m) => `${montantEnLettres(m)} francs CFA (${fcfa(m)})`;
 const lignes = (a, retenue = false) => {
   const o = retenue && offreRetenue(a),
     t = totalLignes(a.lignes);
@@ -31,7 +31,7 @@ const lignes = (a, retenue = false) => {
     )}<tr class="tot"><td colspan="4">Total estimé</td><td class="r">${nb(t)}</td></tr>${o ? `<tr class="tot"><td colspan="4">Montant de l'offre retenue</td><td class="r">${nb(o.montant)}</td></tr>` : ""}</tbody></table>`;
 };
 /** Zones de signature à la main : [fonction, nom]. */
-const signatures = (L) =>
+export const signatures = (L) =>
   `<div class="signatures"><p>Fait à ${esc(org().ville)}, le ${fr(todayIso())}</p>${[0, 2, 4]
     .filter((i) => L[i])
     .map(
@@ -44,6 +44,7 @@ const ref = (a) => [
   ["Objet", a.objet],
   ["Projet", a.projet],
   ["Bailleur", (exigences(S.compta.cfg.regles, a).bailleur || {}).nom],
+  ["Accord du bailleur", ((a.pieces || {})[ACCORD] || {}).ref],
 ];
 const autorise = (a) =>
   a.autorisePar
@@ -169,14 +170,14 @@ export function documentsDe(a) {
 
 export const mention = (code) =>
   `<p class="note"><b>Document électronique</b> édité dans l'Académie de Synergie Sahel. Code de vérification : <b class="nb">${code}</b>. Le texte enregistré sous ce code fait foi ; le cabinet le vérifie sur demande.</p>`;
-/** Produit et enregistre un document codé ; rend son code. */
-export async function editer(a, modele) {
+/** Enregistre un texte sous un nouveau code ; rend ce code. `liens` : dossier auquel le document appartient. */
+export async function enregistrerDocument(modele, dossier, corps, liens) {
   const code = codeAuHasard(),
-    html = titre(modele) + MODELES[modele](a) + mention(code);
-  await S.db
-    .doc("pieces/" + code)
-    .create({ titre: `${modele} ${a.numero}`, modele, achat: a.id, dossier: a.numero, html });
+    html = titre(modele) + corps + mention(code);
+  await S.db.doc("pieces/" + code).create({ titre: `${modele} ${dossier}`, modele, dossier, html, ...liens });
   return code;
 }
+/** Produit et enregistre un document d'achat ; rend son code. */
+export const editer = (a, modele) => enregistrerDocument(modele, a.numero, MODELES[modele](a), { achat: a.id });
 /** Document affichable et imprimable à partir du texte enregistré. */
 export const affichage = (p) => ({ title: `${p.titre} ${p.id}`, html: docShell(p.titre, p.html) });

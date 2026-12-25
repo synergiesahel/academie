@@ -250,7 +250,7 @@ test("montants en lettres", () => {
 test("la comptabilité se lit avec la section ou un rôle de direction, pas avec RH seul", () => {
   const D = donneesFictives(),
     C = Object.keys(D).filter((p) =>
-      /^(compta|tresorerie|factures|achats|pieces|immobilisations|previsions)\//.test(p),
+      /^(compta|tresorerie|factures|achats|pieces|immobilisations|previsions|prestataires|prestations)\//.test(p),
     );
   assert.ok(C.length > 30);
   const lit = (role) => C.filter((p) => lecteurFictif(D, role).peutLire(p, D[p])).length;
