@@ -62,3 +62,25 @@ jobs:
           name: captures-${{ matrix.lot }}
           path: sortie
           retention-days: 14
+
+  # Range les images dans cette même branche : elles y sont visibles et citables dans les pull requests.
+  ranger:
+    needs: capturer
+    if: always() && needs.capturer.result != 'cancelled'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: captures-*
+          merge-multiple: true
+          path: recu
+      - run: |
+          mkdir -p images
+          for d in recu/*/; do lot=$(basename "$d"); rm -rf "images/${lot:?}"; mv "$d" "images/$lot"; done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add images
+          git diff --cached --quiet || { git commit -q -m "Images des captures (données fictives)"; git pull -q --rebase; git push -q; }
