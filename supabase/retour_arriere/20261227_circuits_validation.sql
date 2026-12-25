@@ -1,5 +1,5 @@
 -- Retour arrière de 20261227090000_circuits_validation.sql : contrôles des circuits et historique tenu par la base retirés,
--- conditions du 25 et du 26 décembre rétablies. Les documents gardent leurs champs (signatures, refus, accord).
+-- conditions du 25 et du 26 décembre rétablies. Les documents gardent leurs champs (signatures, refus, accord, auteurs).
 -- Une opération refusée garde ce statut : elle n'est ni validée, ni comptée dans les soldes.
 drop trigger if exists academie_circuits on academie.docs;
 drop trigger if exists academie_historique on academie.docs;
@@ -31,15 +31,16 @@ begin
     $a$or v0->>'statut' = 'Validée' then return new; end if;$a$);
   perform academie_prive.remplacer_code(b, $a$or v0->>'statut' = 'Validée' or d->>'statut' = 'Refusée' then return new; end if;$a$,
     $a$or v0->>'statut' = 'Validée' then return new; end if;$a$);
-  perform academie_prive.remplacer_code(b, $a$and not ('Gérante' in (academie_prive.role(), academie_prive.role_de(v0->>'saisiPar')) and btrim(coalesce(d->>'derogation', '')) <> '')$a$,
+  perform academie_prive.remplacer_code(k, $a$'motifRefus']);$a$, $a$'motifRefus']) || jsonb_build_object('saisiPar', u, 'saisiLe', maintenant);$a$);
+  perform academie_prive.remplacer_code(b, $a$and not ((academie_prive.est_gerante() or academie_prive.demande_gerante(v0)) and btrim(coalesce(d->>'derogation', '')) <> '')$a$,
     $a$and not (academie_prive.est_gerante() and btrim(coalesce(d->>'derogation', '')) <> '')$a$);
-  perform academie_prive.remplacer_code(k, $a$and not ('Gérante' in (academie_prive.role(), academie_prive.role_de(v0->>'saisiPar')) and btrim(coalesce(d->>'derogation', '')) <> '')$a$,
+  perform academie_prive.remplacer_code(k, $a$and not ((academie_prive.est_gerante() or academie_prive.demande_gerante(v0)) and btrim(coalesce(d->>'derogation', '')) <> '')$a$,
     $a$and not (academie_prive.est_gerante() and btrim(coalesce(d->>'derogation', '')) <> '')$a$);
   perform academie_prive.remplacer_code(k, $a$if v0->>'saisiPar' is not distinct from u then
         perform academie_prive.refuser('Double validation : une autre personne que celle qui a préparé la demande doit l''autoriser. Celle de la gérante revient à la direction.');$a$,
     $a$if v0->>'saisiPar' is not distinct from u and not academie_prive.est_gerante() then
         perform academie_prive.refuser('Double validation : une autre personne que celle qui a préparé la demande doit l''autoriser (ou la gérante).');$a$);
-  perform academie_prive.remplacer_code(k, $a$if not (academie_prive.est_gerante() or (academie_prive.role_de(v0->>'saisiPar') = 'Gérante' and academie_prive.est_dirigeant()) or (num = 'direction' and$a$,
+  perform academie_prive.remplacer_code(k, $a$if not (academie_prive.est_gerante() or (academie_prive.demande_gerante(v0) and academie_prive.est_dirigeant()) or (num = 'direction' and$a$,
     $a$if not (academie_prive.est_gerante() or (num = 'direction' and$a$);
   perform academie_prive.remplacer_code(k, $a$e.col in ('tresorerie', 'factures') and e.data->>'achat' = id and e.data->>'statut' is distinct from 'Refusée')$a$,
     $a$e.col in ('tresorerie', 'factures') and e.data->>'achat' = id)$a$);
@@ -104,5 +105,8 @@ drop function if exists academie_prive.role_de(text);
 drop function if exists academie_prive.autre_dirigeant(text);
 drop function if exists academie_prive.jours_ouvrables(date, date);
 drop function if exists academie_prive.service_requis(text);
+drop function if exists academie_prive.compte_precis(text);
+drop function if exists academie_prive.personne_payee(text);
+drop function if exists academie_prive.demande_gerante(jsonb);
 drop function if exists academie_prive.offres_requises(jsonb);
 drop function if exists academie_prive.contrat_au(jsonb, date);

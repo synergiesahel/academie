@@ -238,7 +238,10 @@ function annuaire() {
       choix(
         "Compte dans l'Académie",
         "cid",
-        [["", "Aucun"], ...S.team.map((c) => [c.id, c.nom]).sort((a, b) => a[1].localeCompare(b[1]))],
+        /* Une fois relié, le compte n'est changé que par la gérante. */
+        [["", "Aucun"], ...S.team.map((c) => [c.id, c.nom]).sort((a, b) => a[1].localeCompare(b[1]))].filter(
+          ([id]) => !p.cid || peut("compta.seul") || id === p.cid,
+        ),
         p.cid,
       ),
     ],

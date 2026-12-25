@@ -9,12 +9,22 @@ import { S } from "../../core/state.js";
 import { reste } from "./calculs.js";
 import { honorairesEnAttente, peutSigner } from "./circuits.js";
 import { exigences, peutAutoriser } from "./regles-achats.js";
+import { roleDuCid } from "../quotidien/service.js";
 
 /** Rôle d'un compte, d'après l'annuaire. */
 export const roleDe = (uid) => ((S.annu || {})[uid] || {}).role || "";
 export const seuilDouble = () => (S.compta.cfg.regles || {}).doubleDes ?? null;
+/** Personne payée par une opération sur facture de prestataire : { cid, role }, ou null. */
+export function payeeDe(o) {
+  const f = o.sens === "decaissement" && !o.annule && S.compta.factures.find((x) => x.id === o.facture),
+    m = f && S.compta.prestations.find((x) => x.id === f.prestation),
+    p = m && S.compta.prestataires.find((x) => x.id === m.prestataire);
+  return p && p.cid ? { cid: p.cid, role: roleDuCid(p.cid) } : null;
+}
 export const profil = () => ({
   uid: S.uid,
+  cid: meCid(),
+  payeeDe,
   role: roleNow(),
   roleDe,
   seuil: seuilDouble(),

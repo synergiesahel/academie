@@ -7,12 +7,17 @@
 import { enAttente, somme } from "./calculs.js";
 import { exigences } from "./regles-achats.js";
 
+/** Quand la personne payée dirige, c'est l'autre rôle de direction qui signe. */
+const AUTRE = { Gérante: "Direction", Direction: "Gérante" };
 /**
  * Signatures attendues sur une opération : ["Gérante"], ["Direction"], les deux, ou aucune.
  * La gérante signe chaque paiement ; le sien est signé par la direction ; au-dessus de
- * « seuil », il faut les deux. La personne qui a saisi compte pour son rôle.
+ * « seuil », il faut les deux. La personne qui a saisi compte pour son rôle. Quand la
+ * personne payée dirige (« payee » : { cid, role }), l'autre signe seule.
  */
-export function signaturesAttendues(o, roleDe, seuil) {
+export function signaturesAttendues(o, roleDe, seuil, payee) {
+  const autre = payee && AUTRE[payee.role];
+  if (autre) return (o.signatures || []).some((x) => x.role === autre) ? [] : [autre];
   const S = o.signatures || [],
     roles = [...S.map((x) => x.role), roleDe(o.saisiPar)],
     L = [];
@@ -22,11 +27,12 @@ export function signaturesAttendues(o, roleDe, seuil) {
   return L;
 }
 /** La personne connectée peut-elle signer cette opération, et sa signature est-elle attendue ? */
-export const peutSigner = (o, { uid, role, roleDe, seuil }) =>
+export const peutSigner = (o, { uid, cid, role, roleDe, seuil, payeeDe = () => null }) =>
   enAttente(o) &&
   o.saisiPar !== uid &&
   !(o.signatures || []).some((x) => x.par === uid) &&
-  signaturesAttendues(o, roleDe, seuil).includes(role);
+  !(cid && (payeeDe(o) || {}).cid === cid) &&
+  signaturesAttendues(o, roleDe, seuil, payeeDe(o)).includes(role);
 
 /** Jours ouvrables (du lundi au samedi) écoulés après a, jusqu'à b compris. Dates AAAA-MM-JJ. */
 export function joursOuvrables(a, b) {
@@ -35,9 +41,15 @@ export function joursOuvrables(a, b) {
     if (new Date(t).getUTCDay()) n++;
   return n;
 }
-/** Délai de contestation à respecter avant la commande, en jours ouvrables ; 0 si l'achat n'en demande pas. */
-export const delaiContestation = (regles, a) =>
-  exigences(regles, a).offres > 0 && !String(a.derogation || "").trim() ? Number((regles || {}).contestation) || 0 : 0;
+/**
+ * Délai de contestation à respecter avant la commande, en jours ouvrables ; 0 si l'achat n'en demande pas.
+ * Une dérogation en dispense quand il manque des offres, pas quand elles sont réunies.
+ */
+export function delaiContestation(regles, a) {
+  const { offres } = exigences(regles, a),
+    dispense = String(a.derogation || "").trim() && (a.offres || []).length < offres;
+  return offres > 0 && !dispense ? Number((regles || {}).contestation) || 0 : 0;
+}
 /** Réception : ni la personne qui a autorisé, ni celle qui a commandé. La gérante peut y déroger par écrit. */
 export const aEngage = (a, uid) => a.autorisePar === uid || (a.commande || {}).parUid === uid;
 

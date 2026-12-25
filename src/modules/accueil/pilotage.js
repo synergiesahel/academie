@@ -34,6 +34,7 @@ import { applies, coachName, metrics } from "../performance/service.js";
 import {
   activeManagerOf,
   canDecideLeave,
+  seuleADiriger,
   congesADecider,
   effEnd,
   leaveStatus,
@@ -291,6 +292,7 @@ export function elementsATraiter(t = todayIso()) {
       decide = peut("renouvellements.decider");
     /* Fins de contrat et préavis, une ligne par personne, datées. La décision se prend dans
        Renouvellements ; qui ne décide pas (RH et support) suit l'échéance dans Fins de contrat. */
+    const decideDe = (cid) => decide && (cid !== me || seuleADiriger());
     for (const p of S.team) {
       const k = S.rh[p.id],
         fin = effEnd(k);
@@ -300,10 +302,10 @@ export function elementsATraiter(t = todayIso()) {
       if (discussion ? addDays(t, 7) >= preavis : !k.decision && addDays(t, r.alertOrange) >= fin)
         E.push({
           cle: "fin-" + p.id,
-          titre: decide ? `Décider de la fin de contrat de ${p.nom}` : `Suivre la fin de contrat de ${p.nom}`,
+          titre: decideDe(p.id) ? `Décider de la fin de contrat de ${p.nom}` : `Suivre la fin de contrat de ${p.nom}`,
           detail: discussion ? "Discussion en cours" : "Aucune décision de renouvellement",
           date: fin,
-          ...(decide
+          ...(decideDe(p.id)
             ? { nature: "decision", vue: "renouvellement", jump: `renouvellement|rnPers|${p.id}`, de: p.id }
             : { nature: "action", vue: "fins" }),
         });

@@ -8,7 +8,7 @@ import { moisLab } from "../../core/format.js";
 import { peut } from "../../core/permissions.js";
 import { S } from "../../core/state.js";
 import { pill } from "../../ui/badge.js";
-import { decaissementsAValider, roleDe, seuilDouble } from "./attente.js";
+import { decaissementsAValider, payeeDe, roleDe, seuilDouble } from "./attente.js";
 import { PERIODES, enAttente, prevision, refusee, solde, somme, validee } from "./calculs.js";
 import { signaturesAttendues } from "./circuits.js";
 import { achatRequis, estPaie, serviceRequis } from "./plan-comptes.js";
@@ -65,7 +65,7 @@ const MANQUE = { Gérante: "la gérante", Direction: "la direction" };
 /** Signatures reçues et attendues, en une ligne. */
 const signatures = (o) => {
   const S1 = (o.signatures || []).map((x) => `signé par ${esc(x.nom || nomDe(x.par))}`),
-    L = signaturesAttendues(o, roleDe, seuilDouble()).map((r) => MANQUE[r]);
+    L = signaturesAttendues(o, roleDe, seuilDouble(), payeeDe(o)).map((r) => MANQUE[r]);
   return [...S1, L.length ? `attend ${L.join(" et ")}` : ""].filter(Boolean).join(", ");
 };
 

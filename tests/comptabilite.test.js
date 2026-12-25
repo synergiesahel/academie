@@ -209,6 +209,9 @@ test("autorisation : jamais sa propre demande ; celle de la gérante revient à 
   assert.equal(peutAutoriser({ qui: "direction", derogation: true }, a, { uid: "v", dirigeant: true }), false);
   assert.equal(peutAutoriser({ qui: "gerante" }, a, { uid: "g", gerante: true }), true);
   assert.equal(peutAutoriser(E, a, { uid: "u", gerante: true, dirigeant: true }), false);
+  const repris = { saisiPar: "v", auteurs: ["d", "v"] };
+  assert.equal(peutAutoriser({ qui: "direction" }, repris, { uid: "d", dirigeant: true, roleDe }), false);
+  assert.equal(peutAutoriser({ qui: "direction" }, repris, { uid: "g", dirigeant: true, gerante: true, roleDe }), true);
   const g = { saisiPar: "g" };
   assert.equal(peutAutoriser({ qui: "gerante" }, g, { uid: "d", dirigeant: true, roleDe }), true);
   assert.equal(peutAutoriser({ qui: "gerante", derogation: true }, g, { uid: "d", dirigeant: true, roleDe }), true);

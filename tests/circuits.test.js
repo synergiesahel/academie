@@ -39,6 +39,16 @@ test("au-dessus du montant : gérante et direction, chacune une fois", () => {
   const P = { uid: "g", role: "Gérante", roleDe, seuil: 100 };
   assert.equal(peutSigner(op({ montant: 101, signatures: [sig("g")] }), P), false);
 });
+test("la personne payée dirige : l'autre signe seule, elle ne signe pas", () => {
+  const payee = { cid: "C2", role: "Direction" },
+    o = op({ montant: 900 });
+  assert.deepEqual(signaturesAttendues(o, roleDe, 100, payee), ["Gérante"]);
+  assert.deepEqual(signaturesAttendues(op({ signatures: [sig("g")] }), roleDe, 100, payee), []);
+  assert.deepEqual(signaturesAttendues(o, roleDe, 100, { cid: "C1", role: "Gérante" }), ["Direction"]);
+  const P = (uid, cid) => ({ uid, cid, role: roleDe(uid), roleDe, seuil: 100, payeeDe: () => payee });
+  assert.equal(peutSigner(o, P("d", "C2")), false);
+  assert.equal(peutSigner(o, P("g", "C1")), true);
+});
 test("une opération refusée ne compte nulle part, une annulation compte une fois validée", () => {
   const f = { id: "f", type: "fournisseur", ht: 100, tva: 0, echeance: "2026-02-01", tiers: "X", numero: "1" },
     base = { compte: "bq", date: "2026-01-10", facture: "f", montant: 100 },
@@ -62,6 +72,7 @@ test("délai de contestation : jours ouvrables entiers, achats à plusieurs offr
   assert.equal(delaiContestation(r, { montant: 499 }), 0);
   assert.equal(delaiContestation(r, { montant: 500 }), 5);
   assert.equal(delaiContestation(r, { montant: 500, derogation: "urgence" }), 0);
+  assert.equal(delaiContestation(r, { montant: 500, derogation: "urgence", offres: [{}, {}, {}] }), 5);
   assert.equal(delaiContestation({ ...r, contestation: null }, { montant: 500 }), 0);
 });
 test("réception : ni la personne qui autorise, ni celle qui commande", () => {

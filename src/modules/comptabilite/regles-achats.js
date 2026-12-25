@@ -134,13 +134,15 @@ export function exigences(regles, a) {
   return E;
 }
 
-const deLaGerante = (a, roleDe) => roleDe(a.saisiPar) === "Gérante";
+/** Personnes qui ont préparé ou modifié la demande : aucune ne l'autorise. */
+const auteurs = (a) => [...(a.auteurs || []), a.saisiPar];
+const deLaGerante = (a, roleDe) => auteurs(a).some((u) => roleDe(u) === "Gérante");
 /** Qui autorise cet achat, en clair. La demande de la gérante revient à la direction, dérogation comprise. */
 export const quiAutorise = (E, a, roleDe = () => "") =>
   deLaGerante(a, roleDe) ? "la direction" : NIVEAUX[E.derogation ? "gerante" : E.qui];
 /** La personne peut-elle autoriser ce montant ? Même règle que la base : jamais sa propre demande. */
 export function peutAutoriser(E, a, { uid, dirigeant, gerante, roleDe = () => "" }) {
-  if (a.saisiPar === uid) return false;
+  if (auteurs(a).includes(uid)) return false;
   if (gerante || (dirigeant && deLaGerante(a, roleDe))) return true;
   if (E.derogation || E.qui === "gerante") return false;
   return E.qui !== "direction" || !!dirigeant;
