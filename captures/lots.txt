@@ -1,1 +1,5 @@
+<<<<<<< Updated upstream
 fiches-de-poste
+=======
+t8
+>>>>>>> Stashed changes

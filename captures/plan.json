@@ -1861,6 +1861,7 @@
       }
     ]
   },
+<<<<<<< Updated upstream
   "fiches-de-poste": {
     "avant": "main",
     "apres": "aide/fiches-de-poste",
@@ -2122,6 +2123,580 @@
           "section.subsec:not([hidden]) .panel",
           "[role=tab]",
           ".rubriques a[href$='fiches-de-poste']"
+=======
+  "t8": {
+    "avant": "400d537",
+    "apres": "parcours/t8-sous-pages-allegees",
+    "scenarios": [
+      {
+        "nom": "accueil-gerante",
+        "role": "Gérante",
+        "url": "/accueil",
+        "mesurer": [
+          ".subtabs-liste [role=tab]",
+          ".subtabs-pas",
+          "section.subsec:not([hidden]) > .subsuite"
+        ]
+      },
+      {
+        "nom": "accueil-associate",
+        "role": "Associate",
+        "url": "/accueil",
+        "mesurer": [
+          ".subtabs-liste [role=tab]",
+          ".subtabs-pas",
+          "section.subsec:not([hidden]) > .subsuite"
+        ]
+      },
+      {
+        "nom": "parcours-associate",
+        "role": "Associate",
+        "url": "/formation/parcours",
+        "mesurer": [
+          ".subtabs-liste [role=tab]",
+          ".subtabs-pas",
+          "section.subsec:not([hidden]) > .subsuite"
+        ]
+      },
+      {
+        "nom": "acces-gerante",
+        "role": "Gérante",
+        "url": "/administration/acces",
+        "mesurer": [
+          ".subtabs-liste [role=tab]",
+          ".subtabs-pas",
+          "section.subsec:not([hidden]) > .subsuite"
+        ]
+      },
+      {
+        "nom": "conges-direction",
+        "role": "Direction",
+        "url": "/conges",
+        "entiere": true,
+        "mesurer": [
+          ".subtabs-liste [role=tab]",
+          ".subtabs-pas",
+          "section.subsec:not([hidden]) > .subsuite"
+        ]
+      },
+      {
+        "nom": "guide-associate",
+        "role": "Associate",
+        "url": "/references/mode-d-emploi",
+        "mesurer": [
+          ".subtabs-liste [role=tab]",
+          ".subtabs-pas",
+          "section.subsec:not([hidden]) > .subsuite"
+        ]
+      },
+      {
+        "nom": "accueil-bureau",
+        "role": "Responsable de bureau",
+        "url": "/accueil",
+        "largeurs": [
+          1047
+        ],
+        "mesurer": [
+          ".subtabs-liste [role=tab]",
+          ".subtabs-pas",
+          "section.subsec:not([hidden]) > .subsuite"
+        ]
+      },
+      {
+        "nom": "accueil-rh",
+        "role": "RH et support",
+        "url": "/accueil",
+        "largeurs": [
+          1047
+        ],
+        "mesurer": [
+          ".subtabs-liste [role=tab]",
+          ".subtabs-pas",
+          "section.subsec:not([hidden]) > .subsuite"
+        ]
+      },
+      {
+        "nom": "accueil-senior-associate",
+        "role": "Senior Associate",
+        "url": "/accueil",
+        "largeurs": [
+          1047
+        ],
+        "mesurer": [
+          ".subtabs-liste [role=tab]",
+          ".subtabs-pas",
+          "section.subsec:not([hidden]) > .subsuite"
+        ]
+      },
+      {
+        "nom": "accueil-implementation",
+        "role": "Implementation Associate",
+        "url": "/accueil",
+        "largeurs": [
+          1047
+        ],
+        "mesurer": [
+          ".subtabs-liste [role=tab]",
+          ".subtabs-pas",
+          "section.subsec:not([hidden]) > .subsuite"
+        ]
+      },
+      {
+        "nom": "accueil-stagiaire",
+        "role": "Stagiaire",
+        "url": "/accueil",
+        "largeurs": [
+          1047
+        ],
+        "mesurer": [
+          ".subtabs-liste [role=tab]",
+          ".subtabs-pas",
+          "section.subsec:not([hidden]) > .subsuite"
+        ]
+      },
+      {
+        "nom": "mesure-gerante-accueil",
+        "role": "Gérante",
+        "url": "/accueil",
+        "cote": "apres",
+        "sansImage": true,
+        "mesurer": [
+          ".subtabs-liste [role=tab]",
+          ".subtabs-pas",
+          "section.subsec:not([hidden]) > .subsuite"
+        ]
+      },
+      {
+        "nom": "mesure-gerante-tableau",
+        "role": "Gérante",
+        "url": "/tableau-de-bord",
+        "cote": "apres",
+        "sansImage": true,
+        "mesurer": [
+          ".subtabs-liste [role=tab]",
+          ".subtabs-pas",
+          "section.subsec:not([hidden]) > .subsuite"
+        ]
+      },
+      {
+        "nom": "mesure-gerante-actions",
+        "role": "Gérante",
+        "url": "/actions",
+        "cote": "apres",
+        "sansImage": true,
+        "mesurer": [
+          ".subtabs-liste [role=tab]",
+          ".subtabs-pas",
+          "section.subsec:not([hidden]) > .subsuite"
+        ]
+      },
+      {
+        "nom": "mesure-gerante-presence",
+        "role": "Gérante",
+        "url": "/presence",
+        "cote": "apres",
+        "sansImage": true,
+        "mesurer": [
+          ".subtabs-liste [role=tab]",
+          ".subtabs-pas",
+          "section.subsec:not([hidden]) > .subsuite"
+        ]
+      },
+      {
+        "nom": "mesure-gerante-conges",
+        "role": "Gérante",
+        "url": "/conges",
+        "cote": "apres",
+        "sansImage": true,
+        "mesurer": [
+          ".subtabs-liste [role=tab]",
+          ".subtabs-pas",
+          "section.subsec:not([hidden]) > .subsuite"
+        ]
+      },
+      {
+        "nom": "mesure-gerante-livraison",
+        "role": "Gérante",
+        "url": "/performance/livraison",
+        "cote": "apres",
+        "sansImage": true,
+        "mesurer": [
+          ".subtabs-liste [role=tab]",
+          ".subtabs-pas",
+          "section.subsec:not([hidden]) > .subsuite"
+        ]
+      },
+      {
+        "nom": "mesure-gerante-fiche",
+        "role": "Gérante",
+        "url": "/performance/fiche",
+        "cote": "apres",
+        "sansImage": true,
+        "mesurer": [
+          ".subtabs-liste [role=tab]",
+          ".subtabs-pas",
+          "section.subsec:not([hidden]) > .subsuite"
+        ]
+      },
+      {
+        "nom": "mesure-gerante-feux",
+        "role": "Gérante",
+        "url": "/performance/feux-tricolores",
+        "cote": "apres",
+        "sansImage": true,
+        "mesurer": [
+          ".subtabs-liste [role=tab]",
+          ".subtabs-pas",
+          "section.subsec:not([hidden]) > .subsuite"
+        ]
+      },
+      {
+        "nom": "mesure-gerante-qualite",
+        "role": "Gérante",
+        "url": "/performance/controle-qualite",
+        "cote": "apres",
+        "sansImage": true,
+        "mesurer": [
+          ".subtabs-liste [role=tab]",
+          ".subtabs-pas",
+          "section.subsec:not([hidden]) > .subsuite"
+        ]
+      },
+      {
+        "nom": "mesure-gerante-evaluation",
+        "role": "Gérante",
+        "url": "/performance/evaluation",
+        "cote": "apres",
+        "sansImage": true,
+        "mesurer": [
+          ".subtabs-liste [role=tab]",
+          ".subtabs-pas",
+          "section.subsec:not([hidden]) > .subsuite"
+        ]
+      },
+      {
+        "nom": "mesure-gerante-parcours",
+        "role": "Gérante",
+        "url": "/formation/parcours",
+        "cote": "apres",
+        "sansImage": true,
+        "mesurer": [
+          ".subtabs-liste [role=tab]",
+          ".subtabs-pas",
+          "section.subsec:not([hidden]) > .subsuite"
+        ]
+      },
+      {
+        "nom": "mesure-gerante-toolkits",
+        "role": "Gérante",
+        "url": "/formation/toolkits",
+        "cote": "apres",
+        "sansImage": true,
+        "mesurer": [
+          ".subtabs-liste [role=tab]",
+          ".subtabs-pas",
+          "section.subsec:not([hidden]) > .subsuite"
+        ]
+      },
+      {
+        "nom": "mesure-gerante-outils",
+        "role": "Gérante",
+        "url": "/formation/outils",
+        "cote": "apres",
+        "sansImage": true,
+        "mesurer": [
+          ".subtabs-liste [role=tab]",
+          ".subtabs-pas",
+          "section.subsec:not([hidden]) > .subsuite"
+        ]
+      },
+      {
+        "nom": "mesure-gerante-catalogue",
+        "role": "Gérante",
+        "url": "/formation/catalogue",
+        "cote": "apres",
+        "sansImage": true,
+        "mesurer": [
+          ".subtabs-liste [role=tab]",
+          ".subtabs-pas",
+          "section.subsec:not([hidden]) > .subsuite"
+        ]
+      },
+      {
+        "nom": "mesure-gerante-programmes",
+        "role": "Gérante",
+        "url": "/formation/programmes",
+        "cote": "apres",
+        "sansImage": true,
+        "mesurer": [
+          ".subtabs-liste [role=tab]",
+          ".subtabs-pas",
+          "section.subsec:not([hidden]) > .subsuite"
+        ]
+      },
+      {
+        "nom": "mesure-gerante-recrutement",
+        "role": "Gérante",
+        "url": "/talents/recrutement",
+        "cote": "apres",
+        "sansImage": true,
+        "mesurer": [
+          ".subtabs-liste [role=tab]",
+          ".subtabs-pas",
+          "section.subsec:not([hidden]) > .subsuite"
+        ]
+      },
+      {
+        "nom": "mesure-gerante-contrats",
+        "role": "Gérante",
+        "url": "/talents/contrats",
+        "cote": "apres",
+        "sansImage": true,
+        "mesurer": [
+          ".subtabs-liste [role=tab]",
+          ".subtabs-pas",
+          "section.subsec:not([hidden]) > .subsuite"
+        ]
+      },
+      {
+        "nom": "mesure-gerante-fins",
+        "role": "Gérante",
+        "url": "/talents/fins-de-contrat",
+        "cote": "apres",
+        "sansImage": true,
+        "mesurer": [
+          ".subtabs-liste [role=tab]",
+          ".subtabs-pas",
+          "section.subsec:not([hidden]) > .subsuite"
+        ]
+      },
+      {
+        "nom": "mesure-gerante-renouvellement",
+        "role": "Gérante",
+        "url": "/talents/renouvellements",
+        "cote": "apres",
+        "sansImage": true,
+        "mesurer": [
+          ".subtabs-liste [role=tab]",
+          ".subtabs-pas",
+          "section.subsec:not([hidden]) > .subsuite"
+        ]
+      },
+      {
+        "nom": "mesure-gerante-attestations",
+        "role": "Gérante",
+        "url": "/documents/attestations",
+        "cote": "apres",
+        "sansImage": true,
+        "mesurer": [
+          ".subtabs-liste [role=tab]",
+          ".subtabs-pas",
+          "section.subsec:not([hidden]) > .subsuite"
+        ]
+      },
+      {
+        "nom": "mesure-gerante-registre",
+        "role": "Gérante",
+        "url": "/documents/registre",
+        "cote": "apres",
+        "sansImage": true,
+        "mesurer": [
+          ".subtabs-liste [role=tab]",
+          ".subtabs-pas",
+          "section.subsec:not([hidden]) > .subsuite"
+        ]
+      },
+      {
+        "nom": "mesure-gerante-signature",
+        "role": "Gérante",
+        "url": "/documents/signature",
+        "cote": "apres",
+        "sansImage": true,
+        "mesurer": [
+          ".subtabs-liste [role=tab]",
+          ".subtabs-pas",
+          "section.subsec:not([hidden]) > .subsuite"
+        ]
+      },
+      {
+        "nom": "mesure-gerante-paie",
+        "role": "Gérante",
+        "url": "/documents/paie",
+        "cote": "apres",
+        "sansImage": true,
+        "mesurer": [
+          ".subtabs-liste [role=tab]",
+          ".subtabs-pas",
+          "section.subsec:not([hidden]) > .subsuite"
+        ]
+      },
+      {
+        "nom": "mesure-gerante-tresorerie",
+        "role": "Gérante",
+        "url": "/comptabilite/tresorerie",
+        "cote": "apres",
+        "sansImage": true,
+        "mesurer": [
+          ".subtabs-liste [role=tab]",
+          ".subtabs-pas",
+          "section.subsec:not([hidden]) > .subsuite"
+        ]
+      },
+      {
+        "nom": "mesure-gerante-achats",
+        "role": "Gérante",
+        "url": "/comptabilite/achats",
+        "cote": "apres",
+        "sansImage": true,
+        "mesurer": [
+          ".subtabs-liste [role=tab]",
+          ".subtabs-pas",
+          "section.subsec:not([hidden]) > .subsuite"
+        ]
+      },
+      {
+        "nom": "mesure-gerante-factures",
+        "role": "Gérante",
+        "url": "/comptabilite/factures",
+        "cote": "apres",
+        "sansImage": true,
+        "mesurer": [
+          ".subtabs-liste [role=tab]",
+          ".subtabs-pas",
+          "section.subsec:not([hidden]) > .subsuite"
+        ]
+      },
+      {
+        "nom": "mesure-gerante-immobilisations",
+        "role": "Gérante",
+        "url": "/comptabilite/immobilisations",
+        "cote": "apres",
+        "sansImage": true,
+        "mesurer": [
+          ".subtabs-liste [role=tab]",
+          ".subtabs-pas",
+          "section.subsec:not([hidden]) > .subsuite"
+        ]
+      },
+      {
+        "nom": "mesure-gerante-ecritures",
+        "role": "Gérante",
+        "url": "/comptabilite/ecritures",
+        "cote": "apres",
+        "sansImage": true,
+        "mesurer": [
+          ".subtabs-liste [role=tab]",
+          ".subtabs-pas",
+          "section.subsec:not([hidden]) > .subsuite"
+        ]
+      },
+      {
+        "nom": "mesure-gerante-resultat",
+        "role": "Gérante",
+        "url": "/comptabilite/resultat",
+        "cote": "apres",
+        "sansImage": true,
+        "mesurer": [
+          ".subtabs-liste [role=tab]",
+          ".subtabs-pas",
+          "section.subsec:not([hidden]) > .subsuite"
+        ]
+      },
+      {
+        "nom": "mesure-gerante-comptes",
+        "role": "Gérante",
+        "url": "/comptabilite/comptes",
+        "cote": "apres",
+        "sansImage": true,
+        "mesurer": [
+          ".subtabs-liste [role=tab]",
+          ".subtabs-pas",
+          "section.subsec:not([hidden]) > .subsuite"
+        ]
+      },
+      {
+        "nom": "mesure-gerante-acces",
+        "role": "Gérante",
+        "url": "/administration/acces",
+        "cote": "apres",
+        "sansImage": true,
+        "mesurer": [
+          ".subtabs-liste [role=tab]",
+          ".subtabs-pas",
+          "section.subsec:not([hidden]) > .subsuite"
+        ]
+      },
+      {
+        "nom": "mesure-gerante-validations",
+        "role": "Gérante",
+        "url": "/administration/validations",
+        "cote": "apres",
+        "sansImage": true,
+        "mesurer": [
+          ".subtabs-liste [role=tab]",
+          ".subtabs-pas",
+          "section.subsec:not([hidden]) > .subsuite"
+        ]
+      },
+      {
+        "nom": "mesure-gerante-journal",
+        "role": "Gérante",
+        "url": "/administration/journal",
+        "cote": "apres",
+        "sansImage": true,
+        "mesurer": [
+          ".subtabs-liste [role=tab]",
+          ".subtabs-pas",
+          "section.subsec:not([hidden]) > .subsuite"
+        ]
+      },
+      {
+        "nom": "mesure-gerante-equipe",
+        "role": "Gérante",
+        "url": "/administration/equipe",
+        "cote": "apres",
+        "sansImage": true,
+        "mesurer": [
+          ".subtabs-liste [role=tab]",
+          ".subtabs-pas",
+          "section.subsec:not([hidden]) > .subsuite"
+        ]
+      },
+      {
+        "nom": "mesure-gerante-parametres",
+        "role": "Gérante",
+        "url": "/administration/parametres",
+        "cote": "apres",
+        "sansImage": true,
+        "mesurer": [
+          ".subtabs-liste [role=tab]",
+          ".subtabs-pas",
+          "section.subsec:not([hidden]) > .subsuite"
+        ]
+      },
+      {
+        "nom": "mesure-gerante-reglement",
+        "role": "Gérante",
+        "url": "/references/reglement-interieur",
+        "cote": "apres",
+        "sansImage": true,
+        "mesurer": [
+          ".subtabs-liste [role=tab]",
+          ".subtabs-pas",
+          "section.subsec:not([hidden]) > .subsuite"
+        ]
+      },
+      {
+        "nom": "mesure-gerante-guide",
+        "role": "Gérante",
+        "url": "/references/mode-d-emploi",
+        "cote": "apres",
+        "sansImage": true,
+        "mesurer": [
+          ".subtabs-liste [role=tab]",
+          ".subtabs-pas",
+          "section.subsec:not([hidden]) > .subsuite"
+>>>>>>> Stashed changes
         ]
       }
     ]
