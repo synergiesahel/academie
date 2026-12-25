@@ -4261,7 +4261,7 @@
         "url": "/formation/parcours",
         "etapes": [
           {
-            "clic": "[role=tab][data-sub='1']"
+            "clic": "[role=tab][data-sub='4']"
           }
         ],
         "largeurs": [
