@@ -6,8 +6,8 @@
  */
 import { $ } from "../../core/dom.js";
 import { adresseDe, pathOf } from "../../config/navigation.js";
-import { addDays, addMonths, esc, fr, todayIso } from "../../core/format.js";
-import { logAct, logVal } from "../../core/journal.js";
+import { addMonths, esc, fr, todayIso } from "../../core/format.js";
+import { logAct } from "../../core/journal.js";
 import { myNom, myRole, peut } from "../../core/permissions.js";
 import { render } from "../../core/router.js";
 import { S } from "../../core/state.js";
@@ -168,17 +168,6 @@ async function renew(cid, yes, opt) {
   };
   await S.db.doc("rh/" + cid).set(x);
   S.rh[cid] = x;
-  const debut = fr(addDays(k.end, 1));
-  await logVal(
-    yes ? "renouvellement" : "fin",
-    t ? t.nom : cid,
-    cid,
-    yes
-      ? p.forme === "CDI"
-        ? `Passage en CDI à compter du ${debut}`
-        : `${p.forme === "Prestation" ? "Contrat de prestation de services" : "CDD"} de ${p.mois} mois du ${debut} au ${fr(p.fin)}`
-      : `Non renouvelé : fin le ${fr(k.end)}`,
-  );
   logAct(
     "contrat",
     `${yes ? (p.forme === "CDI" ? "Passage en CDI" : (p.forme === "Prestation" ? "Contrat de prestation " : "Renouvellement CDD ") + p.mois + " mois") : "Non-renouvellement"} · ${t ? t.nom : cid}`,
@@ -203,7 +192,6 @@ async function unrenew(cid) {
   S.rh[cid] = k;
   if (S.next && S.next.cid === cid) S.next = null;
   if (old === "En discussion") return;
-  await logVal(old === "Renouveler" ? "renouvellement" : "fin", t ? t.nom : cid, cid, "Décision annulée");
   logAct("contrat", `Décision de renouvellement annulée · ${t ? t.nom : cid}`, cid);
 }
 export function bindRenouv() {

@@ -1,16 +1,17 @@
 /**
  * Comptabilité · trésorerie
  * Soldes, prévision à six mois, saisie des encaissements, décaissements et
- * virements, double validation, rapprochement avec le relevé. Écrit dans
+ * virements, signatures, rapprochement avec le relevé. Écrit dans
  * tresorerie et previsions.
  */
 import { moisLab } from "../../core/format.js";
 import { peut } from "../../core/permissions.js";
 import { S } from "../../core/state.js";
 import { pill } from "../../ui/badge.js";
-import { decaissementsAValider } from "./attente.js";
-import { PERIODES, prevision, solde, somme, validee } from "./calculs.js";
-import { achatRequis } from "./plan-comptes.js";
+import { decaissementsAValider, roleDe, seuilDouble } from "./attente.js";
+import { PERIODES, enAttente, prevision, refusee, solde, somme, validee } from "./calculs.js";
+import { signaturesAttendues } from "./circuits.js";
+import { achatRequis, estPaie, serviceRequis } from "./plan-comptes.js";
 import { MODES } from "./regles-achats.js";
 import {
   actions,
@@ -23,6 +24,7 @@ import {
   esc,
   exiger,
   fcfa,
+  flash,
   form,
   fr,
   libelleDe,
@@ -57,7 +59,15 @@ const objet = (o) => {
       : libelleDe(o.categorie);
 };
 const signe = (o) => (o.sens === "virement" ? "" : o.sens === "encaissement" ? "+" : "−");
-const annulee = (o) => S.compta.ops.some((x) => x.annule === o.id);
+/** Annulation d'une opération : elle attend une signature, ou elle est faite. */
+const annulation = (o) => S.compta.ops.find((x) => x.annule === o.id && !refusee(x));
+const MANQUE = { Gérante: "la gérante", Direction: "la direction" };
+/** Signatures reçues et attendues, en une ligne. */
+const signatures = (o) => {
+  const S1 = (o.signatures || []).map((x) => `signé par ${esc(x.nom || nomDe(x.par))}`),
+    L = signaturesAttendues(o, roleDe, seuilDouble()).map((r) => MANQUE[r]);
+  return [...S1, L.length ? `attend ${L.join(" et ")}` : ""].filter(Boolean).join(", ");
+};
 
 function saisie() {
   const s = S.cxSens || "decaissement",
@@ -74,10 +84,14 @@ function saisie() {
       choix(
         "Catégorie",
         "categorie",
-        optionsCategories(s, (n) => s === "encaissement" || !achatRequis(n)),
+        optionsCategories(s, (n) => s === "encaissement" || !(achatRequis(n) || serviceRequis(n))),
       ),
     );
-    if (s === "decaissement") champs.push(choix("Mode de paiement", "mode", MODES));
+    if (s === "decaissement")
+      champs.push(
+        choix("Mode de paiement", "mode", MODES),
+        texte("Mois de paie", "mois", "", { type: "month", plus: "data-paie" }),
+      );
     champs.push(projet());
   }
   champs.push(texte("Libellé", "libelle", "", { large: true, plus: 'placeholder="Qui, quoi, quelle période"' }));
@@ -87,18 +101,29 @@ function saisie() {
   return (
     form("cxOp", champs, bouton("Enregistrer", "opAjouter")) +
     (s === "decaissement"
-      ? `<p class="small muted">Une facture se règle depuis Factures. Un bien ou un consommable passe d'abord par Achats. Le décaissement compte dans le solde une fois validé par une autre personne.</p>`
-      : "")
+      ? `<p class="small muted">Une facture se règle depuis Factures. Un bien, un consommable ou un service passe d'abord par Achats, une personne payée au mois par Prestataires. Les salaires se versent dans la limite des bulletins validés du mois. Le décaissement compte dans le solde une fois signé.</p>`
+      : v
+        ? `<p class="small muted">Le virement compte dans les soldes une fois signé par une autre personne.</p>`
+        : "")
   );
 }
+function etatOp(o) {
+  const a = annulation(o);
+  if (refusee(o)) return pill("Rouge", "refusée") + `<div class="small muted">${esc(o.refus.motif)}</div>`;
+  if (enAttente(o)) return pill("Orange", "à valider");
+  if (a) return pill("Orange", validee(a) ? "annulée" : "annulation à valider");
+  return o.pointeLe ? pill("Vert", "pointée") : "Validée";
+}
+/** La personne qui a saisi peut retirer sa saisie tant que personne n'a signé ; sinon, elle se refuse. */
+const retirable = (o) => enAttente(o) && o.saisiPar === S.uid && !(o.signatures || []).length;
 function ligneOp(o) {
   const c = S.compta.cfg.clotureAu;
-  return `<tr><td>${fr(o.date)}</td><td><b>${esc(o.libelle || objet(o))}</b><div class="small muted">${esc(objet(o))}${o.projet ? " · " + esc(o.projet) : ""}${o.mode ? " · " + esc(o.mode.toLowerCase()) : ""}</div></td><td>${esc(nomCompte(o.compte))}</td><td class="num nb">${signe(o)} ${nu(o.montant)}</td><td>${validee(o) ? (annulee(o) ? pill("Orange", "annulée") : o.pointeLe ? pill("Vert", "pointée") : "Validée") : pill("Orange", "à valider")}</td><td class="small">${lien(o.piece)}</td><td>${
+  return `<tr><td>${fr(o.date)}</td><td><b>${esc(o.libelle || objet(o))}</b><div class="small muted">${esc(objet(o))}${o.projet ? " · " + esc(o.projet) : ""}${o.mode ? " · " + esc(o.mode.toLowerCase()) : ""}</div></td><td>${esc(nomCompte(o.compte))}</td><td class="num nb">${signe(o)} ${nu(o.montant)}</td><td>${etatOp(o)}</td><td class="small">${lien(o.piece)}</td><td>${
     validee(o)
-      ? o.annule || annulee(o)
+      ? o.annule || annulation(o)
         ? ""
         : bouton("Annuler", "opAnnuler", o.id, { ghost: true, titre: "Annuler par une opération inverse" })
-      : !c || o.date > c
+      : retirable(o) && (!c || o.date > c)
         ? bouton("Supprimer", "opSupprimer", o.id, { ghost: true })
         : ""
   }</td></tr>`;
@@ -158,9 +183,9 @@ export function vTresorerie() {
       P = prevision(C, t, 6),
       bas = P.mois.find((m) => m.bas < 0),
       seuil = Number(C.cfg.seuil) || 0,
-      attente = C.ops.filter((o) => !validee(o)).sort((a, b) => a.date.localeCompare(b.date)),
+      attente = C.ops.filter(enAttente).sort((a, b) => a.date.localeCompare(b.date)),
       miennes = new Set(decaissementsAValider().map((o) => o.id));
-    let h = `<div class="tiles">${tuile("Disponible", fcfa(total), total < seuil ? "Rouge" : "", seuil ? `seuil d'alerte ${fcfa(seuil)}` : "tous comptes")}${tuile("À valider", fcfa(somme(attente, (o) => o.montant)), attente.length ? "Orange" : "", `${attente.length} décaissement${attente.length > 1 ? "s" : ""}`)}${tuile("Dans six mois", fcfa(P.mois[5].fin), P.mois[5].fin < seuil ? "Rouge" : "Vert", "prévision")}${tuile("Premier creux", bas ? moisLab(bas.mois) : "aucun", bas ? "Rouge" : "Vert", bas ? `jusqu'à ${fcfa(bas.bas)}` : "sur six mois")}</div>`;
+    let h = `<div class="tiles">${tuile("Disponible", fcfa(total), total < seuil ? "Rouge" : "", seuil ? `seuil d'alerte ${fcfa(seuil)}` : "tous comptes")}${tuile("À valider", fcfa(somme(attente, (o) => o.montant)), attente.length ? "Orange" : "", `${attente.length} opération${attente.length > 1 ? "s" : ""}`)}${tuile("Dans six mois", fcfa(P.mois[5].fin), P.mois[5].fin < seuil ? "Rouge" : "Vert", "prévision")}${tuile("Premier creux", bas ? moisLab(bas.mois) : "aucun", bas ? "Rouge" : "Vert", bas ? `jusqu'à ${fcfa(bas.bas)}` : "sur six mois")}</div>`;
     h += `<h2>Situation</h2>${table(
       ["Compte", "Numéro", "#Solde", "#Pointé", "Dernière opération"],
       L.map(([c, s]) => {
@@ -175,14 +200,14 @@ export function vTresorerie() {
     h += `<h2>À valider</h2>${
       attente.length
         ? table(
-            ["Date", "Décaissement", "Compte", "#Montant", "Saisi par", "Pièce", ""],
+            ["Date", "Opération", "Compte", "#Montant", "Saisi par", "Pièce", ""],
             attente.map(
               (o) =>
-                `<tr><td>${fr(o.date)}</td><td><b>${esc(o.libelle || objet(o))}</b><div class="small muted">${esc(objet(o))} · ${esc(o.mode || "")}</div></td><td>${esc(nomCompte(o.compte))}</td>${num(o.montant)}<td>${esc(nomDe(o.saisiPar))}</td><td class="small">${lien(o.piece)}</td><td>${miennes.has(o.id) ? bouton("Valider", "opValider", o.id) : ""} ${bouton("Supprimer", "opSupprimer", o.id, { ghost: true })}</td></tr>`,
+                `<tr><td>${fr(o.date)}</td><td><b>${esc(o.libelle || objet(o))}</b><div class="small muted">${esc(objet(o))}${o.mode ? " · " + esc(o.mode) : ""}</div></td><td>${esc(nomCompte(o.compte))}</td>${num(o.montant)}<td>${esc(nomDe(o.saisiPar))}<div class="small muted">${signatures(o)}</div></td><td class="small">${lien(o.piece)}</td><td>${miennes.has(o.id) ? bouton("Signer", "opValider", o.id) : ""} ${retirable(o) ? bouton("Supprimer", "opSupprimer", o.id, { ghost: true }) : peut("compta.valider") ? bouton("Refuser", "opRefuser", o.id, { ghost: true }) : ""}</td></tr>`,
             ),
           )
-        : vide("Aucun décaissement en attente.")
-    }`;
+        : vide("Aucune opération en attente.")
+    }<p class="small muted">La gérante signe chaque paiement ; le sien est signé par la direction.${seuilDouble() == null ? "" : ` Au-dessus de ${fcfa(seuilDouble())}, les deux signent.`}</p>`;
     h += `<h2>Saisir</h2>${saisie()}`;
     const F = filtrees(),
       mois = [...new Set(C.ops.map((o) => o.date.slice(0, 7)))].sort().reverse();
@@ -204,7 +229,7 @@ export function vTresorerie() {
             .map((x) => `${esc(x.libelle)} (${nu(x.montant)})`)
             .join("<br>")}</td></tr>`,
       ),
-    )}<p class="small muted">Calcul : solde d'aujourd'hui, factures non réglées à leur échéance, décaissements à valider et prévisions ci-dessous.</p><h3>Ajouter une prévision</h3>${form(
+    )}<p class="small muted">Calcul : solde d'aujourd'hui, factures non réglées à leur échéance, opérations à valider et prévisions ci-dessous.</p><h3>Ajouter une prévision</h3>${form(
       "cxPrev",
       [
         choix("Nature", "sens", [
@@ -233,6 +258,16 @@ export function vTresorerie() {
   });
 }
 
+/** Le mois de paie ne se demande que pour un versement de salaires ou d'honoraires. */
+export function lierTresorerie() {
+  const m = document.querySelector("#cxOp [data-paie]"),
+    c = document.querySelector('#cxOp [name="categorie"]');
+  if (!m || !c) return;
+  const maj = () => (m.closest("label").hidden = !estPaie(c.value));
+  c.addEventListener("change", maj);
+  maj();
+}
+
 actions({
   sens: (_, el) => void (S.cxSens = el.value),
   filtre: (cle, el) => void (S[cle] = el.value),
@@ -241,11 +276,13 @@ actions({
     exiger(v.montant > 0, "Indiquez le montant.");
     exiger(v.date, "Indiquez la date.");
     exiger(v.sens === "virement" || v.categorie, "Choisissez une catégorie.");
+    exiger(!estPaie(v.categorie) || v.mois, "Indiquez le mois de paie.");
+    if (!estPaie(v.categorie)) delete v.mois;
     exiger(v.libelle, "Indiquez un libellé.");
     await ecrire(
       "tresorerie",
       v,
-      v.sens === "decaissement" ? "Décaissement enregistré : il attend la validation." : `${SENS[v.sens]} enregistré.`,
+      v.sens === "encaissement" ? "Encaissement enregistré." : `${SENS[v.sens]} enregistré : il attend une signature.`,
     );
   },
   opValider: async (id) => {
@@ -253,8 +290,22 @@ actions({
     await ecrire(
       "tresorerie/" + id,
       { ...o, statut: "Validée" },
-      "Décaissement validé.",
-      `Décaissement validé · ${fcfa(o.montant)} · ${o.libelle || objet(o)}`,
+      null,
+      `Signé · ${fcfa(o.montant)} · ${o.libelle || objet(o)}`,
+    );
+    /* La base garde l'opération en attente tant qu'une signature manque. */
+    const x = (await S.db.doc("tresorerie/" + id).get()).data();
+    flash(validee(x) ? "Opération validée." : "Signature enregistrée : une autre est attendue.");
+  },
+  opRefuser: async (id) => {
+    const o = parId(S.compta.ops, id),
+      motif = prompt("Motif du refus :");
+    if (!motif || !motif.trim()) return true;
+    await ecrire(
+      "tresorerie/" + id,
+      { ...o, statut: "Refusée", refus: { motif: motif.trim() } },
+      "Opération refusée.",
+      `Refusé · ${fcfa(o.montant)} · ${o.libelle || objet(o)}`,
     );
   },
   opSupprimer: async (id) => {
@@ -263,7 +314,11 @@ actions({
   },
   opAnnuler: async (id) => {
     const o = parId(S.compta.ops, id);
-    if (!confirm(`Annuler cette opération de ${fcfa(o.montant)} ? Une opération inverse est créée à la date du jour.`))
+    if (
+      !confirm(
+        `Annuler cette opération de ${fcfa(o.montant)} ? Une opération inverse est créée à la date du jour ; elle attend une signature.`,
+      )
+    )
       return true;
     const v = {
       annule: id,
@@ -274,12 +329,12 @@ actions({
     };
     if (o.sens === "virement") Object.assign(v, { sens: "virement", compte: o.vers, vers: o.compte });
     else Object.assign(v, { sens: o.sens === "encaissement" ? "decaissement" : "encaissement", compte: o.compte });
-    for (const k of ["categorie", "facture", "achat"]) if (o[k]) v[k] = o[k];
+    for (const k of ["categorie", "facture", "achat", "mois"]) if (o[k]) v[k] = o[k];
     await ecrire(
       "tresorerie",
       v,
-      v.sens === "decaissement" ? "Annulation enregistrée : elle attend la validation." : "Opération annulée.",
-      `Opération annulée · ${fcfa(o.montant)} · ${o.libelle || objet(o)}`,
+      "Annulation enregistrée : elle attend une signature.",
+      `Annulation demandée · ${fcfa(o.montant)} · ${o.libelle || objet(o)}`,
     );
   },
   opPointer: async (id) => {

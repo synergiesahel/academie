@@ -9,8 +9,9 @@ import { peut } from "../../core/permissions.js";
 import { S } from "../../core/state.js";
 import { pill } from "../../ui/badge.js";
 import { lecture, listePieces } from "./achats.js";
-import { prestationsAValider } from "./attente.js";
+import { honorairesAValider, prestationsAValider } from "./attente.js";
 import { moisPlus, somme } from "./calculs.js";
+import { honoraires, honorairesEnAttente } from "./circuits.js";
 import { editerDecharge, editerEtat, editerFacture } from "./documents-prestation.js";
 import { achatRequis } from "./plan-comptes.js";
 import { ETAPES, delaisDe, enMission, etape, idFacture, initialesDe, lireListe } from "./prestations.js";
@@ -73,7 +74,9 @@ function leMois() {
     L = duMois(m),
     E = L.map((pr) => ({ pr, e: etapeDe(pr) })),
     de = (cle) => E.filter((x) => x.e.cle === cle).map((x) => x.pr),
-    absents = missions(m).filter((p) => !parId(S.compta.prestations, `${m}_${p.id}`)),
+    sansSuivi = missions(m).filter((p) => !parId(S.compta.prestations, `${m}_${p.id}`)),
+    absents = sansSuivi.filter((p) => honoraires(p) != null),
+    bloques = sansSuivi.length - absents.length,
     actuel = todayIso().slice(0, 7),
     M = [
       ...new Set([
@@ -92,6 +95,8 @@ function leMois() {
 <div class="tiles">${tuile("Rapports attendus", String(de("rapport").length), de("rapport").length ? "Orange" : "", `sur ${L.length}`)}${tuile("À valider", String(de("valider").length), de("valider").length ? "Orange" : "", "par la direction")}${tuile("Reste à payer", fcfa(somme([...de("facturer"), ...payer, ...de("attente")], (x) => x.montant)), "", "rapports validés")}${tuile("Total du mois", fcfa(somme(L, (x) => x.montant)), "", `${pl(L.length, "personne", "personnes")}`)}</div>`;
   if (absents.length)
     h += `<div class="banner info" style="margin-top:14px">${pl(absents.length, "prestataire", "prestataires")} en mission en ${moisLab(m)} sans suivi ouvert.</div><div class="row" style="margin-bottom:16px">${bouton("Préparer", "prPreparer", m)}<span class="small" data-msg role="status"></span></div>`;
+  if (bloques)
+    h += `<div class="banner" style="margin-top:14px">${pl(bloques, "prestataire attend", "prestataires attendent")} la validation des honoraires par la gérante. Leur mois s'ouvre ensuite.</div>`;
   h += L.length
     ? table(
         ["Prestataire", "Projet et bailleur", "#Montant", "Étape", ""],
@@ -100,7 +105,7 @@ function leMois() {
             `<tr><td><b>${esc(pr.nom)}</b><div class="small muted">${esc(pr.fonction)}</div></td><td>${mission(pr)}</td>${num(pr.montant)}<td>${pastille(e)}</td><td>${bouton("Ouvrir", "prOuvrir", pr.id, { ghost: true, titre: `Ouvrir ${pr.nom}, ${moisLab(pr.mois)}` })}</td></tr>`,
         ),
       )
-    : absents.length
+    : sansSuivi.length
       ? ""
       : vide("Aucun prestataire en mission ce mois-là.");
   if (de("facturer").length)
@@ -194,9 +199,17 @@ const cadre = (p) => [
   date("Début de mission", "du", p.du || todayIso().slice(0, 8) + "01"),
   date("Fin (facultatif)", "au", p.au || ""),
 ];
+/** Honoraires qui attendent la gérante, ou refusés : l'ancien montant reste payé. */
+function etatHonoraires(x) {
+  if (x.refusHonoraires)
+    return `<div>${pill("Rouge", `${fcfa(x.refusHonoraires.montant)} refusé`)}</div><div class="small muted">${esc(x.refusHonoraires.motif)}</div>`;
+  if (!honorairesEnAttente(x)) return "";
+  return `<div>${pill("Orange", honoraires(x) == null ? "à valider" : `${fcfa(x.montant)} à valider`)}</div><div class="small muted">proposé par ${esc(nomDe(x.proposePar))}</div>`;
+}
 function annuaire() {
   const p = parId(S.compta.prestataires, S.prFiche) || {},
     L = [...S.compta.prestataires].sort((a, b) => a.nom.localeCompare(b.nom)),
+    aValider = new Set(honorairesAValider().map((x) => x.id)),
     t = todayIso();
   return `${
     L.length
@@ -204,7 +217,7 @@ function annuaire() {
           ["Prestataire", "Projet et bailleur", "#Par mois", "Mission", ""],
           L.map(
             (x) =>
-              `<tr><td><b>${esc(x.nom)}</b><div class="small muted">${esc(x.fonction)}</div></td><td>${mission(x)}</td>${num(x.montant)}<td>${x.au ? `${fr(x.du)} au ${fr(x.au)}` : `depuis le ${fr(x.du)}`}${x.au && x.au < t ? `<div>${pill("Rouge", "terminée")}</div>` : ""}</td><td>${bouton("Modifier", "prFiche", x.id, { ghost: true, titre: "Modifier " + x.nom })}</td></tr>`,
+              `<tr><td><b>${esc(x.nom)}</b><div class="small muted">${esc(x.fonction)}</div></td><td>${mission(x)}</td><td class="num nb">${fcfa(honoraires(x) ?? x.montant)}${etatHonoraires(x)}</td><td>${x.au ? `${fr(x.du)} au ${fr(x.au)}` : `depuis le ${fr(x.du)}`}${x.au && x.au < t ? `<div>${pill("Rouge", "terminée")}</div>` : ""}</td><td>${aValider.has(x.id) ? `${bouton("Valider", "prHonoraires", x.id, { titre: "Valider les honoraires de " + x.nom })} ${bouton("Refuser", "prHonorairesNon", x.id, { ghost: true, titre: "Refuser les honoraires de " + x.nom })} ` : ""}${bouton("Modifier", "prFiche", x.id, { ghost: true, titre: "Modifier " + x.nom })}</td></tr>`,
           ),
         )
       : vide("Aucun prestataire. Ajoutez une personne, ou collez une liste.")
@@ -233,7 +246,7 @@ function annuaire() {
       (p.id
         ? bouton("Nouveau", "prFiche", "", { ghost: true }) + bouton("Supprimer", "prSupprimer", p.id, { ghost: true })
         : ""),
-  )}<p class="small muted">Une personne reliée à un compte de l'Académie ne valide ni son rapport ni son paiement. Un changement de montant vaut pour les mois préparés ensuite.</p>${
+  )}<p class="small muted">Une personne reliée à un compte de l'Académie ne valide ni son rapport ni son paiement. La gérante valide les honoraires et chacun de leurs changements. Un nouveau montant vaut pour les mois préparés après sa validation.</p>${
     p.id
       ? ""
       : `<h3>Coller une liste</h3>${form("cxPrListe", [...cadre({}), champ("Liste copiée d'un tableur : nom, fonction, initiales, téléphone, adresse", `<textarea name="liste" rows="6" placeholder="Une personne par ligne"></textarea>`, true)], bouton("Ajouter", "prListe"))}<p class="small muted">Le montant, le projet et les dates valent pour toute la liste. Collez une liste par montant.</p>`
@@ -323,7 +336,8 @@ const lirePrestataire = (v) => {
   exiger(v.nom && v.fonction && v.montant > 0 && v.du, "Indiquez le nom, la fonction, le montant et le début.");
   const initiales = (v.initiales || initialesDe(v.nom)).toUpperCase();
   exiger(/^[A-Z]{1,6}$/.test(initiales), "Les initiales : une à six lettres sans accent.");
-  return { ...v, initiales };
+  /* La gérante valide en saisissant ; pour toute autre personne, la base garde le montant en attente. */
+  return { ...v, initiales, ...(peut("compta.seul") ? { accord: { montant: v.montant } } : {}) };
 };
 
 actions({
@@ -333,7 +347,14 @@ actions({
   prFiche: (id) => void (S.prFiche = id || null),
   prEnregistrer: async (id) => {
     const v = lirePrestataire(lire("cxPrest"));
-    await ecrire(id ? "prestataires/" + id : "prestataires", v, "Prestataire enregistré.", `Prestataire · ${v.nom}`);
+    await ecrire(
+      id ? "prestataires/" + id : "prestataires",
+      v,
+      peut("compta.seul")
+        ? "Prestataire enregistré."
+        : "Prestataire enregistré. Un nouveau montant attend la validation de la gérante.",
+      `Prestataire · ${v.nom}`,
+    );
     S.prFiche = null;
   },
   prListe: async () => {
@@ -353,6 +374,26 @@ actions({
       `${pl(n, "prestataire ajouté", "prestataires ajoutés")}${L.length > n ? `, ${L.length - n} déjà dans la liste` : ""}.`,
     );
   },
+  prHonoraires: async (id) => {
+    const p = parId(S.compta.prestataires, id);
+    await ecrire(
+      "prestataires/" + id,
+      { ...p, accord: { montant: p.montant } },
+      "Honoraires validés.",
+      `Honoraires validés · ${p.nom} · ${fcfa(p.montant)}`,
+    );
+  },
+  prHonorairesNon: async (id) => {
+    const p = parId(S.compta.prestataires, id),
+      motif = prompt("Motif du refus :");
+    if (!motif || !motif.trim()) return true;
+    await ecrire(
+      "prestataires/" + id,
+      { ...p, refusHonoraires: { motif: motif.trim() } },
+      "Honoraires refusés.",
+      `Honoraires refusés · ${p.nom} · ${fcfa(p.montant)}`,
+    );
+  },
   prSupprimer: async (id) => {
     const p = parId(S.compta.prestataires, id);
     if (!confirm(`Supprimer ${p.nom} de la liste ?`)) return true;
@@ -360,7 +401,7 @@ actions({
     S.prFiche = null;
   },
   prPreparer: async (m) => {
-    const L = missions(m).filter((p) => !parId(S.compta.prestations, `${m}_${p.id}`)),
+    const L = missions(m).filter((p) => honoraires(p) != null && !parId(S.compta.prestations, `${m}_${p.id}`)),
       n = await enSerie(L, (p) => S.db.doc(`prestations/${m}_${p.id}`).create({ mois: m, prestataire: p.id }));
     flash(`${pl(n, "suivi ouvert", "suivis ouverts")} pour ${moisLab(m)}.`);
   },
@@ -421,7 +462,7 @@ actions({
     )
       return true;
     const n = await enSerie(L, (pr) => payer(pr, v, pr.mode));
-    flash(`${pl(n, "paiement enregistré", "paiements enregistrés")} : en attente de validation.`);
+    flash(`${pl(n, "paiement enregistré", "paiements enregistrés")} : en attente de signature.`);
   },
   prEtat: async (m) => {
     const L = duMois(m)

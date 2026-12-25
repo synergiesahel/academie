@@ -65,7 +65,7 @@ function paie() {
         ok = x && memesLignes(x.lignes, e.lignes);
       return `<tr><td>${moisLab(m)}</td><td class="num">${e.nb}</td>${num(totauxLignes(e.lignes).debit)}<td>${ok ? pill("Vert", "comptabilisé") : x ? pill("Orange", "bulletins modifiés") : pill("Orange", "à comptabiliser")}</td><td>${ok ? "" : bouton(x ? "Actualiser" : "Comptabiliser", "ecrPaie", m)}</td></tr>`;
     }),
-  )}<p class="small muted">L'écriture reprend les totaux des bulletins validés, sans aucun nom. Le versement des salaires se saisit ensuite dans Trésorerie, catégorie « Salaires nets ».</p>`;
+  )}<p class="small muted">L'écriture reprend les totaux des bulletins validés, sans aucun nom. Le versement des salaires se saisit ensuite dans Trésorerie, catégorie « Salaires nets », avec le mois de paie.</p>`;
 }
 
 export function vEcritures() {
@@ -104,6 +104,7 @@ export function vEcritures() {
     }`;
     h += `<h2>Paie</h2>${paie()}`;
     h += `<h2>Écriture diverse</h2><datalist id="cxPlan">${Object.entries(P)
+      .filter(([n]) => !/^5/.test(n))
       .sort()
       .map(([n, l]) => `<option value="${esc(n)}">${esc(l)}</option>`)
       .join("")}</datalist><div class="panel" id="cxEcr"><div class="champs">${date("Date", "date")}${choix(
@@ -133,6 +134,10 @@ actions({
         L.push({ compte: v["c" + i], debit: v["d" + i] || 0, credit: v["k" + i] || 0 });
     const T = totauxLignes(L);
     exiger(v.date && v.libelle, "Indiquez la date et le libellé.");
+    exiger(
+      !L.some((l) => /^5/.test(l.compte)),
+      "Une banque, une caisse ou un compte mobile money ne se mouvemente pas à la main : passez par Trésorerie.",
+    );
     exiger(
       L.length > 1 && T.debit === T.credit && T.debit > 0,
       `L'écriture n'est pas équilibrée : débit ${fcfa(T.debit)}, crédit ${fcfa(T.credit)}.`,
