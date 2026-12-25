@@ -1,5 +1,9 @@
 # Journal des modifications
 
+## Accueil plus compact (à paraître)
+
+- De 861 à 1099 px de large, la photo se place à droite du titre et les chiffres dessous : au moins cinq tâches se voient sans défiler à 1047 x 898. En dessous de 861 px, la photo est moins haute.
+
 ## 3.1.0 (comptabilité, achats et immobilisations)
 
 - Nouvel espace « Comptabilité », sept rubriques : Trésorerie, Achats, Factures, Immobilisations, Écritures, Résultat, Comptes.

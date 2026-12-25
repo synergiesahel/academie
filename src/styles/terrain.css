@@ -79,8 +79,39 @@ main > .top > :not(.top-photo) {
     order: -1;
     position: relative;
     flex: 0 0 calc(100% + 2 * var(--gouttiere));
-    height: clamp(124px, 26vw, 260px);
+    height: clamp(112px, 20vw, 150px);
     margin: -40px calc(-1 * var(--gouttiere)) 8px;
+  }
+}
+@media (min-width: 861px) and (max-width: 1099px) {
+  /* Accueil : la photo tient à droite du titre, les chiffres passent dessous. Cinq tâches restent visibles à 1047 x 898. */
+  main > .top-accueil {
+    gap: 20px;
+    padding-top: 0;
+    padding-bottom: 24px;
+    margin-bottom: 16px;
+  }
+  main > .top-accueil > div:first-child {
+    display: grid;
+    flex: 1 0 100%;
+    align-content: end;
+    box-sizing: border-box;
+    height: 140px;
+    padding-right: 42%;
+  }
+  main > .top-accueil .top-photo {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 40%;
+    height: 140px;
+    margin: 0;
+  }
+  .top-accueil .compteur .v {
+    font-size: 30px;
+  }
+  .liste-priorites li {
+    padding: 12px 0;
   }
 }
 
