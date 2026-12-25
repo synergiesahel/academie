@@ -24,6 +24,7 @@ import { S } from "./state.js";
 import { poserRubriques, renderNav } from "../ui/nav.js";
 import { intituler } from "../ui/intitules.js";
 import { pageIntrouvable } from "../ui/page-header.js";
+import { annoncerArrivee, marquerArrivee } from "../ui/mouvement.js";
 import { staleChip } from "../ui/stale-chip.js";
 import { paginate } from "../ui/table.js";
 import { sectionize } from "../ui/tabs.js";
@@ -36,6 +37,7 @@ export function go(v, sel, { moi = false } = {}) {
   if (sel) S.sel = sel;
   if (sel && SELECTION[v]) S[SELECTION[v]] = sel;
   nouvelleEtape = true;
+  annoncerArrivee();
   render();
   window.scrollTo(0, 0);
 }
@@ -75,6 +77,7 @@ export function lireAdresse() {
 if (typeof window !== "undefined")
   window.addEventListener("popstate", () => {
     lireAdresse();
+    annoncerArrivee();
     render();
     window.scrollTo(0, 0);
   });
@@ -148,6 +151,7 @@ export function render() {
     bandeau +
     html +
     `<footer class="foot-sig"><span>Académie  ·  Synergie Sahel</span><b>SYNERGIE SAHEL</b><span>Données au ${fr(sit())}</span></footer>`;
+  if (roleNow()) marquerArrivee(m);
   if (roleNow() && !S.introuvable) suivreAdresse();
   poserRubriques();
   sectionize();

@@ -35,6 +35,7 @@ export const ORDRE_LIAISONS = {
   pisteToolkit: 50,
   consultant: 60,
   decisions: 65,
+  quinzaine: 66,
   rechercheOutils: 70,
   rechercheCatalogue: 80,
   domaineCatalogue: 90,

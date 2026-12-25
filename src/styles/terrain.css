@@ -136,12 +136,10 @@ main > .top-accueil {
   padding: 12px 0 0;
   background: none;
   border: 0;
-  border-top: 2px solid var(--palier-1);
 }
 .top-accueil .compteur.alerte {
   padding: 12px 14px;
   background: var(--alerte);
-  border-top-color: var(--alerte);
 }
 .top-accueil .compteur .k {
   color: #fff;
@@ -260,6 +258,27 @@ main > .top button.btn:hover {
 }
 .liste-priorites li.en-retard .titre::before {
   border-radius: 50%;
+}
+/* La première tâche se lit avant les autres : titre plus grand, action pleine */
+.liste-priorites .premiere .titre {
+  font-size: clamp(19px, 1.7vw, 24px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  margin-bottom: 4px;
+}
+.liste-priorites .premiere > a {
+  padding: 11px 22px;
+  border: 0;
+  background: var(--orange);
+  color: #fff;
+}
+.liste-priorites .premiere > a::after {
+  content: none;
+}
+.liste-priorites .premiere > a:hover {
+  background: var(--brun-2);
+  color: #fff;
 }
 .subtabs-liste button[aria-selected="true"] {
   border-bottom-color: var(--orange);
