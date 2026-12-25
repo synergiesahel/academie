@@ -36,6 +36,9 @@
 - Tableau de bord : nom, score, feu, achèvement, retards et coach. La ponctualité, la note, les heures, le rang, le grade et le bureau se lisent dans la fiche.
 - Personnes : liste en lecture (nom, grade, bureau, manager direct) ; « Modifier » ouvre un panneau à droite, avec un intitulé par champ.
 - Sur téléphone, ces listes, et les synthèses par bureau, par grade et par coach, se lisent en cartes.
+## Accueil plus compact (à paraître)
+
+- De 861 à 1099 px de large, la photo se place à droite du titre et les chiffres dessous : au moins cinq tâches se voient sans défiler à 1047 x 898. En dessous de 861 px, la photo est moins haute.
 
 ## 3.1.0 (comptabilité, achats et immobilisations)
 
