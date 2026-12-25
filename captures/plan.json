@@ -4281,7 +4281,7 @@
     ]
   },
   "module-procedures": {
-    "avant": "68136e3",
+    "avant": "c63d08d",
     "apres": "formation/module-procedures",
     "scenarios": [
       {
@@ -4352,17 +4352,6 @@
             "clic": "[data-mod='P01']"
           }
         ]
-      },
-      {
-        "nom": "toolkits-associate",
-        "role": "Associate",
-        "url": "/formation/toolkits",
-        "mesurer": [
-          ".subtabs button",
-          "details.mod[open]"
-        ],
-        "axe": true,
-        "entiere": true
       }
     ]
   },
