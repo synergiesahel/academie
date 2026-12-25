@@ -366,6 +366,17 @@ table.saisie input:not([type="radio"], [type="checkbox"]) {
   font-size: 13px;
   letter-spacing: 0;
 }
+/* Un montant suit la largeur de sa carte ; s'il est très long, l'unité passe dessous au lieu de sortir. */
+.tile:has(.v small) {
+  container-type: inline-size;
+}
+.tile .v:has(small) {
+  font-size: clamp(18px, 16cqi, 40px);
+  white-space: normal;
+  /* Même hauteur que les indicateurs sans unité : les légendes restent alignées. */
+  min-height: calc(clamp(28px, 2.5vw, 40px) * 1.05);
+  align-content: end;
+}
 .tile .v.texte {
   font-size: 19px;
   line-height: 1.3;
@@ -382,6 +393,7 @@ table.saisie input:not([type="radio"], [type="checkbox"]) {
 .subsec > * + h3 {
   margin: 28px 0 12px;
 }
+.sub + .tw,
 .subsec > .panel + :is(.tw, .tiles),
 .subsec > .tiles + .tw {
   margin-top: 20px;
@@ -396,9 +408,6 @@ table.saisie input:not([type="radio"], [type="checkbox"]) {
   white-space: normal;
 }
 @media (max-width: 860px) {
-  .tile .v:has(small) {
-    font-size: 21px;
-  }
   .tile .v small {
     font-size: 11px;
   }
