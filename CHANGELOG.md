@@ -17,6 +17,7 @@
 
 - Sous 700 px, une carte par personne, la sienne en premier, sans défilement de côté.
 - « Recopier semaine » reprend la semaine précédente dans la page ; rien n'est enregistré avant « Enregistrer ». Les jours de congé approuvé ne sont pas remplacés.
+
 ## Actions : la liste d'abord, retards compris (à paraître)
 
 - La page s'ouvre sur la liste pour tous les rôles ; « Par bureau » et « Nouvelle action » suivent.
