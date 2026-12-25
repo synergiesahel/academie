@@ -22,27 +22,27 @@ insert into tests.scenarios values ('C10',$t$Décaissement saisi par la comptabi
   coalesce(tests.agir('assoc_recrut', $q$insert into academie.docs(path,data) values ('tresorerie/d1','{"date":"2026-11-10","sens":"decaissement","compte":"bq","montant":50000,"categorie":"622","mode":"Virement","libelle":"Loyer"}') returning 'ok'$q$), 'refusé'));
 insert into tests.scenarios values ('C11',$t$Décaissement : statut forcé à la saisie$t$,$t$1$t$,
   coalesce(tests.agir('assoc_recrut', $q$select count(*)::text from academie.docs where path='tresorerie/d1' and data->>'statut'='À valider' and data->>'saisiPar'='{uid}'$q$), 'refusé'));
-insert into tests.scenarios values ('C12',$t$Décaissement : la comptabilité ne valide pas$t$,$t$refusé : Un décaissement est validé par la gérante ou la direction.$t$,
+insert into tests.scenarios values ('C12',$t$Décaissement : la comptabilité ne valide pas$t$,$t$refusé : Un paiement, un virement ou une annulation est validé par la gérante ou la direction.$t$,
   coalesce(tests.agir('assoc_recrut', $q$update academie.docs set data = data || '{"statut":"Validée"}' where path='tresorerie/d1' returning 'ok'$q$), 'refusé'));
-insert into tests.scenarios values ('C13',$t$Décaissement : changer le montant en validant$t$,$t$refusé : Enregistrez d'abord le décaissement : une autre personne le valide ensuite.$t$,
+insert into tests.scenarios values ('C13',$t$Décaissement : changer le montant en validant$t$,$t$refusé : Seule la personne qui a saisi cette opération la modifie, avant toute signature. Refusez-la avec un motif pour la faire corriger.$t$,
   coalesce(tests.agir('direction', $q$update academie.docs set data = data || '{"statut":"Validée","montant":60000}' where path='tresorerie/d1' returning 'ok'$q$), 'refusé'));
 insert into tests.scenarios values ('C14',$t$Décaissement : devenir un encaissement$t$,$t$refusé : Le sens d'une opération ne change pas : supprimez-la et saisissez-la de nouveau.$t$,
   coalesce(tests.agir('assoc_recrut', $q$update academie.docs set data = data || '{"sens":"encaissement"}' where path='tresorerie/d1' returning 'ok'$q$), 'refusé'));
-insert into tests.scenarios values ('C15',$t$Décaissement : validé par la direction$t$,$t$ok$t$,
-  coalesce(tests.agir('direction', $q$update academie.docs set data = data || '{"statut":"Validée"}' where path='tresorerie/d1' returning 'ok'$q$), 'refusé'));
+insert into tests.scenarios values ('C15',$t$Décaissement : validé par la gérante$t$,$t$ok$t$,
+  coalesce(tests.agir('gerante', $q$update academie.docs set data = data || '{"statut":"Validée"}' where path='tresorerie/d1' returning 'ok'$q$), 'refusé'));
 insert into tests.scenarios values ('C16',$t$Opération validée : montant$t$,$t$refusé : Une opération validée ne se modifie plus : annulez-la par une opération inverse.$t$,
   coalesce(tests.agir('gerante', $q$update academie.docs set data = data || '{"montant":1}' where path='tresorerie/d1' returning 'ok'$q$), 'refusé'));
 insert into tests.scenarios values ('C17',$t$Opération validée : suppression$t$,$t$refusé : Une opération validée ne se supprime pas : annulez-la par une opération inverse.$t$,
   coalesce(tests.agir('gerante', $q$delete from academie.docs where path='tresorerie/d1' returning 'ok'$q$), 'refusé'));
 insert into tests.scenarios values ('C18',$t$Opération validée : pointage$t$,$t$ok$t$,
   coalesce(tests.agir('assoc_recrut', $q$update academie.docs set data = data || '{"pointeLe":"2026-11-30"}' where path='tresorerie/d1' returning 'ok'$q$), 'refusé'));
-insert into tests.scenarios values ('C19',$t$Double validation : la direction ne valide pas sa saisie$t$,$t$refusé : Enregistrez d'abord le décaissement : une autre personne le valide ensuite.$t$,
+insert into tests.scenarios values ('C19',$t$Double validation : la direction ne valide pas sa saisie$t$,$t$refusé : Enregistrez d'abord l'opération : une autre personne la valide ensuite.$t$,
   coalesce(tests.agir('direction', $q$insert into academie.docs(path,data) values ('tresorerie/d2','{"date":"2026-11-10","sens":"decaissement","compte":"bq","montant":50000,"categorie":"622","mode":"Virement","libelle":"Loyer","statut":"Validée"}') returning 'ok'$q$), 'refusé'));
 insert into tests.scenarios values ('C20',$t$Direction : saisie simple$t$,$t$ok$t$,
   coalesce(tests.agir('direction', $q$insert into academie.docs(path,data) values ('tresorerie/d2','{"date":"2026-11-10","sens":"decaissement","compte":"bq","montant":50000,"categorie":"622","mode":"Virement","libelle":"Loyer"}') returning 'ok'$q$), 'refusé'));
-insert into tests.scenarios values ('C21',$t$Direction : validation de sa saisie$t$,$t$refusé : Double validation : une autre personne que celle qui a saisi doit valider (ou la gérante).$t$,
+insert into tests.scenarios values ('C21',$t$Direction : validation de sa saisie$t$,$t$refusé : Double validation : une autre personne que celle qui a saisi doit valider.$t$,
   coalesce(tests.agir('direction', $q$update academie.docs set data = data || '{"statut":"Validée"}' where path='tresorerie/d2' returning 'ok'$q$), 'refusé'));
-insert into tests.scenarios values ('C22',$t$Gérante : saisie et validation seule$t$,$t$ok$t$,
+insert into tests.scenarios values ('C22',$t$Gérante : saisie et validation seule$t$,$t$refusé : Enregistrez d'abord l'opération : une autre personne la valide ensuite.$t$,
   coalesce(tests.agir('gerante', $q$insert into academie.docs(path,data) values ('tresorerie/d3','{"date":"2026-11-10","sens":"decaissement","compte":"bq","montant":50000,"categorie":"622","mode":"Virement","libelle":"Loyer","statut":"Validée"}') returning 'ok'$q$), 'refusé'));
 insert into tests.scenarios values ('C23',$t$Montant décimal$t$,$t$refusé : Le montant est un nombre entier de FCFA, supérieur à zéro.$t$,
   coalesce(tests.agir('gerante', $q$insert into academie.docs(path,data) values ('tresorerie/d4','{"date":"2026-11-10","sens":"decaissement","compte":"bq","montant":10.5,"categorie":"622","mode":"Virement","libelle":"Loyer"}') returning 'ok'$q$), 'refusé'));
@@ -82,14 +82,20 @@ insert into tests.scenarios values ('C40',$t$Prévision sans montant$t$,$t$refus
   coalesce(tests.agir('gerante', $q$insert into academie.docs(path,data) values ('previsions/p1','{"sens":"encaissement","du":"2027-01-01"}') returning 'ok'$q$), 'refusé'));
 insert into tests.scenarios values ('C41',$t$Prévision$t$,$t$ok$t$,
   coalesce(tests.agir('assoc_recrut', $q$insert into academie.docs(path,data) values ('previsions/p1','{"sens":"encaissement","du":"2027-01-01","montant":5}') returning 'ok'$q$), 'refusé'));
-insert into tests.scenarios values ('C42',$t$Clôture avec un décaissement en attente$t$,$t$refusé : Des décaissements de cette période attendent encore une validation.$t$,
-  coalesce(tests.agir('direction', $q$update academie.docs set data = data || '{"clotureAu":"2026-11-30"}' where path='compta/main' returning 'ok'$q$), 'refusé'));
+insert into tests.scenarios values ('C42',$t$Clôture avec un décaissement en attente$t$,$t$refusé : Des opérations de cette période attendent encore une validation.$t$,
+  coalesce(tests.agir('gerante', $q$update academie.docs set data = data || '{"clotureAu":"2026-11-30"}' where path='compta/main' returning 'ok'$q$), 'refusé'));
 insert into tests.scenarios values ('C43',$t$Suppression du décaissement en attente$t$,$t$ok$t$,
-  coalesce(tests.agir('assoc_recrut', $q$delete from academie.docs where path='tresorerie/d2' returning 'ok'$q$), 'refusé'));
+  coalesce(tests.agir('direction', $q$delete from academie.docs where path='tresorerie/d2' returning 'ok'$q$), 'refusé'));
+insert into tests.scenarios values ('C43a',$t$Virement et annulation en attente : clôture refusée$t$,$t$refusé : Des opérations de cette période attendent encore une validation.$t$,
+  coalesce(tests.agir('gerante', $q$update academie.docs set data = data || '{"clotureAu":"2026-11-30"}' where path='compta/main' returning 'ok'$q$), 'refusé'));
+insert into tests.scenarios values ('C43b',$t$Virement validé par la gérante$t$,$t$ok$t$,
+  coalesce(tests.agir('gerante', $q$update academie.docs set data = data || '{"statut":"Validée"}' where path='tresorerie/v1' returning 'ok'$q$), 'refusé'));
+insert into tests.scenarios values ('C43c',$t$Annulation validée par la gérante$t$,$t$ok$t$,
+  coalesce(tests.agir('gerante', $q$update academie.docs set data = data || '{"statut":"Validée"}' where path='tresorerie/a1' returning 'ok'$q$), 'refusé'));
 insert into tests.scenarios values ('C44',$t$Clôture dans le futur$t$,$t$refusé : La clôture porte sur une date passée.$t$,
   coalesce(tests.agir('gerante', $q$update academie.docs set data = data || '{"clotureAu":"2099-01-01"}' where path='compta/main' returning 'ok'$q$), 'refusé'));
-insert into tests.scenarios values ('C45',$t$Clôture par la direction$t$,$t$ok$t$,
-  coalesce(tests.agir('direction', $q$update academie.docs set data = data || '{"clotureAu":"2026-11-30"}' where path='compta/main' returning 'ok'$q$), 'refusé'));
+insert into tests.scenarios values ('C45',$t$Clôture par la gérante$t$,$t$ok$t$,
+  coalesce(tests.agir('gerante', $q$update academie.docs set data = data || '{"clotureAu":"2026-11-30"}' where path='compta/main' returning 'ok'$q$), 'refusé'));
 insert into tests.scenarios values ('C46',$t$Période close : opération$t$,$t$refusé : Cette période est close.$t$,
   coalesce(tests.agir('gerante', $q$insert into academie.docs(path,data) values ('tresorerie/z1','{"date":"2026-11-10","sens":"decaissement","compte":"bq","montant":50000,"categorie":"622","mode":"Virement","libelle":"Loyer"}') returning 'ok'$q$), 'refusé'));
 insert into tests.scenarios values ('C47',$t$Période close : facture$t$,$t$refusé : Cette période est close.$t$,
@@ -106,7 +112,7 @@ insert into tests.scenarios values ('C52',$t$Période close : solde de départ$t
   coalesce(tests.agir('gerante', $q$update academie.docs set data = data || '{"comptes":[{"id":"bq","nom":"Banque","num":"521","solde":5,"du":"2026-07-01"},{"id":"ca","nom":"Caisse","num":"571","solde":0,"du":"2026-07-01"}]}' where path='compta/main' returning 'ok'$q$), 'refusé'));
 insert into tests.scenarios values ('C53',$t$Sortie du bien par la direction$t$,$t$ok$t$,
   coalesce(tests.agir('direction', $q$update academie.docs set data = data || '{"sortie":{"date":"2026-12-10","motif":"Vol"}}' where path='immobilisations/i1' returning 'ok'$q$), 'refusé'));
-insert into tests.scenarios values ('C54',$t$Réouverture par la direction$t$,$t$refusé : Seule la gérante rouvre une période close.$t$,
+insert into tests.scenarios values ('C54',$t$Réouverture par la direction$t$,$t$refusé : La gérante clôt la période, après avoir relu le rapprochement et la balance.$t$,
   coalesce(tests.agir('direction', $q$update academie.docs set data = data || '{"clotureAu":""}' where path='compta/main' returning 'ok'$q$), 'refusé'));
 insert into tests.scenarios values ('C55',$t$Réouverture par la gérante$t$,$t$ok$t$,
   coalesce(tests.agir('gerante', $q$update academie.docs set data = data || '{"clotureAu":""}' where path='compta/main' returning 'ok'$q$), 'refusé'));
@@ -134,7 +140,7 @@ insert into tests.scenarios values ('H08',$t$Achat : demande$t$,$t$ok$t$,
   coalesce(tests.agir('assoc_recrut', $q$insert into academie.docs(path,data) values ('achats/p1','{"objet": "Papier", "motif": "Besoin du bureau", "categorie": "6055", "mode": "Virement", "montant": 40000, "lignes": [{"lib": "Ramette", "qte": 1, "pu": 40000}]}') returning 'ok'$q$), 'refusé'));
 insert into tests.scenarios values ('H09',$t$Achat : numéro donné par la base$t$,$t$1$t$,
   coalesce(tests.agir('assoc_recrut', $q$select count(*)::text from academie.docs where path='achats/p1' and data->>'numero' ~ '^ACH-\d{4}-001$'$q$), 'refusé'));
-insert into tests.scenarios values ('H10',$t$Achat : la personne qui demande autorise$t$,$t$refusé : Double validation : une autre personne que celle qui a préparé la demande doit l'autoriser (ou la gérante).$t$,
+insert into tests.scenarios values ('H10',$t$Achat : la personne qui demande autorise$t$,$t$refusé : Double validation : une personne qui a préparé ou modifié la demande ne l'autorise pas. Celle de la gérante revient à la direction.$t$,
   coalesce(tests.agir('assoc_recrut', $q$update academie.docs set data = data || '{"statut":"Autorisée"}' where path='achats/p1' returning 'ok'$q$), 'refusé'));
 insert into tests.scenarios values ('H11',$t$Achat : changé en autorisant$t$,$t$refusé : Le contenu d'un achat ne change qu'à l'état de demande. Enregistrez-le d'abord, puis changez son état.$t$,
   coalesce(tests.agir('direction', $q$update academie.docs set data = data || '{"statut":"Autorisée","montant":1}' where path='achats/p1' returning 'ok'$q$), 'refusé'));
@@ -147,9 +153,9 @@ insert into tests.scenarios values ('H14',$t$Achat : réception sans commande$t$
 insert into tests.scenarios values ('H15',$t$Achat : commande$t$,$t$ok$t$,
   coalesce(tests.agir('assoc_recrut', $q$update academie.docs set data = data || '{"statut":"Commandée","commande":{"date":"2026-12-05"}}' where path='achats/p1' returning 'ok'$q$), 'refusé'));
 insert into tests.scenarios values ('H16',$t$Achat : réception non conforme$t$,$t$refusé : La réception demande une date après la commande et un contrôle conforme.$t$,
-  coalesce(tests.agir('assoc_recrut', $q$update academie.docs set data = data || '{"statut":"Reçue","reception":{"date":"2026-12-08"}}' where path='achats/p1' returning 'ok'$q$), 'refusé'));
+  coalesce(tests.agir('gerante', $q$update academie.docs set data = data || '{"statut":"Reçue","reception":{"date":"2026-12-08"}}' where path='achats/p1' returning 'ok'$q$), 'refusé'));
 insert into tests.scenarios values ('H17',$t$Achat : réception$t$,$t$ok$t$,
-  coalesce(tests.agir('assoc_recrut', $q$update academie.docs set data = data || '{"statut":"Reçue","reception":{"date":"2026-12-08","conforme":true}}' where path='achats/p1' returning 'ok'$q$), 'refusé'));
+  coalesce(tests.agir('gerante', $q$update academie.docs set data = data || '{"statut":"Reçue","reception":{"date":"2026-12-08","conforme":true}}' where path='achats/p1' returning 'ok'$q$), 'refusé'));
 insert into tests.scenarios values ('H18',$t$Paiement : autre mode que celui autorisé$t$,$t$refusé : L'achat a été autorisé avec un autre mode de paiement : Virement.$t$,
   coalesce(tests.agir('assoc_recrut', $q$insert into academie.docs(path,data) values ('tresorerie/h2','{"date":"2026-12-10","sens":"decaissement","compte":"bq","montant":40000,"categorie":"6055","mode":"Chèque","achat":"p1"}') returning 'ok'$q$), 'refusé'));
 insert into tests.scenarios values ('H19',$t$Paiement au-dessus du montant autorisé$t$,$t$refusé : Ce paiement dépasse le montant autorisé de l'achat.$t$,
@@ -163,12 +169,12 @@ insert into tests.scenarios values ('H22',$t$Paiement validé sans la facture$t$
 insert into tests.scenarios values ('H23',$t$Dossier : facture jointe$t$,$t$ok$t$,
   coalesce(tests.agir('assoc_recrut', $q$update academie.docs set data = data || '{"pieces":{"Facture":{"le":"2026-12-09"}}}' where path='achats/p1' returning 'ok'$q$), 'refusé'));
 insert into tests.scenarios values ('H24',$t$Paiement validé$t$,$t$ok$t$,
-  coalesce(tests.agir('direction', $q$update academie.docs set data = data || '{"statut":"Validée"}' where path='tresorerie/h2' returning 'ok'$q$), 'refusé'));
+  coalesce(tests.agir('gerante', $q$update academie.docs set data = data || '{"statut":"Validée"}' where path='tresorerie/h2' returning 'ok'$q$), 'refusé'));
 insert into tests.scenarios values ('H25',$t$Achat payé : rouvert$t$,$t$refusé : Cet achat ne peut pas passer de « Reçue » à « Demande ».$t$,
   coalesce(tests.agir('gerante', $q$update academie.docs set data = data || '{"statut":"Demande"}' where path='achats/p1' returning 'ok'$q$), 'refusé'));
 insert into tests.scenarios values ('H26',$t$Achat de 150 000 : demande$t$,$t$ok$t$,
   coalesce(tests.agir('assoc_recrut', $q$insert into academie.docs(path,data) values ('achats/p2','{"objet": "Papier", "motif": "Besoin du bureau", "categorie": "6055", "mode": "Chèque", "montant": 150000, "lignes": [{"lib": "Ramette", "qte": 1, "pu": 150000}], "bailleur": "b1"}') returning 'ok'$q$), 'refusé'));
-insert into tests.scenarios values ('H27',$t$Achat : comptable au-dessus de son palier$t$,$t$refusé : Ce montant est autorisé par la direction ou la gérante.$t$,
+insert into tests.scenarios values ('H27',$t$Achat : comptable, sa propre demande$t$,$t$refusé : Double validation : une personne qui a préparé ou modifié la demande ne l'autorise pas. Celle de la gérante revient à la direction.$t$,
   coalesce(tests.agir('assoc_recrut', $q$update academie.docs set data = data || '{"statut":"Autorisée"}' where path='achats/p2' returning 'ok'$q$), 'refusé'));
 insert into tests.scenarios values ('H28',$t$Bailleur : mode refusé$t$,$t$refusé : Ce bailleur n'accepte pas ce mode de paiement.$t$,
   coalesce(tests.agir('direction', $q$update academie.docs set data = data || '{"statut":"Autorisée"}' where path='achats/p2' returning 'ok'$q$), 'refusé'));

@@ -6,12 +6,13 @@
  */
 import { $ } from "../../core/dom.js";
 import { adresseDe, pathOf } from "../../config/navigation.js";
-import { addDays, addMonths, esc, fr, todayIso } from "../../core/format.js";
-import { logAct, logVal } from "../../core/journal.js";
-import { myNom, myRole, peut } from "../../core/permissions.js";
+import { addMonths, esc, fr, todayIso } from "../../core/format.js";
+import { logAct } from "../../core/journal.js";
+import { meCid, myNom, myRole, peut } from "../../core/permissions.js";
 import { render } from "../../core/router.js";
 import { S } from "../../core/state.js";
 import { ctShort, enAttenteDeDecision } from "./service.js";
+import { seuleADiriger } from "../quotidien/service.js";
 import { pill } from "../../ui/badge.js";
 import { tile } from "../../ui/indicator-card.js";
 import { head, rhOnly } from "../../ui/page-header.js";
@@ -20,6 +21,8 @@ import { messageErreur } from "../../core/errors.js";
 function canRenew() {
   return !!S.live && peut("renouvellements.decider");
 }
+/** Personne ne décide de la suite de son propre contrat, sauf la gérante quand elle est seule à diriger. */
+const decidable = (cid) => canRenew() && (cid !== meCid() || seuleADiriger());
 const RN_OPTS = [
   ["cdd3", "CDD 3 mois"],
   ["cdd6", "CDD 6 mois"],
@@ -65,8 +68,7 @@ function rnLabel(k) {
 }
 export function vRenouv() {
   if (!(S.live && peut("rh"))) return rhOnly("Renouvellements");
-  const ok = canRenew(),
-    R = (S.rnSel = S.rnSel || {}),
+  const R = (S.rnSel = S.rnSel || {}),
     bulk = S.rnBulk || "cdd6",
     optDe = (t, k) => R[t.id] || (S.rnBulk ? bulk : rnDefault(k));
   const L = S.team
@@ -74,11 +76,13 @@ export function vRenouv() {
     .filter((x) => x.k && x.k.end && x.k.type !== "Contrat à durée indéterminée")
     .sort((a, b) => String(a.k.end).localeCompare(String(b.k.end)));
   const att = L.filter((x) => enAttenteDeDecision(x.k)),
+    aMoi = att.filter((x) => decidable(x.t.id)),
     choisie = L.find((x) => x.t.id === S.rnPers),
     ren = L.filter((x) => x.k.decision === "Renouveler");
   const entete = `<thead><tr><th>Consultant</th><th>Échéance</th><th>Suite</th><th>Décision</th></tr></thead>`;
   /** Contenu commun à la ligne du tableau et à la fiche de la personne ouverte. */
   const contenu = ({ t, k }) => {
+    const ok = decidable(t.id);
     const dec = k.decision || "À décider",
       open = enAttenteDeDecision(k),
       opt = optDe(t, k),
@@ -132,11 +136,11 @@ export function vRenouv() {
   if (choisie)
     h += `<section class="panel" id="rnChoisie" data-rn="${esc(choisie.t.id)}" aria-labelledby="rnTitre" style="margin:0 0 20px"><div class="row" style="justify-content:space-between"><h3 id="rnTitre" style="margin:0">Contrat de ${esc(choisie.t.nom)}</h3><button type="button" class="btn ghost" id="rnFermer">Voir tout</button></div>${fiche(choisie)}</section>`;
   h += `<div class="tiles">${tile("À décider", String(att.length), att.length ? "Orange" : "Vert", "contrats")}${tile("Renouvelés en CDD", String(ren.filter((x) => !x.k.renewForme || x.k.renewForme === "CDD").length), "", "")}${tile("En contrat de prestation", String(ren.filter((x) => x.k.renewForme === "Prestation" || x.k.renewForme === "Consultant").length), "", "")}${tile("Passés en CDI", String(ren.filter((x) => x.k.renewForme === "CDI").length), "", "")}${tile("Non renouvelés", String(L.filter((x) => x.k.decision === "Ne pas renouveler").length), "", "")}</div>`;
-  if (ok && att.length)
-    h += `<div class="row" style="margin:16px 0 14px"><select id="rnBulk" aria-label="Suite à appliquer">${rnOptions(bulk)}</select><button type="button" class="btn" id="rnAll" title="Appliquer aux ${att.length} contrats en attente">Tout appliquer (${att.length})</button><span class="small" id="rnMsg" role="status">${esc(S.rnBilan || "")}</span></div>`;
+  if (aMoi.length)
+    h += `<div class="row" style="margin:16px 0 14px"><select id="rnBulk" aria-label="Suite à appliquer">${rnOptions(bulk)}</select><button type="button" class="btn" id="rnAll" title="Appliquer aux ${aMoi.length} contrats en attente">Tout appliquer (${aMoi.length})</button><span class="small" id="rnMsg" role="status">${esc(S.rnBilan || "")}</span></div>`;
   else if (S.rnBilan) h += `<p class="small" role="status">${esc(S.rnBilan)}</p>`;
-  if (ok && att.length && S.rnConf)
-    h += `<section class="panel" id="rnConf" role="group" aria-labelledby="rnConfT" tabindex="-1" style="margin:0 0 20px"><h3 id="rnConfT" style="margin-top:0">Renouveler ${att.length > 1 ? `ces ${att.length} contrats` : "ce contrat"} ?</h3><ul>${att
+  if (aMoi.length && S.rnConf)
+    h += `<section class="panel" id="rnConf" role="group" aria-labelledby="rnConfT" tabindex="-1" style="margin:0 0 20px"><h3 id="rnConfT" style="margin-top:0">Renouveler ${aMoi.length > 1 ? `ces ${aMoi.length} contrats` : "ce contrat"} ?</h3><ul>${aMoi
       .map(({ t, k }) => {
         const opt = optDe(t, k),
           p = rnPlan(k, opt);
@@ -168,17 +172,6 @@ async function renew(cid, yes, opt) {
   };
   await S.db.doc("rh/" + cid).set(x);
   S.rh[cid] = x;
-  const debut = fr(addDays(k.end, 1));
-  await logVal(
-    yes ? "renouvellement" : "fin",
-    t ? t.nom : cid,
-    cid,
-    yes
-      ? p.forme === "CDI"
-        ? `Passage en CDI à compter du ${debut}`
-        : `${p.forme === "Prestation" ? "Contrat de prestation de services" : "CDD"} de ${p.mois} mois du ${debut} au ${fr(p.fin)}`
-      : `Non renouvelé : fin le ${fr(k.end)}`,
-  );
   logAct(
     "contrat",
     `${yes ? (p.forme === "CDI" ? "Passage en CDI" : (p.forme === "Prestation" ? "Contrat de prestation " : "Renouvellement CDD ") + p.mois + " mois") : "Non-renouvellement"} · ${t ? t.nom : cid}`,
@@ -203,7 +196,6 @@ async function unrenew(cid) {
   S.rh[cid] = k;
   if (S.next && S.next.cid === cid) S.next = null;
   if (old === "En discussion") return;
-  await logVal(old === "Renouveler" ? "renouvellement" : "fin", t ? t.nom : cid, cid, "Décision annulée");
   logAct("contrat", `Décision de renouvellement annulée · ${t ? t.nom : cid}`, cid);
 }
 export function bindRenouv() {

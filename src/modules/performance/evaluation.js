@@ -6,10 +6,10 @@
 import { patchDoc } from "../../core/data.js";
 import { $ } from "../../core/dom.js";
 import { esc, fr, nowIso, todayIso } from "../../core/format.js";
-import { logVal } from "../../core/journal.js";
 import { meCid, myCid, myNom, peut, vueMoi } from "../../core/permissions.js";
 import { render } from "../../core/router.js";
 import { S } from "../../core/state.js";
+import { roleDuCid } from "../quotidien/service.js";
 import { coachName } from "./service.js";
 import { tile } from "../../ui/indicator-card.js";
 import { head } from "../../ui/page-header.js";
@@ -149,6 +149,11 @@ function evalForm(e) {
   const rs = !canEvalSelf(e) ? "disabled" : "",
     rv = !canEvalRev(e) ? "disabled" : "",
     ra = !(S.live && peut("equipe.ecrire")) ? "disabled" : "";
+  /* Étapes dans l'ordre (même règle dans la base) : fiche remise, 1x1, comité, clôture par la gérante. */
+  const rang = ESTAT.indexOf(e.statut || ESTAT[0]),
+    deLaGerante = roleDuCid(e.cid) === "Gérante",
+    cloture = peut("signer") ? e.cid !== myCid() : deLaGerante && peut("renouvellements.decider"),
+    apres = (n, raison) => (rang < n ? `disabled title="${raison}"` : "");
   const R = e.recto || {},
     V = e.verso || {},
     K = e.comite || {},
@@ -170,15 +175,15 @@ function evalForm(e) {
    <div class="lbl">Axes de progrès</div><textarea data-ev="progres" ${rv}>${esc(V.progres || "")}</textarea>
    <div class="lbl">Désaccord éventuel</div><textarea data-ev="desaccord" ${rv}>${esc(V.desaccord || "")}</textarea>
    <div class="lbl" style="margin-top:12px">Trois actions pour le prochain cycle</div>${[0, 1, 2].map((i) => `<div class="row" style="gap:6px;margin-bottom:6px"><span class="small">${i + 1}</span><input data-eat="${i}" aria-label="Action ${i + 1}" value="${esc((A[i] || {}).t || "")}" placeholder="action prise dans le programme de formation" style="flex:1" ${rv}><input type="date" data-eae="${i}" aria-label="Échéance de l'action ${i + 1}" value="${esc((A[i] || {}).e || "")}" ${rv}></div>`).join("")}
-   <div class="row" style="margin-top:10px">${rv ? "" : `<button type="button" class="btn" data-esave="verso">Enregistrer</button><button type="button" class="btn ghost" data-esave="1x1" title="Marquer le 1x1 d'évaluation comme fait">Confirmer 1x1</button>`}<span class="small" data-emsg="verso"></span></div></div></div>`;
+   <div class="row" style="margin-top:10px">${rv ? "" : `<button type="button" class="btn" data-esave="verso">Enregistrer</button><button type="button" class="btn ghost" data-esave="1x1" ${apres(1, "La fiche doit d'abord être remise") || 'title="Marquer le 1x1 d\'évaluation comme fait"'}>Confirmer 1x1</button>`}<span class="small" data-emsg="verso"></span></div></div></div>`;
   const one = g2 != null && EDOM.some(([k]) => Number(V.notes[k].n) === 1);
   h += `<div class="ev-card"><h3>Après le comité</h3><div class="row" style="gap:28px;align-items:flex-end"><div><div class="lbl">Note globale (qualité × 2 + 3 autres) ÷ 5</div><div class="ev-g">${g2 == null ? "–" : Math.round(g2)}</div><div class="small muted">${g2 == null ? "en attente des notes convenues" : "calcul : " + String(g2).replace(".", ",")}</div></div>
    <label class="small">Décision <select data-ek="decision" ${ra}><option value="">–</option>${EDEC.map((d) => `<option ${K.decision === d ? "selected" : ""}>${d}</option>`).join("")}</select></label>
    <label class="small">Observation du comité <input data-ek="obs" value="${esc(K.obs || "")}" style="width:260px" ${ra}></label>
-   ${ra ? "" : `<button type="button" class="btn" data-esave="comite">Enregistrer</button><button type="button" class="btn ghost" data-esave="clore">Clore et signer</button>`}<span class="small" data-emsg="comite"></span></div>
+   ${ra ? "" : `<button type="button" class="btn" data-esave="comite" ${apres(2, "Le 1x1 d'évaluation doit d'abord être fait")}>Enregistrer</button>${cloture ? `<button type="button" class="btn ghost" data-esave="clore" ${apres(3, "Le comité doit d'abord avoir décidé")}>Clore et signer</button>` : `<span class="small muted">${deLaGerante ? "La direction clôt et signe." : "La gérante clôt et signe."}</span>`}`}<span class="small" data-emsg="comite"></span></div>
    ${one ? `<p class="small" style="margin:10px 0 0"><span class="pill Rouge">Rouge</span> Un domaine est noté 1 : trois mois d'amélioration avec 1x1 tous les quinze jours avant toute décision sur le contrat.</p>` : ""}
    ${g2 != null && Math.round(g2) >= 3 && e.cycle.endsWith("-12") ? `<p class="small muted" style="margin:10px 0 0">Note globale d'au moins 3 : prime possible (montant fixé par la Gérante) ; promotion possible si au moins un an dans le grade.</p>` : ""}
-   <p class="small muted" style="margin:10px 0 0">Signatures : ${["evalue", "reviewer", "gerante"].map((k) => `${{ evalue: "évalué(e)", reviewer: "reviewer", gerante: "Gérante" }[k]} ${e.signe && e.signe[k] ? "✓ " + fr(e.signe[k]) : "……"}`).join(" · ")}</p></div>`;
+   <p class="small muted" style="margin:10px 0 0">Signatures : ${["evalue", "reviewer", deLaGerante ? "direction" : "gerante"].map((k) => `${{ evalue: "évalué(e)", reviewer: "reviewer", gerante: "Gérante", direction: "Direction" }[k]} ${e.signe && e.signe[k] ? "✓ " + fr(e.signe[k]) : "……"}`).join(" · ")}</p></div>`;
   const J = ((S.unaun || {})[e.cid] || {}).e || {},
     JL = Object.entries(J)
       .map(([id, x]) => ({ id, ...x }))
@@ -196,8 +201,7 @@ async function saveEval(kind) {
     ),
     f1 = document.querySelector("[data-eform]"),
     f2 = document.querySelector("[data-eform2]");
-  const now = todayIso(),
-    nm = coachName(e.cid);
+  const now = todayIso();
   if (kind === "recto" || kind === "remettre") {
     const R = { ...(e.recto || {}), notes: {} };
     f1.querySelectorAll("[data-er]").forEach((x) => (R[x.dataset.er] = x.value.trim()));
@@ -269,7 +273,6 @@ async function saveEval(kind) {
       return;
     }
     e.statut = ESTAT[Math.max(kind === "clore" ? 4 : 3, ESTAT.indexOf(e.statut || ESTAT[0]))];
-    if (kind === "clore") e.signe = { ...(e.signe || {}), gerante: now };
   }
   e.updatedAt = nowIso();
   try {
@@ -277,20 +280,6 @@ async function saveEval(kind) {
     S.evals[e.id] = e;
     m.className = "saved";
     m.textContent = "Enregistré";
-    if (kind === "1x1")
-      logVal(
-        "evaluation",
-        `${nm} · 1x1 d'évaluation`,
-        e.cid,
-        `Notes convenues · note globale ${Math.round(eGlob(e.verso.notes))}`,
-      );
-    if (kind === "comite" || kind === "clore")
-      logVal(
-        "evaluation",
-        `${nm} · comité ${(ECYCLES[e.cycle] || {}).lab || e.cycle}`,
-        e.cid,
-        `${e.comite.decision}${e.comite.globale != null ? " · note " + Math.round(e.comite.globale) : ""}${kind === "clore" ? " · fiche close et signée" : ""}`,
-      );
     if (kind !== "recto" && kind !== "verso") render();
   } catch (x) {
     m.className = "err";
