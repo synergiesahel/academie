@@ -688,22 +688,22 @@
       {
         "nom": "mon-espace-gerante",
         "role": "Gérante",
-        "url": "/fiche?de=C01"
+        "url": "/performance/fiche?de=C01"
       },
       {
         "nom": "mon-espace-direction",
         "role": "Direction",
-        "url": "/fiche?de=C02"
+        "url": "/performance/fiche?de=C02"
       },
       {
         "nom": "mon-espace-bureau",
         "role": "Responsable de bureau",
-        "url": "/fiche?de=C03"
+        "url": "/performance/fiche?de=C03"
       },
       {
         "nom": "mon-espace-rh",
         "role": "RH et support",
-        "url": "/fiche?de=C04"
+        "url": "/performance/fiche?de=C04"
       },
       {
         "nom": "conges-gerante",
@@ -733,6 +733,79 @@
         "nom": "presence-equipe-gerante",
         "role": "Gérante",
         "url": "/presence"
+      }
+    ]
+  },
+  "t7": {
+    "avant": "08c2030",
+    "apres": "parcours/t7-tableaux-lisibles",
+    "scenarios": [
+      {
+        "nom": "tableau-gerante",
+        "role": "Gérante",
+        "url": "/tableau-de-bord",
+        "mesurer": [
+          "tr[data-fiche] td"
+        ]
+      },
+      {
+        "nom": "tableau-direction",
+        "role": "Direction",
+        "url": "/tableau-de-bord",
+        "mesurer": [
+          "tr[data-fiche] td"
+        ]
+      },
+      {
+        "nom": "tableau-bureau",
+        "role": "Responsable de bureau",
+        "url": "/tableau-de-bord",
+        "mesurer": [
+          "tr[data-fiche] td"
+        ]
+      },
+      {
+        "nom": "tableau-rh",
+        "role": "RH et support",
+        "url": "/tableau-de-bord",
+        "mesurer": [
+          "tr[data-fiche] td"
+        ]
+      },
+      {
+        "nom": "personnes-gerante",
+        "role": "Gérante",
+        "url": "/administration/equipe"
+      },
+      {
+        "nom": "personnes-rh",
+        "role": "RH et support",
+        "url": "/administration/equipe"
+      },
+      {
+        "nom": "modifier-gerante",
+        "role": "Gérante",
+        "url": "/administration/equipe",
+        "cote": "apres",
+        "etapes": [
+          {
+            "clic": "[data-tedit=\"C06\"]"
+          }
+        ],
+        "mesurer": [
+          "[data-tsave]"
+        ]
+      },
+      {
+        "nom": "par-bureau-gerante",
+        "role": "Gérante",
+        "url": "/tableau-de-bord",
+        "cote": "apres",
+        "etapes": [
+          {
+            "clic": "[role=tab]:has-text('Par bureau')"
+          }
+        ]
       }
     ]
   }
