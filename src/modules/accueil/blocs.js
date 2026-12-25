@@ -203,8 +203,8 @@ export const BLOCS = {
     return {
       titre: "Priorités de livraison de l'équipe",
       constat: seniors.length
-        ? `${pl(sur, "priorité sur la trajectoire", "priorités sur la trajectoire")}, ${hors} en retard, ${sans} non définie${sans > 1 ? "s" : ""} sur ${pl(seniors.length, "porteur", "porteurs")} (direction et senior associates).`
-        : "Aucun membre de la direction ni senior associate dans l'équipe visible.",
+        ? `${pl(sur, "priorité sur la trajectoire", "priorités sur la trajectoire")}, ${hors} en retard, ${sans} non définie${sans > 1 ? "s" : ""} sur ${pl(seniors.length, "porteur", "porteurs")} (direction et grades seniors).`
+        : "Aucun membre de la direction ni grade senior dans l'équipe visible.",
       lignes: st.map(
         ({ t, L, s }) =>
           `${esc(t.nom)} : ${L && L.priorite ? esc(L.priorite) : '<span class="muted">priorité non définie</span>'}${s && s.on != null ? " " + etiquette(s.on ? "sur la trajectoire" : "en retard", s.on ? "Vert" : "Rouge") : ""}`,

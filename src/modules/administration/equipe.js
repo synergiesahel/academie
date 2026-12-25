@@ -54,7 +54,7 @@ export function vEquipe() {
     )
     .join("")}</tbody></table></div>`;
   if (ro) return h;
-  h += `<div class="panel" style="margin-top:14px"><h3>Ajouter un consultant</h3><div class="champs"><label>Nom <input id="nNom"></label><label>Civilité <select id="nCiv"><option>Mme</option><option>M.</option></select></label><label>Grade <select id="nGrade"><option>Associate</option><option>Senior Associate</option></select></label><label>Bureau <select id="nBur">${BUREAUX.map((b) => opt(b, b, false)).join("")}</select></label><label>Pôle <input id="nPole"></label><label>Manager direct <select id="nCoach">${optCoach("")}</select></label></div><div class="row" style="margin-top:14px"><button type="button" class="btn" id="addT">Ajouter</button><span class="small" id="addMsg" role="status"></span></div></div>`;
+  h += `<div class="panel" style="margin-top:14px"><h3>Ajouter un consultant</h3><div class="champs"><label>Nom <input id="nNom"></label><label>Civilité <select id="nCiv"><option>Mme</option><option>M.</option></select></label><label>Grade <select id="nGrade">${GRADES.map((g) => opt(g, g, g === "Associate")).join("")}</select></label><label>Bureau <select id="nBur">${BUREAUX.map((b) => opt(b, b, false)).join("")}</select></label><label>Pôle <input id="nPole"></label><label>Manager direct <select id="nCoach">${optCoach("")}</select></label></div><div class="row" style="margin-top:14px"><button type="button" class="btn" id="addT">Ajouter</button><span class="small" id="addMsg" role="status"></span></div></div>`;
   const t = S.team.find((x) => x.id === S.eqEdit);
   return h + (t ? panneau(t) : "");
 }

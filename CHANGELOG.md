@@ -6,6 +6,19 @@
 - La proposition est rangée dans ses notes de manager (`notes`, champ `sous`), que la base lui ouvre déjà. La réponse s'écrit dans l'action de la personne. Aucun changement de la base ni des droits.
 - Après un changement de manager, les propositions sans réponse de l'ancien ne s'affichent plus.
 
+## Comptabilité : les tableaux sur téléphone (à paraître)
+
+- Prestataires, Bailleurs et les autres listes de la Comptabilité qui portent un bouton : sur téléphone, chaque ligne se lit en carte, avec l'intitulé de chaque valeur. Les montants ne passent plus sous les boutons.
+- Les seuils d'une fiche de bailleur se saisissent aussi en cartes.
+- Indicateurs : le montant suit la largeur de sa carte, et « FCFA » n'en sort plus.
+
+## Grades (à paraître)
+
+- Deux grades de plus : Chef de projet et Responsable de programme. Ils se choisissent dans Personnes et à l'ouverture d'un poste, et ont leur ligne dans le tableau « Par grade » dès qu'une personne les porte.
+- Tous deux suivent le parcours de formation Senior Associate, avec une priorité de livraison à tenir. L'attestation de formation garde le grade exact et cite le parcours Senior Associate.
+- Les formulaires lisent une seule liste de grades (`GRADES`, `src/config/constants.js`) ; « Ajouter un consultant » propose donc aussi Implementation Associate.
+- Aucun changement de la base ni des droits : le rôle, qui ouvre les rubriques, se règle toujours dans Accès.
+
 ## 3.3.0 (circuits de validation)
 
 - Trésorerie : un paiement, un virement ou une annulation attend une signature. La gérante signe chaque opération, la direction signe celles de la gérante ; au-dessus d'un montant fixé dans Comptes, les deux signent. Un refus garde son motif.
