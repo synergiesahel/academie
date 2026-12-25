@@ -61,10 +61,10 @@ const { DUREE_ECLAIR, DUREE_FERME, dire, suivre, texteEchec } = await import("..
 const { S } = await import("../src/core/state.js");
 const { runBinders } = await import("../src/core/registry.js");
 const { heure } = await import("../src/core/format.js");
-const HEURE = /^\d{1,2} h \d{2}$/;
+const HEURE = /^\d{1,2}\sh\s\d{2}$/;
 
 test("l'heure s'écrit « 9 h 05 »", () => {
-  assert.equal(heure(new Date(2026, 11, 25, 9, 5)), "9 h 05");
+  assert.equal(heure(new Date(2026, 11, 25, 9, 5)), "9\u00a0h\u00a005");
   assert.match(heure(), HEURE);
 });
 
@@ -93,7 +93,7 @@ test("la réussite ne s'affiche qu'après la réponse de la base, avec l'heure, 
   assert.equal(zones["#z"].textContent, "Enregistrement…");
   repondre();
   assert.equal(await fin, true);
-  assert.match(zones["#z"].textContent, /^Enregistré à \d{1,2} h \d{2}$/);
+  assert.match(zones["#z"].textContent, /^Enregistré à \d{1,2}\sh\s\d{2}$/);
   assert.equal(S.dirty, false, "la page peut se réafficher avec la donnée enregistrée");
   const message = zones["#z"].textContent;
   zones["#z"] = element();
@@ -126,7 +126,7 @@ test("une ligne qui quitte la page laisse son message en haut", async () => {
   await suivre(async () => {}, { zone: "#l", secours: (h) => `« Classer » enregistrée à ${h}` });
   delete zones["#l"];
   runBinders();
-  assert.match(zones["[data-retour-page]"].textContent, /^« Classer » enregistrée à \d{1,2} h \d{2}$/);
+  assert.match(zones["[data-retour-page]"].textContent, /^« Classer » enregistrée à \d{1,2}\sh\s\d{2}$/);
 });
 
 test("un champ à corriger est signalé sans promettre d'enregistrement", () => {

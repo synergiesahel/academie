@@ -30,13 +30,27 @@
   flex-basis: 100%;
   text-align: right;
 }
-/* Lu par les lecteurs d'écran, invisible à l'écran. */
-#annonce {
+/* Lu par les lecteurs d'écran, invisible à l'écran : sauf quand le message est hors de la vue. */
+#annonce:not(.visible) {
   position: absolute;
   width: 1px;
   height: 1px;
   overflow: hidden;
   clip-path: inset(50%);
+}
+#annonce.visible {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 60;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  padding: 12px 18px;
+  transform: translateX(-50%);
+  background: var(--noir);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
 }
 .eclaire,
 tr.eclaire > td {
@@ -73,6 +87,9 @@ li.referme {
   }
 }
 @media (max-width: 860px) {
+  #annonce.visible {
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  }
   [data-decmsg] {
     text-align: left;
   }

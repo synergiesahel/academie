@@ -77,7 +77,7 @@
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   --duree-point: 400ms;
   /* Retour après un geste (ui/retour.js) : ligne éclairée, puis place refermée. */
-  --eclair: #f6dccb;
+  --eclair: #fce3ce;
   --duree-eclair: 1600ms;
   --duree-ferme: 220ms;
 }

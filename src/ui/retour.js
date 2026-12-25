@@ -15,7 +15,8 @@ import { S } from "../core/state.js";
 
 /** Durées en ms. Mêmes valeurs que --duree-eclair et --duree-ferme (styles/tokens.css). */
 export const DUREE_ECLAIR = 1600,
-  DUREE_FERME = 220;
+  DUREE_FERME = 220,
+  DUREE_RAPPEL = 5000;
 
 /** Emplacement commun à la page, pour une ligne qui la quitte. Vide, il ne prend aucune place. */
 export const emplacementPage = () => `<p class="retour-page" data-retour-page tabindex="-1"></p>`;
@@ -54,6 +55,18 @@ function annoncer(texte) {
   }
   a.textContent = "";
   setTimeout(() => (a.textContent = texte), 50);
+}
+
+/* Le message est en haut de la page et la personne plus bas : il se montre aussi au bas de l'écran, un moment. */
+let fin = 0;
+function rappeler(el) {
+  const a = document.getElementById("annonce");
+  if (!a) return;
+  const y = el.getBoundingClientRect().top;
+  if (y > 64 && y < window.innerHeight - 90) return;
+  a.className = "visible";
+  clearTimeout(fin);
+  fin = setTimeout(() => (a.className = ""), DUREE_RAPPEL);
 }
 
 /** Écrit un message dans son emplacement ; « Réessayer » à côté d'un échec. */
@@ -117,6 +130,7 @@ function reposer() {
     }
     r.revu = true;
     if (el) ecrire(el, r);
+    if (el && zone !== r.zone) rappeler(el);
     if (r.debut != null) eclairer(r);
     if (r.sortie && !un(r.ligne)) refermer(r);
     if (r.focus) {

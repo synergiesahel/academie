@@ -41,7 +41,7 @@ const navigateur = await chromium.launch({
   headless: true,
   args: ["--no-sandbox"],
 });
-const HEURE = "\\d{1,2} h \\d{2}",
+const HEURE = "\\d{1,2}\\sh\\s\\d{2}",
   DELAI = 250;
 
 /** Ouvre une page. `base.mode` décide du sort des écritures : ok, refus ou coupure. */
@@ -142,6 +142,11 @@ async function parcourir({ page, base, nom }, { cliquer, zone, final, message })
   if (SORTIE) await page.screenshot({ path: path.join(SORTIE, `${nom}-reussi.png`) });
   assert.ok(base.ecrits.length > 0);
   await page.waitForTimeout(500);
+  const aLEcran = await page.evaluate((s) => {
+    const y = document.querySelector(s).getBoundingClientRect().top;
+    return (y > 0 && y < innerHeight) || !!document.querySelector("#annonce.visible");
+  }, final);
+  assert.ok(aLEcran, "le message se voit sans faire défiler la page");
   assert.match(await texte(page, final), new RegExp(message), "le message survit au nouveau rendu");
   await attendre(page, "#annonce", HEURE);
   assert.equal(await page.locator("#staleChip").count(), 0, "son propre enregistrement ne demande pas d'actualiser");
