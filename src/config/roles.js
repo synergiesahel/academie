@@ -127,7 +127,16 @@ export const CAPACITES = {
 
 /** Capacités ouvertes par une section supplémentaire (en plus des rubriques du même nom). */
 export const CAPACITES_SECTIONS = { recrutement: ["recrutement"], comptabilite: ["compta"] };
-const VUES_COMPTA = ["tresorerie", "achats", "factures", "immobilisations", "ecritures", "resultat", "comptes"];
+const VUES_COMPTA = [
+  "tresorerie",
+  "achats",
+  "factures",
+  "prestataires",
+  "immobilisations",
+  "ecritures",
+  "resultat",
+  "comptes",
+];
 
 /** Rubriques visibles par toute personne reliée à une fiche consultant (sa fiche, ses actions). */
 export const VUES_PERSONNELLES = ["fiche", "actions"];
@@ -157,7 +166,7 @@ export const VUES_CAPACITE = {
 /**
  * Rubriques ouvertes par leur seule capacité, quel que soit le rôle : la personne déléguée
  * pour signer peut avoir un rôle qui ne voit pas les documents (Associate, par exemple) ;
- * la section Comptabilité ouvre ses sept rubriques.
+ * la section Comptabilité ouvre ses huit rubriques.
  */
 export const VUES_CAPACITE_SEULE = ["signature", ...VUES_COMPTA];
 
@@ -225,4 +234,6 @@ export const COMPTEURS = {
   signature: { compte: "documentsAValider", capacite: "documents.valider" },
   tresorerie: { compte: "decaissementsAValider", capacite: "compta.valider" },
   achats: { compte: "achatsAAutoriser", capacite: "compta" },
+  prestataires: { compte: "prestationsAValider", capacite: "compta.valider" },
+  comptes: { compte: "propositionsAValider", capacite: "compta.seul" },
 };

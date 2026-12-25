@@ -15,6 +15,7 @@ import { use } from "../../core/store.js";
 import { head, rhOnly } from "../../ui/page-header.js";
 import { tile } from "../../ui/indicator-card.js";
 import { csv } from "./calculs.js";
+import { bailleursDuProjet, projetsDe } from "./regles-achats.js";
 import { categories, planDe } from "./plan-comptes.js";
 
 /** Montant sans l'unité, pour les tableaux et les champs. */
@@ -64,6 +65,13 @@ export const bouton = (libelle, action, valeur = "", { ghost = false, titre = ""
 export const form = (id, champs, boutons) =>
   `<div class="panel" id="${id}"><div class="champs">${champs.join("")}</div><div class="row" style="margin-top:16px">${boutons}<span class="small" data-msg role="status"></span></div></div>`;
 
+/** Groupe de cases à cocher, une par valeur de L ; cochees() relit la sélection. */
+export const cases = (titre, nom, L, V) =>
+  `<fieldset class="large cases"><legend>${titre}</legend>${L.map((x, i) => coche(esc(x), nom + i, (V || []).includes(x))).join("")}</fieldset>`;
+export const cochees = (v, nom, L) => L.filter((_, i) => v[nom + i]);
+/** Valeur mise en forme, ou un tiret si elle manque. */
+export const ou = (x, f = (y) => y) => (x == null || x === "" ? "–" : f(x));
+
 const nombreDe = (s) => {
   const t = String(s).replace(/[\s\u00a0\u202f]/g, "");
   return /^-?\d+$/.test(t) ? Number(t) : null;
@@ -102,7 +110,14 @@ export const parId = (L, id) => L.find((x) => x.id === id) || null;
 /** Champ projet avec les projets déjà saisis en proposition. */
 export function projet(v = "") {
   const C = S.compta,
-    P = [...new Set([...C.ops, ...C.factures, ...C.achats].map((x) => x.projet).filter(Boolean))].sort();
+    P = [
+      ...new Set(
+        [...C.ops, ...C.factures, ...C.achats, ...C.prestataires]
+          .map((x) => x.projet)
+          .concat(((C.cfg.regles || {}).bailleurs || []).flatMap(projetsDe))
+          .filter(Boolean),
+      ),
+    ].sort();
   return champ(
     "Projet (facultatif)",
     `<input name="projet" list="cxProjets" value="${esc(v)}" autocomplete="off"><datalist id="cxProjets">${P.map((p) => `<option value="${esc(p)}">`).join("")}</datalist>`,
@@ -139,6 +154,9 @@ export async function ecrire(chemin, donnees, message, trace) {
   if (message) flash(message);
   return donnees.id;
 }
+/** Change une partie des réglages comptables (compta/main). */
+export const enregistrerReglages = (v, message, trace) =>
+  ecrire("compta/main", { comptes: [], plan: [], ...S.compta.cfg, ...v }, message, trace);
 export async function supprimer(chemin, message, trace) {
   await S.db.doc(chemin).delete();
   if (trace) logAct("compta", trace);
@@ -147,6 +165,30 @@ export async function supprimer(chemin, message, trace) {
 export async function telecharger(filename, lignes) {
   const dl = await use("downloads");
   await dl.save({ filename, data: csv(lignes), type: "text/csv;charset=utf-8" });
+}
+/** Boutons data-plus : affichent la ligne masquée suivante du tableau de saisie. */
+export function lierLignes(r) {
+  r.querySelectorAll("[data-plus]").forEach(
+    (b) =>
+      (b.onclick = () => {
+        const x = r.querySelector(`tr[data-rang="${b.dataset.plus}"][hidden]`);
+        if (x) {
+          x.hidden = false;
+          x.querySelector("input:not([type=radio]), select").focus();
+        }
+        b.hidden = !r.querySelector(`tr[data-rang="${b.dataset.plus}"][hidden]`);
+      }),
+  );
+}
+/** Projet saisi : son bailleur est choisi d'office, dans tout formulaire qui a les deux champs. */
+export function lierProjets() {
+  document.querySelectorAll('#main input[name="projet"]').forEach((el) =>
+    el.addEventListener("change", () => {
+      const s = el.closest(".champs").querySelector('select[name="bailleur"]'),
+        [b] = bailleursDuProjet(S.compta.cfg.regles, el.value);
+      if (s && b) s.value = b.id;
+    }),
+  );
 }
 /** Laisse le magasin prévenir ses abonnés avant le nouveau rendu. */
 const apres = () => new Promise((r) => setTimeout(r, 0));

@@ -6,8 +6,14 @@
  * (supabase/migrations/20261225090000_comptabilite.sql) ; ici, elles guident la saisie.
  *
  * Règles : { paliers: [{ jusqua, qui }], especesMax, offresDes, offresNb, pieces,
- *   bailleurs: [{ id, nom, modes, especesMax, offresDes, offresNb, pieces, conservation, clauses }] }
+ *   bailleurs: [{ id, nom, programme, source, verifieLe, suspendu, bareme, modes, especesMax, pieces,
+ *     conservation, clauses, destinataire, prefixe, piecesPrestation, delais }] }
+ * Un bailleur s'ajoute par ses données, sans changer le code : son barème liste autant de seuils que
+ * nécessaire, [{ nature, des, offres, accord, procedure, pieces }]. Les seuils atteints se cumulent
+ * (supabase/migrations/20261226090000_bailleurs_prestataires.sql applique le même calcul).
  */
+import { achatRequis } from "./plan-comptes.js";
+
 export const MODES = ["Virement", "Chèque", "Mobile money", "Espèces"];
 /** Racine du compte de trésorerie qui va avec chaque mode de paiement. */
 const RACINE = { Virement: "52", Chèque: "52", "Mobile money": "55", Espèces: "57" };
@@ -25,6 +31,38 @@ export const PIECES_EXTERNES = [
   "Attestation fiscale",
 ];
 export const PIECES = [...PIECES_INTERNES, ...PIECES_EXTERNES];
+/** Natures de marché distinguées par les règles des bailleurs. */
+export const NATURES = ["Fournitures", "Services", "Travaux", "Consultant individuel", "Bureau d'études"];
+/** Accord écrit préalable (avis de non-objection) : une pièce du dossier, exigée avant la commande. */
+export const ACCORD = "Accord du bailleur";
+/** Nature d'un achat : celle de la demande, sinon déduite de la catégorie. */
+export const natureDe = (a) => a.nature || (achatRequis(a.categorie) ? "Fournitures" : "Services");
+/** Seuils d'un bailleur atteints par une nature et un montant, du plus bas au plus haut. */
+export const seuilsAtteints = (b, nature, montant) =>
+  ((b && b.bareme) || [])
+    .filter((s) => (!s.nature || s.nature === nature) && montant >= (Number(s.des) || 0))
+    .sort((x, y) => x.des - y.des);
+/** Projets d'un bailleur : son champ « programme », séparés par des virgules. */
+export const projetsDe = (b) =>
+  String(b.programme || "")
+    .split(/[,;]/)
+    .map((x) => x.trim())
+    .filter(Boolean);
+/** Bailleurs dont un projet suit les règles : le choix est alors imposé (même règle que la base). */
+export const bailleursDuProjet = (regles, projet) => {
+  const p = String(projet || "")
+    .trim()
+    .toLowerCase();
+  return ((regles && regles.bailleurs) || []).filter(
+    (b) => p && !b.suspendu && projetsDe(b).some((x) => x.toLowerCase() === p),
+  );
+};
+/** Barème à afficher : les anciens champs « plusieurs offres à partir de » en forment la première ligne. */
+export const baremeDe = (b) => [
+  ...(b.offresDes != null ? [{ nature: "", des: b.offresDes, offres: b.offresNb || 0 }] : []),
+  ...(b.bareme || []),
+];
+
 export const NIVEAUX = {
   comptable: "la comptabilité",
   direction: "la direction ou la gérante",
@@ -47,12 +85,19 @@ export function exigences(regles, a) {
     palier = [...(r.paliers || [])]
       .sort((x, y) => (x.jusqua ?? Infinity) - (y.jusqua ?? Infinity))
       .find((x) => x.jusqua == null || m <= x.jusqua),
-    offres = Math.max(seuil(r, m), seuil(b, m)),
+    seuils = seuilsAtteints(b, natureDe(a), m),
+    accord = seuils.some((s) => s.accord),
+    offres = Math.max(seuil(r, m), seuil(b, m), ...seuils.map((s) => Number(s.offres) || 0)),
     especesMax = plafond(r.especesMax, b && b.especesMax);
   let modes = b && b.modes && b.modes.length ? MODES.filter((x) => b.modes.includes(x)) : MODES;
   if (especesMax != null && m > especesMax) modes = modes.filter((x) => x !== "Espèces");
-  const pieces = PIECES.filter((p) => (r.pieces || []).includes(p) || ((b && b.pieces) || []).includes(p));
-  for (const p of [...(r.pieces || []), ...((b && b.pieces) || [])]) if (!pieces.includes(p)) pieces.push(p);
+  const demandees = [
+      ...(r.pieces || []),
+      ...((b && b.pieces) || []),
+      ...seuils.flatMap((s) => s.pieces || []),
+      ...(accord ? [ACCORD] : []),
+    ],
+    pieces = [...new Set([...PIECES.filter((p) => demandees.includes(p)), ...demandees])];
   const E = {
     qui: palier ? palier.qui : "gerante",
     offres,
@@ -60,6 +105,10 @@ export function exigences(regles, a) {
     especesMax,
     pieces,
     bailleur: b,
+    nature: natureDe(a),
+    accord,
+    accordManque: accord && !((a.pieces || {})[ACCORD] || {}).ref,
+    procedures: [...new Set(seuils.map((s) => s.procedure).filter(Boolean))].slice(-1),
     conservation: Number((b && b.conservation) || r.conservation) || 0,
     piecesManquantes: pieces.filter((p) => !(a.pieces || {})[p]),
     blocages: [],
@@ -67,6 +116,10 @@ export function exigences(regles, a) {
   };
   const L = a.offres || [];
   if (a.bailleur && !b) E.blocages.push("Le bailleur n'a pas de règles enregistrées.");
+  const attendus = bailleursDuProjet(r, a.projet);
+  if (attendus.length && !attendus.includes(b))
+    E.blocages.push(`Le projet suit les règles de « ${attendus[0].nom} » : choisissez ce bailleur.`);
+  if (b && b.suspendu) E.blocages.push("Ce bailleur est suspendu : il ne sert plus aux nouveaux achats.");
   if (!modes.includes(a.mode))
     E.blocages.push(
       `Mode de paiement « ${a.mode || "non choisi"} » refusé. Accepté${modes.length > 1 ? "s" : ""} : ${modes.join(", ").toLowerCase() || "aucun"}.`,

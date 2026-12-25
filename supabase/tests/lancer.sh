@@ -34,7 +34,12 @@ Q -f "$ICI/scenarios.sql"
 Q -f "$ICI/scenarios_signature.sql"
 Q -f "$ICI/scenarios_metier.sql"
 Q -f "$ICI/scenarios_compta.sql"
+Q -f "$ICI/scenarios_bailleurs.sql"
 Q -f "$ICI/verification.sql"
+
+# Retour arrière des bailleurs et des prestataires, puis de la comptabilité.
+Q -1 -f "$RACINE/supabase/retour_arriere/20261226_bailleurs_prestataires.sql"
+Q -f "$ICI/retour_bailleurs.sql"
 
 # Retour arrière de la comptabilité : déclencheur et fonctions retirés.
 Q -1 -f "$RACINE/supabase/retour_arriere/20261225_comptabilite.sql"
