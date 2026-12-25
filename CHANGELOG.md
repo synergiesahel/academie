@@ -1,5 +1,9 @@
 # Journal des modifications
 
+## Fiches de poste (à paraître)
+
+- Aide : nouvelle rubrique « Fiches de poste », en lecture pour tous les rôles. Une sous-page pour chacun des cinq postes de direction : mission, responsabilités, décisions prises seul, accords à obtenir, résultats suivis.
+
 ## Libellés et champs (à paraître)
 
 - Accueil et activité : les livrables sont nommés par leur titre, avec leur code.

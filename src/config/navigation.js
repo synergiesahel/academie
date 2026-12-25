@@ -81,6 +81,7 @@ export const VIEWS = [
     "Aide",
     [
       ["reglement", "Règlement intérieur"],
+      ["fichesPoste", "Fiches de poste"],
       ["guide", "Mode d'emploi"],
     ],
   ],
@@ -137,7 +138,7 @@ const MODULES = [
     vues: "acces validations journal equipe parametres",
     charger: () => import("../modules/administration/index.js"),
   },
-  { id: "references", vues: "reglement guide", charger: () => import("../modules/references/index.js") },
+  { id: "references", vues: "reglement fichesPoste guide", charger: () => import("../modules/references/index.js") },
 ];
 
 /** Adresse de chaque rubrique, relative à la racine du site. */
@@ -178,6 +179,7 @@ export const CHEMINS = {
   equipe: "administration/equipe",
   parametres: "administration/parametres",
   reglement: "references/reglement-interieur",
+  fichesPoste: "references/fiches-de-poste",
   guide: "references/mode-d-emploi",
 };
 
