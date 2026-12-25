@@ -38,11 +38,19 @@ export const GRADES = [
   "Chef de projet",
   "Responsable de programme",
 ];
-/* Parcours de formation d'un grade, quand il ne porte pas le nom du grade. */
-const PARCOURS_DU_GRADE = { "Chef de projet": "Senior Associate", "Responsable de programme": "Senior Associate" };
-export const parcoursDe = (grade) => PARCOURS_DU_GRADE[grade] || grade;
-/** Grades seniors : même parcours et mêmes attentes (priorité de livraison, encadrement). */
-export const gradeSenior = (grade) => parcoursDe(grade) === "Senior Associate";
+/** Parcours de formation. Chacun porte le nom de son grade. */
+export const PISTES = ["Associate", "Senior Associate", "Chef de projet", "Responsable de programme"];
+/* Parcours qui reprennent les éléments d'un autre, avec des écarts notés dans plan.json (`aussi`, `sauf`). */
+const PISTE_DE_BASE = { "Chef de projet": "Senior Associate", "Responsable de programme": "Senior Associate" };
+export const baseDe = (grade) => PISTE_DE_BASE[grade] || grade;
+/** Grades seniors : mêmes attentes (priorité de livraison, encadrement). */
+export const gradeSenior = (grade) => baseDe(grade) === "Senior Associate";
+/** Un élément du plan fait-il partie du parcours d'un grade ? */
+export function dansParcours(e, grade) {
+  if (e.p === "Commun") return true;
+  if (e.sauf && e.sauf.includes(grade)) return false;
+  return e.p === grade || e.p === baseDe(grade) || !!(e.aussi && e.aussi.includes(grade));
+}
 /* ---------- Ressources humaines ---------- */
 export const JOURS = ["lun", "mar", "mer", "jeu", "ven"],
   JLAB = { lun: "Lundi", mar: "Mardi", mer: "Mercredi", jeu: "Jeudi", ven: "Vendredi" };

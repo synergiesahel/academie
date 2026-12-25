@@ -197,7 +197,10 @@
   "n": 46,
   "p": "Associate",
   "m": 5,
-  "h": null
+  "h": null,
+  "aussi": [
+   "Chef de projet"
+  ]
  },
  {
   "code": "A05",
@@ -213,7 +216,11 @@
   "n": 55,
   "p": "Senior Associate",
   "m": 5,
-  "h": null
+  "h": null,
+  "sauf": [
+   "Chef de projet",
+   "Responsable de programme"
+  ]
  },
  {
   "code": "S05",
@@ -222,6 +229,17 @@
   "p": "Senior Associate",
   "m": 5,
   "h": 8
+ },
+ {
+  "code": "C01",
+  "type": "Module toolkit",
+  "n": null,
+  "p": "Chef de projet",
+  "m": 5,
+  "h": 4,
+  "aussi": [
+   "Responsable de programme"
+  ]
  },
  {
   "code": "F057",
@@ -245,7 +263,11 @@
   "n": 39,
   "p": "Senior Associate",
   "m": 6,
-  "h": null
+  "h": null,
+  "sauf": [
+   "Chef de projet",
+   "Responsable de programme"
+  ]
  },
  {
   "code": "S06",
@@ -254,6 +276,22 @@
   "p": "Senior Associate",
   "m": 6,
   "h": 8
+ },
+ {
+  "code": "C02",
+  "type": "Module toolkit",
+  "n": null,
+  "p": "Chef de projet",
+  "m": 6,
+  "h": 4
+ },
+ {
+  "code": "R01",
+  "type": "Module toolkit",
+  "n": null,
+  "p": "Responsable de programme",
+  "m": 6,
+  "h": 4
  },
  {
   "code": "F010",
@@ -373,6 +411,17 @@
   "n": null,
   "p": "Senior Associate",
   "m": 9,
+  "h": 4,
+  "sauf": [
+   "Responsable de programme"
+  ]
+ },
+ {
+  "code": "R02",
+  "type": "Module toolkit",
+  "n": null,
+  "p": "Responsable de programme",
+  "m": 9,
   "h": 4
  },
  {
@@ -461,7 +510,10 @@
   "n": 48,
   "p": "Associate",
   "m": 12,
-  "h": null
+  "h": null,
+  "aussi": [
+   "Responsable de programme"
+  ]
  },
  {
   "code": "A12",
@@ -469,7 +521,10 @@
   "n": null,
   "p": "Associate",
   "m": 12,
-  "h": 7
+  "h": 7,
+  "aussi": [
+   "Responsable de programme"
+  ]
  },
  {
   "code": "F056",
@@ -485,7 +540,10 @@
   "n": 90,
   "p": "Senior Associate",
   "m": 12,
-  "h": null
+  "h": null,
+  "sauf": [
+   "Responsable de programme"
+  ]
  },
  {
   "code": "S12",

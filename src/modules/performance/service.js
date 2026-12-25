@@ -3,7 +3,7 @@
  * Indicateurs de progression (metrics, allMetrics), feux, contrôle qualité
  * (qc), charge mensuelle et coach de chaque personne.
  */
-import { BUREAUX, COMPS, GRADES, gradeSenior, parcoursDe, STATUTS } from "../../config/constants.js";
+import { baseDe, BUREAUX, COMPS, dansParcours, GRADES, gradeSenior, PISTES, STATUTS } from "../../config/constants.js";
 import { ROLE_LVL } from "../../config/roles.js";
 import { addDays, cap, daysTo, ech, moisLab, prevMonth, sit, todayIso, workDays } from "../../core/format.js";
 import { champsManquants } from "../../core/cabinet.js";
@@ -16,16 +16,16 @@ import { candStages, org } from "../talents/service.js";
 import { okUrl } from "../../ui/mail-links.js";
 import { peut } from "../../core/permissions.js";
 
-export function applies(e, grade) {
-  return e.p === "Commun" || e.p === parcoursDe(grade);
-}
+export const applies = dansParcours;
 export function feu(x, key, low = false) {
   if (x == null || isNaN(x)) return "";
   const [v, o] = S.settings.thr[key];
   return low ? (x <= v ? "Vert" : x <= o ? "Orange" : "Rouge") : x >= v ? "Vert" : x >= o ? "Orange" : "Rouge";
 }
+/** Thème du mois : l'atelier du parcours de base, à défaut celui du grade. */
 export function theme(m, grade) {
-  const e = PLAN.find((x) => x.m === m && x.type === "Module toolkit" && x.p === parcoursDe(grade));
+  const L = PLAN.filter((x) => x.m === m && x.type === "Module toolkit" && applies(x, grade)),
+    e = L.find((x) => x.p === baseDe(grade)) || L[0];
   return e ? e.title : "";
 }
 export function metrics(c) {
@@ -254,7 +254,7 @@ export function qc() {
   );
   push("Date de situation antérieure au démarrage", st.situation && st.situation < st.start ? 1 : 0, "Paramètres");
   let over = 0;
-  for (let m = 1; m <= 12; m++) for (const g of ["Associate", "Senior Associate"]) if (load(m, g).total > cap()) over++;
+  for (let m = 1; m <= 12; m++) for (const g of PISTES) if (load(m, g).total > cap()) over++;
   push("Mois dont la charge dépasse la capacité", over, "Parcours");
   push(
     "Demandes d'absence déposées moins de 48 h avant (RI, art. 11)",

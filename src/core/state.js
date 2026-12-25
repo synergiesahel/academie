@@ -17,7 +17,7 @@ export const S = {
   view: "accueil",
   sel: null,
   mod: "A06",
-  track: "Associate",
+  track: "",
   presence: {},
   leaves: [],
   decisions: {},
