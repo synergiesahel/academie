@@ -1,5 +1,13 @@
 # Journal des modifications
 
+## Confirmations après un geste (à paraître)
+
+- Accueil, Congés, Actions, Présence et fiche : un enregistrement réussi donne son heure (« Enregistré à 14 h 32 »), après la réponse de la base. Le message reste affiché quand la page se réaffiche.
+- Un échec dit que rien n'est enregistré et pourquoi, avec « Réessayer » quand cela peut servir.
+- La ligne modifiée s'éclaire une fois. Une demande tranchée quitte la liste, le compteur change et la ligne suivante prend le focus.
+- Son propre enregistrement ne fait plus apparaître « Nouvelles données : actualiser ». Un formulaire envoyé se vide.
+- Actions, « Reporter » : si la copie est créée mais que l'action d'origine n'est pas marquée « Reporté », la page le dit. Elle annonçait un report réussi.
+
 ## Parcours : douze stations et l'avancement réel (à paraître)
 
 - Les onglets de mois deviennent un chemin de douze stations. Sous chaque mois, l'avancement de la personne (« 1 sur 3 »), avec les nombres de sa fiche. Un mois passé et incomplet porte les mots « en retard ».
