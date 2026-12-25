@@ -35,6 +35,7 @@ import {
   effEnd,
   leaveStatus,
   mesActionsEnRetard,
+  mesPropositions,
   rhs,
   todo,
 } from "../quotidien/service.js";
@@ -179,6 +180,25 @@ export function elementsATraiter(t = todayIso()) {
   compta("payer", facturesAPayer(addDays(t, 7)), "Payer une facture", ["Payer", "factures"], du, { vue: "factures" });
 
   if (me) {
+    /* Sous-actions que l'on me propose, sans réponse de ma part */
+    const props = mesPropositions();
+    if (props.length)
+      E.push({
+        cle: "sous-actions",
+        titre:
+          props.length > 1
+            ? `Répondre à ${props.length} sous-actions proposées`
+            : "Répondre à une sous-action proposée",
+        detail: props
+          .slice(0, 2)
+          .map(({ x }) => x.titre)
+          .join(" ; "),
+        nombre: props.length,
+        date: null,
+        nature: "decision",
+        vue: "actions",
+        jump: `actions|afC|${me}`,
+      });
     /* Mes actions de la semaine, non terminées, avec une échéance, et celles que le menu compte en retard */
     const wk = monday(t),
       retards = mesActionsEnRetard();
