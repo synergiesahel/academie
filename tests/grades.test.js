@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { register } from "node:module";
-import { GRADES, gradeSenior, parcoursDe } from "../src/config/constants.js";
+import { baseDe, GRADES, gradeSenior, PISTES } from "../src/config/constants.js";
 import { ROLES } from "../src/config/roles.js";
 import { clientSimule } from "./profils/client-simule.mjs";
 import { jeuFictif } from "./profils/donnees-fictives.mjs";
@@ -53,38 +53,100 @@ init();
 markReady();
 await new Promise((r) => setTimeout(r, 80));
 const { PLAN } = await import("../src/core/plan.js");
-const { applies, metrics, qc, theme } = await import("../src/modules/performance/service.js");
+const { applies, load, metrics, qc, theme } = await import("../src/modules/performance/service.js");
 const { porteursLivraison } = await import("../src/modules/performance/livraison.js");
 const { vTableau } = await import("../src/modules/quotidien/tableau.js");
 const { vEquipe } = await import("../src/modules/administration/equipe.js");
 const { vRecrutement } = await import("../src/modules/talents/recrutement.js");
-const { vParcours } = await import("../src/modules/formation/vues.js");
+const { vParcours, vToolkits } = await import("../src/modules/formation/vues.js");
 const codes = (g) => PLAN.filter((e) => applies(e, g)).map((e) => e.code);
 
-test("les deux grades suivent le parcours Senior Associate, les autres ne changent pas", () => {
-  for (const g of NOUVEAUX) {
-    assert.ok(GRADES.includes(g));
-    assert.deepEqual(codes(g), codes("Senior Associate"));
-    for (let m = 1; m <= 12; m++) assert.ok(theme(m, g) && theme(m, g) === theme(m, "Senior Associate"), `${g}, ${m}`);
-  }
+const mois = (g, m) =>
+  PLAN.filter((e) => e.m === m && applies(e, g))
+    .map((e) => e.code)
+    .sort();
+
+test("chaque nouveau grade suit son parcours, bâti sur Senior Associate ; les autres ne changent pas", () => {
+  const senior = codes("Senior Associate"),
+    ecart = (g) => ({
+      plus: codes(g)
+        .filter((c) => !senior.includes(c))
+        .sort(),
+      moins: senior.filter((c) => !codes(g).includes(c)),
+    });
+  assert.deepEqual(ecart("Chef de projet"), { plus: ["C01", "C02", "F046"], moins: ["F055", "F039"] });
+  assert.deepEqual(ecart("Responsable de programme"), {
+    plus: ["A12", "C01", "F048", "R01", "R02"],
+    moins: ["F055", "F039", "S09", "F090"],
+  });
   for (const g of ["Implementation Associate", "Associate"]) {
-    assert.equal(parcoursDe(g), g);
+    assert.equal(baseDe(g), g);
     assert.equal(gradeSenior(g), false);
     assert.ok(!codes(g).includes("S01"));
   }
-  assert.equal(metrics(S.team.find((t) => t.id === "C06")).assigned, codes("Senior Associate").length);
+  for (const c of ["C01", "C02", "R01", "R02"])
+    for (const g of ["Associate", "Senior Associate"]) assert.ok(!codes(g).includes(c), `${g}, ${c}`);
+  for (const g of NOUVEAUX) assert.ok(GRADES.includes(g) && PISTES.includes(g) && gradeSenior(g));
+  assert.equal(metrics(S.team.find((t) => t.id === "C06")).assigned, codes("Chef de projet").length);
 });
 
-test("la page Parcours dit, dans le bandeau visible, quel parcours suit le grade", () => {
+test("la charge tient dans la capacité du mois, et chaque mois a son thème", () => {
+  for (const g of PISTES)
+    for (let m = 1; m <= 12; m++) {
+      assert.ok(load(m, g).total <= 16, `${g}, mois ${m} : ${load(m, g).total} h`);
+      assert.ok(theme(m, g), `${g}, mois ${m}`);
+    }
+  for (let m = 1; m <= 12; m++) {
+    assert.equal(theme(m, "Chef de projet"), theme(m, "Senior Associate"));
+    if (m !== 9) assert.equal(theme(m, "Responsable de programme"), theme(m, "Senior Associate"));
+  }
+  assert.deepEqual(
+    mois("Responsable de programme", 9).filter((c) => /^[A-Z]\d\d$/.test(c)),
+    ["R02"],
+  );
+});
+
+test("Parcours montre celui du grade ; Toolkits s'ouvre dessus, avec un bouton par parcours", () => {
   const moi = S.team.find((t) => t.id === "C01"),
     avant = moi.grade;
-  assert.doesNotMatch(vParcours(), /Votre grade/);
-  moi.grade = "Chef de projet";
-  assert.match(
-    vParcours(),
-    /<p class="precision">Votre grade, Chef de projet, suit le parcours Senior Associate\.<\/p>/,
-  );
+  for (const g of NOUVEAUX) {
+    moi.grade = g;
+    S.track = "";
+    const h = vToolkits(),
+      ateliers = PLAN.filter((e) => e.type === "Module toolkit" && applies(e, g)).sort((a, b) => a.m - b.m);
+    assert.deepEqual(
+      [...h.matchAll(/id="m-([A-Z]\d\d)"/g)].map((x) => x[1]),
+      ateliers.map((e) => e.code),
+    );
+    assert.match(h, new RegExp(`data-track="${g}" aria-pressed="true"`));
+    assert.equal([...h.matchAll(/data-track=/g)].length, 4);
+    assert.match(h, /Déroulé de la demi-journée/);
+  }
+  assert.equal([...vParcours().matchAll(/data-piste=/g)].length, 4);
+  assert.match(vParcours(), /Votre avancement dans le parcours Responsable de programme/);
+  assert.doesNotMatch(vParcours(), /suit le parcours/);
   moi.grade = avant;
+});
+
+test("les quatre fiches citent des outils et des formations qui existent, sans montant, nom ni corrigé", () => {
+  const json = (f) => JSON.parse(lire("modules/formation/data/" + f)),
+    fiches = json("toolkits.json"),
+    outils = json("outils.json"),
+    numeros = new Set(json("catalogue.json").map((c) => c.n));
+  for (const c of ["C01", "C02", "R01", "R02"]) {
+    const f = fiches[c],
+      texte = JSON.stringify(f);
+    assert.deepEqual(Object.keys(f), Object.keys(fiches.S05), c);
+    for (const [k, v] of Object.entries(f)) assert.ok(v, `${c}, ${k} vide`);
+    assert.doesNotMatch(texte, /FCFA|€|\$|corrigé|@|https?:|[–—]|\d[\s\u00a0\u202f]\d{3}/i, c);
+    for (const t of f.outils.match(/T\d\d/g)) {
+      const o = outils.find((x) => x.code === t);
+      assert.ok(o && o.modules.includes(c) && o.parcours.includes(f.track), `${c}, ${t}`);
+    }
+    for (const n of texte.matchAll(/(?:formation|cours) (?:en ligne )?n° ?(\d+)/gi))
+      assert.ok(numeros.has(+n[1]), n[0]);
+    assert.equal(f.mois, PLAN.find((e) => e.code === c).m);
+  }
 });
 
 test("ils portent une priorité de livraison, sous leur propre grade", () => {

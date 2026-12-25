@@ -1,5 +1,13 @@
 # Journal des modifications
 
+## Parcours des chefs de projet et des responsables de programme (à paraître)
+
+- Chaque grade a son parcours, bâti sur celui de Senior Associate. Le chef de projet y ajoute le budget (C01) et le rapport au bailleur (C02). Le responsable de programme y ajoute le budget (C01), l'arbitrage entre projets (R01), la réception d'un mandat (R02) et l'offre technique (A12).
+- Ces ateliers prennent la place d'éléments moins utiles au grade : la charge ne dépasse pas la capacité du mois. Un atelier commun terminé dans un grade compte dans l'autre.
+- `plan.json` : `aussi` ajoute un élément à un autre parcours, `sauf` l'en retire. L'appartenance se lit en un seul endroit, `dansParcours()` (`src/config/constants.js`).
+- Parcours et Toolkits : un bouton par parcours pour l'encadrement ; Toolkits s'ouvre sur le parcours de la personne. L'attestation de formation cite le parcours du grade.
+- Aucun changement de la base, des droits ni des dates. La priorité de livraison reste attendue des deux grades.
+
 ## Parcours : douze stations et l'avancement réel (à paraître)
 
 - Les onglets de mois deviennent un chemin de douze stations. Sous chaque mois, l'avancement de la personne (« 1 sur 3 »), avec les nombres de sa fiche. Un mois passé et incomplet porte les mots « en retard ».
@@ -77,7 +85,7 @@
 
 ## Module de formation aux procédures (à paraître)
 
-- Un atelier de plus dans le parcours, P01 « Acheter, justifier, partir en mission », quatre heures, au mois 4. Il est commun à tous les grades et figure dans les deux pistes de la rubrique Toolkits.
+- Un atelier de plus dans le parcours, P01 « Acheter, justifier, partir en mission », quatre heures, au mois 4. Il est commun à tous les grades et figure dans les quatre parcours de la rubrique Toolkits.
 - Il compte dans l'avancement de chacun comme les autres étapes. Si l'échéance du mois 4 est déjà passée, d'après la date de départ réglée dans Paramètres, il s'affiche en retard pour tous dès la publication.
 - La fiche ne porte ni montant ni corrigé. Les supports de la séance restent hors de l'Académie.
 - Aucun changement de la base ni des droits.

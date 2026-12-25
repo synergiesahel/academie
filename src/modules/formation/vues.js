@@ -5,15 +5,15 @@
  */
 import { $ } from "../../core/dom.js";
 import { render } from "../../core/router.js";
-import { parcoursDe } from "../../config/constants.js";
+import { PISTES } from "../../config/constants.js";
 import { pathOf } from "../../config/navigation.js";
 import { esc, fr, nombre, todayIso } from "../../core/format.js";
 import { meCid, teamView } from "../../core/permissions.js";
-import { PLAN } from "../../core/plan.js";
+import { PLAN, PLANBY } from "../../core/plan.js";
 import { S } from "../../core/state.js";
 import { CATALOGUE, OUTILS, PROGRAMMES, TOOLKITS } from "./data.js";
 import { applies } from "../performance/service.js";
-import { PISTES, pisteDe, stations } from "./stations.js";
+import { pisteDe, stations } from "./stations.js";
 import { head } from "../../ui/page-header.js";
 
 /** Une ligne par élément du mois : son état, son titre, sa durée, et « Ouvrir ». */
@@ -45,24 +45,21 @@ function ligneElement(e, st) {
   return `<li class="${e.fait ? "fait" : ""}">${e.suivi ? `<span class="rond" aria-hidden="true"></span>` : ""}<div><p class="titre">${esc(e.title)}</p><p class="small muted">${details.join(" · ")}</p></div><a ${lien} aria-label="Ouvrir : ${esc(e.title)}">Ouvrir</a></li>`;
 }
 export function vParcours() {
-  /* Chacun voit son parcours et son avancement. L'encadrement choisit entre les deux parcours :
+  /* Chacun voit son parcours et son avancement. L'encadrement choisit entre les parcours :
      sur celui qu'il ne suit pas, la page montre le contenu, sans avancement. */
   const moi = S.team.find((t) => t.id === meCid()),
     choix = !moi || teamView("tableau"),
     piste = (choix && S.piste) || pisteDe(moi),
     c = moi && piste === pisteDe(moi) ? moi : null,
     /* Seul le tronc commun compte dans la fiche d'un grade qui n'a pas son propre parcours. */
-    partiel = c && !PISTES.includes(parcoursDe(c.grade));
-  const precision =
-    c && parcoursDe(c.grade) !== c.grade
-      ? `Votre grade, ${esc(c.grade)}, suit le parcours ${esc(piste)}.`
-      : partiel
-        ? "Votre fiche ne compte que les éléments du tronc commun."
-        : c && choix
-          ? `Votre avancement dans le parcours ${esc(piste)}.`
-          : choix
-            ? `Contenu du parcours ${esc(piste)}. L'avancement de chaque personne se lit dans sa fiche.`
-            : "";
+    partiel = c && !PISTES.includes(c.grade);
+  const precision = partiel
+    ? "Votre fiche ne compte que les éléments du tronc commun."
+    : c && choix
+      ? `Votre avancement dans le parcours ${esc(piste)}.`
+      : choix
+        ? `Contenu du parcours ${esc(piste)}. L'avancement de chaque personne se lit dans sa fiche.`
+        : "";
   let h = head("Parcours mois par mois", "", choix ? choixPiste(piste, "data-piste") : "", false, precision);
   for (const st of stations(piste, c)) {
     h += `<h2 data-onglet="${esc(st.nom)}" data-station="${st.etat}${st.passe ? " passe" : ""}" data-court="${esc(st.court)}" data-compte="${esc(st.compte)}" data-mot="${st.retard ? "en retard" : ""}" data-titre="${esc([st.libelle, st.compte, st.mot].filter(Boolean).join(", "))}"${st.etat === "cours" ? " data-defaut" : ""}>Mois ${st.m} · ${esc(st.libelle)}</h2>
@@ -71,23 +68,36 @@ export function vParcours() {
   }
   return h;
 }
-/** Les deux boutons Associate et Senior Associate de l'en-tête. */
+/** Un bouton par parcours, dans l'en-tête. */
 const choixPiste = (piste, attribut) =>
   `<div class="row">${PISTES.map((p) => `<button type="button" class="btn ${p === piste ? "" : "ghost"}" ${attribut}="${p}" aria-pressed="${p === piste}">${p}</button>`).join("")}</div>`;
+/** Titre et présentation des ateliers de chaque parcours. */
+const TOOLKIT = {
+  Associate: [
+    "Toolkit Associate&nbsp;: Learn to consult",
+    "Douze ateliers pour apprendre le métier, du problème posé à la recommandation défendue. Chaque atelier se valide par un livrable sur une mission réelle, noté de 1 à 4.",
+  ],
+  "Senior Associate": [
+    "Toolkit Senior Associate&nbsp;: Manage performance and team",
+    "Douze ateliers de délivrologie appliquée. Dès le mois 1, chaque participant porte une priorité réelle et chaque atelier y ajoute une pièce : chaîne de livraison, trajectoire, plan et premortem, routines, résolution de problèmes, jugement de probabilité, revues avec les décideurs, transfert au client. Apport court, puis travail sur sa propre priorité.",
+  ],
+  "Chef de projet": [
+    "Toolkit Chef de projet",
+    "Les ateliers Senior Associate, appliqués à son projet, avec deux demi-journées de plus : le budget au mois 5 et le rapport au bailleur au mois 6.",
+  ],
+  "Responsable de programme": [
+    "Toolkit Responsable de programme",
+    "Les ateliers Senior Associate, élargis à plusieurs projets : le budget au mois 5, l'arbitrage entre projets au mois 6, la réception d'un mandat au mois 9 et l'offre technique au mois 12.",
+  ],
+};
+/** Atelier commun à tous les parcours, annoncé sous chaque présentation. */
+const TRONC_COMMUN = " Un atelier de procédures, commun à tous les parcours, s'y ajoute au mois 4.";
 export function vToolkits() {
-  const t = S.track,
+  const t = S.track || pisteDe(S.team.find((x) => x.id === meCid())),
     mods = Object.values(TOOLKITS)
-      .filter((m) => m.track === t || m.track === "Commun")
+      .filter((m) => applies(PLANBY[m.code], t))
       .sort((a, b) => a.mois - b.mois);
-  let h = head(
-    t === "Associate"
-      ? "Toolkit Associate&nbsp;: Learn to consult"
-      : "Toolkit Senior Associate&nbsp;: Manage performance and team",
-    t === "Associate"
-      ? "Douze ateliers pour apprendre le métier, du problème posé à la recommandation défendue. Chaque atelier se valide par un livrable sur une mission réelle, noté de 1 à 4. Un atelier de procédures, commun aux deux pistes, s'y ajoute au mois 4."
-      : "Douze ateliers de délivrologie appliquée. Dès le mois 1, chaque participant porte une priorité réelle et chaque atelier y ajoute une pièce : chaîne de livraison, trajectoire, plan et premortem, routines, résolution de problèmes, jugement de probabilité, revues avec les décideurs, transfert au client. Apport court, puis travail sur sa propre priorité. Un atelier de procédures, commun aux deux pistes, s'y ajoute au mois 4.",
-    choixPiste(t, "data-track"),
-  );
+  let h = head(TOOLKIT[t][0], TOOLKIT[t][1] + TRONC_COMMUN, choixPiste(t, "data-track"));
   for (const md of mods) {
     const on = PLAN.filter((e) => e.m === md.mois && e.type === "Formation en ligne" && applies(e, t));
     h += `<details class="mod" id="m-${md.code}" ${S.mod === md.code ? "open" : ""}><summary><span class="code">${md.code}</span><span class="t">${esc(md.t)}</span><span class="muted small">mois ${md.mois} · ${md.track === "Commun" ? "tronc commun, " : ""}atelier ${md.h} h</span></summary><div class="modbody">
@@ -135,7 +145,7 @@ export function vCatalogue() {
   h += `<div class="tw"><table><thead><tr><th class="num">N°</th><th>Formation</th><th>Organisme</th><th>Durée</th><th>Langue</th><th>Gratuité</th><th>Parcours</th></tr></thead><tbody>${L.map(
     (c) => {
       const p = inPlan[c.n];
-      return `<tr><td class="num">${c.n}</td><td><a href="${esc(c.u)}" target="_blank" rel="noopener">${esc(c.t)}</a><div class="small muted">${esc(c.dom)}</div></td><td class="small">${esc(c.org)}</td><td class="small">${esc(c.dur)}</td><td>${c.lg}</td><td class="small">${esc(c.g)}</td><td class="small">${p ? `${esc(p.p)} · mois ${p.m}` : "Électif"}</td></tr>`;
+      return `<tr><td class="num">${c.n}</td><td><a href="${esc(c.u)}" target="_blank" rel="noopener">${esc(c.t)}</a><div class="small muted">${esc(c.dom)}</div></td><td class="small">${esc(c.org)}</td><td class="small">${esc(c.dur)}</td><td>${c.lg}</td><td class="small">${esc(c.g)}</td><td class="small">${p ? `${esc([p.p, ...(p.aussi || [])].join(", "))} · mois ${p.m}` : "Électif"}</td></tr>`;
     },
   ).join("")}</tbody></table></div>`;
   return h;

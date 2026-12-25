@@ -206,7 +206,10 @@
    "n": 46,
    "p": "Associate",
    "m": 5,
-   "h": null
+   "h": null,
+   "aussi": [
+    "Chef de projet"
+   ]
   },
   {
    "code": "A05",
@@ -222,7 +225,11 @@
    "n": 55,
    "p": "Senior Associate",
    "m": 5,
-   "h": null
+   "h": null,
+   "sauf": [
+    "Chef de projet",
+    "Responsable de programme"
+   ]
   },
   {
    "code": "S05",
@@ -231,6 +238,17 @@
    "p": "Senior Associate",
    "m": 5,
    "h": 8
+  },
+  {
+   "code": "C01",
+   "type": "Module toolkit",
+   "n": null,
+   "p": "Chef de projet",
+   "m": 5,
+   "h": 4,
+   "aussi": [
+    "Responsable de programme"
+   ]
   },
   {
    "code": "F057",
@@ -254,7 +272,11 @@
    "n": 39,
    "p": "Senior Associate",
    "m": 6,
-   "h": null
+   "h": null,
+   "sauf": [
+    "Chef de projet",
+    "Responsable de programme"
+   ]
   },
   {
    "code": "S06",
@@ -263,6 +285,22 @@
    "p": "Senior Associate",
    "m": 6,
    "h": 8
+  },
+  {
+   "code": "C02",
+   "type": "Module toolkit",
+   "n": null,
+   "p": "Chef de projet",
+   "m": 6,
+   "h": 4
+  },
+  {
+   "code": "R01",
+   "type": "Module toolkit",
+   "n": null,
+   "p": "Responsable de programme",
+   "m": 6,
+   "h": 4
   },
   {
    "code": "F010",
@@ -382,6 +420,17 @@
    "n": null,
    "p": "Senior Associate",
    "m": 9,
+   "h": 4,
+   "sauf": [
+    "Responsable de programme"
+   ]
+  },
+  {
+   "code": "R02",
+   "type": "Module toolkit",
+   "n": null,
+   "p": "Responsable de programme",
+   "m": 9,
    "h": 4
   },
   {
@@ -470,7 +519,10 @@
    "n": 48,
    "p": "Associate",
    "m": 12,
-   "h": null
+   "h": null,
+   "aussi": [
+    "Responsable de programme"
+   ]
   },
   {
    "code": "A12",
@@ -478,7 +530,10 @@
    "n": null,
    "p": "Associate",
    "m": 12,
-   "h": 7
+   "h": 7,
+   "aussi": [
+    "Responsable de programme"
+   ]
   },
   {
    "code": "F056",
@@ -494,7 +549,10 @@
    "n": 90,
    "p": "Senior Associate",
    "m": 12,
-   "h": null
+   "h": null,
+   "sauf": [
+    "Responsable de programme"
+   ]
   },
   {
    "code": "S12",
@@ -879,6 +937,30 @@
    "t": "Bilan de livraison et performance de l'équipe",
    "track": "Senior Associate",
    "outils": "T27 Feedback SBI ; T40 Trajectoire ; T44 Cadre d'évaluation de la probabilité de livraison"
+  },
+  "C01": {
+   "code": "C01",
+   "t": "Tenir le budget",
+   "track": "Chef de projet",
+   "outils": "T20 Registre RAID ; T41 Note mensuelle de livraison ; T22 Analyse de sensibilité ; T11 Vérification de vraisemblance"
+  },
+  "C02": {
+   "code": "C02",
+   "t": "Rendre compte au bailleur",
+   "track": "Chef de projet",
+   "outils": "T12 Pyramide et SCQA ; T11 Vérification de vraisemblance ; T26 Revue qualité en trois passes"
+  },
+  "R01": {
+   "code": "R01",
+   "t": "Arbitrer entre plusieurs projets",
+   "track": "Responsable de programme",
+   "outils": "T05 Matrice de priorisation ; T25 Journal des décisions et RAPID ; T29 Matrice RACI ; T36 Tableau de pilotage hebdomadaire"
+  },
+  "R02": {
+   "code": "R02",
+   "t": "Recevoir un mandat et le confier",
+   "track": "Responsable de programme",
+   "outils": "T29 Matrice RACI ; T35 Charte d'équipe ; T20 Registre RAID ; T26 Revue qualité en trois passes"
   },
   "P01": {
    "code": "P01",

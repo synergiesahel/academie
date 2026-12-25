@@ -66,10 +66,12 @@ test("le thème du mois reste celui de l'atelier du grade", () => {
   assert.equal(theme(4, "Implementation Associate"), P01.t);
 });
 
-test("la fiche se lit dans les deux pistes, à son mois", () => {
+test("la fiche se lit dans les quatre parcours, à son mois", () => {
   for (const [piste, avant, apres] of [
     ["Associate", "A04", "A05"],
     ["Senior Associate", "S04", "S05"],
+    ["Chef de projet", "S04", "S05"],
+    ["Responsable de programme", "S04", "S05"],
   ]) {
     S.track = piste;
     const h = vToolkits(),

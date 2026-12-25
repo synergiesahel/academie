@@ -4,13 +4,12 @@
  * viennent de metrics() (performance/service.js), comme ceux de la fiche :
  * cette page ne refait aucun calcul d'avancement.
  */
-import { gradeSenior } from "../../config/constants.js";
+import { PISTES } from "../../config/constants.js";
 import { cap, ech, monthLabel, nombre, pluriel, sit, todayIso } from "../../core/format.js";
 import { PLAN } from "../../core/plan.js";
 import { S } from "../../core/state.js";
 import { applies, load, metrics, theme } from "../performance/service.js";
 
-export const PISTES = ["Associate", "Senior Associate"];
 const COURTS = {
   janvier: "janv.",
   février: "févr.",
@@ -24,7 +23,7 @@ const COURTS = {
 const MOTS = { cours: "mois en cours", retard: "en retard", fait: "terminé", venir: "à venir" };
 
 /** Parcours montré à une personne : le sien, sinon Associate. */
-export const pisteDe = (c) => (c && gradeSenior(c.grade) ? "Senior Associate" : "Associate");
+export const pisteDe = (c) => (c && PISTES.includes(c.grade) ? c.grade : "Associate");
 
 /** Les éléments d'un mois. `suivi` : l'élément compte dans la fiche de la personne. */
 function elements(m, piste, c) {

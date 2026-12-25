@@ -1,6 +1,6 @@
 /**
  * Noyau · plan de formation
- * Plan de 63 étapes enrichi des intitulés et volumes horaires (PLAN), index
+ * Plan de 67 étapes enrichi des intitulés et volumes horaires (PLAN), index
  * par code (PLANBY) et libellé d'une étape (planLabel).
  */
 import { PLAN_INDEX } from "./plan-index.js";
