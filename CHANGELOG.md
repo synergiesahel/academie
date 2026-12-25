@@ -5,12 +5,18 @@
 - Un bloc « À décider », au-dessus des onglets, réunit les demandes que la personne connectée peut trancher, avec le commentaire et les deux réponses. Une demande décidée quitte aussitôt le bloc.
 - Sur téléphone, chaque demande et chaque solde se lisent en carte, sans défilement de côté.
 - Les autres demandes restent dessous, avec un filtre par statut. Toute personne qui encadre voit les demandes avant le formulaire.
+
 ## Contrats : une seule page de décision (à paraître)
 
 - La suite d'un contrat se décide seulement dans Renouvellements. Depuis l'accueil, « Décider » ouvre cette page sur la personne, avec son code dans l'adresse (`?de=C05`).
 - Fins de contrat garde l'échéance, la date de notification et la procédure de sortie, affichée après « Ne pas renouveler ». L'état « En discussion » se note dans Renouvellements.
 - « Tout appliquer » affiche la liste des personnes et la suite prévue pour chacune, puis demande une confirmation. Le nombre de décisions enregistrées reste affiché.
 - RH et support suit les fins de contrat sans saisir la décision, réservée à la gérante et à la direction (`renouvellements.decider`).
+
+## Présence : cartes sur téléphone et recopie (à paraître)
+
+- Sous 700 px, une carte par personne, la sienne en premier, sans défilement de côté.
+- « Recopier semaine » reprend la semaine précédente dans la page ; rien n'est enregistré avant « Enregistrer ». Les jours de congé approuvé ne sont pas remplacés.
 
 ## 3.1.0 (comptabilité, achats et immobilisations)
 

@@ -18,6 +18,29 @@ import { leaveStatus, rhs } from "../quotidien/service.js";
 import { messageErreur } from "../../core/errors.js";
 
 /* ---------- Écritures RH ---------- */
+/**
+ * Reprend dans la page la semaine précédente d'une personne, sans l'enregistrer. Un jour de congé
+ * approuvé n'a pas de liste à remplir : il n'est jamais remplacé. Un jour non déclaré la semaine
+ * précédente garde sa valeur.
+ */
+function recopierSemaine(cid) {
+  const tr = document.querySelector(`tr[data-pres="${CSS.escape(cid)}"]`),
+    msg = document.querySelector(`[data-pmsg="${CSS.escape(cid)}"]`),
+    avant = addDays(S.week, -7),
+    jours = (S.presence[`${cid}_${avant}`] || {}).days || {};
+  let n = 0;
+  tr.querySelectorAll("[data-pd]").forEach((s) => {
+    const v = jours[s.dataset.pd];
+    if (!v || ![...s.options].some((o) => o.value === v)) return;
+    s.value = v;
+    n++;
+  });
+  if (n) S.dirty = true;
+  msg.className = n ? "small" : "err";
+  msg.textContent = n
+    ? `Semaine du ${fr(avant)} reprise : vérifiez, puis enregistrez.`
+    : `Rien n'est déclaré pour la semaine du ${fr(avant)}.`;
+}
 async function savePresence(cid) {
   const tr = document.querySelector(`tr[data-pres="${CSS.escape(cid)}"]`),
     msg = document.querySelector(`[data-pmsg="${CSS.escape(cid)}"]`);
@@ -291,6 +314,7 @@ export function bindRH() {
         render();
       }),
   );
+  document.querySelectorAll("[data-pcopie]").forEach((b) => (b.onclick = () => recopierSemaine(b.dataset.pcopie)));
   document.querySelectorAll("[data-psave]").forEach((b) => (b.onclick = () => savePresence(b.dataset.psave)));
   const ls = $("#lSave");
   if (ls) {
