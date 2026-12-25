@@ -2761,5 +2761,176 @@
         ]
       }
     ]
+  },
+  "e1": {
+    "avant": "eb649d9",
+    "apres": "design/e1-accueil",
+    "scenarios": [
+      {
+        "nom": "accueil-gerante",
+        "role": "Gérante",
+        "url": "/accueil",
+        "mesurer": [
+          ".liste-priorites > li",
+          ".quinzaine",
+          ".compteurs",
+          "main > .top"
+        ],
+        "axe": true
+      },
+      {
+        "nom": "accueil-direction",
+        "role": "Direction",
+        "url": "/accueil",
+        "mesurer": [
+          ".liste-priorites > li",
+          ".quinzaine",
+          ".compteurs",
+          "main > .top"
+        ],
+        "axe": true
+      },
+      {
+        "nom": "accueil-bureau",
+        "role": "Responsable de bureau",
+        "url": "/accueil",
+        "mesurer": [
+          ".liste-priorites > li",
+          ".quinzaine",
+          ".compteurs",
+          "main > .top"
+        ],
+        "axe": true
+      },
+      {
+        "nom": "accueil-rh",
+        "role": "RH et support",
+        "url": "/accueil",
+        "mesurer": [
+          ".liste-priorites > li",
+          ".quinzaine",
+          ".compteurs",
+          "main > .top"
+        ],
+        "axe": true
+      },
+      {
+        "nom": "accueil-senior-associate",
+        "role": "Senior Associate",
+        "url": "/accueil",
+        "mesurer": [
+          ".liste-priorites > li",
+          ".quinzaine",
+          ".compteurs",
+          "main > .top"
+        ],
+        "axe": true
+      },
+      {
+        "nom": "accueil-associate",
+        "role": "Associate",
+        "url": "/accueil",
+        "mesurer": [
+          ".liste-priorites > li",
+          ".quinzaine",
+          ".compteurs",
+          "main > .top"
+        ],
+        "axe": true
+      },
+      {
+        "nom": "accueil-implementation",
+        "role": "Implementation Associate",
+        "url": "/accueil",
+        "mesurer": [
+          ".liste-priorites > li",
+          ".quinzaine",
+          ".compteurs",
+          "main > .top"
+        ],
+        "axe": true
+      },
+      {
+        "nom": "accueil-stagiaire",
+        "role": "Stagiaire",
+        "url": "/accueil",
+        "mesurer": [
+          ".liste-priorites > li",
+          ".quinzaine",
+          ".compteurs",
+          "main > .top"
+        ],
+        "axe": true
+      },
+      {
+        "nom": "accueil-largeurs",
+        "role": "Gérante",
+        "url": "/accueil",
+        "largeurs": [
+          1920,
+          1100,
+          900,
+          768,
+          360
+        ],
+        "mesurer": [
+          ".liste-priorites > li",
+          ".quinzaine",
+          ".compteurs",
+          "main > .top"
+        ]
+      },
+      {
+        "nom": "echeances-gerante",
+        "role": "Gérante",
+        "url": "/accueil",
+        "apres": {
+          "etapes": [
+            {
+              "clic": ".quinzaine li:not(.auj) [data-echeance]"
+            }
+          ]
+        },
+        "avant": {
+          "etapes": [
+            {
+              "clic": "#onglet-1"
+            }
+          ]
+        },
+        "mesurer": [
+          ".visee",
+          ".liste-echeances li"
+        ]
+      },
+      {
+        "nom": "activite-gerante",
+        "role": "Gérante",
+        "url": "/accueil",
+        "etapes": [
+          {
+            "clic": "[role=tab]:last-child"
+          }
+        ],
+        "largeurs": [
+          1366
+        ]
+      },
+      {
+        "nom": "mouvement-bureau",
+        "role": "Responsable de bureau",
+        "url": "/accueil",
+        "cote": "apres",
+        "largeurs": [
+          1366,
+          390
+        ],
+        "mouvement": [
+          0,
+          120,
+          400
+        ]
+      }
+    ]
   }
 }

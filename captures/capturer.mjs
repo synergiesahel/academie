@@ -40,7 +40,7 @@ async function ouvrir(base, depot, sc, largeur) {
   const SB = env.match(/^VITE_SUPABASE_URL=(.+)$/m)[1].trim();
   const ds = jeuFictif(sc.role);
   const docs = Object.fromEntries([...ds.docs, ...(sc.docs || [])].map((d) => [d.path, { ...d, updated_at: "2026-12-01T00:00:00Z" }]));
-  const ctx = await nav.newContext({ viewport: { width: largeur, height: sc.hauteur || TAILLES[largeur] || 900 }, locale: "fr-FR", timezoneId: "Africa/Ndjamena", reducedMotion: "reduce", isMobile: false, hasTouch: largeur < 500 });
+  const ctx = await nav.newContext({ viewport: { width: largeur, height: sc.hauteur || TAILLES[largeur] || 900 }, locale: "fr-FR", timezoneId: "Africa/Ndjamena", reducedMotion: sc.mouvement ? "no-preference" : "reduce", isMobile: false, hasTouch: largeur < 500 });
   const exp = Math.floor(Date.now() / 1000) + 86400;
   const session = {
     access_token: b64u({ alg: "HS256", typ: "JWT" }) + "." + b64u({ sub: ds.uid, email: ds.email, role: "authenticated", aud: "authenticated", exp }) + ".sig",
@@ -130,8 +130,34 @@ async function faire({ cote, depot, base, S, largeur }) {
         return r.violations.flatMap((v) => v.nodes.map((n) => v.id + " " + n.target.join(" ")));
       });
     }
+    /* Mouvement : figé à des instants précis après une navigation, puis contrôle qu'un simple rendu ne le relance pas. */
+    let mouvement;
+    if (S.mouvement) {
+      const enCours = () => page.evaluate(() => document.getAnimations().map((a) => a.animationName).filter((n) => n && n.startsWith("echelle")));
+      await page.waitForTimeout(600);
+      const auRepos = await enCours();
+      await page.evaluate(() => {
+        dispatchEvent(new PopStateEvent("popstate"));
+        document.getAnimations().forEach((a) => a.pause());
+      });
+      const arrivee = await enCours();
+      for (const ms of S.mouvement) {
+        await page.evaluate((x) => document.getAnimations().forEach((a) => (a.currentTime = x)), ms);
+        await page.screenshot({ path: path.join(SORTIE, `${S.nom}-${largeur}-${ms}ms.png`) });
+      }
+      /* Un rendu sans changement de page : « Refuser » puis « Annuler » sur un congé réécrit #main par render(). */
+      await page.waitForTimeout(700);
+      const conge = page.locator("[data-dec='Refusée']").first();
+      const vieux = (await conge.count()) > 0;
+      if (vieux) {
+        await page.evaluate(() => { window.__ancien = document.querySelector(".quinzaine"); });
+        await conge.click();
+        await page.locator(".decider .btn.ghost").first().click();
+      }
+      mouvement = { auRepos, arrivee, apresRendu: await enCours(), rendueANouveau: vieux && (await page.evaluate(() => window.__ancien !== document.querySelector(".quinzaine"))) };
+    }
     if (!S.sansImage) await page.screenshot({ path: path.join(SORTIE, nom), fullPage: !!S.entiere });
-    rapport.push({ nom, role: S.role, ...mesures, ...(sansIntitule ? { sansIntitule } : {}), erreurs });
+    rapport.push({ nom, role: S.role, ...mesures, ...(sansIntitule ? { sansIntitule } : {}), ...(mouvement ? { mouvement } : {}), erreurs });
     await ctx.close();
   } catch (e) {
     rapport.push({ nom, role: S.role, echec: String(e).slice(0, 600) });
