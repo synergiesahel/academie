@@ -74,10 +74,7 @@
   "role": "Associate",
   "adresse": "/actions",
   "debordementPage": 0,
-  "tableauxQuiDefilent": [
-   "tw 670/342",
-   "tw 670/342"
-  ],
+  "tableauxQuiDefilent": [],
   "vus": {
    ".a-decider li": {
     "nombre": 0,
@@ -88,20 +85,20 @@
     "nombre": 3,
     "entiersAlEcran": 3,
     "premier": {
-     "top": 387,
-     "bottom": 418,
-     "left": 34,
-     "right": 178
+     "top": 375,
+     "bottom": 406,
+     "left": 40,
+     "right": 314
     }
    },
    ".sous summary": {
     "nombre": 3,
-    "entiersAlEcran": 2,
+    "entiersAlEcran": 1,
     "premier": {
-     "top": -196,
-     "bottom": -165,
-     "left": 34,
-     "right": 175
+     "top": -1050,
+     "bottom": -1019,
+     "left": 40,
+     "right": 181
     }
    }
   },
@@ -300,10 +297,7 @@
   "role": "Associate",
   "adresse": "/actions",
   "debordementPage": 0,
-  "tableauxQuiDefilent": [
-   "tw 670/342",
-   "tw 670/342"
-  ],
+  "tableauxQuiDefilent": [],
   "vus": {
    ".a-decider li": {
     "nombre": 1,
@@ -319,20 +313,20 @@
     "nombre": 2,
     "entiersAlEcran": 0,
     "premier": {
-     "top": 1838,
-     "bottom": 1869,
-     "left": 34,
-     "right": 178
+     "top": 2763,
+     "bottom": 2794,
+     "left": 40,
+     "right": 314
     }
    },
    ".sous summary": {
     "nombre": 3,
     "entiersAlEcran": 0,
     "premier": {
-     "top": 1256,
-     "bottom": 1286,
-     "left": 34,
-     "right": 175
+     "top": 1338,
+     "bottom": 1369,
+     "left": 40,
+     "right": 181
     }
    }
   },
@@ -536,19 +530,16 @@
   "role": "Gérante",
   "adresse": "/actions",
   "debordementPage": 0,
-  "tableauxQuiDefilent": [
-   "tw 670/342",
-   "tw 684/342"
-  ],
+  "tableauxQuiDefilent": [],
   "vus": {
    ".sous .attente": {
     "nombre": 1,
     "entiersAlEcran": 1,
     "premier": {
-     "top": 357,
-     "bottom": 431,
-     "left": 34,
-     "right": 192
+     "top": 406,
+     "bottom": 459,
+     "left": 40,
+     "right": 314
     }
    }
   },
