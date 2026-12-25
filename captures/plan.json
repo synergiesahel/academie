@@ -1861,7 +1861,6 @@
       }
     ]
   },
-<<<<<<< Updated upstream
   "fiches-de-poste": {
     "avant": "main",
     "apres": "aide/fiches-de-poste",
@@ -2123,7 +2122,10 @@
           "section.subsec:not([hidden]) .panel",
           "[role=tab]",
           ".rubriques a[href$='fiches-de-poste']"
-=======
+        ]
+      }
+    ]
+  },
   "t8": {
     "avant": "400d537",
     "apres": "parcours/t8-sous-pages-allegees",
@@ -2696,7 +2698,6 @@
           ".subtabs-liste [role=tab]",
           ".subtabs-pas",
           "section.subsec:not([hidden]) > .subsuite"
->>>>>>> Stashed changes
         ]
       }
     ]
