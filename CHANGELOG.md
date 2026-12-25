@@ -1,5 +1,11 @@
 # Journal des modifications
 
+## Sous-pages allégées (à paraître)
+
+- Sur ordinateur, les sous-pages se parcourent par les onglets et les touches gauche et droite. Le compteur « 1 / 4 », ses flèches et le bouton « Suivant » n'y sont plus affichés.
+- Les onglets passent à la ligne quand ils sont nombreux (Parcours, Accès et rôles) : tous restent visibles, en un clic.
+- Sur téléphone, rien ne change : glissement horizontal, flèches et « Suivant ».
+
 ## Fiches de poste (à paraître)
 
 - Aide : nouvelle rubrique « Fiches de poste », en lecture pour tous les rôles. Une sous-page pour chacun des cinq postes de direction : mission, responsabilités, décisions prises seul, accords à obtenir, résultats suivis.

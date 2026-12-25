@@ -8,7 +8,8 @@ import { head } from "../../ui/page-header.js";
 export function vGuide() {
   return (
     head("Mode d'emploi", "Qui fait quoi dans l'académie.") +
-    `<div class="grid2">
+    `<p class="sub" style="margin-bottom:24px">Dans une rubrique, les onglets ouvrent chaque sous-page. Sur ordinateur, les touches gauche et droite passent de l'une à l'autre ; sur téléphone, un glissement ou les flèches.</p>
+  <div class="grid2">
   <div class="panel"><h3>Consultant</h3><p>Chaque mois, suivre les formations en ligne (jour 1), puis l'atelier interne (jour 2). Dans <a href="${pathOf("fiche")}" data-go="fiche">Fiche consultant</a>, choisir son nom, passer chaque élément à « Terminé », saisir la date et indiquer si l'attestation est déposée.</p></div>
   <div class="panel"><h3>Senior associate et coach</h3><p>Noter de 1 à 4 les livrables des ateliers avec la grille du toolkit. Lire le diagnostic automatique avant chaque entretien et fixer un plan de rattrapage pour tout feu rouge. Suivre son équipe dans le tableau « Par coach ».</p></div>
   <div class="panel"><h3>Direction</h3><p>Tenir à jour l'équipe et les paramètres (dates, pondérations, seuils). Vérifier le contrôle qualité chaque mois et repérer les modules dont plus de 30 % des notes sont à 1 ou 2 : c'est le module qu'il faut revoir.</p></div>
