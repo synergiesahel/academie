@@ -1860,5 +1860,125 @@
         "sansImage": true
       }
     ]
+  },
+  "fiches-de-poste": {
+    "avant": "main",
+    "apres": "aide/fiches-de-poste",
+    "scenarios": [
+      {
+        "nom": "1-direction-generale",
+        "role": "Direction",
+        "url": "/references/fiches-de-poste",
+        "cote": "apres",
+        "entiere": true,
+        "axe": true,
+        "mesurer": [
+          "[role=tab][aria-selected=true]",
+          "section.subsec:not([hidden]) h3",
+          "section.subsec:not([hidden]) li",
+          "section.subsec:not([hidden]) .panel",
+          "[role=tab]",
+          ".rubriques a[href$='fiches-de-poste']"
+        ]
+      },
+      {
+        "nom": "2-programmes",
+        "role": "Direction",
+        "url": "/references/fiches-de-poste",
+        "cote": "apres",
+        "etapes": [
+          {
+            "clic": "#onglet-1"
+          }
+        ],
+        "entiere": true,
+        "axe": true,
+        "mesurer": [
+          "[role=tab][aria-selected=true]",
+          "section.subsec:not([hidden]) h3",
+          "section.subsec:not([hidden]) li",
+          "section.subsec:not([hidden]) .panel",
+          "[role=tab]",
+          ".rubriques a[href$='fiches-de-poste']"
+        ]
+      },
+      {
+        "nom": "3-numerique",
+        "role": "Direction",
+        "url": "/references/fiches-de-poste",
+        "cote": "apres",
+        "etapes": [
+          {
+            "clic": "#onglet-2"
+          }
+        ],
+        "entiere": true,
+        "axe": true,
+        "mesurer": [
+          "[role=tab][aria-selected=true]",
+          "section.subsec:not([hidden]) h3",
+          "section.subsec:not([hidden]) li",
+          "section.subsec:not([hidden]) .panel",
+          "[role=tab]",
+          ".rubriques a[href$='fiches-de-poste']"
+        ]
+      },
+      {
+        "nom": "4-partenariats",
+        "role": "Direction",
+        "url": "/references/fiches-de-poste",
+        "cote": "apres",
+        "etapes": [
+          {
+            "clic": "#onglet-3"
+          }
+        ],
+        "entiere": true,
+        "axe": true,
+        "mesurer": [
+          "[role=tab][aria-selected=true]",
+          "section.subsec:not([hidden]) h3",
+          "section.subsec:not([hidden]) li",
+          "section.subsec:not([hidden]) .panel",
+          "[role=tab]",
+          ".rubriques a[href$='fiches-de-poste']"
+        ]
+      },
+      {
+        "nom": "5-operations",
+        "role": "Direction",
+        "url": "/references/fiches-de-poste",
+        "cote": "apres",
+        "etapes": [
+          {
+            "clic": "#onglet-4"
+          }
+        ],
+        "entiere": true,
+        "axe": true,
+        "mesurer": [
+          "[role=tab][aria-selected=true]",
+          "section.subsec:not([hidden]) h3",
+          "section.subsec:not([hidden]) li",
+          "section.subsec:not([hidden]) .panel",
+          "[role=tab]",
+          ".rubriques a[href$='fiches-de-poste']"
+        ]
+      },
+      {
+        "nom": "6-stagiaire",
+        "role": "Stagiaire",
+        "url": "/references/fiches-de-poste",
+        "cote": "apres",
+        "mesurer": [
+          "[role=tab][aria-selected=true]",
+          "section.subsec:not([hidden]) h3",
+          "section.subsec:not([hidden]) li",
+          "section.subsec:not([hidden]) .panel",
+          "[role=tab]",
+          ".rubriques a[href$='fiches-de-poste']"
+        ]
+      }
+    ]
   }
 }
