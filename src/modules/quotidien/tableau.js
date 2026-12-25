@@ -56,7 +56,7 @@ export function vTableau() {
   h += `<div class="grid2"><div><h2>Par grade</h2><div class="tw cartes"><table><thead><tr><th>Grade</th><th class="num">Effectif</th><th class="num">Achèvement</th><th class="num">Note</th><th class="num">Score moyen</th></tr></thead><tbody>`;
   for (const g of GRADES) {
     const R = rows.filter((r) => r.c.grade === g);
-    if (!R.length && g === "Implementation Associate") continue;
+    if (!R.length && !["Associate", "Senior Associate"].includes(g)) continue;
     const d = R.reduce((a, r) => a + r.m.due, 0),
       dd = R.reduce((a, r) => a + r.m.doneDue, 0);
     const nt = avg(R.flatMap((r) => notesOf(r.c)));

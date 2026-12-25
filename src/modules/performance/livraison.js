@@ -2,7 +2,7 @@
  * Livraison et performance · priorités de livraison
  * Priorité, trajectoire et graphique de chaque personne. Écrit dans livraison.
  */
-import { MOIS } from "../../config/constants.js";
+import { gradeSenior, MOIS } from "../../config/constants.js";
 import { patchDoc, selfPatch } from "../../core/data.js";
 import { $ } from "../../core/dom.js";
 import { esc, fr, moisLab, shiftM, todayIso } from "../../core/format.js";
@@ -19,7 +19,7 @@ function livMonths() {
   const s = (S.settings.start || todayIso()).slice(0, 7);
   return Array.from({ length: 12 }, (_, i) => shiftM(s, i));
 }
-/* Porteurs d'une priorité : l'équipe de direction, puis les senior associates. */
+/* Porteurs d'une priorité : l'équipe de direction, puis les grades seniors. */
 const DIRECTION = ["Gérante", "Direction", "Responsable de bureau"];
 function roleDe(t) {
   if (DIRECTION.includes(t.grade)) return t.grade;
@@ -34,7 +34,7 @@ export function porteursLivraison() {
   for (const t of S.team) {
     const r = roleDe(t);
     if (DIRECTION.includes(r)) dir.push({ t, fonction: r });
-    else if (t.grade === "Senior Associate") sen.push({ t, fonction: "Senior Associate" });
+    else if (gradeSenior(t.grade)) sen.push({ t, fonction: t.grade });
   }
   dir.sort((a, b) => DIRECTION.indexOf(a.fonction) - DIRECTION.indexOf(b.fonction));
   return [...dir, ...sen];
@@ -102,14 +102,14 @@ export function vLivraison() {
     RO0 = !S.live || S.canWrite === false;
   let h = head(
     "Priorités de livraison",
-    "Dès le premier mois, chaque membre de l'équipe de direction (Gérante, Direction, responsables de bureau) et chaque senior associate porte une priorité réelle : un résultat chiffré et daté d'une mission en cours ou une priorité du cabinet. Chacun saisit la trajectoire prévue, le réalisé de chaque mois et son jugement sur la probabilité de livraison. Les ateliers du parcours s'appliquent à cette priorité.",
+    "Dès le premier mois, chaque membre de l'équipe de direction (Gérante, Direction, responsables de bureau) et chaque personne d'un grade senior (Senior Associate, Chef de projet, Responsable de programme) porte une priorité réelle : un résultat chiffré et daté d'une mission en cours ou une priorité du cabinet. Chacun saisit la trajectoire prévue, le réalisé de chaque mois et son jugement sur la probabilité de livraison. Les ateliers du parcours s'appliquent à cette priorité.",
   );
   const st = porteurs.map(({ t, fonction }) => ({ t, fonction, L: S.livr[t.id], s: livState(S.livr[t.id]) }));
   const on = st.filter((x) => x.s && x.s.on === true).length,
     off = st.filter((x) => x.s && x.s.on === false).length,
     none = st.filter((x) => !x.L || !x.L.priorite).length;
-  h += `<div class="tiles">${tile("Priorités prises en charge", `${seniors.length - none}/${seniors.length}`, none ? "Orange" : "Vert", "direction et senior associates")}${tile("Sur la trajectoire", String(on), "Vert", "dernier mois saisi")}${tile("En retard sur la trajectoire", String(off), off ? "Rouge" : "Vert", "à traiter en revue")}</div>`;
-  h += `<div class="tw"><table><thead><tr><th>Porteur</th><th>Priorité</th><th>Indicateur</th><th class="num">Départ</th><th class="num">Cible</th><th>Dernier mois</th><th class="num">Prévu</th><th class="num">Réalisé</th><th>Position</th><th>Probabilité</th></tr></thead><tbody>${st.map(({ t, fonction, L, s }) => `<tr class="click" data-lsel="${esc(t.id)}"><td><span class="tag">${esc(t.id)}</span> ${esc(t.nom)}<div class="small muted">${esc(fonction)}</div></td><td>${L && L.priorite ? esc(L.priorite) : '<span class="muted">non définie</span>'}</td><td class="small">${esc((L && L.indicateur) || "")}</td><td class="num">${esc((L && L.depart) || "")}</td><td class="num">${esc((L && L.cible) || "")}${L && L.echeance ? `<div class="small muted">${fr(L.echeance)}</div>` : ""}</td><td>${s && s.last ? esc(moisLab(s.last.m)) : "–"}</td><td class="num">${s && s.last && s.last.p != null ? s.last.p : "–"}</td><td class="num">${s && s.last ? s.last.r : "–"}</td><td>${s && s.on != null ? `<span class="pill ${s.on ? "Vert" : "Rouge"}">${s.on ? "sur la trajectoire" : "en retard"}</span>` : '<span class="muted">–</span>'}</td><td>${L && L.proba ? `<span class="pill ${PCLS[L.proba]}">${esc(L.proba)}</span>` : '<span class="muted">–</span>'}</td></tr>`).join("") || `<tr><td colspan="10" class="muted">Aucun membre de la direction ni senior associate dans l'équipe.</td></tr>`}</tbody></table></div>`;
+  h += `<div class="tiles">${tile("Priorités prises en charge", `${seniors.length - none}/${seniors.length}`, none ? "Orange" : "Vert", "direction et grades seniors")}${tile("Sur la trajectoire", String(on), "Vert", "dernier mois saisi")}${tile("En retard sur la trajectoire", String(off), off ? "Rouge" : "Vert", "à traiter en revue")}</div>`;
+  h += `<div class="tw"><table><thead><tr><th>Porteur</th><th>Priorité</th><th>Indicateur</th><th class="num">Départ</th><th class="num">Cible</th><th>Dernier mois</th><th class="num">Prévu</th><th class="num">Réalisé</th><th>Position</th><th>Probabilité</th></tr></thead><tbody>${st.map(({ t, fonction, L, s }) => `<tr class="click" data-lsel="${esc(t.id)}"><td><span class="tag">${esc(t.id)}</span> ${esc(t.nom)}<div class="small muted">${esc(fonction)}</div></td><td>${L && L.priorite ? esc(L.priorite) : '<span class="muted">non définie</span>'}</td><td class="small">${esc((L && L.indicateur) || "")}</td><td class="num">${esc((L && L.depart) || "")}</td><td class="num">${esc((L && L.cible) || "")}${L && L.echeance ? `<div class="small muted">${fr(L.echeance)}</div>` : ""}</td><td>${s && s.last ? esc(moisLab(s.last.m)) : "–"}</td><td class="num">${s && s.last && s.last.p != null ? s.last.p : "–"}</td><td class="num">${s && s.last ? s.last.r : "–"}</td><td>${s && s.on != null ? `<span class="pill ${s.on ? "Vert" : "Rouge"}">${s.on ? "sur la trajectoire" : "en retard"}</span>` : '<span class="muted">–</span>'}</td><td>${L && L.proba ? `<span class="pill ${PCLS[L.proba]}">${esc(L.proba)}</span>` : '<span class="muted">–</span>'}</td></tr>`).join("") || `<tr><td colspan="10" class="muted">Aucun membre de la direction ni grade senior dans l'équipe.</td></tr>`}</tbody></table></div>`;
   const cid = S.lsel && seniors.some((t) => t.id === S.lsel) ? S.lsel : null;
   if (cid) {
     const ro = RO0 || !canEditFor(cid),
