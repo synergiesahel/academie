@@ -9,6 +9,13 @@
 - Les changements reçus au même moment donnent une seule relecture par collection. Les longs tableaux sont repliés avant la mise en page.
 - Aucun changement de la base, des droits ni des écrans.
 
+## Grades (à paraître)
+
+- Deux grades de plus : Chef de projet et Responsable de programme. Ils se choisissent dans Personnes et à l'ouverture d'un poste, et ont leur ligne dans le tableau « Par grade » dès qu'une personne les porte.
+- Tous deux suivent le parcours de formation Senior Associate, avec une priorité de livraison à tenir. L'attestation de formation garde le grade exact et cite le parcours Senior Associate.
+- Les formulaires lisent une seule liste de grades (`GRADES`, `src/config/constants.js`) ; « Ajouter un consultant » propose donc aussi Implementation Associate.
+- Aucun changement de la base ni des droits : le rôle, qui ouvre les rubriques, se règle toujours dans Accès.
+
 ## 3.3.0 (circuits de validation)
 
 - Trésorerie : un paiement, un virement ou une annulation attend une signature. La gérante signe chaque opération, la direction signe celles de la gérante ; au-dessus d'un montant fixé dans Comptes, les deux signent. Un refus garde son motif.

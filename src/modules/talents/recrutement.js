@@ -4,7 +4,7 @@
  * postes, puis rh et team à l'embauche.
  */
 import { blocSignature } from "../../core/signature.js";
-import { COMPS, ROUTES } from "../../config/constants.js";
+import { COMPS, GRADES, ROUTES } from "../../config/constants.js";
 import { $ } from "../../core/dom.js";
 import { manque } from "../../core/cabinet.js";
 import { dateDoc, esc, fr, n1, pluriel, todayIso } from "../../core/format.js";
@@ -108,7 +108,7 @@ export function vRecrutement() {
       })
       .join("") || `<tr><td colspan="13" class="muted">Aucun poste ouvert.</td></tr>`
   }</tbody></table></div>
-  <div class="panel" style="margin-top:10px"><div class="champs"><label>Intitulé du poste <input id="npT"></label><label>Grade <select id="npG"><option>Implementation Associate</option><option selected>Associate</option><option>Senior Associate</option></select></label><label>Pôle <input id="npP"></label></div><div class="row" style="margin-top:14px"><button type="button" class="btn" id="npAdd" aria-label="Ajouter le poste">Ajouter</button><span class="small" id="npMsg"></span></div></div>`;
+  <div class="panel" style="margin-top:10px"><div class="champs"><label>Intitulé du poste <input id="npT"></label><label>Grade <select id="npG">${GRADES.map((g) => `<option ${g === "Associate" ? "selected" : ""}>${g}</option>`).join("")}</select></label><label>Pôle <input id="npP"></label></div><div class="row" style="margin-top:14px"><button type="button" class="btn" id="npAdd" aria-label="Ajouter le poste">Ajouter</button><span class="small" id="npMsg"></span></div></div>`;
   h += `<h2>Candidats</h2><div class="tw"><table><thead><tr><th>Candidat</th><th>Poste</th><th>Voie</th><th>Étape en cours</th><th class="num">Grille</th><th>Feu</th><th>Décision</th></tr></thead><tbody>${
     C.map((c) => {
       const p = S.postes.find((x) => x.id === c.poste);

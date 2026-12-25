@@ -31,7 +31,18 @@ export const MOIS = [
   "décembre",
 ];
 export const STATUTS = ["À faire", "En cours", "Terminé"];
-export const GRADES = ["Implementation Associate", "Associate", "Senior Associate"];
+export const GRADES = [
+  "Implementation Associate",
+  "Associate",
+  "Senior Associate",
+  "Chef de projet",
+  "Responsable de programme",
+];
+/* Parcours de formation d'un grade, quand il ne porte pas le nom du grade. */
+const PARCOURS_DU_GRADE = { "Chef de projet": "Senior Associate", "Responsable de programme": "Senior Associate" };
+export const parcoursDe = (grade) => PARCOURS_DU_GRADE[grade] || grade;
+/** Grades seniors : même parcours et mêmes attentes (priorité de livraison, encadrement). */
+export const gradeSenior = (grade) => parcoursDe(grade) === "Senior Associate";
 /* ---------- Ressources humaines ---------- */
 export const JOURS = ["lun", "mar", "mer", "jeu", "ven"],
   JLAB = { lun: "Lundi", mar: "Mardi", mer: "Mercredi", jeu: "Jeudi", ven: "Vendredi" };
