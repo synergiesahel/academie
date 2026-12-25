@@ -130,7 +130,7 @@ async function faire({ cote, depot, base, S, largeur }) {
         return r.violations.flatMap((v) => v.nodes.map((n) => v.id + " " + n.target.join(" ")));
       });
     }
-    await page.screenshot({ path: path.join(SORTIE, nom), fullPage: !!S.entiere });
+    if (!S.sansImage) await page.screenshot({ path: path.join(SORTIE, nom), fullPage: !!S.entiere });
     rapport.push({ nom, role: S.role, ...mesures, ...(sansIntitule ? { sansIntitule } : {}), erreurs });
     await ctx.close();
   } catch (e) {

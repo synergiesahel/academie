@@ -935,5 +935,930 @@
         "url": "/performance/fiche?de=C06"
       }
     ]
+  },
+  "t11": {
+    "avant": "08c2030",
+    "apres": "parcours/t11-total-unique",
+    "scenarios": [
+      {
+        "nom": "accueil-gerante",
+        "role": "Gérante",
+        "url": "/accueil",
+        "largeurs": [
+          1366,
+          1047,
+          390
+        ]
+      },
+      {
+        "nom": "accueil-direction",
+        "role": "Direction",
+        "url": "/accueil",
+        "largeurs": [
+          1047
+        ]
+      },
+      {
+        "nom": "accueil-bureau",
+        "role": "Responsable de bureau",
+        "url": "/accueil",
+        "largeurs": [
+          1047
+        ]
+      },
+      {
+        "nom": "accueil-rh",
+        "role": "RH et support",
+        "url": "/accueil",
+        "largeurs": [
+          1047
+        ]
+      },
+      {
+        "nom": "accueil-senior-associate",
+        "role": "Senior Associate",
+        "url": "/accueil",
+        "largeurs": [
+          1047
+        ]
+      },
+      {
+        "nom": "accueil-associate",
+        "role": "Associate",
+        "url": "/accueil",
+        "largeurs": [
+          1366,
+          1047,
+          390
+        ]
+      },
+      {
+        "nom": "accueil-implementation",
+        "role": "Implementation Associate",
+        "url": "/accueil",
+        "largeurs": [
+          1047
+        ]
+      },
+      {
+        "nom": "accueil-stagiaire",
+        "role": "Stagiaire",
+        "url": "/accueil",
+        "largeurs": [
+          1047
+        ]
+      }
+    ]
+  },
+  "t12": {
+    "avant": "08c2030",
+    "apres": "parcours/t12-libelles-et-champs",
+    "scenarios": [
+      {
+        "nom": "accueil-gerante",
+        "role": "Gérante",
+        "url": "/accueil",
+        "axe": true
+      },
+      {
+        "nom": "fiche-associate",
+        "role": "Associate",
+        "url": "/performance/fiche?de=C06",
+        "axe": true
+      },
+      {
+        "nom": "acces-gerante",
+        "role": "Gérante",
+        "url": "/administration/acces",
+        "entiere": true,
+        "axe": true
+      },
+      {
+        "nom": "recrutement-rh",
+        "role": "RH et support",
+        "url": "/talents/recrutement",
+        "entiere": true,
+        "axe": true
+      },
+      {
+        "nom": "introuvable-associate",
+        "role": "Associate",
+        "url": "/adresse-inconnue"
+      },
+      {
+        "nom": "axe-gerante-accueil",
+        "role": "Gérante",
+        "url": "/accueil",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-gerante-tableau",
+        "role": "Gérante",
+        "url": "/tableau-de-bord",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-gerante-actions",
+        "role": "Gérante",
+        "url": "/actions",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-gerante-presence",
+        "role": "Gérante",
+        "url": "/presence",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-gerante-conges",
+        "role": "Gérante",
+        "url": "/conges",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-gerante-livraison",
+        "role": "Gérante",
+        "url": "/performance/livraison",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-gerante-fiche",
+        "role": "Gérante",
+        "url": "/performance/fiche",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-gerante-feux",
+        "role": "Gérante",
+        "url": "/performance/feux-tricolores",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-gerante-qualite",
+        "role": "Gérante",
+        "url": "/performance/controle-qualite",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-gerante-evaluation",
+        "role": "Gérante",
+        "url": "/performance/evaluation",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-gerante-parcours",
+        "role": "Gérante",
+        "url": "/formation/parcours",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-gerante-toolkits",
+        "role": "Gérante",
+        "url": "/formation/toolkits",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-gerante-outils",
+        "role": "Gérante",
+        "url": "/formation/outils",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-gerante-catalogue",
+        "role": "Gérante",
+        "url": "/formation/catalogue",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-gerante-programmes",
+        "role": "Gérante",
+        "url": "/formation/programmes",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-gerante-recrutement",
+        "role": "Gérante",
+        "url": "/talents/recrutement",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-gerante-contrats",
+        "role": "Gérante",
+        "url": "/talents/contrats",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-gerante-fins",
+        "role": "Gérante",
+        "url": "/talents/fins-de-contrat",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-gerante-renouvellement",
+        "role": "Gérante",
+        "url": "/talents/renouvellements",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-gerante-attestations",
+        "role": "Gérante",
+        "url": "/documents/attestations",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-gerante-registre",
+        "role": "Gérante",
+        "url": "/documents/registre",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-gerante-signature",
+        "role": "Gérante",
+        "url": "/documents/signature",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-gerante-paie",
+        "role": "Gérante",
+        "url": "/documents/paie",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-gerante-tresorerie",
+        "role": "Gérante",
+        "url": "/comptabilite/tresorerie",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-gerante-achats",
+        "role": "Gérante",
+        "url": "/comptabilite/achats",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-gerante-factures",
+        "role": "Gérante",
+        "url": "/comptabilite/factures",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-gerante-immobilisations",
+        "role": "Gérante",
+        "url": "/comptabilite/immobilisations",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-gerante-ecritures",
+        "role": "Gérante",
+        "url": "/comptabilite/ecritures",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-gerante-resultat",
+        "role": "Gérante",
+        "url": "/comptabilite/resultat",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-gerante-comptes",
+        "role": "Gérante",
+        "url": "/comptabilite/comptes",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-gerante-acces",
+        "role": "Gérante",
+        "url": "/administration/acces",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-gerante-validations",
+        "role": "Gérante",
+        "url": "/administration/validations",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-gerante-journal",
+        "role": "Gérante",
+        "url": "/administration/journal",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-gerante-equipe",
+        "role": "Gérante",
+        "url": "/administration/equipe",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-gerante-parametres",
+        "role": "Gérante",
+        "url": "/administration/parametres",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-gerante-reglement",
+        "role": "Gérante",
+        "url": "/references/reglement-interieur",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-gerante-guide",
+        "role": "Gérante",
+        "url": "/references/mode-d-emploi",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-senior-associate-accueil",
+        "role": "Senior Associate",
+        "url": "/accueil",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-senior-associate-tableau",
+        "role": "Senior Associate",
+        "url": "/tableau-de-bord",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-senior-associate-actions",
+        "role": "Senior Associate",
+        "url": "/actions",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-senior-associate-presence",
+        "role": "Senior Associate",
+        "url": "/presence",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-senior-associate-conges",
+        "role": "Senior Associate",
+        "url": "/conges",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-senior-associate-livraison",
+        "role": "Senior Associate",
+        "url": "/performance/livraison",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-senior-associate-fiche",
+        "role": "Senior Associate",
+        "url": "/performance/fiche",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-senior-associate-feux",
+        "role": "Senior Associate",
+        "url": "/performance/feux-tricolores",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-senior-associate-qualite",
+        "role": "Senior Associate",
+        "url": "/performance/controle-qualite",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-senior-associate-evaluation",
+        "role": "Senior Associate",
+        "url": "/performance/evaluation",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-senior-associate-parcours",
+        "role": "Senior Associate",
+        "url": "/formation/parcours",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-senior-associate-toolkits",
+        "role": "Senior Associate",
+        "url": "/formation/toolkits",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-senior-associate-outils",
+        "role": "Senior Associate",
+        "url": "/formation/outils",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-senior-associate-catalogue",
+        "role": "Senior Associate",
+        "url": "/formation/catalogue",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-senior-associate-programmes",
+        "role": "Senior Associate",
+        "url": "/formation/programmes",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-senior-associate-recrutement",
+        "role": "Senior Associate",
+        "url": "/talents/recrutement",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-senior-associate-contrats",
+        "role": "Senior Associate",
+        "url": "/talents/contrats",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-senior-associate-fins",
+        "role": "Senior Associate",
+        "url": "/talents/fins-de-contrat",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-senior-associate-renouvellement",
+        "role": "Senior Associate",
+        "url": "/talents/renouvellements",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-senior-associate-attestations",
+        "role": "Senior Associate",
+        "url": "/documents/attestations",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-senior-associate-registre",
+        "role": "Senior Associate",
+        "url": "/documents/registre",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-senior-associate-signature",
+        "role": "Senior Associate",
+        "url": "/documents/signature",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-senior-associate-paie",
+        "role": "Senior Associate",
+        "url": "/documents/paie",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-senior-associate-tresorerie",
+        "role": "Senior Associate",
+        "url": "/comptabilite/tresorerie",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-senior-associate-achats",
+        "role": "Senior Associate",
+        "url": "/comptabilite/achats",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-senior-associate-factures",
+        "role": "Senior Associate",
+        "url": "/comptabilite/factures",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-senior-associate-immobilisations",
+        "role": "Senior Associate",
+        "url": "/comptabilite/immobilisations",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-senior-associate-ecritures",
+        "role": "Senior Associate",
+        "url": "/comptabilite/ecritures",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-senior-associate-resultat",
+        "role": "Senior Associate",
+        "url": "/comptabilite/resultat",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-senior-associate-comptes",
+        "role": "Senior Associate",
+        "url": "/comptabilite/comptes",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-senior-associate-acces",
+        "role": "Senior Associate",
+        "url": "/administration/acces",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-senior-associate-validations",
+        "role": "Senior Associate",
+        "url": "/administration/validations",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-senior-associate-journal",
+        "role": "Senior Associate",
+        "url": "/administration/journal",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-senior-associate-equipe",
+        "role": "Senior Associate",
+        "url": "/administration/equipe",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-senior-associate-parametres",
+        "role": "Senior Associate",
+        "url": "/administration/parametres",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-senior-associate-reglement",
+        "role": "Senior Associate",
+        "url": "/references/reglement-interieur",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      },
+      {
+        "nom": "axe-senior-associate-guide",
+        "role": "Senior Associate",
+        "url": "/references/mode-d-emploi",
+        "largeurs": [
+          1047
+        ],
+        "cote": "apres",
+        "axe": true,
+        "sansImage": true
+      }
+    ]
   }
 }
