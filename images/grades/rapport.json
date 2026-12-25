@@ -1,0 +1,534 @@
+[
+ {
+  "nom": "ajouter-gerante-1047-apres.png",
+  "role": "Gérante",
+  "adresse": "/administration/equipe",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "ajouter-gerante-1047-avant.png",
+  "role": "Gérante",
+  "adresse": "/administration/equipe",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "ajouter-gerante-1366-apres.png",
+  "role": "Gérante",
+  "adresse": "/administration/equipe",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "ajouter-gerante-1366-avant.png",
+  "role": "Gérante",
+  "adresse": "/administration/equipe",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "ajouter-gerante-390-apres.png",
+  "role": "Gérante",
+  "adresse": "/administration/equipe",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "ajouter-gerante-390-avant.png",
+  "role": "Gérante",
+  "adresse": "/administration/equipe",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-senior-associate-1047-apres.png",
+  "role": "Senior Associate",
+  "adresse": "/performance/fiche?de=C05",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-senior-associate-1047-avant.png",
+  "role": "Senior Associate",
+  "adresse": "/performance/fiche?de=C05",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-senior-associate-1366-apres.png",
+  "role": "Senior Associate",
+  "adresse": "/performance/fiche?de=C05",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-senior-associate-1366-avant.png",
+  "role": "Senior Associate",
+  "adresse": "/performance/fiche?de=C05",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-senior-associate-390-apres.png",
+  "role": "Senior Associate",
+  "adresse": "/performance/fiche?de=C05",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 368/342"
+  ],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-senior-associate-390-avant.png",
+  "role": "Senior Associate",
+  "adresse": "/performance/fiche?de=C05",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 368/342"
+  ],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "livraison-direction-1047-apres.png",
+  "role": "Direction",
+  "adresse": "/performance/livraison",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 856/699"
+  ],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "livraison-direction-1047-avant.png",
+  "role": "Direction",
+  "adresse": "/performance/livraison",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 856/699"
+  ],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "livraison-direction-1366-apres.png",
+  "role": "Direction",
+  "adresse": "/performance/livraison",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "livraison-direction-1366-avant.png",
+  "role": "Direction",
+  "adresse": "/performance/livraison",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "livraison-direction-390-apres.png",
+  "role": "Direction",
+  "adresse": "/performance/livraison",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 856/342"
+  ],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "livraison-direction-390-avant.png",
+  "role": "Direction",
+  "adresse": "/performance/livraison",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 856/342"
+  ],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "parcours-senior-associate-1047-apres.png",
+  "role": "Senior Associate",
+  "adresse": "/formation/parcours",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "parcours-senior-associate-1047-avant.png",
+  "role": "Senior Associate",
+  "adresse": "/formation/parcours",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "parcours-senior-associate-1366-apres.png",
+  "role": "Senior Associate",
+  "adresse": "/formation/parcours",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "parcours-senior-associate-1366-avant.png",
+  "role": "Senior Associate",
+  "adresse": "/formation/parcours",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "parcours-senior-associate-390-apres.png",
+  "role": "Senior Associate",
+  "adresse": "/formation/parcours",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "parcours-senior-associate-390-avant.png",
+  "role": "Senior Associate",
+  "adresse": "/formation/parcours",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "personnes-gerante-1047-apres.png",
+  "role": "Gérante",
+  "adresse": "/administration/equipe",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   "[data-f='grade']": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 280,
+     "bottom": 317,
+     "left": 652,
+     "right": 1023
+    }
+   }
+  },
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "personnes-gerante-1047-avant.png",
+  "role": "Gérante",
+  "adresse": "/administration/equipe",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   "[data-f='grade']": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 280,
+     "bottom": 317,
+     "left": 652,
+     "right": 1023
+    }
+   }
+  },
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "personnes-gerante-1366-apres.png",
+  "role": "Gérante",
+  "adresse": "/administration/equipe",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   "[data-f='grade']": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 280,
+     "bottom": 317,
+     "left": 971,
+     "right": 1342
+    }
+   }
+  },
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "personnes-gerante-1366-avant.png",
+  "role": "Gérante",
+  "adresse": "/administration/equipe",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   "[data-f='grade']": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 280,
+     "bottom": 317,
+     "left": 971,
+     "right": 1342
+    }
+   }
+  },
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "personnes-gerante-390-apres.png",
+  "role": "Gérante",
+  "adresse": "/administration/equipe",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   "[data-f='grade']": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 280,
+     "bottom": 317,
+     "left": 25,
+     "right": 366
+    }
+   }
+  },
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "personnes-gerante-390-avant.png",
+  "role": "Gérante",
+  "adresse": "/administration/equipe",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   "[data-f='grade']": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 280,
+     "bottom": 317,
+     "left": 25,
+     "right": 366
+    }
+   }
+  },
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "poste-gerante-1047-apres.png",
+  "role": "Gérante",
+  "adresse": "/talents/recrutement",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   "#npG": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 584,
+     "bottom": 621,
+     "left": 665,
+     "right": 983
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "poste-gerante-1047-avant.png",
+  "role": "Gérante",
+  "adresse": "/talents/recrutement",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   "#npG": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 584,
+     "bottom": 621,
+     "left": 665,
+     "right": 983
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "poste-gerante-1366-apres.png",
+  "role": "Gérante",
+  "adresse": "/talents/recrutement",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   "#npG": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 589,
+     "bottom": 626,
+     "left": 582,
+     "right": 806
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "poste-gerante-1366-avant.png",
+  "role": "Gérante",
+  "adresse": "/talents/recrutement",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   "#npG": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 589,
+     "bottom": 626,
+     "left": 582,
+     "right": 806
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "poste-gerante-390-apres.png",
+  "role": "Gérante",
+  "adresse": "/talents/recrutement",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 596/342"
+  ],
+  "vus": {
+   "#npG": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 799,
+     "bottom": 836,
+     "left": 46,
+     "right": 344
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "poste-gerante-390-avant.png",
+  "role": "Gérante",
+  "adresse": "/talents/recrutement",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 596/342"
+  ],
+  "vus": {
+   "#npG": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 799,
+     "bottom": 836,
+     "left": 46,
+     "right": 344
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "tableau-direction-1047-apres.png",
+  "role": "Direction",
+  "adresse": "/tableau-de-bord",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "tableau-direction-1047-avant.png",
+  "role": "Direction",
+  "adresse": "/tableau-de-bord",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "tableau-direction-1366-apres.png",
+  "role": "Direction",
+  "adresse": "/tableau-de-bord",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "tableau-direction-1366-avant.png",
+  "role": "Direction",
+  "adresse": "/tableau-de-bord",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "tableau-direction-390-apres.png",
+  "role": "Direction",
+  "adresse": "/tableau-de-bord",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "tableau-direction-390-avant.png",
+  "role": "Direction",
+  "adresse": "/tableau-de-bord",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ }
+]
