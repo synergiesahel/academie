@@ -40,7 +40,7 @@ async function ouvrir(base, depot, sc, largeur) {
   const SB = env.match(/^VITE_SUPABASE_URL=(.+)$/m)[1].trim();
   const ds = jeuFictif(sc.role);
   const docs = Object.fromEntries([...ds.docs, ...(sc.docs || [])].map((d) => [d.path, { ...d, updated_at: "2026-12-01T00:00:00Z" }]));
-  const ctx = await nav.newContext({ viewport: { width: largeur, height: TAILLES[largeur] || 900 }, locale: "fr-FR", timezoneId: "Africa/Ndjamena", reducedMotion: "reduce", isMobile: false, hasTouch: largeur < 500 });
+  const ctx = await nav.newContext({ viewport: { width: largeur, height: sc.hauteur || TAILLES[largeur] || 900 }, locale: "fr-FR", timezoneId: "Africa/Ndjamena", reducedMotion: "reduce", isMobile: false, hasTouch: largeur < 500 });
   const exp = Math.floor(Date.now() / 1000) + 86400;
   const session = {
     access_token: b64u({ alg: "HS256", typ: "JWT" }) + "." + b64u({ sub: ds.uid, email: ds.email, role: "authenticated", aud: "authenticated", exp }) + ".sig",

@@ -1879,7 +1879,32 @@
           "section.subsec:not([hidden]) .panel",
           "[role=tab]",
           ".rubriques a[href$='fiches-de-poste']"
-        ]
+        ],
+        "largeurs": [
+          1366,
+          1047
+        ],
+        "hauteur": 1200
+      },
+      {
+        "nom": "1-direction-generale",
+        "role": "Direction",
+        "url": "/references/fiches-de-poste",
+        "cote": "apres",
+        "entiere": true,
+        "axe": true,
+        "mesurer": [
+          "[role=tab][aria-selected=true]",
+          "section.subsec:not([hidden]) h3",
+          "section.subsec:not([hidden]) li",
+          "section.subsec:not([hidden]) .panel",
+          "[role=tab]",
+          ".rubriques a[href$='fiches-de-poste']"
+        ],
+        "largeurs": [
+          390
+        ],
+        "hauteur": 1760
       },
       {
         "nom": "2-programmes",
@@ -1900,7 +1925,37 @@
           "section.subsec:not([hidden]) .panel",
           "[role=tab]",
           ".rubriques a[href$='fiches-de-poste']"
-        ]
+        ],
+        "largeurs": [
+          1366,
+          1047
+        ],
+        "hauteur": 1200
+      },
+      {
+        "nom": "2-programmes",
+        "role": "Direction",
+        "url": "/references/fiches-de-poste",
+        "cote": "apres",
+        "etapes": [
+          {
+            "clic": "#onglet-1"
+          }
+        ],
+        "entiere": true,
+        "axe": true,
+        "mesurer": [
+          "[role=tab][aria-selected=true]",
+          "section.subsec:not([hidden]) h3",
+          "section.subsec:not([hidden]) li",
+          "section.subsec:not([hidden]) .panel",
+          "[role=tab]",
+          ".rubriques a[href$='fiches-de-poste']"
+        ],
+        "largeurs": [
+          390
+        ],
+        "hauteur": 1760
       },
       {
         "nom": "3-numerique",
@@ -1921,7 +1976,37 @@
           "section.subsec:not([hidden]) .panel",
           "[role=tab]",
           ".rubriques a[href$='fiches-de-poste']"
-        ]
+        ],
+        "largeurs": [
+          1366,
+          1047
+        ],
+        "hauteur": 1200
+      },
+      {
+        "nom": "3-numerique",
+        "role": "Direction",
+        "url": "/references/fiches-de-poste",
+        "cote": "apres",
+        "etapes": [
+          {
+            "clic": "#onglet-2"
+          }
+        ],
+        "entiere": true,
+        "axe": true,
+        "mesurer": [
+          "[role=tab][aria-selected=true]",
+          "section.subsec:not([hidden]) h3",
+          "section.subsec:not([hidden]) li",
+          "section.subsec:not([hidden]) .panel",
+          "[role=tab]",
+          ".rubriques a[href$='fiches-de-poste']"
+        ],
+        "largeurs": [
+          390
+        ],
+        "hauteur": 1760
       },
       {
         "nom": "4-partenariats",
@@ -1942,7 +2027,37 @@
           "section.subsec:not([hidden]) .panel",
           "[role=tab]",
           ".rubriques a[href$='fiches-de-poste']"
-        ]
+        ],
+        "largeurs": [
+          1366,
+          1047
+        ],
+        "hauteur": 1200
+      },
+      {
+        "nom": "4-partenariats",
+        "role": "Direction",
+        "url": "/references/fiches-de-poste",
+        "cote": "apres",
+        "etapes": [
+          {
+            "clic": "#onglet-3"
+          }
+        ],
+        "entiere": true,
+        "axe": true,
+        "mesurer": [
+          "[role=tab][aria-selected=true]",
+          "section.subsec:not([hidden]) h3",
+          "section.subsec:not([hidden]) li",
+          "section.subsec:not([hidden]) .panel",
+          "[role=tab]",
+          ".rubriques a[href$='fiches-de-poste']"
+        ],
+        "largeurs": [
+          390
+        ],
+        "hauteur": 1760
       },
       {
         "nom": "5-operations",
@@ -1963,7 +2078,37 @@
           "section.subsec:not([hidden]) .panel",
           "[role=tab]",
           ".rubriques a[href$='fiches-de-poste']"
-        ]
+        ],
+        "largeurs": [
+          1366,
+          1047
+        ],
+        "hauteur": 1200
+      },
+      {
+        "nom": "5-operations",
+        "role": "Direction",
+        "url": "/references/fiches-de-poste",
+        "cote": "apres",
+        "etapes": [
+          {
+            "clic": "#onglet-4"
+          }
+        ],
+        "entiere": true,
+        "axe": true,
+        "mesurer": [
+          "[role=tab][aria-selected=true]",
+          "section.subsec:not([hidden]) h3",
+          "section.subsec:not([hidden]) li",
+          "section.subsec:not([hidden]) .panel",
+          "[role=tab]",
+          ".rubriques a[href$='fiches-de-poste']"
+        ],
+        "largeurs": [
+          390
+        ],
+        "hauteur": 1760
       },
       {
         "nom": "6-stagiaire",
