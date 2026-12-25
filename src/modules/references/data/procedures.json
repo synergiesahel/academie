@@ -1,0 +1,77 @@
+[
+  {
+    "onglet": "Achats",
+    "titre": "Achats",
+    "accroche": "Décrivez votre besoin par écrit avant de contacter un fournisseur : articles, quantités, usage, date souhaitée, projet. La directrice des opérations ouvre ensuite le dossier dans Achats.",
+    "gestes": [
+      [
+        "Consultation",
+        "Les fournisseurs reçoivent la même demande, le même jour, avec la même date limite."
+      ],
+      ["Indépendance", "Déclarez tout lien avec un fournisseur et retirez-vous du dossier."],
+      [
+        "Résultat",
+        "Tous les soumissionnaires sont informés, et rien n'est commandé avant la fin du délai de contestation."
+      ],
+      ["Réception", "Une personne étrangère à l'achat contrôle la livraison."],
+      ["Interdit", "Partager un même besoin en plusieurs achats, ou antidater une pièce."]
+    ]
+  },
+  {
+    "onglet": "Missions",
+    "titre": "Missions",
+    "accroche": "Aucun départ sans ordre de mission numéroté et signé.",
+    "gestes": [
+      ["Avant", "Participez au briefing de sécurité et, pour le terrain, au briefing de sauvegarde."],
+      ["Pendant", "Donnez des nouvelles matin et soir et gardez l'original de chaque pièce."],
+      [
+        "Au retour",
+        "Remettez le rapport et l'état des dépenses sous cinq jours ouvrables. L'échéance figure dans Actions."
+      ]
+    ]
+  },
+  {
+    "onglet": "Courrier",
+    "titre": "Courrier et archives",
+    "accroche": "Le courrier professionnel est numéroté et enregistré le jour de son arrivée. S'il attend une réponse, il devient une action, avec une personne et une date.",
+    "gestes": [
+      [
+        "Confidentiel",
+        "Il est remis fermé à son destinataire. Une plainte va directement à la Cellule de sauvegarde."
+      ],
+      [
+        "Pièces",
+        "Chaque pièce reçoit son numéro avant la signature, et la version signée rejoint le dossier du projet."
+      ]
+    ]
+  },
+  {
+    "onglet": "Biens et stocks",
+    "titre": "Biens, stocks et carburant",
+    "accroche": "",
+    "gestes": [
+      [
+        "Biens",
+        "Signez la fiche de remise et rendez le bien en bon état à la fin de la mission ou du contrat. Déclarez sans délai une perte, un vol ou une panne."
+      ],
+      ["Stocks", "Une sortie se fait sur un bon signé par la personne qui reçoit."],
+      [
+        "Carburant",
+        "Remplissez la fiche de l'engin à chaque plein, avec le kilométrage et l'objet du déplacement."
+      ]
+    ]
+  },
+  {
+    "onglet": "Formations",
+    "titre": "Formations",
+    "accroche": "",
+    "gestes": [
+      [
+        "Présence",
+        "Chaque participant signe lui-même, chaque jour. Une liste ne se complète jamais après la séance."
+      ],
+      ["Acquis", "Mesurez-les avant et après la formation."],
+      ["Clôture", "Remettez le rapport final et les fiches de suivi."]
+    ]
+  }
+]
