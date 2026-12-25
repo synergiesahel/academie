@@ -16,7 +16,14 @@ import { render } from "../../core/router.js";
 import { S } from "../../core/state.js";
 import { documentsEnAttente } from "../../core/signature.js";
 import { deciderConge } from "../quotidien/decision-conge.js";
-import { achatsAAutoriser, decaissementsAValider, facturesAPayer, facturesEnRetard } from "../comptabilite/attente.js";
+import {
+  achatsAAutoriser,
+  decaissementsAValider,
+  facturesAPayer,
+  facturesEnRetard,
+  prestationsAValider,
+  propositionsAValider,
+} from "../comptabilite/attente.js";
 import { reste, somme } from "../comptabilite/calculs.js";
 import { pset } from "../documents/service.js";
 import { ECYCLES } from "../performance/evaluation.js";
@@ -151,6 +158,21 @@ export function elementsATraiter(t = todayIso()) {
     ...decision,
     vue: "achats",
   });
+  compta("rapports", prestationsAValider(), "Valider un rapport", ["Valider", "rapports"], (x) => x.montant, {
+    ...decision,
+    vue: "prestataires",
+  });
+  const regles = propositionsAValider();
+  if (regles.length)
+    E.push({
+      cle: "compta-regles",
+      titre: regles.length > 1 ? `Valider ${regles.length} changements de règles` : "Valider un changement de règles",
+      detail: regles.map((p) => p.nom).join(", "),
+      nombre: regles.length,
+      date: null,
+      nature: "decision",
+      vue: "comptes",
+    });
   compta("relances", facturesEnRetard(t), "Relancer un client", ["Relancer", "factures clients"], du, {
     vue: "factures",
   });
