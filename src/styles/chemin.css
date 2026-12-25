@@ -1,0 +1,257 @@
+/**
+ * Parcours : douze stations sur un chemin en pointillés (ui/tabs.js,
+ * modules/formation/stations.js). Point plein : le mois est terminé. Anneau :
+ * il ne l'est pas. Grand point orange : le mois en cours. Un mois passé et
+ * incomplet porte aussi le mot « en retard ».
+ * Chaque station trace le chemin jusqu'à la suivante. Sur téléphone, le chemin
+ * est vertical et le mois choisi s'ouvre sous sa station.
+ */
+.subtabs.chemin {
+  --rond: 28px;
+  position: static;
+  margin: 8px 0 28px;
+  border-bottom: 0;
+}
+.chemin .subtabs-liste {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  overflow: visible;
+}
+.chemin .subtabs-pas,
+.chemin .long {
+  display: none;
+}
+.chemin .subtabs-liste button {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 2px;
+  margin: 0;
+  padding: 10px 2px;
+  border: 0;
+  white-space: normal;
+  line-height: 1.35;
+}
+.chemin .subtabs-liste button:hover {
+  background: var(--survol);
+}
+.chemin .subtabs-liste button[aria-selected="true"] {
+  background: var(--teinte);
+}
+.chemin .subtabs-liste button:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  width: 100%;
+  height: var(--rond);
+  background: radial-gradient(circle, var(--sable-moyen) 1.4px, transparent 1.9px) 50% / calc(100% / 7) 7px repeat-x;
+}
+.chemin .subtabs-liste button.passe::before {
+  background-image: radial-gradient(circle, var(--orange) 1.4px, transparent 1.9px);
+}
+.chemin .rond {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--rond);
+  height: var(--rond);
+  margin-bottom: 4px;
+}
+.chemin .rond::before,
+.mois-elements .rond {
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  border: 2.5px solid var(--sable-moyen);
+  border-radius: 50%;
+  background: #fff;
+}
+.chemin .rond::before {
+  content: "";
+}
+.chemin .fait .rond::before,
+.mois-elements .fait .rond {
+  border-color: var(--orange);
+  background: var(--orange);
+}
+.chemin .retard .rond::before {
+  border-color: var(--alerte);
+}
+.chemin .cours .rond::before {
+  width: var(--rond);
+  height: var(--rond);
+  border-color: var(--orange);
+  background: var(--orange);
+}
+.chemin .nom {
+  font-size: 14px;
+}
+.chemin :is(.passe, .cours) .nom {
+  color: var(--ink);
+}
+.chemin .compte,
+.chemin .mot {
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--acier);
+  font-variant-numeric: tabular-nums;
+}
+.chemin .cours .nom,
+.chemin [aria-selected="true"] .nom {
+  font-weight: 700;
+}
+.chemin .retard :is(.compte, .mot),
+.tard {
+  color: var(--alerte);
+  font-weight: 600;
+}
+
+/* ---------- Le mois choisi ---------- */
+.mois-tete {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px 32px;
+}
+.mois-tete h3 {
+  margin: 0 0 6px;
+  font-size: clamp(20px, 2vw, 26px);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.mois-tete p {
+  margin: 0;
+}
+.mois-compte {
+  flex: none;
+  text-align: right;
+}
+.mois-compte b {
+  display: block;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.mois-elements {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.mois-elements li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+}
+.mois-elements li + li {
+  border-top: 1px solid var(--trait);
+}
+.mois-elements li > div {
+  flex: 1;
+  min-width: 0;
+}
+.mois-elements p {
+  margin: 0;
+}
+.mois-elements .titre {
+  font-size: 16px;
+  font-weight: 600;
+}
+.mois-elements .rond {
+  flex: none;
+}
+.mois-elements a {
+  flex: none;
+  padding: 8px 0;
+  font-weight: 600;
+}
+
+@media (max-width: 860px) {
+  /* La barre et la liste s'effacent : stations et sous-pages se rangent ensemble, par --rang. */
+  .subtabs.chemin,
+  .chemin .subtabs-liste {
+    display: contents;
+  }
+  .chemin .court {
+    display: none;
+  }
+  .chemin .long {
+    display: inline;
+  }
+  .chemin .subtabs-liste button {
+    order: var(--rang);
+    grid-template-columns: 28px 1fr auto auto;
+    justify-items: start;
+    align-items: center;
+    gap: 0 12px;
+    min-height: 48px;
+    padding: 0 10px 0 0;
+    text-align: left;
+    scroll-margin-top: 12px;
+  }
+  .chemin .rond {
+    margin: 0;
+  }
+  .chemin .nom {
+    font-size: 15px;
+  }
+  .chemin .nom .long::first-letter {
+    text-transform: uppercase;
+  }
+  .chemin .compte,
+  .chemin .mot {
+    font-size: 13.5px;
+  }
+  .chemin .mot {
+    order: -1;
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .chemin .compte {
+    grid-column: 4;
+  }
+  .chemin .subtabs-liste button:not(:last-child)::before {
+    top: 50%;
+    left: 0;
+    width: 28px;
+    height: 100%;
+    background: radial-gradient(circle, var(--sable-moyen) 1.4px, transparent 1.9px) 50% / 7px 8px repeat-y;
+  }
+  .chemin .subtabs-liste button.passe::before {
+    background-image: radial-gradient(circle, var(--orange) 1.4px, transparent 1.9px);
+  }
+  .chemin ~ .subsec {
+    position: relative;
+    order: var(--rang);
+    padding: 14px 0 22px 40px;
+  }
+  .chemin ~ .subsec:not(:last-of-type)::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 28px;
+    background: radial-gradient(circle, var(--sable-moyen) 1.4px, transparent 1.9px) 50% / 7px 8px repeat-y;
+  }
+  .mois-tete {
+    flex-direction: column;
+  }
+  .mois-compte {
+    text-align: left;
+  }
+  .mois-compte b {
+    display: inline;
+    font-size: 20px;
+  }
+  .mois-elements li {
+    gap: 12px;
+  }
+}
+@media print {
+  .mois-tete {
+    break-after: avoid;
+  }
+}

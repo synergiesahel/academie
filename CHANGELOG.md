@@ -1,5 +1,13 @@
 # Journal des modifications
 
+## Parcours : douze stations et l'avancement réel (à paraître)
+
+- Les onglets de mois deviennent un chemin de douze stations. Sous chaque mois, l'avancement de la personne (« 1 sur 3 »), avec les nombres de sa fiche. Un mois passé et incomplet porte les mots « en retard ».
+- La charge du mois s'écrit en toutes lettres (« 14 h de travail sur 16 h disponibles »). La barre qui la montrait se lisait comme un avancement.
+- Chaque élément du mois montre son état : à faire, en cours, terminé ou en retard.
+- L'encadrement choisit entre les parcours Associate et Senior Associate ; il voit son avancement sur le sien, et le contenu seul sur l'autre.
+- Sur téléphone, le chemin est vertical et le mois choisi s'ouvre sous sa station.
+
 ## Sous-actions proposées par le manager (à paraître)
 
 - Le manager direct propose une sous-action aux personnes qu'il encadre, depuis la page Actions, sans autre droit sur l'action. La personne répond « Accepter » ou « Décliner » comme pour une proposition de la direction ; le manager voit la réponse et retire une proposition tant qu'elle est en attente.
