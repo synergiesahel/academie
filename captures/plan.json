@@ -1,0 +1,41 @@
+{
+  "t1": {
+    "avant": "08c2030",
+    "apres": "parcours/t1-decider-contrat",
+    "scenarios": [
+      { "nom": "accueil-gerante", "role": "Gérante", "largeurs": [1366] },
+      {
+        "nom": "decider-gerante",
+        "role": "Gérante",
+        "etapes": [{ "clic": ".liste-priorites a[aria-label*='fin de contrat de Achta']" }],
+        "mesurer": ["#rnChoisie", "[data-rnok='C11']", "[data-rnno='C11']"]
+      },
+      {
+        "nom": "tout-appliquer-direction",
+        "role": "Direction",
+        "url": "/talents/renouvellements",
+        "apres": { "etapes": [{ "clic": "#rnAll" }] },
+        "mesurer": ["#rnConf", "#rnOui"]
+      },
+      {
+        "nom": "fins-direction",
+        "role": "Direction",
+        "url": "/talents/renouvellements",
+        "etapes": [{ "clic": "[data-rnno='C11']" }, { "clic": ".rubriques a[href$='fins-de-contrat']" }],
+        "entiere": true
+      },
+      { "nom": "fins-rh", "role": "RH et support", "url": "/talents/fins-de-contrat", "entiere": true }
+    ]
+  },
+  "t2": {
+    "avant": "08c2030",
+    "apres": "parcours/t2-conges-a-decider",
+    "scenarios": [
+      { "nom": "conges-gerante", "role": "Gérante", "url": "/conges", "mesurer": [".a-decider li", "[data-ldec]"] },
+      { "nom": "conges-direction", "role": "Direction", "url": "/conges", "mesurer": ["[data-ldec]"] },
+      { "nom": "conges-senior-associate", "role": "Senior Associate", "url": "/conges", "mesurer": [".a-decider li", "[data-ldec]"] },
+      { "nom": "conges-associate", "role": "Associate", "url": "/conges", "mesurer": [".a-decider li", "[data-ldec]"] },
+      { "nom": "conges-responsable", "role": "Responsable de bureau", "url": "/conges", "mesurer": [".a-decider li", "[data-ldec]"] }
+    ]
+  }
+}

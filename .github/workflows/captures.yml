@@ -1,0 +1,64 @@
+# Captures avant et après des reprises de décembre 2026, sur les données fictives.
+# Branche d'outils outils/captures, jamais fusionnée. Aucun secret, aucune publication.
+# captures/lots.txt liste les lots à produire, captures/plan.json les décrit.
+name: Captures
+
+on:
+  push:
+    branches: [outils/captures]
+    paths: ["captures/**", ".github/workflows/captures.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: captures
+  cancel-in-progress: true
+
+jobs:
+  lots:
+    runs-on: ubuntu-latest
+    outputs:
+      lots: ${{ steps.l.outputs.lots }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: l
+        run: echo "lots=$(jq -R . captures/lots.txt | jq -sc 'map(select(length>0))')" >> "$GITHUB_OUTPUT"
+
+  capturer:
+    needs: lots
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        lot: ${{ fromJSON(needs.lots.outputs.lots) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm install --no-save playwright-core@1.63.0 axe-core@4
+      - name: Construire les deux versions
+        env:
+          LOT: ${{ matrix.lot }}
+        run: |
+          for cote in avant apres; do
+            ref=$(jq -r --arg l "$LOT" --arg c "$cote" '.[$l][$c]' captures/plan.json)
+            git worktree add --detach "$cote" "$(git rev-parse --verify "origin/$ref" 2>/dev/null || git rev-parse --verify "$ref")"
+            ln -s "$PWD/node_modules" "$cote/node_modules"
+            (cd "$cote" && npm run build)
+          done
+      - run: node captures/capturer.mjs "$LOT"
+        env:
+          LOT: ${{ matrix.lot }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: captures-${{ matrix.lot }}
+          path: sortie
+          retention-days: 14
