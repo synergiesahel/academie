@@ -128,7 +128,10 @@ export function sectionize() {
     w.className = "subsec";
     w.id = `sous-page-${i}`;
     w.dataset.sub = i;
-    if (chemin) w.style.setProperty("--rang", 2 * i + 2);
+    if (chemin) {
+      w.style.setProperty("--rang", 2 * i + 2);
+      w.classList.toggle("passe", / passe$/.test(sc.station.station));
+    }
     w.setAttribute("role", "tabpanel");
     w.setAttribute("aria-labelledby", `onglet-${i}`);
     main.insertBefore(w, sc.nodes[0]);
