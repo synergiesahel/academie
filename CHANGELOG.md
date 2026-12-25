@@ -52,7 +52,7 @@
 
 ## Couleur réservée au sens (à paraître)
 
-- Les chiffres des indicateurs sont en brun foncé. Une valeur en alerte passe en rouge, avec un filet rouge en haut de sa carte ; sur l'accueil, « En retard » est un bloc rouge.
+- Les chiffres des indicateurs sont en brun foncé. Une valeur en alerte passe en rouge et en gras ; sur l'accueil, « En retard » est un bloc rouge.
 - L'orange reste aux actions et aux compteurs du menu.
 
 ## Un seul total à traiter (à paraître)
