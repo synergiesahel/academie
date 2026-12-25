@@ -22,10 +22,10 @@ declare b text := '{"regles":{"paliers":[{"jusqua":50000,"qui":"comptable"},{"ju
   m text := tests.mois(); j text := tests.auj(); p text; f text;
 begin
   -- ---------- Bailleurs ----------
-  perform tests.sc('BA01', 'Bailleur : ajouté par la direction', 'refusé : Seule la gérante change les règles d''achat et de paiement.', 'direction', tests.maj('compta/main', format(b, b2)));
+  perform tests.sc('BA01', 'Bailleur : ajouté par RH sans section', 'refusé', 'rh', tests.maj('compta/main', format(b, b2)));
   perform tests.sc('BA02', 'Bailleur : seuil sans montant', 'refusé : Chaque seuil demande un montant entier et un nombre d''offres de 0 à 20.', 'gerante', tests.maj('compta/main', format(b, '{"id":"x","nom":"X","bareme":[{"offres":3}]}')));
   perform tests.sc('BA03', 'Bailleur : préfixe illisible', 'refusé : Le préfixe des factures a au plus 12 signes : majuscules, chiffres, tirets.', 'gerante', tests.maj('compta/main', format(b, '{"id":"x","nom":"X","prefixe":"a.*"}')));
-  perform tests.sc('BA04', 'Bailleur : ajouté par la gérante', 'ok', 'gerante', tests.maj('compta/main', format(b, b2)));
+  perform tests.sc('BA04', 'Bailleur : ajouté par la comptabilité', 'ok', 'assoc_recrut', tests.maj('compta/main', format(b, b2)));
   perform tests.sc('BA05', 'Achat sous les seuils : une offre', 'ok', 'assoc_recrut', tests.ins('achats/k1', format(a, 90000, '[{"fournisseur":"A","montant":90000}]')));
   perform tests.sc('BA06', 'Achat sous les seuils : autorisé', 'ok', 'direction', tests.maj('achats/k1', '{"statut":"Autorisée"}'));
   perform tests.sc('BA07', 'Seuil toutes natures : une seule offre', 'ok', 'assoc_recrut', tests.ins('achats/k2', format(a, 150000, '[{"fournisseur":"A","montant":150000}]')));
@@ -47,11 +47,23 @@ begin
   perform tests.sc('BA23', 'Pièce du seuil : paiement non validé sans elle', 'refusé : Pièce manquante dans le dossier d''achat : Fiche projet.', 'gerante', tests.maj('tresorerie/k4', '{"statut":"Validée"}'));
   perform tests.sc('BA24', 'Bailleur utilisé : retiré', 'refusé : Le bailleur « Fondation fictive » a des dossiers : suspendez-le au lieu de le retirer.', 'gerante', tests.maj('compta/main', format(b, '')));
 
+  -- La comptabilité ajuste les seuils des bailleurs, et rien d'autre
+  perform tests.sc('BA25', 'Seuil : ajusté par la comptabilité, programme ajouté', 'ok', 'assoc_recrut', tests.maj('compta/main', format(b, replace(replace(b2, '"des":100000', '"des":120000'), '"prefixe"', '"modifiePar":"faux","programme":"Alpha, Projet Beta","prefixe"'))));
+  perform tests.sc('BA26', 'Seuil : auteur inscrit par la base', '00000000-0000-4000-8000-000000000009 120000', 'gerante', $q$select (data->'regles'->'bailleurs'->0->>'modifiePar') || ' ' || (data->'regles'->'bailleurs'->0->'bareme'->0->>'des') from academie.docs where path='compta/main'$q$);
+  perform tests.sc('BA27', 'Palier du cabinet : relevé par la comptabilité', 'refusé : La comptabilité ajuste les fiches des bailleurs ; les autres réglages reviennent à la direction ou à la gérante.', 'assoc_recrut', $q$update academie.docs set data = jsonb_set(data, '{regles,paliers,0,jusqua}', '9000000') where path='compta/main' returning 'ok'$q$);
+  perform tests.sc('BA28', 'Espèces du cabinet : relevées par la comptabilité', 'refusé : La comptabilité ajuste les fiches des bailleurs ; les autres réglages reviennent à la direction ou à la gérante.', 'assoc_recrut', $q$update academie.docs set data = jsonb_set(data, '{regles,especesMax}', '9000000') where path='compta/main' returning 'ok'$q$);
+  perform tests.sc('BA29', 'Palier du cabinet : relevé par la direction', 'refusé : Seule la gérante change les règles d''achat et de paiement.', 'direction', $q$update academie.docs set data = jsonb_set(data, '{regles,paliers,0,jusqua}', '9000000') where path='compta/main' returning 'ok'$q$);
+  -- Un projet du programme suit son bailleur
+  perform tests.sc('BA30', 'Projet du bailleur : achat sur fonds propres', 'refusé : Ce projet suit les règles de « Fondation fictive » : choisissez ce bailleur.', 'assoc_recrut', tests.ins('achats/k5', replace(format(a, 90000, '[{"fournisseur":"A","montant":90000}]'), '"bailleur":"b2"', '"bailleur":"","projet":"projet beta "')));
+  perform tests.sc('BA31', 'Projet du bailleur : achat avec ses règles', 'ok', 'assoc_recrut', tests.ins('achats/k5', replace(format(a, 90000, '[{"fournisseur":"A","montant":90000}]'), '"bailleur":"b2"', '"bailleur":"b2","projet":"Projet Beta"')));
+  perform tests.sc('BA32', 'Autre projet : fonds propres', 'ok', 'assoc_recrut', tests.ins('achats/k6', replace(format(a, 90000, '[{"fournisseur":"A","montant":90000}]'), '"bailleur":"b2"', '"bailleur":"","projet":"Gamma"')));
+
   -- ---------- Prestataires ----------
   p := format('{"nom":"%%s","initiales":"DE","fonction":"Coach","montant":300000,"projet":"Beta","bailleur":"b2","mode":"Virement","categorie":"632","du":"%s-01","cid":"%%s"}', m);
   perform tests.sc('PR01', 'Prestataire : créé par RH sans section', 'refusé : new row violates row-level security policy for table "docs"', 'rh', tests.ins('prestataires/r1', format(p, 'Personne R', '')));
   perform tests.sc('PR02', 'Prestataire : espèces au-dessus du plafond', 'refusé : Ce montant dépasse le plafond des paiements en espèces.', 'assoc_recrut', tests.ins('prestataires/q1', replace(format(p, 'Personne A', ''), 'Virement', 'Espèces')));
   perform tests.sc('PR03', 'Prestataire : mode refusé par le bailleur', 'refusé : Ce bailleur n''accepte pas ce mode de paiement.', 'assoc_recrut', tests.ins('prestataires/q1', replace(format(p, 'Personne A', ''), 'Virement', 'Chèque')));
+  perform tests.sc('PR53', 'Prestataire : projet du bailleur sur fonds propres', 'refusé : Ce projet suit les règles de « Fondation fictive » : choisissez ce bailleur.', 'assoc_recrut', tests.ins('prestataires/q1', replace(replace(format(p, 'Personne A', ''), '"b2"', '""'), '"Beta"', '"Alpha"')));
   perform tests.sc('PR04', 'Prestataire : enregistré', 'ok', 'assoc_recrut', tests.ins('prestataires/q1', format(p, 'Personne A', '')));
   perform tests.sc('PR05', 'Prestataire : deux fois sur le même projet', 'refusé : Ce prestataire est déjà enregistré pour ce projet.', 'assoc_recrut', tests.ins('prestataires/q9', format(p, 'personne a', '')));
   perform tests.sc('PR06', 'Prestataire : mêmes initiales, autre personne', 'ok', 'assoc_recrut', tests.ins('prestataires/q2', format(p, 'Personne B', '')));

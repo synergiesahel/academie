@@ -42,6 +42,21 @@ export const seuilsAtteints = (b, nature, montant) =>
   ((b && b.bareme) || [])
     .filter((s) => (!s.nature || s.nature === nature) && montant >= (Number(s.des) || 0))
     .sort((x, y) => x.des - y.des);
+/** Projets d'un bailleur : son champ « programme », séparés par des virgules. */
+export const projetsDe = (b) =>
+  String(b.programme || "")
+    .split(/[,;]/)
+    .map((x) => x.trim())
+    .filter(Boolean);
+/** Bailleurs dont un projet suit les règles : le choix est alors imposé (même règle que la base). */
+export const bailleursDuProjet = (regles, projet) => {
+  const p = String(projet || "")
+    .trim()
+    .toLowerCase();
+  return ((regles && regles.bailleurs) || []).filter(
+    (b) => p && !b.suspendu && projetsDe(b).some((x) => x.toLowerCase() === p),
+  );
+};
 /** Barème à afficher : les anciens champs « plusieurs offres à partir de » en forment la première ligne. */
 export const baremeDe = (b) => [
   ...(b.offresDes != null ? [{ nature: "", des: b.offresDes, offres: b.offresNb || 0 }] : []),
@@ -101,6 +116,9 @@ export function exigences(regles, a) {
   };
   const L = a.offres || [];
   if (a.bailleur && !b) E.blocages.push("Le bailleur n'a pas de règles enregistrées.");
+  const attendus = bailleursDuProjet(r, a.projet);
+  if (attendus.length && !attendus.includes(b))
+    E.blocages.push(`Le projet suit les règles de « ${attendus[0].nom} » : choisissez ce bailleur.`);
   if (b && b.suspendu) E.blocages.push("Ce bailleur est suspendu : il ne sert plus aux nouveaux achats.");
   if (!modes.includes(a.mode))
     E.blocages.push(

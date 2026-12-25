@@ -1,7 +1,7 @@
 /* Bailleurs (seuils cumulés) et prestataires (étapes, délais, liste collée) : fonctions pures. */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { ACCORD, baremeDe, exigences } from "../src/modules/comptabilite/regles-achats.js";
+import { ACCORD, bailleursDuProjet, baremeDe, exigences } from "../src/modules/comptabilite/regles-achats.js";
 import {
   delaisDe,
   enMission,
@@ -87,4 +87,19 @@ test("mission, initiales et liste collée", () => {
     { nom: "Aïcha Démo", fonction: "Coach", initiales: "AD", tel: "00", adresse: "Rue" },
     { nom: "Élie Test", fonction: "Superviseur", initiales: "ET", tel: "", adresse: "" },
   ]);
+});
+test("un projet cité dans une fiche suit ce bailleur", () => {
+  const r = {
+    bailleurs: [
+      { id: "b", nom: "B", programme: "Alpha, Projet Beta" },
+      { id: "s", nom: "S", programme: "Gamma", suspendu: true },
+    ],
+  };
+  assert.deepEqual(
+    ["projet beta ", "Alpha", "Gamma", ""].map((p) => bailleursDuProjet(r, p).map((b) => b.id)),
+    [["b"], ["b"], [], []],
+  );
+  const a = { montant: 1, mode: "Virement", projet: "Alpha" };
+  assert.match(exigences(r, { ...a, bailleur: "" }).blocages.join(), /suit les règles de « B »/);
+  assert.deepEqual(exigences(r, { ...a, bailleur: "b" }).blocages, []);
 });

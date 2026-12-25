@@ -15,6 +15,7 @@ import { use } from "../../core/store.js";
 import { head, rhOnly } from "../../ui/page-header.js";
 import { tile } from "../../ui/indicator-card.js";
 import { csv } from "./calculs.js";
+import { bailleursDuProjet, projetsDe } from "./regles-achats.js";
 import { categories, planDe } from "./plan-comptes.js";
 
 /** Montant sans l'unité, pour les tableaux et les champs. */
@@ -109,7 +110,14 @@ export const parId = (L, id) => L.find((x) => x.id === id) || null;
 /** Champ projet avec les projets déjà saisis en proposition. */
 export function projet(v = "") {
   const C = S.compta,
-    P = [...new Set([...C.ops, ...C.factures, ...C.achats].map((x) => x.projet).filter(Boolean))].sort();
+    P = [
+      ...new Set(
+        [...C.ops, ...C.factures, ...C.achats, ...C.prestataires]
+          .map((x) => x.projet)
+          .concat(((C.cfg.regles || {}).bailleurs || []).flatMap(projetsDe))
+          .filter(Boolean),
+      ),
+    ].sort();
   return champ(
     "Projet (facultatif)",
     `<input name="projet" list="cxProjets" value="${esc(v)}" autocomplete="off"><datalist id="cxProjets">${P.map((p) => `<option value="${esc(p)}">`).join("")}</datalist>`,
@@ -170,6 +178,16 @@ export function lierLignes(r) {
         }
         b.hidden = !r.querySelector(`tr[data-rang="${b.dataset.plus}"][hidden]`);
       }),
+  );
+}
+/** Projet saisi : son bailleur est choisi d'office, dans tout formulaire qui a les deux champs. */
+export function lierProjets() {
+  document.querySelectorAll('#main input[name="projet"]').forEach((el) =>
+    el.addEventListener("change", () => {
+      const s = el.closest(".champs").querySelector('select[name="bailleur"]'),
+        [b] = bailleursDuProjet(S.compta.cfg.regles, el.value);
+      if (s && b) s.value = b.id;
+    }),
   );
 }
 /** Laisse le magasin prévenir ses abonnés avant le nouveau rendu. */

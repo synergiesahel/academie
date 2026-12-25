@@ -10,7 +10,10 @@
 --   enregistré ni par la personne payée (la gérante exceptée) ; une seule facture par mois et par personne
 --   (factures/p_<prestation>), numérotée par la base, du montant validé ; paiements limités à ce montant ;
 --   décharge après paiement validé.
--- S'ajoute à 20261225090000_comptabilite.sql sans modifier controler_compta().
+-- La section comptabilite ajuste les fiches des bailleurs ; les autres réglages restent à la direction, et les paliers
+--   d'autorisation et règles du cabinet à la gérante. Chaque fiche changée porte l'auteur et la date, inscrits par la base.
+-- Un projet cité dans le programme d'un bailleur suit d'office ses règles : achat ou prestataire, sans exception.
+-- S'ajoute à 20261225090000_comptabilite.sql ; une seule condition de controler_compta() change (règles du cabinet).
 -- Voir docs/DROITS.md. Retour arrière : supabase/retour_arriere/20261226_bailleurs_prestataires.sql.
 
 create or replace function academie_prive.lire_doc(p_col text, p_rid text, p_data jsonb)
@@ -40,7 +43,7 @@ end $$;
 create or replace function academie_prive.ecrire_doc(p_col text, p_rid text, p_data jsonb)
 returns boolean language plpgsql stable security definer set search_path = '' as $$
 begin
-  if p_col = 'compta' then return academie_prive.est_dirigeant() and p_rid = 'main'; end if;
+  if p_col = 'compta' then return academie_prive.voit_compta() and p_rid = 'main'; end if;   -- la comptabilité : fiches des bailleurs seulement (déclencheur)
   if p_col in ('compta', 'tresorerie', 'factures', 'previsions', 'ecritures', 'immobilisations', 'achats', 'pieces', 'prestataires', 'prestations') then
     return academie_prive.voit_compta();   -- le détail est contrôlé par le déclencheur
   end if;
@@ -94,12 +97,25 @@ returns jsonb language sql immutable set search_path = '' as $$
     'pieces', coalesce((select jsonb_agg(distinct p.value) from l, jsonb_array_elements(academie_prive.tableau_json(v->'pieces')) p), '[]'::jsonb))
 $$;
 
+-- Le projet impose-t-il un autre bailleur que p_bailleur ? Rend le nom du bailleur attendu, ou null.
+-- « programme » liste un ou plusieurs projets, séparés par des virgules.
+create or replace function academie_prive.bailleur_attendu(p_projet text, p_bailleur text)
+returns text language sql stable security definer set search_path = '' as $$
+  with l as (select b.value->>'id' id, b.value->>'nom' nom
+    from academie.docs e, jsonb_array_elements(academie_prive.tableau_json(e.data->'regles'->'bailleurs')) b,
+      regexp_split_to_table(coalesce(b.value->>'programme', ''), '[,;]') p
+    where e.path = 'compta/main' and btrim(p) <> '' and coalesce(b.value->>'suspendu', '') <> 'true'
+      and lower(btrim(p)) = lower(btrim(coalesce(p_projet, ''))))
+  select min(nom) from l having not coalesce(bool_or(id = coalesce(p_bailleur, '')), true)
+$$;
+
 create or replace function academie_prive.controler_bailleurs()
 returns trigger language plpgsql security definer set search_path = '' as $$
 declare
   u text := (select auth.uid())::text;
   c text := split_part(new.path, '/', 1);
-  d jsonb := new.data; v0 jsonb; b jsonb; x jsonb; g jsonb; ach jsonb; aid text; manque text; n int;
+  maintenant text := to_char(now() at time zone 'utc', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"');
+  d jsonb := new.data; v0 jsonb; L jsonb := '[]'; b jsonb; x jsonb; g jsonb; ach jsonb; aid text; manque text; n int;
 begin
   if u is null or c not in ('compta', 'achats', 'tresorerie') then return new; end if;
   if tg_op = 'INSERT' then
@@ -110,6 +126,10 @@ begin
   end if;
 
   if c = 'compta' then
+    if not academie_prive.est_dirigeant() and (v0 is null or not academie_prive.seuls_changent(v0, d, array['regles'])
+         or not academie_prive.seuls_changent(coalesce(v0->'regles', '{}'), coalesce(d->'regles', '{}'), array['bailleurs'])) then
+      perform academie_prive.refuser('La comptabilité ajuste les fiches des bailleurs ; les autres réglages reviennent à la direction ou à la gérante.');
+    end if;
     if d->'regles' is not distinct from v0->'regles' then return new; end if;
     for b in select value from jsonb_array_elements(academie_prive.tableau_json(d->'regles'->'bailleurs')) loop
       if btrim(coalesce(b->>'id', '')) = '' or btrim(coalesce(b->>'nom', '')) = '' then perform academie_prive.refuser('Un bailleur demande un nom.'); end if;
@@ -119,7 +139,12 @@ begin
           perform academie_prive.refuser('Chaque seuil demande un montant entier et un nombre d''offres de 0 à 20.');
         end if;
       end loop;
+      -- Auteur et date de la dernière modification, inscrits par la base
+      x := (select e.value from jsonb_array_elements(academie_prive.tableau_json(v0->'regles'->'bailleurs')) e where e.value->>'id' = b->>'id' limit 1);
+      L := L || jsonb_build_array(case when x is not null and academie_prive.seuls_changent(x, b, array['modifiePar', 'modifieLe']) then x
+        else b || jsonb_build_object('modifiePar', u, 'modifieLe', maintenant) end);
     end loop;
+    if d->'regles' ? 'bailleurs' then new.data := jsonb_set(d, '{regles,bailleurs}', L); end if;
     if (select count(*) <> count(distinct e.value->>'id') from jsonb_array_elements(academie_prive.tableau_json(d->'regles'->'bailleurs')) e) then
       perform academie_prive.refuser('Deux bailleurs portent le même identifiant.');
     end if;
@@ -131,6 +156,10 @@ begin
   end if;
 
   if c = 'achats' then
+    if coalesce(v0->>'statut', 'Demande') = 'Demande' and coalesce(d->>'statut', 'Demande') <> 'Refusée' then
+      manque := academie_prive.bailleur_attendu(d->>'projet', d->>'bailleur');
+      if manque is not null then perform academie_prive.refuser('Ce projet suit les règles de « ' || manque || ' » : choisissez ce bailleur.'); end if;
+    end if;
     if coalesce(d->>'bailleur', '') = '' then return new; end if;
     b := academie_prive.bailleur_regles(d->>'bailleur');
     g := academie_prive.seuils_atteints(b, academie_prive.nature_achat(d), academie_prive.nombre(d->'montant'));
@@ -205,6 +234,8 @@ begin
     if coalesce(d->>'categorie', '') !~ '^6\d{1,7}$' or academie_prive.achat_requis(d->>'categorie') then
       perform academie_prive.refuser('Choisissez une catégorie de charge pour ce prestataire.');
     end if;
+    manque := academie_prive.bailleur_attendu(d->>'projet', d->>'bailleur');
+    if manque is not null then perform academie_prive.refuser('Ce projet suit les règles de « ' || manque || ' » : choisissez ce bailleur.'); end if;
     b := academie_prive.bailleur_regles(d->>'bailleur');
     if coalesce(d->>'bailleur', '') <> '' and b is null then perform academie_prive.refuser('Bailleur inconnu : ajoutez ses règles.'); end if;
     if coalesce(d->>'mode', '') not in ('Virement', 'Chèque', 'Mobile money', 'Espèces') then perform academie_prive.refuser('Choisissez un mode de paiement.'); end if;
@@ -362,6 +393,16 @@ returns boolean language sql stable security definer set search_path = '' as $$
     where e.path = 'prestataires/' || p_prestataire and coalesce(e.data->>'cid', '') <> '' and e.data->>'cid' = academie_prive.mon_cid())
 $$;
 
+-- Règles du cabinet (paliers, espèces, offres, pièces) : gérante seule, comme avant. Les fiches des bailleurs en sortent.
+do $patch$
+declare f text := pg_get_functiondef('academie_prive.controler_compta()'::regprocedure);
+  avant text := $a$d->'regles' is distinct from v0->'regles' and not academie_prive.est_gerante()$a$; apres text := $a$coalesce(d->'regles', '{}') - 'bailleurs' is distinct from coalesce(v0->'regles', '{}') - 'bailleurs' and not academie_prive.est_gerante()$a$;
+begin
+  if strpos(f, apres) > 0 then return; end if;
+  if strpos(f, avant) = 0 then raise exception 'controler_compta() a changé : condition des règles introuvable.'; end if;
+  execute replace(f, avant, apres);
+end $patch$;
+
 drop trigger if exists academie_bailleurs on academie.docs;
 create trigger academie_bailleurs before insert or update on academie.docs
   for each row execute function academie_prive.controler_bailleurs();
@@ -371,4 +412,4 @@ create trigger academie_prestations before insert or update or delete on academi
 
 revoke execute on function academie_prive.controler_bailleurs(), academie_prive.controler_prestations(), academie_prive.bailleur_regles(text),
   academie_prive.nature_achat(jsonb), academie_prive.seuils_atteints(jsonb, text, numeric), academie_prive.paye_facture(text, text, boolean),
-  academie_prive.est_beneficiaire(text) from public, anon, authenticated;
+  academie_prive.est_beneficiaire(text), academie_prive.bailleur_attendu(text, text) from public, anon, authenticated;

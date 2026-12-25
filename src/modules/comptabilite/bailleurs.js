@@ -3,9 +3,10 @@
  * Une fiche de règles par bailleur ou par projet : seuils selon la nature et le
  * montant, accord préalable, pièces, paiement, prestataires, clauses. Tout est
  * dans les données (compta/main, regles.bailleurs) : ajouter un bailleur ne
- * demande aucun changement du code. Seule la gérante les modifie.
+ * demande aucun changement du code. La comptabilité, la
+ * direction et la gérante les ajustent ; la base inscrit qui et quand. Les paliers
+ * d'autorisation du cabinet (reglages.js) restent à la gérante.
  */
-import { peut } from "../../core/permissions.js";
 import { addDays } from "../../core/format.js";
 import { S } from "../../core/state.js";
 import { pill } from "../../ui/badge.js";
@@ -32,6 +33,7 @@ import {
   lire,
   nu,
   optionsDe,
+  nomDe,
   ou,
   parId,
   table,
@@ -66,7 +68,7 @@ const phrase = (s) =>
       .join(", ") || "rappel"
   }`;
 
-function tableau(modifiable) {
+function tableau() {
   const B = liste();
   return B.length
     ? table(
@@ -74,7 +76,7 @@ function tableau(modifiable) {
         B.map((b) => {
           const L = baremeDe(b),
             P = [...(b.pieces || []), ...(b.piecesPrestation || [])];
-          return `<tr><td><b>${esc(b.nom)}</b><div class="small muted">${esc(b.programme || "")}</div>${b.suspendu ? pill("Rouge", "suspendu") : ""}</td><td class="small">${L.length ? L.map(phrase).join("<br>") : "–"}</td><td class="small">${esc((b.modes || []).join(", ") || "Tous les modes")}<br>Espèces : ${ou(b.especesMax, fcfa)}</td><td class="small">${esc(P.join(", ") || "–")}</td><td>${aJour(b) ? pill("Vert", fr(b.verifieLe)) : pill("Orange", "à confirmer")}${b.source ? `<div class="small">${lien(b.source)}</div>` : ""}</td><td>${modifiable ? `<div class="row">${bouton("Modifier", "baiChoisir", b.id, { ghost: true, titre: "Modifier " + b.nom })}${bouton("Dupliquer", "baiDupliquer", b.id, { ghost: true, titre: "Dupliquer " + b.nom })}</div>` : ""}</td></tr>`;
+          return `<tr><td><b>${esc(b.nom)}</b><div class="small muted">${esc(b.programme || "")}</div>${b.suspendu ? pill("Rouge", "suspendu") : ""}</td><td class="small">${L.length ? L.map(phrase).join("<br>") : "–"}</td><td class="small">${esc((b.modes || []).join(", ") || "Tous les modes")}<br>Espèces : ${ou(b.especesMax, fcfa)}</td><td class="small">${esc(P.join(", ") || "–")}</td><td>${aJour(b) ? pill("Vert", fr(b.verifieLe)) : pill("Orange", "à confirmer")}${b.source ? `<div class="small">${lien(b.source)}</div>` : ""}${b.modifieLe ? `<div class="small muted">modifié le ${fr(b.modifieLe.slice(0, 10))} par ${esc(nomDe(b.modifiePar))}</div>` : ""}</td><td><div class="row">${bouton("Modifier", "baiChoisir", b.id, { ghost: true, titre: "Modifier " + b.nom })}${bouton("Dupliquer", "baiDupliquer", b.id, { ghost: true, titre: "Dupliquer " + b.nom })}</div></td></tr>`;
         }),
       )
     : vide("Aucun bailleur enregistré.");
@@ -101,7 +103,7 @@ function fiche(b) {
       texte(libelle, nom, v || "", { type: "number", plus: `min="1" max="${max}" placeholder="${defaut}"` });
   return `<h3>${b.id ? "Modifier " + esc(b.nom) : b.nom ? "Nouvelle fiche, d'après " + esc(b.nom) : "Ajouter un bailleur"}</h3><div class="panel" id="cxBail"><div class="champs">${[
     texte("Bailleur", "nom", b.id ? b.nom : "", { plus: 'placeholder="Un nom par projet si les règles changent"' }),
-    texte("Programme ou projet", "programme", b.programme),
+    texte("Projets, séparés par des virgules", "programme", b.id ? b.programme : ""),
     texte("Texte des règles", "source", b.source, { plus: 'placeholder="Lien https:// ou référence"' }),
     date("Règles vérifiées le", "verifieLe", (b.id && b.verifieLe) || ""),
     coche("Suspendu : plus de nouvel achat", "suspendu", b.id && b.suspendu),
@@ -158,15 +160,23 @@ function essai() {
 }
 
 export function bailleurs() {
-  const gerante = peut("compta.seul"),
-    b = S.baiCopie || parId(liste(), S.baiSel) || {};
-  return `<p class="sub">Chaque bailleur a sa fiche de règles. La règle la plus exigeante, du cabinet ou du bailleur, s'applique à chaque achat.</p>${tableau(gerante)}${essai()}${gerante ? fiche(b) : ""}`;
+  const b = S.baiCopie || parId(liste(), S.baiSel) || {};
+  return `<p class="sub">Chaque bailleur a sa fiche de règles. La règle la plus exigeante, du cabinet ou du bailleur, s'applique à chaque achat. Un projet cité dans une fiche suit d'office ses règles. Les seuils s'ajustent ici ; l'auteur et la date sont gardés.</p>${tableau()}${essai()}${fiche(b)}`;
 }
 export function lierBailleurs() {
   const r = document.getElementById("cxBail");
   if (r) lierLignes(r);
 }
 
+/** Seuils avant et après, pour le journal. */
+const tracer = (avant, apres) => {
+  const dire = (b) =>
+    baremeDe(b)
+      .map((s) => `${s.nature || "Toutes"} ${nu(s.des)}${s.accord ? " accord" : ""}`)
+      .join(", ") || "aucun";
+  const [x, y] = [avant ? dire(avant) : "aucun", dire(apres)];
+  return x === y ? "" : ` · seuils : ${x} ; puis ${y}`;
+};
 const viser = (b, copie = null) => {
   S.baiSel = b;
   S.baiCopie = copie;
@@ -234,7 +244,7 @@ actions({
     await enregistrerReglages(
       { regles: { ...r, bailleurs: id ? B.map((x) => (x.id === id ? b : x)) : [...B, b] } },
       "Bailleur enregistré.",
-      `Règles du bailleur · ${b.nom}`,
+      `Règles du bailleur · ${b.nom}${tracer(parId(B, id), b)}`,
     );
     viser(null);
   },

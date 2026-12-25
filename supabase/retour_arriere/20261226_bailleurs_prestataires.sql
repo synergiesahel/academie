@@ -10,6 +10,17 @@ drop function if exists academie_prive.nature_achat(jsonb);
 drop function if exists academie_prive.bailleur_regles(text);
 drop function if exists academie_prive.paye_facture(text, text, boolean);
 drop function if exists academie_prive.est_beneficiaire(text);
+drop function if exists academie_prive.bailleur_attendu(text, text);
+
+-- Fiches des bailleurs de nouveau réservées à la gérante.
+do $patch$
+declare f text := pg_get_functiondef('academie_prive.controler_compta()'::regprocedure);
+  avant text := $a$coalesce(d->'regles', '{}') - 'bailleurs' is distinct from coalesce(v0->'regles', '{}') - 'bailleurs' and not academie_prive.est_gerante()$a$; apres text := $a$d->'regles' is distinct from v0->'regles' and not academie_prive.est_gerante()$a$;
+begin
+  if strpos(f, apres) > 0 then return; end if;
+  if strpos(f, avant) = 0 then raise exception 'controler_compta() a changé : condition des règles introuvable.'; end if;
+  execute replace(f, avant, apres);
+end $patch$;
 
 create or replace function academie_prive.lire_doc(p_col text, p_rid text, p_data jsonb)
 returns boolean language plpgsql stable security definer set search_path = '' as $$
