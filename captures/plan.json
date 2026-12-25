@@ -4279,5 +4279,91 @@
         ]
       }
     ]
+  },
+  "module-procedures": {
+    "avant": "819ff67",
+    "apres": "formation/module-procedures",
+    "scenarios": [
+      {
+        "nom": "parcours-associate",
+        "role": "Associate",
+        "url": "/formation/parcours",
+        "mesurer": [
+          ".subtabs button",
+          "details.mod[open]"
+        ],
+        "axe": true,
+        "etapes": [
+          {
+            "clic": "#onglet-3"
+          }
+        ]
+      },
+      {
+        "nom": "parcours-gerante",
+        "role": "Gérante",
+        "url": "/formation/parcours",
+        "mesurer": [
+          ".subtabs button",
+          "details.mod[open]"
+        ],
+        "axe": true,
+        "etapes": [
+          {
+            "clic": "#onglet-3"
+          }
+        ]
+      },
+      {
+        "nom": "fiche-associate",
+        "role": "Associate",
+        "url": "/formation/parcours",
+        "mesurer": [
+          ".subtabs button",
+          "details.mod[open]"
+        ],
+        "axe": true,
+        "cote": "apres",
+        "entiere": true,
+        "etapes": [
+          {
+            "clic": "#onglet-3"
+          },
+          {
+            "clic": "[data-mod='P01']"
+          }
+        ]
+      },
+      {
+        "nom": "fiche-senior",
+        "role": "Senior Associate",
+        "url": "/formation/parcours",
+        "mesurer": [
+          ".subtabs button",
+          "details.mod[open]"
+        ],
+        "axe": true,
+        "cote": "apres",
+        "etapes": [
+          {
+            "clic": "#onglet-3"
+          },
+          {
+            "clic": "[data-mod='P01']"
+          }
+        ]
+      },
+      {
+        "nom": "toolkits-associate",
+        "role": "Associate",
+        "url": "/formation/toolkits",
+        "mesurer": [
+          ".subtabs button",
+          "details.mod[open]"
+        ],
+        "axe": true,
+        "entiere": true
+      }
+    ]
   }
 }
