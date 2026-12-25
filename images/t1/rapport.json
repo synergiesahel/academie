@@ -29,7 +29,7 @@
     "entiersAlEcran": 1,
     "premier": {
      "top": 202,
-     "bottom": 458,
+     "bottom": 516,
      "left": 306,
      "right": 1005
     }
@@ -38,20 +38,20 @@
     "nombre": 1,
     "entiersAlEcran": 1,
     "premier": {
-     "top": 351,
-     "bottom": 385,
-     "left": 780,
-     "right": 848
+     "top": 454,
+     "bottom": 496,
+     "left": 328,
+     "right": 409
     }
    },
    "[data-rnno='C11']": {
     "nombre": 1,
     "entiersAlEcran": 1,
     "premier": {
-     "top": 351,
-     "bottom": 385,
-     "left": 858,
-     "right": 942
+     "top": 454,
+     "bottom": 496,
+     "left": 419,
+     "right": 518
     }
    }
   },
@@ -94,7 +94,7 @@
     "entiersAlEcran": 1,
     "premier": {
      "top": 240,
-     "bottom": 452,
+     "bottom": 554,
      "left": 319,
      "right": 1311
     }
@@ -103,20 +103,20 @@
     "nombre": 1,
     "entiersAlEcran": 1,
     "premier": {
-     "top": 389,
-     "bottom": 423,
-     "left": 912,
-     "right": 980
+     "top": 492,
+     "bottom": 534,
+     "left": 341,
+     "right": 422
     }
    },
    "[data-rnno='C11']": {
     "nombre": 1,
     "entiersAlEcran": 1,
     "premier": {
-     "top": 389,
-     "bottom": 423,
-     "left": 990,
-     "right": 1074
+     "top": 492,
+     "bottom": 534,
+     "left": 432,
+     "right": 531
     }
    }
   },
@@ -153,7 +153,6 @@
   "adresse": "/talents/renouvellements?de=C11",
   "debordementPage": 0,
   "tableauxQuiDefilent": [
-   "tw 546/298",
    "tw 546/342"
   ],
   "vus": {
@@ -162,7 +161,7 @@
     "entiersAlEcran": 1,
     "premier": {
      "top": 200,
-     "bottom": 531,
+     "bottom": 690,
      "left": 24,
      "right": 366
     }
@@ -171,20 +170,20 @@
     "nombre": 1,
     "entiersAlEcran": 1,
     "premier": {
-     "top": 349,
-     "bottom": 383,
-     "left": 243,
-     "right": 311
+     "top": 576,
+     "bottom": 618,
+     "left": 46,
+     "right": 127
     }
    },
    "[data-rnno='C11']": {
     "nombre": 1,
     "entiersAlEcran": 1,
     "premier": {
-     "top": 393,
-     "bottom": 428,
-     "left": 243,
-     "right": 328
+     "top": 576,
+     "bottom": 618,
+     "left": 137,
+     "right": 236
     }
    }
   },
