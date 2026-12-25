@@ -4,10 +4,7 @@
   "role": "Associate",
   "adresse": "/actions",
   "debordementPage": 0,
-  "tableauxQuiDefilent": [
-   "tw 880/699",
-   "tw 880/699"
-  ],
+  "tableauxQuiDefilent": [],
   "vus": {
    "#acRet": {
     "nombre": 1,
@@ -25,8 +22,8 @@
     "premier": {
      "top": 711,
      "bottom": 745,
-     "left": 855,
-     "right": 948
+     "left": 838,
+     "right": 931
     }
    }
   },
@@ -35,7 +32,7 @@
  {
   "nom": "actions-associate-1047-avant.png",
   "role": "Associate",
-  "adresse": "/accueil",
+  "adresse": "/actions",
   "debordementPage": 0,
   "tableauxQuiDefilent": [],
   "vus": {
@@ -71,12 +68,12 @@
    },
    "[data-asave]": {
     "nombre": 5,
-    "entiersAlEcran": 2,
+    "entiersAlEcran": 3,
     "premier": {
-     "top": 656,
-     "bottom": 690,
-     "left": 1112,
-     "right": 1205
+     "top": 619,
+     "bottom": 653,
+     "left": 1118,
+     "right": 1211
     }
    }
   },
@@ -105,19 +102,32 @@
  {
   "nom": "actions-associate-390-apres.png",
   "role": "Associate",
-  "adresse": "/accueil",
+  "adresse": "/actions",
   "debordementPage": 0,
-  "tableauxQuiDefilent": [],
+  "tableauxQuiDefilent": [
+   "tw 670/342",
+   "tw 670/342"
+  ],
   "vus": {
    "#acRet": {
-    "nombre": 0,
-    "entiersAlEcran": 0,
-    "premier": null
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 764,
+     "bottom": 788,
+     "left": 24,
+     "right": 366
+    }
    },
    "[data-asave]": {
-    "nombre": 0,
+    "nombre": 5,
     "entiersAlEcran": 0,
-    "premier": null
+    "premier": {
+     "top": 882,
+     "bottom": 916,
+     "left": 216,
+     "right": 309
+    }
    }
   },
   "erreurs": []
@@ -125,7 +135,7 @@
  {
   "nom": "actions-associate-390-avant.png",
   "role": "Associate",
-  "adresse": "/accueil",
+  "adresse": "/actions",
   "debordementPage": 0,
   "tableauxQuiDefilent": [],
   "vus": {
@@ -147,14 +157,7 @@
   "role": "Direction",
   "adresse": "/actions",
   "debordementPage": 0,
-  "tableauxQuiDefilent": [
-   "tw 896/699",
-   "tw 875/699",
-   "tw 893/699",
-   "tw 884/699",
-   "tw 895/699",
-   "tw 893/699"
-  ],
+  "tableauxQuiDefilent": [],
   "vus": {
    "#acRet": {
     "nombre": 1,
@@ -172,8 +175,8 @@
     "premier": {
      "top": 711,
      "bottom": 745,
-     "left": 855,
-     "right": 948
+     "left": 847,
+     "right": 940
     }
    }
   },
@@ -218,12 +221,12 @@
    },
    "[data-asave]": {
     "nombre": 33,
-    "entiersAlEcran": 2,
+    "entiersAlEcran": 3,
     "premier": {
-     "top": 656,
-     "bottom": 690,
-     "left": 1119,
-     "right": 1212
+     "top": 619,
+     "bottom": 653,
+     "left": 1123,
+     "right": 1216
     }
    }
   },
@@ -255,12 +258,12 @@
   "adresse": "/actions",
   "debordementPage": 0,
   "tableauxQuiDefilent": [
-   "tw 896/342",
-   "tw 875/342",
-   "tw 893/342",
-   "tw 884/342",
-   "tw 895/342",
-   "tw 893/342"
+   "tw 686/342",
+   "tw 665/342",
+   "tw 683/342",
+   "tw 674/342",
+   "tw 685/342",
+   "tw 683/342"
   ],
   "vus": {
    "#acRet": {
@@ -311,19 +314,29 @@
  {
   "nom": "actions-senior-associate-1047-apres.png",
   "role": "Senior Associate",
-  "adresse": "/accueil",
+  "adresse": "/actions",
   "debordementPage": 0,
   "tableauxQuiDefilent": [],
   "vus": {
    "#acRet": {
-    "nombre": 0,
-    "entiersAlEcran": 0,
-    "premier": null
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 592,
+     "bottom": 616,
+     "left": 306,
+     "right": 1005
+    }
    },
    "[data-asave]": {
-    "nombre": 0,
+    "nombre": 3,
     "entiersAlEcran": 0,
-    "premier": null
+    "premier": {
+     "top": 873,
+     "bottom": 907,
+     "left": 838,
+     "right": 931
+    }
    }
   },
   "erreurs": []
@@ -369,10 +382,10 @@
     "nombre": 3,
     "entiersAlEcran": 1,
     "premier": {
-     "top": 817,
-     "bottom": 852,
-     "left": 1112,
-     "right": 1205
+     "top": 739,
+     "bottom": 773,
+     "left": 1118,
+     "right": 1211
     }
    }
   },
@@ -381,7 +394,7 @@
  {
   "nom": "actions-senior-associate-1366-avant.png",
   "role": "Senior Associate",
-  "adresse": "/accueil",
+  "adresse": "/actions",
   "debordementPage": 0,
   "tableauxQuiDefilent": [],
   "vus": {
@@ -404,8 +417,8 @@
   "adresse": "/actions",
   "debordementPage": 0,
   "tableauxQuiDefilent": [
-   "tw 880/342",
-   "tw 880/342"
+   "tw 670/342",
+   "tw 670/342"
   ],
   "vus": {
    "#acRet": {
@@ -434,7 +447,7 @@
  {
   "nom": "actions-senior-associate-390-avant.png",
   "role": "Senior Associate",
-  "adresse": "/accueil",
+  "adresse": "/actions",
   "debordementPage": 0,
   "tableauxQuiDefilent": [],
   "vus": {
@@ -462,8 +475,8 @@
     "nombre": 1,
     "entiersAlEcran": 1,
     "premier": {
-     "top": 840,
-     "bottom": 881,
+     "top": 852,
+     "bottom": 893,
      "left": 328,
      "right": 412
     }
@@ -475,7 +488,26 @@
  {
   "nom": "nouvelle-action-associate-1047-avant.png",
   "role": "Associate",
-  "echec": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('[role=tab]:has-text(\\'Nouvelle action\\')').first()\n"
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   "#naAdd": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 774,
+     "bottom": 816,
+     "left": 328,
+     "right": 464
+    }
+   }
+  },
+  "sansIntitule": [
+   "select-name #naC",
+   "select-name #naP"
+  ],
+  "erreurs": []
  },
  {
   "nom": "nouvelle-action-associate-1366-apres.png",
@@ -488,8 +520,8 @@
     "nombre": 1,
     "entiersAlEcran": 1,
     "premier": {
-     "top": 707,
-     "bottom": 748,
+     "top": 719,
+     "bottom": 760,
      "left": 341,
      "right": 424
     }
@@ -533,8 +565,8 @@
     "nombre": 1,
     "entiersAlEcran": 0,
     "premier": {
-     "top": 1088,
-     "bottom": 1130,
+     "top": 1100,
+     "bottom": 1142,
      "left": 46,
      "right": 130
     }
