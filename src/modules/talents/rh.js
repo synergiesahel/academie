@@ -7,10 +7,10 @@
 import { JOURS, ORGF } from "../../config/constants.js";
 import { patchDoc, selfPatch } from "../../core/data.js";
 import { $ } from "../../core/dom.js";
-import { addDays, fr, monday, nowIso, todayIso, workDays } from "../../core/format.js";
-import { logAct, logVal } from "../../core/journal.js";
-import { canEditFor, meCid, myNom, myRole, peut, uidOf } from "../../core/permissions.js";
-import { go, render } from "../../core/router.js";
+import { addDays, monday, nowIso, todayIso, workDays } from "../../core/format.js";
+import { logAct } from "../../core/journal.js";
+import { canEditFor, meCid, peut, uidOf } from "../../core/permissions.js";
+import { render } from "../../core/router.js";
 import { S } from "../../core/state.js";
 import { showDoc } from "../documents/generation.js";
 import { deciderConge } from "../quotidien/decision-conge.js";
@@ -261,50 +261,17 @@ export async function saveOrg() {
     m.textContent = messageErreur(e, "Échec de l'enregistrement.");
   }
 }
+/** Date de notification et procédure de sortie. La décision se prend dans Renouvellements. */
 async function saveFin(cid) {
   const box = document.querySelector(`[data-fin="${CSS.escape(cid)}"]`),
-    m = box.querySelector("[data-fmsg]");
-  const chk = [...box.querySelectorAll("[data-fchk]")].filter((x) => x.checked).map((x) => Number(x.dataset.fchk));
-  const k = {
-    ...(S.rh[cid] || {}),
-    decision: box.querySelector("[data-fdec]").value,
-    renewedTo: box.querySelector("[data-fnew]").value,
-    notifiedAt: box.querySelector("[data-fnot]").value,
-    checklist: chk,
-  };
-  if (k.decision === "Renouveler" && !k.renewedTo) {
-    m.className = "err";
-    m.textContent = "Indiquez la nouvelle date de fin.";
-    return;
-  }
-  const chg = k.decision && k.decision !== (S.rh[cid] || {}).decision && k.decision !== "En discussion";
-  if (chg) {
-    k.decidePar = myNom();
-    k.decideRole = myRole();
-    k.decideLe = todayIso();
-  }
+    m = box.querySelector("[data-fmsg]"),
+    etapes = [...box.querySelectorAll("[data-fchk]")];
+  const k = { ...(S.rh[cid] || {}), notifiedAt: box.querySelector("[data-fnot]").value };
+  if (etapes.length) k.checklist = etapes.filter((x) => x.checked).map((x) => Number(x.dataset.fchk));
   try {
     await S.db.doc("rh/" + cid).set(k);
-    if (chg) {
-      const tt = S.team.find((z) => z.id === cid);
-      logVal(
-        k.decision === "Renouveler" ? "renouvellement" : "fin",
-        tt ? tt.nom : cid,
-        cid,
-        k.decision === "Renouveler"
-          ? k.renewForme === "CDI"
-            ? `Passage en CDI à compter du ${fr(addDays(k.end, 1))}`
-            : `Contrat renouvelé jusqu'au ${fr(k.renewedTo)}`
-          : `Non renouvelé : fin le ${fr(k.end)}`,
-      );
-    }
     m.className = "saved";
     m.textContent = "Enregistré";
-    if (k.decision && k.decision !== (S.rh[cid] || {}).decision) {
-      S.csel = cid;
-      S.next = { cid, step: k.decision === "Renouveler" ? "avenant" : "notification" };
-      go("contrats");
-    }
   } catch (e) {
     m.className = "err";
     m.textContent = messageErreur(e, "Réservé à la direction.");

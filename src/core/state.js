@@ -24,6 +24,9 @@ export const S = {
   rh: {},
   week: null,
   csel: null,
+  /** Personne ouverte dans Renouvellements, liste « Tout appliquer » à confirmer. */
+  rnPers: null,
+  rnConf: false,
   cands: {},
   postes: [],
   candSel: null,

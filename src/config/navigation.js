@@ -211,6 +211,7 @@ export function groupOf(v) {
 export const SELECTION = {
   fiche: "sel",
   contrats: "csel",
+  renouvellement: "rnPers",
   livraison: "lsel",
   recrutement: "candSel",
   evaluation: "esel",

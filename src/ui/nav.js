@@ -91,6 +91,8 @@ function ouvrir(it) {
   const me = meCid();
   filtre = "";
   document.body.classList.remove("menu-ouvert");
+  /* Par le menu, la rubrique s'ouvre sur toute la liste, pas sur la dernière personne choisie. */
+  if (it.k === "renouvellement") S.rnPers = null;
   if (!it.perso) return go(it.k);
   if (it.k === "equipe-moi") return go("fiche", myReports()[0].id);
   if (it.k === "actions") {

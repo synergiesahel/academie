@@ -1,5 +1,12 @@
 # Journal des modifications
 
+## Contrats : une seule page de décision (à paraître)
+
+- La suite d'un contrat se décide seulement dans Renouvellements. Depuis l'accueil, « Décider » ouvre cette page sur la personne, avec son code dans l'adresse (`?de=C05`).
+- Fins de contrat garde l'échéance, la date de notification et la procédure de sortie, affichée après « Ne pas renouveler ». L'état « En discussion » se note dans Renouvellements.
+- « Tout appliquer » affiche la liste des personnes et la suite prévue pour chacune, puis demande une confirmation. Le nombre de décisions enregistrées reste affiché.
+- RH et support suit les fins de contrat sans saisir la décision, réservée à la gérante et à la direction (`renouvellements.decider`).
+
 ## 3.1.0 (comptabilité, achats et immobilisations)
 
 - Nouvel espace « Comptabilité », sept rubriques : Trésorerie, Achats, Factures, Immobilisations, Écritures, Résultat, Comptes.

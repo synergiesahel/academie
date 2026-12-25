@@ -21,7 +21,7 @@ import {
   todayIso,
   workDays,
 } from "../../core/format.js";
-import { meCid } from "../../core/permissions.js";
+import { meCid, peut } from "../../core/permissions.js";
 import { PLAN } from "../../core/plan.js";
 import { S } from "../../core/state.js";
 import { kindOf, payables } from "../documents/service.js";
@@ -265,7 +265,7 @@ export const BLOCS = {
       lignes: L.slice(0, 5).map(
         ({ t, k }) => `${esc(t.nom)} : fin le ${fr(effEnd(k))} ${etiquette(`${daysTo(effEnd(k))} jours`, endFeu(k))}`,
       ),
-      lien: { vue: "fins" },
+      lien: { vue: peut("renouvellements.decider") ? "renouvellement" : "fins" },
     };
   },
   aTraiter() {
