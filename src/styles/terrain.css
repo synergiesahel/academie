@@ -172,7 +172,7 @@ main > .top-accueil {
 }
 /* Couleur réservée au sens : l'orange aux actions et aux compteurs, le rouge aux retards et aux refus. */
 .tile.alerte {
-  border-top: 3px solid var(--alerte);
+  box-shadow: inset 0 3px 0 var(--alerte);
 }
 .tile.alerte .v {
   color: var(--alerte);
