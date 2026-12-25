@@ -4180,5 +4180,104 @@
         }
       }
     ]
+  },
+  "e4": {
+    "avant": "819ff67",
+    "apres": "design/e4-parcours",
+    "scenarios": [
+      {
+        "nom": "parcours-associate",
+        "role": "Associate",
+        "url": "/formation/parcours",
+        "mesurer": [
+          "[role=tab]",
+          ".mois-elements a",
+          ".mois-tete"
+        ],
+        "axe": true
+      },
+      {
+        "nom": "parcours-senior",
+        "role": "Senior Associate",
+        "url": "/formation/parcours",
+        "mesurer": [
+          "[role=tab]",
+          ".mois-elements a",
+          ".mois-tete"
+        ],
+        "axe": true
+      },
+      {
+        "nom": "parcours-implementation",
+        "role": "Implementation Associate",
+        "url": "/formation/parcours",
+        "mesurer": [
+          "[role=tab]",
+          ".mois-elements a",
+          ".mois-tete"
+        ],
+        "axe": true
+      },
+      {
+        "nom": "parcours-direction",
+        "role": "Direction",
+        "url": "/formation/parcours",
+        "mesurer": [
+          "[role=tab]",
+          ".mois-elements a",
+          ".mois-tete"
+        ],
+        "axe": true
+      },
+      {
+        "nom": "parcours-associate-entier",
+        "role": "Associate",
+        "url": "/formation/parcours",
+        "largeurs": [
+          390,
+          1047
+        ],
+        "entiere": true
+      },
+      {
+        "nom": "parcours-direction-autre",
+        "role": "Direction",
+        "url": "/formation/parcours",
+        "cote": "apres",
+        "etapes": [
+          {
+            "clic": "[data-piste='Associate']"
+          }
+        ],
+        "largeurs": [
+          1366,
+          390
+        ],
+        "entiere": true
+      },
+      {
+        "nom": "parcours-novembre",
+        "role": "Associate",
+        "url": "/formation/parcours",
+        "etapes": [
+          {
+            "clic": "[role=tab][data-sub='1']"
+          }
+        ],
+        "largeurs": [
+          1366,
+          390
+        ],
+        "entiere": true
+      },
+      {
+        "nom": "toolkits-associate",
+        "role": "Associate",
+        "url": "/formation/toolkits",
+        "largeurs": [
+          1366
+        ]
+      }
+    ]
   }
 }
