@@ -152,8 +152,8 @@
     "nombre": 1,
     "entiersAlEcran": 1,
     "premier": {
-     "top": 366,
-     "bottom": 411,
+     "top": 237,
+     "bottom": 282,
      "left": 24,
      "right": 177
     }
@@ -162,8 +162,8 @@
     "nombre": 1,
     "entiersAlEcran": 1,
     "premier": {
-     "top": 431,
-     "bottom": 457,
+     "top": 302,
+     "bottom": 328,
      "left": 24,
      "right": 366
     }
@@ -172,8 +172,8 @@
     "nombre": 8,
     "entiersAlEcran": 8,
     "premier": {
-     "top": 655,
-     "bottom": 725,
+     "top": 527,
+     "bottom": 596,
      "left": 42,
      "right": 366
     }
@@ -182,8 +182,8 @@
     "nombre": 1,
     "entiersAlEcran": 1,
     "premier": {
-     "top": 957,
-     "bottom": 1335,
+     "top": 828,
+     "bottom": 1206,
      "left": 24,
      "right": 366
     }
@@ -192,8 +192,8 @@
     "nombre": 5,
     "entiersAlEcran": 2,
     "premier": {
-     "top": 366,
-     "bottom": 411,
+     "top": 237,
+     "bottom": 282,
      "left": 24,
      "right": 177
     }
@@ -202,8 +202,8 @@
     "nombre": 1,
     "entiersAlEcran": 1,
     "premier": {
-     "top": 299,
-     "bottom": 342,
+     "top": 170,
+     "bottom": 213,
      "left": 120,
      "right": 255
     }
@@ -365,8 +365,8 @@
     "nombre": 1,
     "entiersAlEcran": 1,
     "premier": {
-     "top": 294,
-     "bottom": 338,
+     "top": 238,
+     "bottom": 282,
      "left": 92,
      "right": 209
     }
@@ -375,8 +375,8 @@
     "nombre": 1,
     "entiersAlEcran": 1,
     "premier": {
-     "top": 358,
-     "bottom": 384,
+     "top": 302,
+     "bottom": 328,
      "left": 24,
      "right": 366
     }
@@ -385,8 +385,8 @@
     "nombre": 8,
     "entiersAlEcran": 8,
     "premier": {
-     "top": 583,
-     "bottom": 652,
+     "top": 527,
+     "bottom": 596,
      "left": 42,
      "right": 366
     }
@@ -395,8 +395,8 @@
     "nombre": 1,
     "entiersAlEcran": 1,
     "premier": {
-     "top": 907,
-     "bottom": 1407,
+     "top": 851,
+     "bottom": 1351,
      "left": 24,
      "right": 366
     }
@@ -405,8 +405,8 @@
     "nombre": 5,
     "entiersAlEcran": 2,
     "premier": {
-     "top": 294,
-     "bottom": 338,
+     "top": 238,
+     "bottom": 282,
      "left": -58,
      "right": 92
     }
@@ -415,8 +415,8 @@
     "nombre": 1,
     "entiersAlEcran": 1,
     "premier": {
-     "top": 226,
-     "bottom": 270,
+     "top": 170,
+     "bottom": 214,
      "left": 120,
      "right": 255
     }
@@ -578,8 +578,8 @@
     "nombre": 1,
     "entiersAlEcran": 1,
     "premier": {
-     "top": 269,
-     "bottom": 314,
+     "top": 237,
+     "bottom": 282,
      "left": 98,
      "right": 203
     }
@@ -588,8 +588,8 @@
     "nombre": 1,
     "entiersAlEcran": 1,
     "premier": {
-     "top": 334,
-     "bottom": 385,
+     "top": 302,
+     "bottom": 353,
      "left": 24,
      "right": 366
     }
@@ -598,8 +598,8 @@
     "nombre": 8,
     "entiersAlEcran": 8,
     "premier": {
-     "top": 584,
-     "bottom": 653,
+     "top": 552,
+     "bottom": 622,
      "left": 42,
      "right": 366
     }
@@ -608,8 +608,8 @@
     "nombre": 1,
     "entiersAlEcran": 1,
     "premier": {
-     "top": 955,
-     "bottom": 1432,
+     "top": 923,
+     "bottom": 1400,
      "left": 24,
      "right": 366
     }
@@ -618,8 +618,8 @@
     "nombre": 5,
     "entiersAlEcran": 2,
     "premier": {
-     "top": 269,
-     "bottom": 314,
+     "top": 237,
+     "bottom": 282,
      "left": -167,
      "right": -17
     }
@@ -628,8 +628,8 @@
     "nombre": 1,
     "entiersAlEcran": 1,
     "premier": {
-     "top": 202,
-     "bottom": 245,
+     "top": 170,
+     "bottom": 213,
      "left": 120,
      "right": 255
     }
@@ -791,8 +791,8 @@
     "nombre": 1,
     "entiersAlEcran": 1,
     "premier": {
-     "top": 305,
-     "bottom": 350,
+     "top": 237,
+     "bottom": 282,
      "left": 94,
      "right": 206
     }
@@ -801,8 +801,8 @@
     "nombre": 1,
     "entiersAlEcran": 1,
     "premier": {
-     "top": 370,
-     "bottom": 395,
+     "top": 302,
+     "bottom": 328,
      "left": 24,
      "right": 366
     }
@@ -811,8 +811,8 @@
     "nombre": 8,
     "entiersAlEcran": 8,
     "premier": {
-     "top": 594,
-     "bottom": 664,
+     "top": 527,
+     "bottom": 596,
      "left": 42,
      "right": 366
     }
@@ -821,8 +821,8 @@
     "nombre": 1,
     "entiersAlEcran": 1,
     "premier": {
-     "top": 919,
-     "bottom": 1396,
+     "top": 851,
+     "bottom": 1328,
      "left": 24,
      "right": 366
     }
@@ -831,8 +831,8 @@
     "nombre": 5,
     "entiersAlEcran": 2,
     "premier": {
-     "top": 305,
-     "bottom": 350,
+     "top": 237,
+     "bottom": 282,
      "left": -274,
      "right": -124
     }
@@ -841,8 +841,8 @@
     "nombre": 1,
     "entiersAlEcran": 1,
     "premier": {
-     "top": 238,
-     "bottom": 281,
+     "top": 170,
+     "bottom": 213,
      "left": 120,
      "right": 255
     }
@@ -1004,8 +1004,8 @@
     "nombre": 1,
     "entiersAlEcran": 1,
     "premier": {
-     "top": 377,
-     "bottom": 422,
+     "top": 238,
+     "bottom": 283,
      "left": 171,
      "right": 277
     }
@@ -1014,8 +1014,8 @@
     "nombre": 1,
     "entiersAlEcran": 1,
     "premier": {
-     "top": 442,
-     "bottom": 467,
+     "top": 303,
+     "bottom": 328,
      "left": 24,
      "right": 366
     }
@@ -1024,8 +1024,8 @@
     "nombre": 8,
     "entiersAlEcran": 8,
     "premier": {
-     "top": 641,
-     "bottom": 687,
+     "top": 501,
+     "bottom": 548,
      "left": 42,
      "right": 366
     }
@@ -1034,8 +1034,8 @@
     "nombre": 1,
     "entiersAlEcran": 1,
     "premier": {
-     "top": 942,
-     "bottom": 1390,
+     "top": 803,
+     "bottom": 1250,
      "left": 24,
      "right": 366
     }
@@ -1044,8 +1044,8 @@
     "nombre": 5,
     "entiersAlEcran": 2,
     "premier": {
-     "top": 377,
-     "bottom": 422,
+     "top": 238,
+     "bottom": 283,
      "left": -306,
      "right": -156
     }
@@ -1054,8 +1054,8 @@
     "nombre": 1,
     "entiersAlEcran": 1,
     "premier": {
-     "top": 309,
-     "bottom": 353,
+     "top": 170,
+     "bottom": 214,
      "left": 120,
      "right": 255
     }
