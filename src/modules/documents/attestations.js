@@ -2,7 +2,6 @@
  * Documents et paie · documents
  * Attestations et certificats, saisie libre ou à partir de la fiche RH.
  */
-import { parcoursDe } from "../../config/constants.js";
 import { pathOf } from "../../config/navigation.js";
 import { $ } from "../../core/dom.js";
 import { departementDe } from "../../core/cabinet.js";
@@ -48,7 +47,7 @@ function attDefaults(cid, type) {
     };
   if (type === "formation") {
     const m = metrics(c);
-    a.parcours = parcoursDe(c.grade);
+    a.parcours = c.grade;
     a.start = S.settings.start;
     a.end = sit();
     a.fonction = c.grade;
