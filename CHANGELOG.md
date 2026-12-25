@@ -1,5 +1,13 @@
 # Journal des modifications
 
+## Actions : la liste d'abord, retards compris (à paraître)
+
+- La page s'ouvre sur la liste pour tous les rôles ; « Par bureau » et « Nouvelle action » suivent.
+- Un bloc « En retard » reprend en tête les actions non terminées dont l'échéance est passée, quelle que soit leur semaine. La même règle sert au menu et à Contrôle qualité ; une action sans échéance compte à partir du vendredi de sa semaine.
+- « Reporter » une action ancienne la place dans la première semaine qui n'est pas finie, au lieu de la semaine qui suivait la sienne.
+- Une action partagée modifiée par une personne qui a un compte ne s'affiche plus deux fois.
+- Formulaire : un intitulé au-dessus de chaque champ ; lien et courriel, facultatifs, sont repliés.
+
 ## 3.1.0 (comptabilité, achats et immobilisations)
 
 - Nouvel espace « Comptabilité », sept rubriques : Trésorerie, Achats, Factures, Immobilisations, Écritures, Résultat, Comptes.

@@ -10,6 +10,7 @@ import { champsManquants } from "../../core/cabinet.js";
 import { PLAN, PLANBY } from "../../core/plan.js";
 import { S } from "../../core/state.js";
 import { dupLiv, kindOf, payables, pset } from "../documents/service.js";
+import { actionEnRetard } from "../quotidien/retards.js";
 import { lateRequest, permMax } from "../quotidien/service.js";
 import { candStages, org } from "../talents/service.js";
 import { okUrl } from "../../ui/mail-links.js";
@@ -135,7 +136,7 @@ export function qc() {
   );
   push(
     "Actions en retard (échéance dépassée, non terminées)",
-    S.actions.filter((a) => a.echeance && a.echeance < todayIso() && !["Terminé", "Reporté"].includes(a.statut)).length,
+    S.actions.filter((a) => actionEnRetard(a)).length,
     "Actions de la semaine",
   );
   push(
