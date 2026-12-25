@@ -680,5 +680,60 @@
         ]
       }
     ]
+  },
+  "t6": {
+    "avant": "08c2030",
+    "apres": "parcours/t6-mon-espace",
+    "scenarios": [
+      {
+        "nom": "mon-espace-gerante",
+        "role": "Gérante",
+        "url": "/fiche?de=C01"
+      },
+      {
+        "nom": "mon-espace-direction",
+        "role": "Direction",
+        "url": "/fiche?de=C02"
+      },
+      {
+        "nom": "mon-espace-bureau",
+        "role": "Responsable de bureau",
+        "url": "/fiche?de=C03"
+      },
+      {
+        "nom": "mon-espace-rh",
+        "role": "RH et support",
+        "url": "/fiche?de=C04"
+      },
+      {
+        "nom": "conges-gerante",
+        "role": "Gérante",
+        "url": "/conges",
+        "apres": {
+          "url": "/conges?de=moi"
+        }
+      },
+      {
+        "nom": "presence-gerante",
+        "role": "Gérante",
+        "url": "/presence",
+        "apres": {
+          "url": "/presence?de=moi"
+        }
+      },
+      {
+        "nom": "evaluation-gerante",
+        "role": "Gérante",
+        "url": "/performance/evaluation",
+        "apres": {
+          "url": "/performance/evaluation?de=moi"
+        }
+      },
+      {
+        "nom": "presence-equipe-gerante",
+        "role": "Gérante",
+        "url": "/presence"
+      }
+    ]
   }
 }
