@@ -25,18 +25,26 @@ const PAGE = "[data-retour-page]";
 /** « Enregistré à 14 h 32 ». `fait` : le verbe, ou une fonction qui reçoit l'heure. */
 export const texteReussi = (fait, h) => (typeof fait === "function" ? fait(h) : `${fait} à ${h}`);
 
-/** Un échec : la cause en clair, et si réessayer peut servir. `refus` : la cause quand la base refuse faute de droits. */
-export function texteEchec(e, refus = "droits insuffisants") {
+/**
+ * Un échec : la cause en clair, et si réessayer peut servir. `refus` : la cause quand la base refuse faute de
+ * droits. `doute` : un essai précédent est resté sans réponse, la base a pu l'enregistrer.
+ */
+export function texteEchec(e, refus = "droits insuffisants", doute = false) {
   const code = e && e.code;
   if (code === "partiel") return { texte: e.message, reprendre: true };
   if (code === "conflict")
     return {
-      texte:
-        "Rien n'est enregistré : une autre personne vient de modifier cette fiche. Refaites votre changement sur la version affichée.",
+      texte: doute
+        ? "Une autre personne vient de modifier cette fiche. Vérifiez la version affichée avant de recommencer."
+        : "Rien n'est enregistré : une autre personne vient de modifier cette fiche. Refaites votre changement sur la version affichée.",
       reprendre: false,
     };
   if (code === "regle") return { texte: `Rien n'est enregistré. ${e.message}`, reprendre: false };
-  if (code === "reseau") return { texte: "Rien n'est enregistré : connexion perdue.", reprendre: true };
+  if (code === "reseau")
+    return {
+      texte: "Connexion perdue : l'enregistrement n'est pas confirmé.",
+      reprendre: true,
+    };
   return { texte: `Rien n'est enregistré : ${refus}.`, reprendre: true };
 }
 
@@ -166,6 +174,22 @@ export const saisieEnCours = (sauf) =>
     return e.selectedIndex !== Math.max(defaut, 0);
   });
 
+/* Contenus fixés avant un envoi resté sans confirmation, par emplacement. */
+const essais = new Map();
+/**
+ * Un contenu qui porte un nouvel identifiant (action, sous-action, demande) garde le même tant que l'envoi n'est
+ * pas confirmé et que la saisie n'a pas changé : l'envoyer à nouveau, par « Réessayer » ou par le bouton de
+ * départ, ne crée pas de doublon. cle : l'emplacement passé à suivre() dans `essai` ; saisie : ce qui a été saisi.
+ */
+export function memeEssai(cle, saisie, preparer) {
+  const s = JSON.stringify(saisie),
+    e = essais.get(cle);
+  if (e && e.saisie === s) return e.contenu;
+  const contenu = preparer();
+  essais.set(cle, { saisie: s, contenu });
+  return contenu;
+}
+
 /**
  * Enregistre puis dit le résultat. Renvoie vrai si la base a confirmé.
  * zone : emplacement du message ; ligne : l'élément enregistré, dont les champs ne sont plus « en cours de
@@ -173,7 +197,7 @@ export const saisieEnCours = (sauf) =>
  * fait : verbe ou fonction de l'heure ; refus : cause en cas de droits insuffisants ; secours : fonction de
  * l'heure, message de haut de page si la ligne quitte la page ; eclairer : ligne à éclairer, si ce n'est pas
  * `ligne` ; liste : la liste d'où la ligne sort ; focus : où remettre le curseur ; apres : appelé après la
- * réussite, au premier essai comme après « Réessayer ».
+ * réussite, au premier essai comme après « Réessayer » ; essai : clé donnée à memeEssai().
  */
 export async function suivre(enregistrer, options) {
   const {
@@ -186,6 +210,8 @@ export async function suivre(enregistrer, options) {
       liste,
       focus = "",
       apres,
+      essai,
+      doute = false,
     } = options,
     l = un(ligne),
     boutons = l ? [...l.querySelectorAll("button:not([disabled])")] : [];
@@ -195,12 +221,14 @@ export async function suivre(enregistrer, options) {
     await enregistrer();
   } catch (e) {
     boutons.forEach((b) => (b.disabled = false));
-    const { texte, reprendre } = texteEchec(e, refus);
-    poser(zone, { texte, erreur: true, reprise: reprendre ? () => suivre(enregistrer, options) : null });
+    const { texte, reprendre } = texteEchec(e, refus, doute),
+      suite = { ...options, doute: doute || !!(e && (e.code === "reseau" || e.doute)) };
+    poser(zone, { texte, erreur: true, reprise: reprendre ? () => suivre(enregistrer, suite) : null });
     annoncer(texte);
     return false;
   }
   boutons.forEach((b) => (b.disabled = false));
+  if (essai) essais.delete(essai);
   const h = heure(),
     texte = texteReussi(fait, h),
     sortie =

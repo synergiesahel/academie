@@ -30,7 +30,7 @@ import { aEnregistrer, avancement, creer, DECLINEE, pourReport, PROPOSEE, sousAc
 import { tile } from "../../ui/indicator-card.js";
 import { gmailLink, okUrl, outlookLink } from "../../ui/mail-links.js";
 import { head } from "../../ui/page-header.js";
-import { dire, emplacementPage, saisieEnCours, suivre } from "../../ui/retour.js";
+import { dire, emplacementPage, memeEssai, saisieEnCours, suivre } from "../../ui/retour.js";
 
 const ASTAT = ["À faire", "En cours", "Bloqué", "Terminé", "Reporté"];
 const AFEU = { "À faire": "", "En cours": "Orange", Bloqué: "Rouge", Terminé: "Vert", Reporté: "" };
@@ -205,14 +205,14 @@ const ecrireSous = (a, zone, focus, champ, options) =>
     ...options,
   });
 /** Propose ou retire (null) des sous-actions dans les notes du manager direct. */
-function ecrireNotes(a, sous, zone, focus, champ) {
+function ecrireNotes(a, sous, zone, focus, champ, options) {
   const coach = meCid();
   return suivre(
     async () => {
       if (!parNotes(a)) throw { code: "permission_denied" };
       await patchDoc(cheminNotes(a.cid, coach), { sous: { [a.id]: sous } }, { cid: a.cid, coach });
     },
-    { zone, eclairer: ligneDe(a.id), apres: () => apresSous(focus, champ) },
+    { zone, eclairer: ligneDe(a.id), apres: () => apresSous(focus, champ), ...options },
   );
 }
 function apresSous(focus, champ) {
@@ -304,10 +304,11 @@ function bindSous() {
         return;
       }
       S.saOuvert = id;
-      const neuve = creer([champ.value], { par: aProposer(a) ? myNom() : "" });
-      if (parNotes(a)) return ecrireNotes(a, neuve, m, ici + "[data-stitre]", champ);
+      const titre = champ.value.trim(),
+        neuve = memeEssai(m, titre, () => creer([titre], { par: aProposer(a) ? myNom() : "" }));
+      if (parNotes(a)) return ecrireNotes(a, neuve, m, ici + "[data-stitre]", champ, { essai: m });
       a.sousActions = { ...a.sousActions, ...neuve };
-      ecrireSous(a, m, ici + "[data-stitre]", champ);
+      ecrireSous(a, m, ici + "[data-stitre]", champ, { essai: m });
     };
   });
 }
@@ -351,9 +352,7 @@ export function bindActs() {
       if (!t) return dire("#naMsg", "Décrivez l'action.");
       if (u && !okUrl(u)) return dire("#naMsg", "Le lien doit commencer par https://");
       if (to && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)) return dire("#naMsg", "Adresse de courriel invalide.");
-      const ref = S.db.collection("actions").doc();
-      const a = {
-        id: ref.id,
+      const saisie = {
         cid: $("#naC").value,
         week: S.aweek,
         titre: t,
@@ -361,14 +360,20 @@ export function bindActs() {
         echeance: $("#naE").value,
         statut: "À faire",
         note: "",
-        sousActions: creer($("#naS").value.split("\n")),
         liens: u ? [{ label: $("#naL1").value.trim() || "Document", url: u }] : [],
         mail: to ? { to, subject: $("#naMS").value.trim() || t, body: "" } : null,
-        createdAt: new Date().toISOString(),
       };
+      const etapes = $("#naS").value.split("\n"),
+        a = memeEssai("#naMsg", { saisie, etapes }, () => ({
+          ...saisie,
+          id: S.db.collection("actions").doc().id,
+          sousActions: creer(etapes),
+          createdAt: new Date().toISOString(),
+        }));
       return suivre(() => ecrireAction(a), {
         zone: "#naMsg",
         ligne: "#naForm",
+        essai: "#naMsg",
         eclairer: ligneDe(a.id),
         fait: "Action ajoutée",
       });
@@ -406,20 +411,21 @@ export function bindActs() {
     if (nx)
       nx.onclick = () => {
         const x = a();
-        const ref = S.db.collection("actions").doc();
         const { week, echeance } = report(x);
-        const copy = {
+        const essai = "report " + x.id;
+        const copy = memeEssai(essai, { x, week }, () => ({
           ...x,
-          id: ref.id,
+          id: S.db.collection("actions").doc().id,
           week,
           statut: x.statut === "Terminé" ? "Terminé" : "À faire",
           echeance,
           sousActions: pourReport(x),
           reportDe: x.id,
           createdAt: new Date().toISOString(),
-        };
+        }));
         x.statut = "Reporté";
         enregistrer(x, {
+          essai,
           fait: (h) => `Reportée à la semaine du ${fr(week)}, à ${h}`,
           secours: (h) => `« ${x.titre} » reportée à la semaine du ${fr(week)}, à ${h}`,
           ecrire: async () => {
@@ -427,9 +433,11 @@ export function bindActs() {
             try {
               await ecrireAction(x);
             } catch (e) {
+              const doute = e.code === "reseau";
               throw {
                 code: "partiel",
-                message: `La copie est créée pour la semaine du ${fr(week)}, mais cette action n'est pas encore marquée « Reporté ».`,
+                doute,
+                message: `La copie est créée pour la semaine du ${fr(week)}, mais ${doute ? "le statut « Reporté » de cette action n'est pas confirmé" : "cette action n'est pas encore marquée « Reporté »"}.`,
               };
             }
           },

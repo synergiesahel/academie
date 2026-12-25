@@ -6,12 +6,15 @@ export function clientSimule(lignes = {}) {
   let horloge = 0;
   const ecrits = [];
   const date = () => new Date(Date.UTC(2026, 0, 1) + ++horloge).toISOString();
+  /* La réponse se perd en route : la base a écrit, l'Académie ne reçoit qu'une erreur de réseau. */
+  let perdues = 0;
+  const repondre = (r) => (perdues > 0 ? (perdues--, { data: null, error: { message: "Failed to fetch" } }) : r);
   const requete = (op, valeur) => {
     const filtres = [];
     const r = {
       select: () => r,
       eq: (c, v) => (filtres.push([c, v]), r),
-      then: (ok, ko) => Promise.resolve(executer()).then(ok, ko),
+      then: (ok, ko) => Promise.resolve(repondre(executer())).then(ok, ko),
     };
     const executer = () => {
       if (op === "insert") {
@@ -39,6 +42,8 @@ export function clientSimule(lignes = {}) {
   return {
     ecrits,
     lignes,
+    /** Les n prochaines réponses n'arrivent pas. */
+    perdre: (n = 1) => (perdues = n),
     /** Écriture faite par une autre personne. */
     ailleurs: (path, data) => (lignes[path] = { path, data, updated_at: date() }),
     schema: () => ({

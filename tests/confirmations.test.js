@@ -57,7 +57,7 @@ globalThis.document = {
   querySelectorAll: () => [],
   addEventListener() {},
 };
-const { DUREE_ECLAIR, DUREE_FERME, dire, suivre, texteEchec } = await import("../src/ui/retour.js");
+const { DUREE_ECLAIR, DUREE_FERME, dire, memeEssai, suivre, texteEchec } = await import("../src/ui/retour.js");
 const { S } = await import("../src/core/state.js");
 const { runBinders } = await import("../src/core/registry.js");
 const { heure } = await import("../src/core/format.js");
@@ -70,7 +70,7 @@ test("l'heure s'écrit « 9 h 05 »", () => {
 
 test("un échec dit que rien n'est enregistré, et propose de réessayer quand cela peut servir", () => {
   const cas = [
-    [{ code: "reseau" }, /^Rien n'est enregistré : connexion perdue\.$/, true],
+    [{ code: "reseau" }, /^Connexion perdue : l'enregistrement n'est pas confirmé\.$/, true],
     [{ code: "permission_denied" }, /^Rien n'est enregistré : réservé au manager\.$/, true],
     [{ code: "regle", message: "Une demande décidée ne change plus." }, /^Rien n'est enregistré\. Une demande/, false],
     [{ code: "conflict" }, /^Rien n'est enregistré : une autre personne/, false],
@@ -118,6 +118,22 @@ test("« Réessayer » reprend le même enregistrement", async () => {
   await bouton.onclick();
   assert.deepEqual([essais, suites], [2, 1]);
   assert.match(zones["#r"].textContent, /^Enregistré à /);
+});
+
+test("un envoi non confirmé garde son identifiant, un envoi confirmé en libère un nouveau", async () => {
+  zones["#n"] = element();
+  let n = 0;
+  const contenu = (titre) => memeEssai("#n", titre, () => ({ id: ++n, titre })),
+    envoyer = (titre, e) => {
+      const c = contenu(titre);
+      return suivre(async () => e && Promise.reject(e), { zone: "#n", essai: "#n" }).then(() => c.id);
+    };
+  assert.equal(await envoyer("Une", { code: "reseau" }), 1);
+  assert.equal(await envoyer("Une", { code: "reseau" }), 1, "le bouton de départ reprend le même envoi");
+  assert.equal(await envoyer("Une"), 1);
+  assert.equal(await envoyer("Une"), 2, "une fois confirmé, un second envoi est voulu");
+  /* Après un doute, un conflit ne permet plus d'affirmer que rien n'est enregistré. */
+  assert.match(texteEchec({ code: "conflict" }, "", true).texte, /^Une autre personne vient de modifier/);
 });
 
 test("une ligne qui quitte la page laisse son message en haut", async () => {

@@ -4,6 +4,7 @@
 
 - Accueil, Congés, Actions, Présence et fiche : un enregistrement réussi donne son heure (« Enregistré à 14 h 32 »), après la réponse de la base. Le message reste affiché quand la page se réaffiche.
 - Un échec dit que rien n'est enregistré et pourquoi, avec « Réessayer » quand cela peut servir.
+- Si la connexion se perd, la page dit que l'enregistrement n'est pas confirmé : la base a pu le recevoir. Un second essai ne crée pas de doublon, par « Réessayer » ou par le bouton de départ (`src/core/store.js`, `src/core/data.js`).
 - La ligne modifiée s'éclaire une fois. Une demande tranchée quitte la liste, le compteur change et la ligne suivante prend le focus.
 - Son propre enregistrement ne fait plus apparaître « Nouvelles données : actualiser ». Un formulaire envoyé se vide.
 - Actions, « Reporter » : si la copie est créée mais que l'action d'origine n'est pas marquée « Reporté », la page le dit. Elle annonçait un report réussi.

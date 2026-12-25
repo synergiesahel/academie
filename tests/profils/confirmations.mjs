@@ -4,9 +4,10 @@
  * écrit dans une vraie base.
  *
  * Sur l'Accueil, les Congés, les Actions, la Présence et la fiche : un
- * enregistrement refusé, puis une connexion perdue, puis « Réessayer » qui
- * réussit. À chaque fois, le message doit être juste, n'apparaître qu'après la
- * réponse de la base et survivre au nouveau rendu de la page.
+ * enregistrement refusé, puis une réponse perdue alors que la base a écrit,
+ * puis un second essai qui réussit sans rien créer en double. À chaque fois, le
+ * message doit être juste, n'apparaître qu'après la réponse de la base et
+ * survivre au nouveau rendu de la page.
  *
  * Usage (après « npm run build ») :
  *   PLAYWRIGHT_CORE=/chemin/vers/playwright-core CHROMIUM=/chemin/vers/chrome \
@@ -44,11 +45,11 @@ const navigateur = await chromium.launch({
 const HEURE = "\\d{1,2}\\sh\\s\\d{2}",
   DELAI = 250;
 
-/** Ouvre une page. `base.mode` décide du sort des écritures : ok, refus ou coupure. */
+/** Ouvre une page. `base.mode` décide du sort des écritures : ok, refus ou perdue (la base écrit, la réponse n'arrive pas). */
 async function ouvrir(role, adresse, largeur) {
   const ds = jeuFictif(role),
     docs = Object.fromEntries(ds.docs.map((d) => [d.path, { ...d, updated_at: "2026-12-01T00:00:00Z" }])),
-    base = { mode: "ok", ecrits: [] },
+    base = { mode: "ok", ecrits: [], docs },
     ctx = await navigateur.newContext({
       viewport: { width: largeur, height: 900 },
       locale: "fr-FR",
@@ -90,13 +91,17 @@ async function ouvrir(role, adresse, largeur) {
       return json(Object.values(docs).slice(off, off + lim));
     }
     await new Promise((f) => setTimeout(f, DELAI));
-    if (base.mode === "coupure") return r.abort();
     if (base.mode === "refus")
       return json({ code: "42501", message: "new row violates row-level security policy" }, 403);
     const c = JSON.parse(r.request().postData() || "{}"),
       p = c.path || vise;
+    /* Comme la base : pas deux fois le même chemin, et pas d'écriture sur une version dépassée. */
+    if (m === "POST" && docs[p]) return json({ code: "23505", message: "duplicate key value" }, 409);
+    const version = (u.searchParams.get("updated_at") || "").replace(/^eq\./, "");
+    if (m === "PATCH" && (!docs[p] || (version && version !== docs[p].updated_at))) return json([]);
     docs[p] = { path: p, data: c.data, updated_at: new Date(++horloge).toISOString() };
     base.ecrits.push(p);
+    if (base.mode === "perdue") return r.abort().catch(() => {});
     return json([docs[p]]);
   });
   const page = await ctx.newPage();
@@ -123,8 +128,8 @@ const attendre = (page, selecteur, motif) =>
   );
 const texte = (page, s) => page.locator(s).first().textContent();
 
-/** Refus, coupure, puis réussite par « Réessayer ». `zone` : où se lisent les échecs ; `final` : la réussite. */
-async function parcourir({ page, base, nom }, { cliquer, zone, final, message }) {
+/** Refus, réponse perdue, puis réussite par « Réessayer » ou par `reprendre`. `zone` : où se lisent les échecs ; `final` : la réussite. */
+async function parcourir({ page, base, nom }, { cliquer, zone, final, message, reprendre }) {
   base.ecrits.length = 0; // la connexion elle-même inscrit la date de visite
   base.mode = "refus";
   await cliquer();
@@ -132,12 +137,13 @@ async function parcourir({ page, base, nom }, { cliquer, zone, final, message })
   await attendre(page, zone, "^Rien n'est enregistré : .+ Réessayer$");
   assert.doesNotMatch(await texte(page, zone), new RegExp(HEURE));
   if (SORTIE) await page.screenshot({ path: path.join(SORTIE, `${nom}-refus.png`) });
-  base.mode = "coupure";
+  base.mode = "perdue";
   await page.locator(`${zone} .reessayer`).click();
-  await attendre(page, zone, "^Rien n'est enregistré : connexion perdue\\. Réessayer$");
-  assert.deepEqual(base.ecrits, []);
+  await attendre(page, zone, "^Connexion perdue : l'enregistrement n'est pas confirmé\\. Réessayer$");
+  assert.equal(base.ecrits.length, 1, "la base a écrit, la réponse est perdue");
   base.mode = "ok";
-  await page.locator(`${zone} .reessayer`).click();
+  if (reprendre) await reprendre();
+  else await page.locator(`${zone} .reessayer`).click();
   await attendre(page, final, message);
   if (SORTIE) await page.screenshot({ path: path.join(SORTIE, `${nom}-reussi.png`) });
   assert.ok(base.ecrits.length > 0);
@@ -151,6 +157,8 @@ async function parcourir({ page, base, nom }, { cliquer, zone, final, message })
   await attendre(page, "#annonce", HEURE);
   assert.equal(await page.locator("#staleChip").count(), 0, "son propre enregistrement ne demande pas d'actualiser");
 }
+/** Nombre de fois où la base contient ce champ avec cette valeur. */
+const compter = (base, valeur, champ) => JSON.stringify(base.docs).split(`"${champ}":${valeur}`).length - 1;
 const eclaires = (page) => page.locator("#main .eclaire").count();
 
 const PAGES = {
@@ -273,9 +281,50 @@ const PAGES = {
         zone: "#lMsg",
         final: "#lMsg",
         message: `^Demande envoyée à ${HEURE}$`,
+        /* La personne appuie de nouveau sur « Envoyer », et non sur « Réessayer ». */
+        reprendre: () => page.locator("#lSave").click(),
       });
+      assert.equal(compter(o.base, '"2027-03-08"', "from"), 1, "une seule demande");
       assert.equal(await page.locator("#lF").inputValue(), "", "le formulaire est vidé");
       assert.equal(new Set(o.base.ecrits).size, 1);
+    },
+  ],
+  "nouvelle-action": [
+    "Associate",
+    "/actions",
+    async (o) => {
+      const { page } = o,
+        onglet = page.locator("[role=tab]", { hasText: "Nouvelle action" });
+      if (await onglet.count()) await onglet.click();
+      await page.locator("#naT").fill("Action sans doublon");
+      await parcourir(o, {
+        cliquer: () => page.locator("#naAdd").click(),
+        zone: "#naMsg",
+        final: "#naMsg",
+        message: `^Action ajoutée à ${HEURE}$`,
+        reprendre: () => page.locator("#naAdd").click(),
+      });
+      assert.equal(compter(o.base, '"Action sans doublon"', "titre"), 1, "une seule action");
+    },
+  ],
+  "sous-action": [
+    "Associate",
+    "/actions",
+    async (o) => {
+      const { page } = o,
+        id = await page.locator("tr[data-act]:has([data-asave])").first().getAttribute("data-act"),
+        tr = `tr[data-act="${id}"]`,
+        volet = page.locator(`${tr} details:has([data-sadd])`);
+      if (!(await volet.evaluate((d) => d.open))) await volet.locator("summary").click();
+      await page.locator(`${tr} [data-stitre]`).fill("Étape sans doublon");
+      await parcourir(o, {
+        cliquer: () => page.locator(`${tr} [data-sadd]`).click(),
+        zone: `${tr} [data-smsg]`,
+        final: `${tr} [data-smsg]`,
+        message: `^Enregistré à ${HEURE}$`,
+        reprendre: () => page.locator(`${tr} [data-sadd]`).click(),
+      });
+      assert.equal(compter(o.base, '"Étape sans doublon"', "titre"), 1, "une seule sous-action");
     },
   ],
 };

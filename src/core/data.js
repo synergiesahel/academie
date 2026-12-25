@@ -24,7 +24,13 @@ export async function patchDoc(path, patch, base) {
     if (e && e.code === "invalid_argument") {
       const s = await ref.get();
       if (s.exists) throw e;
-      await ref.set({ ...(base || {}), ...patch });
+      try {
+        await ref.create({ ...(base || {}), ...patch });
+      } catch (x) {
+        /* Créé entre-temps, ou lors d'un premier essai resté sans réponse : le changement s'y ajoute. */
+        if (!x || x.code !== "exists") throw x;
+        await ref.update(patch);
+      }
     } else throw e;
   }
 }

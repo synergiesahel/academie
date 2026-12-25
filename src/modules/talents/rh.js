@@ -18,7 +18,7 @@ import { leaveStatus, rhs } from "../quotidien/service.js";
 import { messageErreur } from "../../core/errors.js";
 import { recopierSemaine, zonePresence } from "../quotidien/recopie.js";
 import { coachName } from "../performance/service.js";
-import { dire, suivre } from "../../ui/retour.js";
+import { dire, memeEssai, suivre } from "../../ui/retour.js";
 
 /* ---------- Écritures RH ---------- */
 function savePresence(cid) {
@@ -67,7 +67,7 @@ function saveLeave() {
   }
   const adm = peut("equipe.ecrire");
   if (!adm && cid !== meCid()) return faute("Vous ne pouvez déposer une demande que pour vous-même.");
-  const L0 = {
+  const saisie = {
       cid,
       type: ty,
       permission: ty === "Permission exceptionnelle" ? perm : "",
@@ -76,14 +76,16 @@ function saveLeave() {
       heures: h ? Number(h) : null,
       motif: $("#lM").value.trim(),
       urgence: $("#lU").checked,
-      createdAt: new Date().toISOString(),
     },
-    /* L'identifiant est fixé avant l'envoi : « Réessayer » ne dépose pas la demande deux fois. */
-    id = Date.now().toString(36),
-    ref = adm ? S.db.collection("leaves").doc() : null;
-  return suivre(() => (ref ? ref.set(L0) : selfPatch("perso", { leaves: { [id]: L0 } })), {
+    { id, demande } = memeEssai("#lMsg", saisie, () => ({
+      id: adm ? S.db.collection("leaves").doc().id : Date.now().toString(36),
+      demande: { ...saisie, createdAt: new Date().toISOString() },
+    })),
+    ecrire = () => (adm ? S.db.doc("leaves/" + id).set(demande) : selfPatch("perso", { leaves: { [id]: demande } }));
+  return suivre(ecrire, {
     zone: "#lMsg",
     ligne: "#lForm",
+    essai: "#lMsg",
     eclairer: "",
     fait: "Demande envoyée",
     refus: adm ? "droits insuffisants" : "accès non activé",

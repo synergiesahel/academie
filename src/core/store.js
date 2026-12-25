@@ -140,15 +140,38 @@ const put = async (p, v, { creation = false, sansVersion = false } = {}) => {
   }
   fire(p);
 };
+/* Une connexion perdue après l'envoi laisse un doute : la base a pu enregistrer sans que la réponse arrive. Au
+   second essai, si le document porte déjà ce contenu, l'écriture est faite : ni conflit, ni doublon. Les champs
+   que la base inscrit elle-même ne comptent pas ; un auteur différent, si. */
+const sansReponse = new Map();
+const INSCRITS = ["createdAt", "date", "par", "parUid", "role"];
+const pareil = (a, b) => {
+  if (!a || !b || typeof a !== "object" || typeof b !== "object") return a === b;
+  const A = Object.keys(a),
+    B = Object.keys(b);
+  return Array.isArray(a) === Array.isArray(b) && A.length === B.length && A.every((k) => k in b && pareil(a[k], b[k]));
+};
+const sansInscrits = (v) => Object.fromEntries(Object.entries(v).filter(([k]) => !INSCRITS.includes(k)));
+const dejaEcrit = (p, v) =>
+  p in D &&
+  pareil(sansReponse.get(p), v) &&
+  pareil(sansInscrits(D[p]), sansInscrits(v)) &&
+  (!D[p].parUid || !session.ME || D[p].parUid === session.ME.id);
 /* Même format que les identifiants déjà en base. */
 const nouvelId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const doc = (p) => ({
   id: p.split("/").slice(1).join("/"),
   get: async () => docSnap(p),
   set: async (v, options) => {
+    const envoi = clone(v);
+    if (dejaEcrit(p, envoi)) return void sansReponse.delete(p);
     try {
-      await put(p, clone(v), options);
+      await put(p, envoi, options);
+      sansReponse.delete(p);
     } catch (e) {
+      if (e.code === "conflict" && dejaEcrit(p, envoi)) return void sansReponse.delete(p);
+      if (e.code === "reseau") sansReponse.set(p, envoi);
+      else sansReponse.delete(p);
       /* La page se réaffiche avec la version relue : le message doit lui survivre. */
       if (e.code === "conflict") annoncerConflit(CONFLIT);
       throw e;
