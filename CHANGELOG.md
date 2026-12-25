@@ -1,5 +1,13 @@
 # Journal des modifications
 
+## Parcours : douze stations et l'avancement réel (à paraître)
+
+- Les onglets de mois deviennent un chemin de douze stations. Sous chaque mois, l'avancement de la personne (« 1 sur 3 »), avec les nombres de sa fiche. Un mois passé et incomplet porte les mots « en retard ».
+- La charge du mois s'écrit en toutes lettres (« 14 h de travail sur 16 h disponibles »). La barre qui la montrait se lisait comme un avancement.
+- Chaque élément du mois montre son état : à faire, en cours, terminé ou en retard.
+- L'encadrement choisit entre les parcours Associate et Senior Associate ; il voit son avancement sur le sien, et le contenu seul sur l'autre.
+- Sur téléphone, le chemin est vertical et le mois choisi s'ouvre sous sa station.
+
 ## Rapidité et mémoire (à paraître)
 
 - Documents édités, pièces d'achat, écritures, immobilisations et prévisions : lus à l'ouverture d'un espace qui s'en sert, et non plus à l'entrée dans l'Académie. L'accueil et les compteurs du menu ne lisent que les documents en attente de validation (`src/core/lots.js`, clé `lot` de `src/config/navigation.js`).

@@ -13,6 +13,8 @@ import { S } from "../core/state.js";
  * un glissé horizontal sur écran tactile. Les flèches de la barre et le bouton
  * « Suivant » en bas de page ne s'affichent que sur téléphone (860 px au plus).
  * Aucune vue ne déroule toutes les sections les unes sous les autres.
+ * Quand les h2 portent data-station (Parcours), les onglets forment un chemin de
+ * stations ; sur téléphone il est vertical et la sous-page s'ouvre sous sa station.
  * Styles : styles/sous-pages.css. */
 document.addEventListener(
   "click",
@@ -97,6 +99,10 @@ function carrousels(main) {
     requestAnimationFrame(maj);
   });
 }
+/** Une station du chemin : son point, le mois, l'avancement et, s'il y a lieu, un mot. */
+function station({ title, station: d }) {
+  return `<span class="rond"></span><span class="nom"><span class="court">${esc(d.court)}</span><span class="long">${esc(title)}</span></span><span class="compte">${esc(d.compte)}</span>${d.mot ? `<span class="mot">${esc(d.mot)}</span>` : ""}`;
+}
 export function sectionize() {
   const main = $("#main");
   courant = null;
@@ -112,19 +118,25 @@ export function sectionize() {
     return;
   }
   const secs = idx.map((s, j) => ({
+    station: kids[s].dataset.station === undefined ? null : { ...kids[s].dataset },
     title: (kids[s].dataset.onglet || kids[s].textContent).replace(/\s+/g, " ").trim(),
     nodes: kids.slice(s, j + 1 < idx.length ? idx[j + 1] : stop),
   }));
+  const chemin = secs.every((sc) => sc.station);
   secs.forEach((sc, i) => {
     const w = document.createElement("section");
     w.className = "subsec";
     w.id = `sous-page-${i}`;
     w.dataset.sub = i;
+    if (chemin) {
+      w.style.setProperty("--rang", 2 * i + 2);
+      w.classList.toggle("passe", / passe$/.test(sc.station.station));
+    }
     w.setAttribute("role", "tabpanel");
     w.setAttribute("aria-labelledby", `onglet-${i}`);
     main.insertBefore(w, sc.nodes[0]);
     sc.nodes.forEach((n) => w.appendChild(n));
-    if (i < secs.length - 1) {
+    if (i < secs.length - 1 && !chemin) {
       const n = document.createElement("div");
       n.className = "subsuite";
       n.innerHTML = `<button type="button" class="btn ghost" data-pas="1">Suivant : ${esc(secs[i + 1].title.slice(0, 60))} ${FLECHE_D}</button>`;
@@ -144,11 +156,11 @@ export function sectionize() {
   if (typeof sel !== "number" || sel < 0 || sel >= secs.length) sel = 0;
   T[key] = sel;
   const bar = document.createElement("div");
-  bar.className = "subtabs";
+  bar.className = chemin ? "subtabs chemin" : "subtabs";
   bar.innerHTML = `<div class="subtabs-liste" role="tablist" aria-label="Sous-pages">${secs
     .map(
       (s, i) =>
-        `<button type="button" role="tab" id="onglet-${i}" aria-controls="sous-page-${i}" data-sub="${i}">${esc(s.title.slice(0, 48))}</button>`,
+        `<button type="button" role="tab" id="onglet-${i}" aria-controls="sous-page-${i}" data-sub="${i}"${chemin ? ` class="${esc(s.station.station)}" style="--rang:${2 * i + 1}" aria-label="${esc(s.station.titre)}"` : ""}>${chemin ? station(s) : esc(s.title.slice(0, 48))}</button>`,
     )
     .join(
       "",
@@ -179,7 +191,9 @@ export function sectionize() {
     sel = n;
     T[key] = sel;
     apply();
-    if (bar.getBoundingClientRect().top < 0) bar.scrollIntoView({ block: "start" });
+    /* Chemin vertical : la sous-page fermée au-dessus a fait remonter la station choisie. */
+    const repere = chemin ? bar.querySelector(`#onglet-${sel}`) : bar;
+    if (repere.getBoundingClientRect().top < 0) repere.scrollIntoView({ block: "start" });
     if (focus) bar.querySelector(`#onglet-${sel}`).focus();
   };
   courant = (d, e) => {
