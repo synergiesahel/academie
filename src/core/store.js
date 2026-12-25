@@ -25,7 +25,17 @@ const READY = new Promise((r) => {
 /** Signale que la session est ouverte et les documents chargés. */
 export const markReady = () => ready();
 
-const clone = (v) => (v == null ? v : JSON.parse(JSON.stringify(v)));
+/* Même résultat que JSON.parse(JSON.stringify(v)), mais les textes ne sont pas recopiés : un document
+   de plusieurs pages n'occupe la mémoire qu'une fois. */
+export const clone = (v) => {
+  if (typeof v === "number") return Number.isFinite(v) ? v : null;
+  if (!v || typeof v !== "object") return v;
+  if (typeof v.toJSON === "function") return clone(v.toJSON());
+  if (Array.isArray(v)) return v.map((x) => (x === undefined || typeof x === "function" ? null : clone(x)));
+  const o = {};
+  for (const [k, x] of Object.entries(v)) if (x !== undefined && typeof x !== "function") o[k] = clone(x);
+  return o;
+};
 const isObj = (v) => v && typeof v === "object" && !Array.isArray(v);
 const merge = (a, b) => {
   const o = { ...(a || {}) };
@@ -36,19 +46,50 @@ const colOf = (p) => p.split("/")[0];
 const docSnap = (p) => ({ id: p.split("/").slice(1).join("/"), exists: p in D, data: () => clone(D[p]) });
 const colSnap = (c) => ({
   docs: Object.keys(D)
-    .filter((p) => colOf(p) === c && p.indexOf("/") > 0)
+    .filter((p) => p.startsWith(c + "/"))
     .map((p) => ({ id: p.slice(c.length + 1), data: () => clone(D[p]) })),
 });
+/* Tout ce qui arrive au même moment est annoncé ensemble : une collection dont dix documents changent n'est
+   relue qu'une fois, et l'ouverture de l'Académie ne donne qu'un seul rendu complet. */
+let aPrevenir = new Set(),
+  premiers = [],
+  prevu = false;
+const annoncer = () => {
+  prevu = false;
+  const P = aPrevenir,
+    N = premiers;
+  aPrevenir = new Set();
+  premiers = [];
+  const appels = N.map(
+    ({ map, k, cb, snap }) =>
+      () =>
+        (map[k] || []).includes(cb) && cb(snap()),
+  );
+  for (const p of P) for (const cb of L.doc[p] || []) appels.push(() => cb(docSnap(p)));
+  for (const c of new Set([...P].map(colOf))) appels.push(() => prevenir(c));
+  /* Un abonné en erreur n'empêche pas les autres d'être prévenus. */
+  for (const f of appels)
+    try {
+      f();
+    } catch (e) {
+      console.error(e);
+    }
+};
+const prevoir = () => {
+  if (!prevu) setTimeout(annoncer, 0);
+  prevu = true;
+};
 /** Prévient les abonnés d'un document et de sa collection. */
-export const fire = (p) =>
-  setTimeout(() => {
-    (L.doc[p] || []).forEach((cb) => cb(docSnap(p)));
-    const c = colOf(p);
-    (L.col[c] || []).forEach((cb) => cb(colSnap(c)));
-  }, 0);
+export const fire = (p) => {
+  aPrevenir.add(p);
+  prevoir();
+};
+/** Prévient les abonnés d'une collection tout de suite, après la lecture d'un lot. */
+export const prevenir = (c) => (L.col[c] || []).forEach((cb) => cb(colSnap(c)));
 const sub = (map, k, cb, snap) => {
   (map[k] = map[k] || []).push(cb);
-  setTimeout(() => cb(snap()), 0);
+  premiers.push({ map, k, cb, snap });
+  prevoir();
   return () => {
     map[k] = map[k].filter((x) => x !== cb);
   };

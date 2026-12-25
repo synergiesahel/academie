@@ -14,6 +14,7 @@ import {
   viewOfLocation,
   VUES_MOI,
 } from "../config/navigation.js";
+import { noterOuverture } from "./anticipation.js";
 import { $ } from "./dom.js";
 import { messageChargementRubrique } from "./errors.js";
 import { fr, sit } from "./format.js";
@@ -37,6 +38,7 @@ export function go(v, sel, { moi = false } = {}) {
   if (sel) S.sel = sel;
   if (sel && SELECTION[v]) S[SELECTION[v]] = sel;
   nouvelleEtape = true;
+  noterOuverture(v);
   annoncerArrivee();
   render();
   window.scrollTo(0, 0);
@@ -153,9 +155,11 @@ export function render() {
     `<footer class="foot-sig"><span>Académie  ·  Synergie Sahel</span><b>SYNERGIE SAHEL</b><span>Données au ${fr(sit())}</span></footer>`;
   if (roleNow()) marquerArrivee(m);
   if (roleNow() && !S.introuvable) suivreAdresse();
+  /* Les longs tableaux sont repliés avant toute mesure de la page : sinon le navigateur met en page
+     des milliers de lignes qui ne seront pas affichées. */
+  paginate();
   poserRubriques();
   sectionize();
-  paginate();
   intituler(m);
   runBinders();
 }

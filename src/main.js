@@ -26,3 +26,7 @@ import { bootThemeEffects } from "./ui/theme-effects.js";
 startSession();
 init();
 bootThemeEffects();
+if (import.meta.env.PROD && navigator.serviceWorker)
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register(import.meta.env.BASE_URL + "sw.js").catch(() => {});
+  });
