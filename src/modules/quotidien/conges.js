@@ -1,7 +1,7 @@
 /**
  * Au quotidien · congés et absences
  * Demandes que la personne connectée peut trancher en tête de page, puis les
- * autres demandes, le dépôt d'une demande et les jours approuvés dans l'année.
+ * autres demandes (en cartes sur téléphone), le dépôt d'une demande et les jours approuvés dans l'année.
  */
 import { PERMS } from "../../config/constants.js";
 import { esc, fr, todayIso, workDays } from "../../core/format.js";
@@ -70,13 +70,13 @@ export function vConges() {
   if (!encadre) h += formulaire;
   h += `<h2>${aDecider.length ? "Autres demandes" : "Demandes"}</h2>${visibles.length ? `<div class="toolbar"><label class="small">Statut <select id="lfS"><option value="">Tous</option>${STATUTS.map((x) => `<option value="${x}" ${statut === x ? "selected" : ""}>${x}</option>`).join("")}</select></label></div>` : ""}${
     L.length
-      ? `<div class="tw"><table><thead><tr><th>Consultant</th><th>Type</th><th>Période</th><th class="num">Jours ouvrables</th><th>Motif</th><th>Statut</th><th>Décision</th></tr></thead><tbody>${L.map(
+      ? `<div class="tw cartes"><table><thead><tr><th>Consultant</th><th>Type</th><th>Période</th><th class="num">Jours ouvrables</th><th>Motif</th><th>Statut</th><th>Décision</th></tr></thead><tbody>${L.map(
           (l) => {
             const st = leaveStatus(l),
               d = S.decisions[l.id];
-            return `<tr data-leave="${esc(l.id)}"><td style="white-space:nowrap">${esc(coachName(l.cid))}</td><td>${esc(l.type)}${l.permission ? `<div class="small muted">${esc(l.permission)}</div>` : ""}${reserves(l)}</td><td>${fr(l.from)} au ${fr(l.to)}</td><td class="num">${l.heures ? esc(l.heures) + " h" : workDays(l.from, l.to)}</td><td class="small">${esc(l.motif || "")}</td>
-    <td>${pill(st === "Approuvée" ? "Vert" : st === "Refusée" ? "Rouge" : "Orange", st)}${d && d.comment ? `<div class="small muted">${esc(d.comment)}</div>` : ""}</td>
-    <td><span class="small">${
+            return `<tr data-leave="${esc(l.id)}"><td class="entier personne" style="white-space:nowrap">${esc(coachName(l.cid))}</td><td class="entier" data-label="Demande">${esc(l.type)}${l.permission ? `<div class="small muted">${esc(l.permission)}</div>` : ""}${reserves(l)}</td><td data-label="Dates">${l.from === l.to ? fr(l.from) : `${fr(l.from)} au ${fr(l.to)}`}</td><td class="num" data-label="Jours ouvrables">${l.heures ? esc(l.heures) + " h" : workDays(l.from, l.to)}</td><td class="small entier"${l.motif ? ' data-label="Motif"' : ""}>${esc(l.motif || "")}</td>
+    <td data-label="Statut">${pill(st === "Approuvée" ? "Vert" : st === "Refusée" ? "Rouge" : "Orange", st)}${d && d.comment ? `<div class="small muted">${esc(d.comment)}</div>` : ""}</td>
+    <td data-label="Décision"><span class="small">${
       d && d.par
         ? esc(d.par) + (d.date ? " · " + fr(d.date) : "")
         : (() => {
@@ -90,12 +90,12 @@ export function vConges() {
   }`;
   if (encadre) h += formulaire;
   const y = todayIso().slice(0, 4);
-  h += `<h2>Jours approuvés en ${y}</h2><div class="tw"><table><thead><tr><th>Consultant</th>${LTYPES.map((t) => `<th class="num">${t}</th>`).join("")}<th class="num">Solde congé annuel</th></tr></thead><tbody>${S.team
+  h += `<h2>Jours approuvés en ${y}</h2><div class="tw cartes"><table><thead><tr><th>Consultant</th>${LTYPES.map((t) => `<th class="num">${t}</th>`).join("")}<th class="num">Solde congé annuel</th></tr></thead><tbody>${S.team
     .filter((c) => tvc || c.id === meCid())
     .map((c) => {
       const A = S.leaves.filter((l) => l.cid === c.id && leaveStatus(l) === "Approuvée" && l.from.slice(0, 4) === y);
       const by = (t) => A.filter((l) => l.type === t).reduce((s, l) => s + (l.heures ? 0 : workDays(l.from, l.to)), 0);
-      return `<tr><td><span class="tag">${esc(c.id)}</span> ${esc(c.nom)}</td>${LTYPES.map((t) => `<td class="num">${by(t) || ""}</td>`).join("")}<td class="num">${r.congeAnnuel ? r.congeAnnuel - by("Congé annuel") : "non paramétré"}</td></tr>`;
+      return `<tr${c.id === meCid() ? ' class="moi"' : ""}><td class="entier personne"><span class="tag">${esc(c.id)}</span> ${esc(c.nom)}</td>${LTYPES.map((t) => `<td class="num" data-label="${t}">${by(t) || ""}</td>`).join("")}<td class="num" data-label="Solde congé annuel">${r.congeAnnuel ? r.congeAnnuel - by("Congé annuel") : "non paramétré"}</td></tr>`;
     })
     .join("")}</tbody></table></div>
    <p class="small muted">Droit annuel : ${r.congeAnnuel} jours ouvrables (règlement intérieur, art. 16). Congé maternité : 14 semaines, dont 6 avant et 8 après l'accouchement (art. 18).</p>`;

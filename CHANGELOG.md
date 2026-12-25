@@ -3,6 +3,7 @@
 ## Congés : les demandes à décider en tête (à paraître)
 
 - Un bloc « À décider », au-dessus des onglets, réunit les demandes que la personne connectée peut trancher, avec le commentaire et les deux réponses. Une demande décidée quitte aussitôt le bloc.
+- Sur téléphone, chaque demande et chaque solde se lisent en carte, sans défilement de côté.
 - Les autres demandes restent dessous, avec un filtre par statut. Toute personne qui encadre voit les demandes avant le formulaire.
 
 ## 3.1.0 (comptabilité, achats et immobilisations)
