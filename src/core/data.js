@@ -77,7 +77,9 @@ export function remerge() {
     if (!cid) continue;
     for (const [id, a] of Object.entries(d.actions || {})) if (a) acts.push({ ...a, id, cid, _self: u });
   }
-  S.actions = acts;
+  /* Une action partagée, reprise ensuite dans l'espace de la personne, garde son identifiant : la version
+     de l'espace personnel, plus récente, remplace la première au lieu de s'ajouter. */
+  S.actions = [...new Map(acts.map((a) => [a.id, a])).values()];
   const livr = { ...(R.livr || {}) };
   for (const [u, d] of Object.entries(S.sv)) {
     const cid = cidOf(u);

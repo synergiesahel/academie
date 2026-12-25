@@ -7,7 +7,7 @@ import { patchDoc } from "../../core/data.js";
 import { $ } from "../../core/dom.js";
 import { esc, fr, nowIso, todayIso } from "../../core/format.js";
 import { logVal } from "../../core/journal.js";
-import { myCid, myNom, peut } from "../../core/permissions.js";
+import { meCid, myCid, myNom, peut, vueMoi } from "../../core/permissions.js";
 import { render } from "../../core/router.js";
 import { S } from "../../core/state.js";
 import { coachName } from "./service.js";
@@ -76,13 +76,14 @@ function canEvalRev(e) {
 export function vEval() {
   const cy = S.ecy || "2026-12",
     C = ECYCLES[cy] || ECYCLES["2026-12"],
-    me = myCid();
+    moi = vueMoi("evaluation"),
+    me = moi ? meCid() : myCid();
   let E = evalsOf(cy).sort((a, b) => String(a.cid).localeCompare(String(b.cid)));
-  const visible = E.filter((e) => peut("equipe.ecrire") || e.cid === me || e.reviewer === me);
+  const visible = E.filter((e) => e.cid === me || (!moi && (peut("equipe.ecrire") || e.reviewer === me)));
   let h = head(
     "Évaluation de la performance",
     "Deux fois par an, chaque personne fait le point avec son reviewer sur une seule fiche ; le comité de direction harmonise les notes et décide des suites. Chaque mois, un 1x1 de 30 minutes entretient le suivi.",
-    `<div class="row"><select id="eCy">${Object.entries(ECYCLES)
+    `<div class="row"><select id="eCy" aria-label="Cycle">${Object.entries(ECYCLES)
       .map(([k, v]) => `<option value="${k}" ${k === cy ? "selected" : ""}>Cycle ${esc(v.lab)}</option>`)
       .join("")}</select></div>`,
   );
@@ -103,26 +104,31 @@ export function vEval() {
   if (C.dev)
     h += `<div class="banner info">En juin, l'évaluation sert au développement seulement ; les décisions de promotion et de prime se prennent en décembre.</div>`;
   const cnt = (i) => E.filter((e) => ESTAT.indexOf(e.statut || ESTAT[0]) >= i).length;
-  h += `<div class="tiles">${tile("Personnes évaluées", String(E.length), "", "cycle " + esc(C.lab))}${tile("Fiches remises", `${cnt(1)}/${E.length}`, cnt(1) === E.length ? "Vert" : "Orange", "échéance " + fr((C.steps[1] || [])[1]))}${tile("1x1 d'évaluation faits", `${cnt(2)}/${E.length}`, "", "")}${tile("Clos et signés", `${cnt(4)}/${E.length}`, "", "")}</div>`;
-  h += `<h2>Qui évalue qui</h2><div class="tw"><table><thead><tr><th>Personne évaluée</th><th>Fonction</th><th>Reviewer</th><th class="num">Note auto</th><th class="num">Note retenue</th><th>Étape</th></tr></thead><tbody>${
-    visible
-      .map((e) => {
-        const g1 = eGlob(e.recto && e.recto.notes),
-          g2 = eGlob(e.verso && e.verso.notes);
-        return `<tr class="click" data-esel="${esc(e.id)}"><td style="white-space:nowrap"><span class="tag">${esc(e.cid)}</span> ${esc(coachName(e.cid))}${e.cid === me ? ' <span class="small muted">vous</span>' : ""}</td><td class="small">${esc(e.fonction || "")}</td><td style="white-space:nowrap">${esc(coachName(e.reviewer))}${e.reviewer === me ? ' <span class="small muted">vous</span>' : ""}${e.reviewerNote ? `<div class="small muted">${esc(e.reviewerNote)}</div>` : ""}</td><td class="num">${g1 == null ? "–" : String(g1).replace(".", ",")}</td><td class="num">${g2 == null ? "–" : String(Math.round(g2))}</td><td>${(() => {
-          const st = e.statut || ESTAT[0],
-            c = st === "Clos et signé" ? "Vert" : st === "Fiche à remplir" ? "Orange" : "";
-          return c ? `<span class="pill ${c}">${esc(st)}</span>` : esc(st);
-        })()}</td></tr>`;
-      })
-      .join("") || `<tr><td colspan="6" class="muted">Aucune fiche à afficher pour vous dans ce cycle.</td></tr>`
-  }</tbody></table></div>`;
+  /* Depuis « Mon espace » : ma fiche seule, sans les comptes ni la liste de l'équipe. */
+  if (moi && !visible.length)
+    h += `<div class="panel empty">Aucune fiche d'évaluation n'est ouverte à votre nom pour ce cycle.</div>`;
+  if (!moi)
+    h += `<div class="tiles">${tile("Personnes évaluées", String(E.length), "", "cycle " + esc(C.lab))}${tile("Fiches remises", `${cnt(1)}/${E.length}`, cnt(1) === E.length ? "Vert" : "Orange", "échéance " + fr((C.steps[1] || [])[1]))}${tile("1x1 d'évaluation faits", `${cnt(2)}/${E.length}`, "", "")}${tile("Clos et signés", `${cnt(4)}/${E.length}`, "", "")}</div>`;
+  if (!moi)
+    h += `<h2>Qui évalue qui</h2><div class="tw"><table><thead><tr><th>Personne évaluée</th><th>Fonction</th><th>Reviewer</th><th class="num">Note auto</th><th class="num">Note retenue</th><th>Étape</th></tr></thead><tbody>${
+      visible
+        .map((e) => {
+          const g1 = eGlob(e.recto && e.recto.notes),
+            g2 = eGlob(e.verso && e.verso.notes);
+          return `<tr class="click" data-esel="${esc(e.id)}"><td style="white-space:nowrap"><span class="tag">${esc(e.cid)}</span> ${esc(coachName(e.cid))}${e.cid === me ? ' <span class="small muted">vous</span>' : ""}</td><td class="small">${esc(e.fonction || "")}</td><td style="white-space:nowrap">${esc(coachName(e.reviewer))}${e.reviewer === me ? ' <span class="small muted">vous</span>' : ""}${e.reviewerNote ? `<div class="small muted">${esc(e.reviewerNote)}</div>` : ""}</td><td class="num">${g1 == null ? "–" : String(g1).replace(".", ",")}</td><td class="num">${g2 == null ? "–" : String(Math.round(g2))}</td><td>${(() => {
+            const st = e.statut || ESTAT[0],
+              c = st === "Clos et signé" ? "Vert" : st === "Fiche à remplir" ? "Orange" : "";
+            return c ? `<span class="pill ${c}">${esc(st)}</span>` : esc(st);
+          })()}</td></tr>`;
+        })
+        .join("") || `<tr><td colspan="6" class="muted">Aucune fiche à afficher pour vous dans ce cycle.</td></tr>`
+    }</tbody></table></div>`;
   const sel = visible.find((e) => e.id === S.esel) || visible.find((e) => e.cid === me) || visible[0];
   if (sel) {
     S.esel = sel.id;
     h += evalForm(sel);
   }
-  if (peut("equipe.ecrire")) {
+  if (!moi && peut("equipe.ecrire")) {
     h += `<h2>Tableau du comité</h2><p class="small muted">Chacun sort quand son propre cas est examiné. Toute note 1 ou 4 est justifiée par un fait.</p><div class="tw"><table><thead><tr><th>Personne</th><th class="num">Note auto</th><th class="num">Note retenue</th><th>Décision</th><th>Action prioritaire</th></tr></thead><tbody>${E.map(
       (e) => {
         const g1 = eGlob(e.recto && e.recto.notes),
@@ -156,14 +162,14 @@ function evalForm(e) {
    <div class="lbl">Ce que j'ai apporté de plus important</div><textarea data-er="apport" ${rs}>${esc(R.apport || "")}</textarea>
    <div class="lbl">Ce que je veux améliorer</div><textarea data-er="ameliorer" ${rs}>${esc(R.ameliorer || "")}</textarea>
    <div class="lbl">Le soutien dont j'ai besoin</div><textarea data-er="soutien" ${rs}>${esc(R.soutien || "")}</textarea>
-   <table style="margin-top:10px"><thead><tr><th>Domaine</th><th>Ma note</th><th>Un exemple qui la justifie</th></tr></thead><tbody>${EDOM.map(([k, l, d]) => `<tr><td title="${esc(d)}">${l}</td><td>${sel(k, R.notes && R.notes[k] && R.notes[k].n, rs, "data-ern")}</td><td><textarea data-ere="${k}" ${rs} style="min-height:44px">${esc((R.notes && R.notes[k] && R.notes[k].ex) || "")}</textarea></td></tr>`).join("")}</tbody></table>
+   <div class="tw cartes" style="margin-top:10px"><table><thead><tr><th>Domaine</th><th>Ma note</th><th>Un exemple qui la justifie</th></tr></thead><tbody>${EDOM.map(([k, l, d]) => `<tr><td class="entier" title="${esc(d)}">${l}</td><td class="entier" data-label="Ma note">${sel(k, R.notes && R.notes[k] && R.notes[k].n, rs, "data-ern")}</td><td class="entier" data-label="Un exemple qui la justifie"><textarea data-ere="${k}" ${rs} style="min-height:44px">${esc((R.notes && R.notes[k] && R.notes[k].ex) || "")}</textarea></td></tr>`).join("")}</tbody></table></div>
    <div class="row" style="margin-top:10px"><span class="small">Note auto : <b>${g1 == null ? "–" : String(g1).replace(".", ",")}</b></span>${rs ? "" : `<button type="button" class="btn" data-esave="recto">Enregistrer</button><button type="button" class="btn ghost" data-esave="remettre" title="Remettre ma fiche au reviewer">Transmettre</button>`}<span class="small" data-emsg="recto"></span></div></div>
    <div class="ev-card" data-eform2="${esc(e.id)}"><h3>Verso : le reviewer</h3><div class="lbl">Après le 1x1 d'évaluation</div>
-   <table><thead><tr><th>Domaine</th><th>Note convenue</th><th>Commentaire du reviewer (un fait)</th></tr></thead><tbody>${EDOM.map(([k, l]) => `<tr><td>${l}</td><td>${sel(k, V.notes && V.notes[k] && V.notes[k].n, rv, "data-evn")}</td><td><textarea data-evc="${k}" ${rv} style="min-height:44px">${esc((V.notes && V.notes[k] && V.notes[k].com) || "")}</textarea></td></tr>`).join("")}</tbody></table>
+   <div class="tw cartes"><table><thead><tr><th>Domaine</th><th>Note convenue</th><th>Commentaire (un fait)</th></tr></thead><tbody>${EDOM.map(([k, l]) => `<tr><td class="entier">${l}</td><td class="entier" data-label="Note convenue">${sel(k, V.notes && V.notes[k] && V.notes[k].n, rv, "data-evn")}</td><td class="entier" data-label="Commentaire du reviewer (un fait)"><textarea data-evc="${k}" ${rv} style="min-height:44px">${esc((V.notes && V.notes[k] && V.notes[k].com) || "")}</textarea></td></tr>`).join("")}</tbody></table></div>
    <div class="lbl">Points forts</div><textarea data-ev="forts" ${rv}>${esc(V.forts || "")}</textarea>
    <div class="lbl">Axes de progrès</div><textarea data-ev="progres" ${rv}>${esc(V.progres || "")}</textarea>
    <div class="lbl">Désaccord éventuel</div><textarea data-ev="desaccord" ${rv}>${esc(V.desaccord || "")}</textarea>
-   <div class="lbl" style="margin-top:12px">Trois actions pour le prochain cycle</div>${[0, 1, 2].map((i) => `<div class="row" style="gap:6px;margin-bottom:6px"><span class="small">${i + 1}</span><input data-eat="${i}" value="${esc((A[i] || {}).t || "")}" placeholder="action prise dans le programme de formation" style="flex:1" ${rv}><input type="date" data-eae="${i}" value="${esc((A[i] || {}).e || "")}" ${rv}></div>`).join("")}
+   <div class="lbl" style="margin-top:12px">Trois actions pour le prochain cycle</div>${[0, 1, 2].map((i) => `<div class="row" style="gap:6px;margin-bottom:6px"><span class="small">${i + 1}</span><input data-eat="${i}" aria-label="Action ${i + 1}" value="${esc((A[i] || {}).t || "")}" placeholder="action prise dans le programme de formation" style="flex:1" ${rv}><input type="date" data-eae="${i}" aria-label="Échéance de l'action ${i + 1}" value="${esc((A[i] || {}).e || "")}" ${rv}></div>`).join("")}
    <div class="row" style="margin-top:10px">${rv ? "" : `<button type="button" class="btn" data-esave="verso">Enregistrer</button><button type="button" class="btn ghost" data-esave="1x1" title="Marquer le 1x1 d'évaluation comme fait">Confirmer 1x1</button>`}<span class="small" data-emsg="verso"></span></div></div></div>`;
   const one = g2 != null && EDOM.some(([k]) => Number(V.notes[k].n) === 1);
   h += `<div class="ev-card"><h3>Après le comité</h3><div class="row" style="gap:28px;align-items:flex-end"><div><div class="lbl">Note globale (qualité × 2 + 3 autres) ÷ 5</div><div class="ev-g">${g2 == null ? "–" : Math.round(g2)}</div><div class="small muted">${g2 == null ? "en attente des notes convenues" : "calcul : " + String(g2).replace(".", ",")}</div></div>
@@ -179,7 +185,7 @@ function evalForm(e) {
       .sort((a, b) => String(b.date).localeCompare(String(a.date)));
   h += `<div class="ev-card"><h3>Journal des 1x1 mensuels</h3><p class="small muted">30 minutes, la première semaine du mois. Quatre questions : qu'est-ce qui avance, qu'est-ce qui bloque, quel retour dans chaque sens, quelle priorité pour le mois. Obligatoire à partir de janvier 2027.</p>
    ${JL.length ? `<div class="tw"><table><thead><tr><th>Date</th><th>Ce qui avance / ce qui bloque</th><th>Retour dans chaque sens</th><th>Priorité du mois</th></tr></thead><tbody>${JL.map((x) => `<tr><td style="white-space:nowrap">${fr(x.date)}</td><td class="small">${esc(x.avance || "")}</td><td class="small">${esc(x.retour || "")}</td><td class="small">${esc(x.priorite || "")}</td></tr>`).join("")}</tbody></table></div>` : `<p class="small muted">Aucun 1x1 inscrit pour l'instant.</p>`}
-   ${rv ? "" : `<div class="row" style="margin-top:8px;gap:6px"><input type="date" id="j1D" value="${esc(todayIso())}"><input id="j1A" placeholder="ce qui avance / bloque" style="flex:1;min-width:160px"><input id="j1R" placeholder="retour dans chaque sens" style="flex:1;min-width:160px"><input id="j1P" placeholder="priorité du mois" style="flex:1;min-width:140px"><button type="button" class="btn ghost" id="j1Add">Nouveau 1x1</button><span class="small" id="j1Msg"></span></div>`}</div>`;
+   ${rv ? "" : `<div class="champs" style="margin-top:12px"><label>Date <input type="date" id="j1D" value="${esc(todayIso())}"></label><label>Ce qui avance ou bloque <input id="j1A"></label><label>Retour dans chaque sens <input id="j1R"></label><label>Priorité du mois <input id="j1P"></label></div><div class="row" style="margin-top:12px"><button type="button" class="btn ghost" id="j1Add">Nouveau 1x1</button><span class="small" id="j1Msg"></span></div>`}</div>`;
   return h;
 }
 async function saveEval(kind) {

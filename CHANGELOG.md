@@ -1,5 +1,65 @@
 # Journal des modifications
 
+## Libellés et champs (à paraître)
+
+- Accueil et activité : les livrables sont nommés par leur titre, avec leur code.
+- Accords et nombres : « 10 jours », « 1 bulletin », « 164,58 ».
+- Chaque champ a un intitulé lu par les lecteurs d'écran ; les formulaires d'ajout l'affichent au-dessus du champ. Les champs d'un tableau reprennent l'en-tête de colonne et la ligne (`src/ui/intitules.js`).
+- Une adresse inconnue affiche « Page introuvable », avec un lien vers l'accueil.
+- Une adresse personnelle ouverte directement (`/actions`, `/conges`) ne renvoie plus à l'accueil pendant le chargement.
+
+## « Mon espace » complet (à paraître)
+
+- Gérante, Direction, RH et support, et Responsable de bureau trouvent aussi dans « Mon espace » leurs congés, leur présence et leur évaluation, limités à eux-mêmes ; « Mes actions » suit la même règle. L'adresse porte `?de=moi`.
+- Sur téléphone, les notes de la fiche d'évaluation se remplissent en cartes, sans sortir de l'écran.
+- « Équipe » et « Pilotage » gardent les vues de toute l'équipe.
+
+## Congés : les demandes à décider en tête (à paraître)
+
+- Un bloc « À décider », au-dessus des onglets, réunit les demandes que la personne connectée peut trancher, avec le commentaire et les deux réponses. Une demande décidée quitte aussitôt le bloc.
+- Sur téléphone, chaque demande et chaque solde se lisent en carte, sans défilement de côté.
+- Les autres demandes restent dessous, avec un filtre par statut. Toute personne qui encadre voit les demandes avant le formulaire.
+
+## Contrats : une seule page de décision (à paraître)
+
+- La suite d'un contrat se décide seulement dans Renouvellements. Depuis l'accueil, « Décider » ouvre cette page sur la personne, avec son code dans l'adresse (`?de=C05`).
+- Fins de contrat garde l'échéance, la date de notification et la procédure de sortie, affichée après « Ne pas renouveler ». L'état « En discussion » se note dans Renouvellements.
+- « Tout appliquer » affiche la liste des personnes et la suite prévue pour chacune, puis demande une confirmation. Le nombre de décisions enregistrées reste affiché.
+- RH et support suit les fins de contrat sans saisir la décision, réservée à la gérante et à la direction (`renouvellements.decider`).
+
+## Présence : cartes sur téléphone et recopie (à paraître)
+
+- Sous 700 px, une carte par personne, la sienne en premier, sans défilement de côté.
+- « Recopier semaine » reprend la semaine précédente dans la page ; rien n'est enregistré avant « Enregistrer ». Les jours de congé approuvé ne sont pas remplacés.
+
+## Actions : la liste d'abord, retards compris (à paraître)
+
+- La page s'ouvre sur la liste pour tous les rôles ; « Par bureau » et « Nouvelle action » suivent.
+- Un bloc « En retard » reprend en tête les actions non terminées dont l'échéance est passée, quelle que soit leur semaine. La même règle sert au menu et à Contrôle qualité ; une action sans échéance compte à partir du vendredi de sa semaine.
+- « Reporter » une action ancienne la place dans la première semaine qui n'est pas finie, au lieu de la semaine qui suivait la sienne.
+- Une action partagée modifiée par une personne qui a un compte ne s'affiche plus deux fois.
+- Formulaire : un intitulé au-dessus de chaque champ ; lien et courriel, facultatifs, sont repliés.
+
+## Tableaux lisibles sans défilement (à paraître)
+
+- Tableau de bord : nom, score, feu, achèvement, retards et coach. La ponctualité, la note, les heures, le rang, le grade et le bureau se lisent dans la fiche.
+- Personnes : liste en lecture (nom, grade, bureau, manager direct) ; « Modifier » ouvre un panneau à droite, avec un intitulé par champ.
+- Sur téléphone, ces listes, et les synthèses par bureau, par grade et par coach, se lisent en cartes.
+
+## Accueil plus compact (à paraître)
+
+- De 861 à 1099 px de large, la photo se place à droite du titre et les chiffres dessous : au moins cinq tâches se voient sans défiler à 1047 x 898. En dessous de 861 px, la photo est moins haute.
+
+## Couleur réservée au sens (à paraître)
+
+- Les chiffres des indicateurs sont en brun foncé. Une valeur en alerte passe en rouge et en gras ; sur l'accueil, « En retard » est un bloc rouge.
+- L'orange reste aux actions et aux compteurs du menu.
+
+## Un seul total à traiter (à paraître)
+
+- L'accueil et le menu affichent le même nombre d'éléments à traiter ; l'accueil précise « dont 4 en retard ». Jusqu'ici, l'accueil retirait les retards de son total.
+- La liste de l'accueil reprend toutes les actions que le menu compte en retard.
+
 ## 3.1.0 (comptabilité, achats et immobilisations)
 
 - Nouvel espace « Comptabilité », sept rubriques : Trésorerie, Achats, Factures, Immobilisations, Écritures, Résultat, Comptes.

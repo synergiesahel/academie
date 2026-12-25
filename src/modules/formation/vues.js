@@ -75,7 +75,7 @@ export function vOutils() {
   let h = head(
     "Bibliothèque d'outils",
     "37 outils de conseil : quand les utiliser, comment, ce qu'ils produisent et le piège à éviter.",
-    `<input id="qT" type="search" placeholder="Rechercher un outil" value="${esc(S.qT || "")}">`,
+    `<input id="qT" type="search" aria-label="Rechercher un outil" placeholder="Rechercher un outil" value="${esc(S.qT || "")}">`,
   );
   const q = (S.qT || "").toLowerCase(),
     L = OUTILS.filter((t) => !q || JSON.stringify(t).toLowerCase().includes(q));
@@ -87,7 +87,7 @@ export function vCatalogue() {
   let h = head(
     "Formations en ligne",
     "101 formations gratuites vérifiées entre le 11 et le 17/10/2026. « À confirmer » signifie plateforme gratuite ou prix non affiché.",
-    `<div class="row"><input id="qC" type="search" placeholder="Rechercher" value="${esc(S.qC || "")}"><select id="dC"><option value="">Tous les domaines</option>${doms.map((d) => `<option ${S.dC === d ? "selected" : ""}>${esc(d)}</option>`).join("")}</select></div>`,
+    `<div class="row"><input id="qC" type="search" aria-label="Rechercher une formation" placeholder="Rechercher" value="${esc(S.qC || "")}"><select id="dC" aria-label="Domaine"><option value="">Tous les domaines</option>${doms.map((d) => `<option ${S.dC === d ? "selected" : ""}>${esc(d)}</option>`).join("")}</select></div>`,
   );
   const q = (S.qC || "").toLowerCase(),
     inPlan = Object.fromEntries(PLAN.filter((e) => e.n).map((e) => [e.n, e]));

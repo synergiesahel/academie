@@ -3,7 +3,7 @@
  * Factures clients et fournisseurs, règlements, retards, relances. Un avoir
  * est une facture au montant négatif. Écrit dans factures et tresorerie.
  */
-import { addDays } from "../../core/format.js";
+import { addDays, pluriel } from "../../core/format.js";
 import { S } from "../../core/state.js";
 import { pill } from "../../ui/badge.js";
 import { reste, somme, ttc, validee } from "./calculs.js";
@@ -136,7 +136,7 @@ export function vFactures() {
       ligne = (f) =>
         `<tr><td><b>${esc(f.numero)}</b><div class="small muted">${nature(f)}</div></td><td>${esc(f.tiers)}<div class="small muted">${esc(f.projet || "")}</div></td><td>${fr(f.date)}</td><td>${fr(f.echeance)}</td>${num(ttc(f))}${num(reste(f, C.ops))}<td>${etat(f, t)}</td><td>${bouton("Ouvrir", "facOuvrir", f.id, { ghost: true, titre: "Ouvrir la facture " + f.numero })}</td></tr>`,
       T = ["Facture", "Tiers", "Date", "Échéance", "#Montant", "#Reste", "État", ""];
-    let h = `<div class="tiles">${tuile("À encaisser", total(cote("client")), "", `${cote("client").length} facture(s)`)}${tuile("En retard", total(retard), retard.length ? "Rouge" : "Vert", `${retard.length} client(s) à relancer`)}${tuile("À payer", total(cote("fournisseur")), "", `${cote("fournisseur").length} facture(s)`)}</div>`;
+    let h = `<div class="tiles">${tuile("À encaisser", total(cote("client")), "", `${pluriel(cote("client").length, "facture")}`)}${tuile("En retard", total(retard), retard.length ? "Rouge" : "Vert", `${pluriel(retard.length, "client")} à relancer`)}${tuile("À payer", total(cote("fournisseur")), "", `${pluriel(cote("fournisseur").length, "facture")}`)}</div>`;
     h += `<h2>À régler</h2>${ouvertes.length ? table(T, ouvertes.sort((a, b) => a.echeance.localeCompare(b.echeance)).map(ligne)) : vide("Toutes les factures sont réglées.")}`;
     h += `<h2>Nouvelle</h2>${nouvelle()}`;
     const F = C.factures

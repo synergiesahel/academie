@@ -19,8 +19,10 @@ import {
   monthLabel,
   n0,
   n1,
+  nombre,
   nowIso,
   pct,
+  pluriel,
   todayIso,
   workDays,
 } from "../../core/format.js";
@@ -122,7 +124,7 @@ export function vFiche() {
   let h =
     head(esc(c.nom), "", tv ? sel : sc.length > 1 ? selS : "") +
     `<p class="meta">${esc(c.grade)} · ${esc(c.bureau || "bureau non renseigné")}${c.pole ? " · " + esc(c.pole) : ""} · manager direct : ${esc(managerOf(c.id) ? managerOf(c.id).nom : "Direction")}${tv ? ` · rang ${me.rank ?? "–"} sur ${rows.filter((r) => r.rank).length}` : ""}</p>`;
-  h += `<div class="tiles">${tile("Score", n0(m.score), me.feu, "sur 100")}${tile("Achèvement", pct(m.ach), feu(m.ach, "ach"), `${m.doneDue} sur ${m.due} échus`)}${tile("Ponctualité", pct(m.ponc), feu(m.ponc, "pon"), `${m.ontime} sur ${m.done} terminés`)}${tile("Note moyenne", n1(m.note), feu(m.note, "note"), "sur 4")}${tile("Retards", String(m.late), feu(m.late, "ret", true), "éléments")}${tile("Heures réalisées", n1(m.hours), "", `sur ${PLAN.filter((e) => applies(e, c.grade) && typeof e.h === "number").reduce((a, e) => a + e.h, 0)} prévues`)}</div>`;
+  h += `<div class="tiles">${tile("Score", n0(m.score), me.feu, "sur 100")}${tile("Achèvement", pct(m.ach), feu(m.ach, "ach"), `${m.doneDue} sur ${m.due} échus`)}${tile("Ponctualité", pct(m.ponc), feu(m.ponc, "pon"), `${m.ontime} sur ${m.done} terminés`)}${tile("Note moyenne", n1(m.note), feu(m.note, "note"), "sur 4")}${tile("Retards", String(m.late), feu(m.late, "ret", true), "éléments")}${tile("Heures réalisées", n1(m.hours), "", `sur ${nombre(PLAN.filter((e) => applies(e, c.grade) && typeof e.h === "number").reduce((a, e) => a + e.h, 0))} prévues`)}</div>`;
   if (S.live && peut("equipe.ecrire")) {
     const k = S.rh[c.id] || {},
       y = todayIso().slice(0, 4),
@@ -142,7 +144,7 @@ export function vFiche() {
       docs = (S.registre || []).filter((r) => r.cid === c.id).length;
     h += `<h2>Dossier RH</h2><div class="tw" style="margin-bottom:28px"><table><tbody>
      <tr><td>Contrat</td><td>${k.type ? esc(k.type) + " · du " + fr(k.start) + (effEnd(k) ? " au " + fr(effEnd(k)) : "") : '<span class="pill Orange">fiche à compléter</span>'} ${effEnd(k) ? pill(endFeu(k)) : ""}</td><td style="text-align:right"><button type="button" class="btn ghost" data-jump="contrats|csel|${esc(c.id)}" aria-label="Ouvrir le contrat">Ouvrir</button></td></tr>
-     <tr><td>Congés ${y}</td><td>${pris} jour(s) pris, ${Math.max(0, rhs().congeAnnuel - pris)} restant(s)${attente ? ` · ${attente} demande(s) en attente` : ""}</td><td style="text-align:right"><button type="button" class="btn ghost" data-jump="conges||" aria-label="Ouvrir les congés">Ouvrir</button></td></tr>
+     <tr><td>Congés ${y}</td><td>${pluriel(pris, "jour pris", "jours pris")}, ${pluriel(Math.max(0, rhs().congeAnnuel - pris), "restant")}${attente ? ` · ${pluriel(attente, "demande")} en attente` : ""}</td><td style="text-align:right"><button type="button" class="btn ghost" data-jump="conges||" aria-label="Ouvrir les congés">Ouvrir</button></td></tr>
      <tr><td>Paie ${esc(moisLab(mm))}</td><td>${pb ? esc(pb.statut || "Brouillon") + (pb.totals ? " · net " + fcfa(pb.totals.net) : "") + (pb.envoyeLe ? " · envoyé" : "") : "non préparée"}</td><td style="text-align:right"><button type="button" class="btn ghost" data-jump="paie|psel|${esc(c.id)}" aria-label="Ouvrir la paie">Ouvrir</button></td></tr>
      <tr><td>Documents numérotés</td><td>${docs}</td><td style="text-align:right"><button type="button" class="btn ghost" data-jump="registre||" aria-label="Ouvrir le registre">Ouvrir</button></td></tr>
     ${ligneEval(c.id)}</tbody></table></div>`;
@@ -179,7 +181,7 @@ export function vFiche() {
       const r = P[e.code] || {},
         on = e.type === "Formation en ligne",
         k = `${c.id}|${e.code}`;
-      h += `<tr data-row="${esc(k)}"><td style="min-width:220px"><span class="tag">${e.code}</span> ${e.u ? `<a href="${esc(e.u)}" target="_blank" rel="noopener">${esc(e.title)}</a>` : esc(e.title)}<div class="small muted">${on ? "Formation en ligne" : "Atelier interne"} · ${typeof e.h === "number" ? e.h + " h" : "durée non indiquée"}</div></td>
+      h += `<tr data-row="${esc(k)}"><td style="min-width:220px"><span class="tag">${e.code}</span> ${e.u ? `<a href="${esc(e.u)}" target="_blank" rel="noopener">${esc(e.title)}</a>` : esc(e.title)}<div class="small muted">${on ? "Formation en ligne" : "Atelier interne"} · ${typeof e.h === "number" ? nombre(e.h) + " h" : "durée non indiquée"}</div></td>
       <td><select data-f="s" ${ro ? "disabled" : ""}>${STATUTS.map((s) => `<option ${(r.s || "À faire") === s ? "selected" : ""}>${s}</option>`).join("")}</select></td>
       <td><input type="date" data-f="d" value="${esc(r.d || "")}" ${ro ? "disabled" : ""}></td>
       <td>${on ? `<select data-f="a" ${ro ? "disabled" : ""}><option value="">–</option><option ${r.a === "Oui" ? "selected" : ""}>Oui</option><option ${r.a === "Non" ? "selected" : ""}>Non</option></select>` : `<select data-f="l" ${ro ? "disabled" : ""}><option value="">–</option><option ${r.l === "Oui" ? "selected" : ""}>Oui</option><option ${r.l === "Non" ? "selected" : ""}>Non</option></select>`}</td>

@@ -189,6 +189,11 @@ export function pathOf(v) {
   return BASE + (CHEMINS[v] || "");
 }
 
+/** L'adresse courante n'est ni la racine ni une rubrique. */
+export function adresseInconnue(loc = location) {
+  const p = loc.pathname.startsWith(BASE) ? loc.pathname.slice(BASE.length).replace(/\/+$/, "") : "";
+  return !!p && p !== "index.html" && !viewOfLocation(loc);
+}
 /** Rubrique désignée par l'adresse courante, ou null pour la racine. */
 export function viewOfLocation(loc = location) {
   const p = loc.pathname.startsWith(BASE) ? loc.pathname.slice(BASE.length) : "";
@@ -211,6 +216,7 @@ export function groupOf(v) {
 export const SELECTION = {
   fiche: "sel",
   contrats: "csel",
+  renouvellement: "rnPers",
   livraison: "lsel",
   recrutement: "candSel",
   evaluation: "esel",
@@ -220,6 +226,12 @@ export const SELECTION = {
   factures: "facSel",
   immobilisations: "immoSel",
 };
+
+/**
+ * Rubriques ouvertes aussi dans « Mon espace » par qui voit toute l'équipe, filtrées sur
+ * soi-même : l'adresse porte alors ?de=moi au lieu d'un code.
+ */
+export const VUES_MOI = ["actions", "conges", "presence", "evaluation"];
 
 /** Élément désigné par l'adresse courante, ou "". */
 export function selectionOfLocation(loc = location) {

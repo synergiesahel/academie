@@ -23,7 +23,18 @@ export const S = {
   decisions: {},
   rh: {},
   week: null,
+  /** L'adresse ouverte ne correspond à aucune rubrique (core/router.js). */
+  introuvable: false,
+  /** Personne ouverte dans le panneau de la rubrique Personnes. */
+  eqEdit: null,
   csel: null,
+  /** Rubrique d'équipe ouverte depuis « Mon espace », filtrée sur soi-même (vueMoi). */
+  moi: "",
+  /** Filtre par statut de la liste des congés. */
+  lfS: "",
+  /** Personne ouverte dans Renouvellements, liste « Tout appliquer » à confirmer. */
+  rnPers: null,
+  rnConf: false,
   cands: {},
   postes: [],
   candSel: null,

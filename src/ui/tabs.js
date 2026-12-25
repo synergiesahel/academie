@@ -4,6 +4,7 @@
  */
 import { $ } from "../core/dom.js";
 import { esc } from "../core/format.js";
+import { vueMoi } from "../core/permissions.js";
 import { S } from "../core/state.js";
 
 /* ---------- Sous-pages ----------
@@ -129,7 +130,7 @@ export function sectionize() {
       w.appendChild(n);
     }
   });
-  const key = S.view,
+  const key = S.view + (vueMoi(S.view) ? ":moi" : ""),
     T = (S.tabs = S.tabs || {});
   let sel = T[key];
   if (S.subJump) {

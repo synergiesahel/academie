@@ -7,7 +7,7 @@ import { blocSignature } from "../../core/signature.js";
 import { COMPS, ROUTES } from "../../config/constants.js";
 import { $ } from "../../core/dom.js";
 import { manque } from "../../core/cabinet.js";
-import { dateDoc, esc, fr, n1, todayIso } from "../../core/format.js";
+import { dateDoc, esc, fr, n1, pluriel, todayIso } from "../../core/format.js";
 import { logAct } from "../../core/journal.js";
 import { viewAllowed } from "../../core/permissions.js";
 import { go, render } from "../../core/router.js";
@@ -104,24 +104,24 @@ export function vRecrutement() {
     S.postes
       .map((p) => {
         const cs = C.filter((c) => c.poste === p.id);
-        return `<tr><td><b>${esc(p.titre)}</b></td><td>${esc(p.grade)}</td><td class="small">${esc(p.pole || "")}</td><td>${fr(p.ouverture)}</td><td><select data-pstat="${esc(p.id)}">${["Ouvert", "En sélection", "Pourvu", "Fermé"].map((s) => `<option ${p.statut === s ? "selected" : ""}>${s}</option>`).join("")}</select></td>${ROUTES["Processus normal"].map((k) => `<td class="num">${cs.filter((c) => candCurrent(c) === k).length || ""}</td>`).join("")}<td class="small muted">${cs.length} candidat(s)</td></tr>`;
+        return `<tr><td><b>${esc(p.titre)}</b></td><td>${esc(p.grade)}</td><td class="small">${esc(p.pole || "")}</td><td>${fr(p.ouverture)}</td><td><select data-pstat="${esc(p.id)}">${["Ouvert", "En sélection", "Pourvu", "Fermé"].map((s) => `<option ${p.statut === s ? "selected" : ""}>${s}</option>`).join("")}</select></td>${ROUTES["Processus normal"].map((k) => `<td class="num">${cs.filter((c) => candCurrent(c) === k).length || ""}</td>`).join("")}<td class="small muted">${pluriel(cs.length, "candidat")}</td></tr>`;
       })
       .join("") || `<tr><td colspan="13" class="muted">Aucun poste ouvert.</td></tr>`
   }</tbody></table></div>
-  <div class="panel" style="margin-top:10px"><div class="row"><input id="npT" placeholder="Intitulé du poste"><select id="npG"><option>Implementation Associate</option><option selected>Associate</option><option>Senior Associate</option></select><input id="npP" placeholder="Pôle"><button type="button" class="btn" id="npAdd" aria-label="Ajouter le poste">Ajouter</button><span class="small" id="npMsg"></span></div></div>`;
+  <div class="panel" style="margin-top:10px"><div class="champs"><label>Intitulé du poste <input id="npT"></label><label>Grade <select id="npG"><option>Implementation Associate</option><option selected>Associate</option><option>Senior Associate</option></select></label><label>Pôle <input id="npP"></label></div><div class="row" style="margin-top:14px"><button type="button" class="btn" id="npAdd" aria-label="Ajouter le poste">Ajouter</button><span class="small" id="npMsg"></span></div></div>`;
   h += `<h2>Candidats</h2><div class="tw"><table><thead><tr><th>Candidat</th><th>Poste</th><th>Voie</th><th>Étape en cours</th><th class="num">Grille</th><th>Feu</th><th>Décision</th></tr></thead><tbody>${
     C.map((c) => {
       const p = S.postes.find((x) => x.id === c.poste);
       return `<tr class="click" data-cand="${esc(c.id)}"><td><b>${esc(c.nom)}</b>${c.fictif ? ' <span class="muted small">fictif</span>' : ""}</td><td class="small">${esc(p ? p.titre : "–")}</td><td class="small">${esc(c.voie)}${c.voie === "Recrutement direct" && !c.motifDirect ? ' <span class="pill Rouge">sans justification</span>' : ""}</td><td class="small">${esc(stageLabel(candCurrent(c)))}</td><td class="num">${n1(candScore(c))}</td><td>${pill(candFeu(c))}</td><td>${esc(c.decision || "en cours")}</td></tr>`;
     }).join("") || `<tr><td colspan="7" class="muted">Aucun candidat. Ajoutez le premier ci-dessous.</td></tr>`
   }</tbody></table></div>
-  <div class="panel" style="margin-top:10px"><div class="row"><input id="ncN" placeholder="Nom du candidat"><input id="ncC" placeholder="Téléphone ou courriel"><select id="ncP">${S.postes.map((p) => `<option value="${esc(p.id)}">${esc(p.titre)}</option>`).join("")}</select><select id="ncV">${Object.keys(
+  <div class="panel" style="margin-top:10px"><div class="champs"><label>Nom du candidat <input id="ncN"></label><label>Téléphone ou courriel <input id="ncC"></label><label>Poste <select id="ncP">${S.postes.map((p) => `<option value="${esc(p.id)}">${esc(p.titre)}</option>`).join("")}</select></label><label>Voie <select id="ncV">${Object.keys(
     ROUTES,
   )
     .map((v) => `<option>${v}</option>`)
     .join(
       "",
-    )}</select><button type="button" class="btn" id="ncAdd" aria-label="Ajouter le candidat">Ajouter</button><span class="small" id="ncMsg"></span></div></div>`;
+    )}</select></label></div><div class="row" style="margin-top:14px"><button type="button" class="btn" id="ncAdd" aria-label="Ajouter le candidat">Ajouter</button><span class="small" id="ncMsg"></span></div></div>`;
   const c = S.cands[S.candSel];
   if (c) h += candDetail(c);
   h += `<h2>Banque de cas de problem solving</h2><div class="grid2">${CASES.map((k) => `<div class="panel"><h3><span class="tag">${k.k}</span> ${esc(k.t)}</h3><p class="small">${esc(k.enonce)}</p><div class="lbl">Ce que l'on attend</div><p class="small">${esc(k.attendus)}</p></div>`).join("")}</div>

@@ -55,7 +55,7 @@ function blocImage() {
       : '<span class="small muted">Aucune image enregistrée : les documents validés portent votre nom et votre fonction, sans signature.</span>'
   }</div>
   <p class="small" style="margin-bottom:6px">Signez sur une feuille blanche, photographiez ou numérisez la signature (avec le cachet si vous le souhaitez), puis importez l'image : PNG, JPEG ou WebP. Elle est réduite à ${LARGEUR} pixels de large et son fond clair devient transparent. Elle n'est lisible que par vous, et par la personne déléguée si vous le permettez.</p>
-  <div class="row"><input type="file" id="sigFile" accept="image/png,image/jpeg,image/webp"><button type="button" class="btn" id="sigSave" disabled>Enregistrer l'image</button>${SIGIMG ? '<button type="button" class="btn ghost" id="sigDel">Retirer l\'image</button>' : ""}<span class="small" id="sigImgMsg" role="status"></span></div>
+  <div class="row"><input type="file" id="sigFile" aria-label="Image de la signature" accept="image/png,image/jpeg,image/webp"><button type="button" class="btn" id="sigSave" disabled>Enregistrer l'image</button>${SIGIMG ? '<button type="button" class="btn ghost" id="sigDel">Retirer l\'image</button>' : ""}<span class="small" id="sigImgMsg" role="status"></span></div>
   <img id="sigPrev" alt="Aperçu de l'image importée" hidden style="height:80px;margin-top:8px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:6px"></div>`;
 }
 function blocDelegation() {

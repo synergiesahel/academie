@@ -13,6 +13,7 @@ import "./styles/charte.css";
 import "./styles/sous-pages.css";
 import "./styles/accueil-pilotage.css";
 import "./styles/aplats.css";
+import "./styles/cartes.css";
 import "./styles/nav.css";
 import "./styles/terrain.css";
 
