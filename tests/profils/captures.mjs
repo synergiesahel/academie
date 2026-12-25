@@ -120,7 +120,7 @@ for (const role of ROLES_FICTIFS) {
   page.on("pageerror", (e) => erreurs.push(String(e)));
   page.on("console", (c) => c.type() === "error" && !/WebSocket/.test(c.text()) && erreurs.push(c.text()));
   await page.goto(BASE + "/", { waitUntil: "load" });
-  await page.waitForSelector("#ssaOut", { timeout: 30000 });
+  await page.waitForSelector("#ssaOut", { state: "attached", timeout: 30000 });
   await page.waitForFunction(
     () =>
       document.querySelector("#main .accueil-grille, #main .panel.empty") &&

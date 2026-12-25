@@ -1,5 +1,15 @@
 # Journal des modifications
 
+## 3.0.0 (charte du site public)
+
+- Présentation reprise de www.synergiesahel.org : encre brune, crème, sables et orange, grands titres serrés, chiffres fins, liens fléchés, angles nets, progression en trame de points. Une seule police, Plus Jakarta Sans ; le rouge reste réservé aux retards et aux refus.
+- Photos de terrain du site : une par espace dans le bandeau de titre, une par jour sur l'accueil, une à la connexion. Sur téléphone, seules celles de l'accueil et de la connexion sont chargées.
+- Accueil : la situation en chiffres est dans le bandeau, les priorités suivent sans autre cadre.
+- Tableaux larges : la colonne des actions reste visible pendant le défilement.
+- Téléphone : « Mot de passe » et « Déconnexion » sont au bas du menu complet, qui défile sur les petits écrans.
+- Les anciennes illustrations animées ne sont plus affichées.
+- Impression : le menu n'est plus imprimé avant la page.
+
 ## 2.5.2 (première connexion plus claire)
 
 - Écran « Première connexion » séparé : le mot de passe donné par la direction est visible et le navigateur ne le remplit pas à la place de la personne. Une panne du service n'est plus présentée comme un mauvais mot de passe.

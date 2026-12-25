@@ -1,44 +1,109 @@
-/* Écran de connexion, mots de passe et boutons du pied du menu */
+/* Écran de connexion et boutons du pied du menu */
 #ssaGate {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: #0e1a2b url("../assets/motions/2-constellation.svg") center/cover no-repeat;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(420px, 2fr);
+  background: var(--noir);
+  font-family: var(--body);
+  color: var(--ink);
+}
+#ssaGate .gate-photo {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+}
+#ssaGate .gate-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#ssaGate .gate-photo p {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  max-width: 13em;
+  margin: 0;
+  padding: 36px 48px 40px;
+  background: var(--noir);
+  color: #fff;
+  font-size: clamp(26px, 3vw, 44px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  word-spacing: 0.06em;
+  text-wrap: balance;
+}
+#ssaGate .gate-zone {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  font-family: var(--body, Inter, Arial, sans-serif);
-  color: var(--ink, #1a1814);
+  min-height: 0;
+  overflow: auto;
+  background: #fff;
 }
 #ssaGate .box {
   width: 100%;
   max-width: 400px;
-  background: #fff;
-  border: 1px solid var(--line, #e3e7ec);
-  border-radius: 3px;
-  padding: 36px 32px;
-  max-height: 100%;
-  overflow: auto;
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.28);
+  margin: auto;
+  padding: 40px 32px;
+}
+#ssaGate .gate-logo {
+  display: block;
+  margin: 0 0 40px -4px;
+}
+#ssaGate.attente {
+  display: block;
+}
+#ssaGate.attente .gate-photo {
+  display: none;
+}
+#ssaGate.attente .gate-zone {
+  height: 100%;
+  background: var(--noir);
+}
+#ssaGate.attente .box p {
+  margin: 0;
+  color: #fff;
+  text-align: center;
+}
+@media (max-width: 860px) {
+  #ssaGate {
+    grid-template: minmax(120px, 30vh) minmax(0, 1fr) / 1fr;
+  }
+  #ssaGate .gate-photo p {
+    padding: 14px 24px 12px;
+    font-size: 21px;
+  }
+  #ssaGate .gate-zone {
+    border-top: 1px solid var(--noir);
+  }
+  #ssaGate .box {
+    max-width: 480px;
+    margin: 0 auto auto;
+    padding: 24px 24px 32px;
+  }
+  #ssaGate .gate-logo {
+    display: none;
+  }
 }
 #ssaGate h1 {
-  font-family: var(--display, Georgia, serif);
-  font-size: 24px;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  margin: 0 0 6px;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  margin: 0 0 8px;
 }
 #ssaGate p {
   margin: 0 0 20px;
-  color: var(--muted, #7a6e60);
+  color: var(--muted);
   font-size: 14px;
   line-height: 1.5;
 }
 #ssaGate label {
   display: block;
   font-size: 12.5px;
-  color: var(--muted, #7a6e60);
+  color: var(--muted);
   margin: 0 0 6px;
 }
 #ssaGate input,
@@ -47,15 +112,15 @@
   font: inherit;
   font-size: 15px;
   padding: 10px 12px;
-  border: 1px solid #c9d3df;
+  border: 1px solid var(--trait-fort);
   background: #fff;
   color: inherit;
   margin: 0 0 14px;
-  border-radius: 3px;
+  border-radius: var(--rayon);
 }
 #ssaGate input:focus,
 #ssaGate select:focus {
-  outline: 2px solid var(--terra, #b65a1f);
+  outline: 2px solid var(--orange);
   outline-offset: -1px;
 }
 #ssaGate button {
@@ -64,8 +129,8 @@
   font-weight: 600;
   padding: 10px 16px;
   border: 0;
-  border-radius: 3px;
-  background: var(--navy, #0e2a47);
+  border-radius: var(--rayon);
+  background: var(--orange);
   color: #fff;
   cursor: pointer;
 }
@@ -75,7 +140,7 @@
 }
 #ssaGate .lnk {
   background: none;
-  color: var(--muted, #7a6e60);
+  color: var(--muted);
   padding: 10px 0 0;
   text-decoration: underline;
   font-size: 13px;
@@ -88,7 +153,7 @@
   display: block;
   margin: 0 0 20px;
   padding: 14px;
-  background: #eef1f6;
+  background: var(--creme);
   font:
     600 20px ui-monospace,
     Menlo,
@@ -104,15 +169,15 @@
   min-height: 18px;
 }
 #ssaGate .err {
-  color: var(--bad, #c8102e);
+  color: var(--bad);
 }
 #ssaOut {
   position: fixed;
   right: 14px;
   bottom: 12px;
   z-index: 50;
-  font: 12px var(--body, Inter, Arial, sans-serif);
-  color: var(--muted, #7a6e60);
+  font: 12px var(--body);
+  color: var(--muted);
   background: none;
   border: 0;
   cursor: pointer;

@@ -1,8 +1,6 @@
 /*
  * Accueil : partie haute (modules/accueil/pilotage.js), décembre 2026.
- * Mêmes règles que charte-cvit.css : fond blanc, filets de 1 px, rayon de
- * 3 px au plus, aucune ombre ni dégradé, chiffres en Geist Mono, vermillon
- * réservé à ce qui est en retard.
+ * Mêmes règles que charte.css ; le rouge est réservé à ce qui est en retard.
  */
 .pilotage {
   display: grid;

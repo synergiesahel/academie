@@ -41,8 +41,8 @@ export function vToolkits() {
     mods = Object.values(TOOLKITS).filter((m) => m.track === t);
   let h = head(
     t === "Associate"
-      ? "Toolkit Associate : Learn to consult"
-      : "Toolkit Senior Associate : Manage performance and team",
+      ? "Toolkit Associate&nbsp;: Learn to consult"
+      : "Toolkit Senior Associate&nbsp;: Manage performance and team",
     t === "Associate"
       ? "Douze ateliers pour apprendre le métier, du problème posé à la recommandation défendue. Chaque atelier se valide par un livrable sur une mission réelle, noté de 1 à 4."
       : "Douze ateliers de délivrologie appliquée. Dès le mois 1, chaque senior associate porte une priorité réelle et chaque atelier y ajoute une pièce : chaîne de livraison, trajectoire, plan et premortem, routines, résolution de problèmes, jugement de probabilité, revues avec les décideurs, transfert au client. Apport court, puis travail sur sa propre priorité.",

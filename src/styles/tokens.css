@@ -1,26 +1,36 @@
 /*
  * Jetons de design de l'Académie : couleurs, polices, courbe d'animation.
- * Depuis la refonte T5 (décembre 2026), la palette est celle du C-VIT
- * (dépôt synergiesahel/cvit, REGLES-DESIGN.md) : marine #0E2A47, paliers
- * #3D5878, #C9D3DF, #EBEFF4, encre #14202E, acier #4F5B69, vermillon
- * #C8321F réservé aux alertes. Toute nouvelle couleur ou police passe par
- * ce fichier. Les noms hérités (gold, terra, rail) sont gardés parce que des
- * modules les lisent encore ; leur valeur suit la palette du C-VIT.
+ * Depuis la version 3 (décembre 2026), la palette est celle de
+ * www.synergiesahel.org (dépôt synergiesahel/site, assets/site.css) : encre
+ * brune #1E1916, crème #F6EEE8, sables, orange #B5541F pour l'action.
+ * Le rouge (--alerte) est réservé à ce qui est en retard ou refusé.
+ * Toute nouvelle couleur ou police passe par ce fichier. Les noms hérités
+ * (marine, palier, gold, terra, rail) sont gardés parce que des modules les
+ * lisent encore ; leur valeur suit la palette du site.
  */
 :root {
-  /* Palette du C-VIT */
-  --marine: #0e2a47;
-  --marine-fonce: #0a1e33;
-  --palier-1: #3d5878;
-  --palier-2: #c9d3df;
-  --palier-3: #ebeff4;
-  --teinte: #eef1f5;
-  --survol: #f4f6f9;
-  --encre: #14202e;
-  --acier: #4f5b69;
-  --trait: #e3e7ec;
-  --trait-fort: #cbd2da;
-  --alerte: #c8321f;
+  /* Palette du site */
+  --noir: #1e1916;
+  --brun-1: #3b2215;
+  --brun-2: #5e2c10;
+  --sable: #e9d6c7;
+  --sable-moyen: #d3b6a2;
+  --creme: #f6eee8;
+  --orange: #b5541f;
+  --orange-vif: #c8622b;
+  --orange-clair: #f0a26f;
+  --marine: var(--noir);
+  --marine-fonce: var(--brun-1);
+  --palier-1: #6d5344;
+  --palier-2: var(--sable-moyen);
+  --palier-3: #f1e6de;
+  --teinte: var(--creme);
+  --survol: #fbf7f4;
+  --encre: var(--noir);
+  --acier: #6a615b;
+  --trait: #ece6e1;
+  --trait-fort: #d9cfc8;
+  --alerte: #b3161b;
 
   /* Rôles */
   --bg: #ffffff;
@@ -34,8 +44,7 @@
   --accent-ink: #ffffff;
   --accent-soft: var(--palier-3);
 
-  /* Noms hérités : mise en valeur ramenée au marine, le vermillon n'est plus
-     employé que pour les alertes (--alerte, --bad). */
+  /* Noms hérités */
   --terra: var(--marine);
   --gold: var(--palier-1);
   --gold-ink: var(--marine);
@@ -60,9 +69,9 @@
   /* Typographie */
   --display: "Plus Jakarta Sans", system-ui, "Segoe UI", Arial, sans-serif;
   --body: "Plus Jakarta Sans", system-ui, "Segoe UI", Arial, sans-serif;
-  --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  /* Chiffres : la police du texte, en chasse fixe par font-feature-settings (theme.css). */
+  --mono: var(--body);
 
-  --rayon: 3px;
+  --rayon: 0px;
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
-  --photo: none;
 }

@@ -53,7 +53,7 @@ export function vActions() {
     `<div class="row"><button type="button" class="btn ghost" data-awk="-7" aria-label="Semaine précédente">‹</button><b>${semaine(S.aweek)}</b><button type="button" class="btn ghost" data-awk="7" aria-label="Semaine suivante">›</button>${S.aweek === monday(todayIso()) ? "" : `<button type="button" class="btn ghost" data-awk="0">Cette semaine</button>`}</div>`,
   );
   const cnt = (s) => all.filter((a) => a.statut === s).length;
-  h += `<div class="tiles">${tile("Actions", String(all.length), "", "cette semaine")}${tile("Terminées", String(cnt("Terminé")), "Vert", all.length ? pct(cnt("Terminé") / all.length) : "")}${tile("En cours", String(cnt("En cours")), "Orange", "")}${tile("Bloquées", String(cnt("Bloqué")), cnt("Bloqué") ? "Rouge" : "", "à débloquer")}${tile("En retard", String(all.filter(late).length), all.some(late) ? "Rouge" : "Vert", "échéance dépassée")}</div>`;
+  h += `<div class="tiles">${tile("Actions", String(all.length), "", "cette semaine")}${tile("Terminées", String(cnt("Terminé")), "Vert", all.length ? pct(cnt("Terminé") / all.length) : "")}${tile("En cours", String(cnt("En cours")), "Orange", "à terminer")}${tile("Bloquées", String(cnt("Bloqué")), cnt("Bloqué") ? "Rouge" : "", "à débloquer")}${tile("En retard", String(all.filter(late).length), all.some(late) ? "Rouge" : "Vert", "échéance dépassée")}</div>`;
   if (tva)
     h += `<h2>Par bureau</h2><div class="tw"><table><thead><tr><th>Bureau</th>${ASTAT.map((s) => `<th class="num">${s}</th>`).join("")}<th class="num">Réalisation</th></tr></thead><tbody>${BUREAUX.map(
       (b) => {
