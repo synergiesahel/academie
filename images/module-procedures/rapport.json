@@ -166,10 +166,10 @@
     "nombre": 12,
     "entiersAlEcran": 12,
     "premier": {
-     "top": 206,
-     "bottom": 251,
+     "top": 210,
+     "bottom": 337,
      "left": 306,
-     "right": 372
+     "right": 364
     }
    },
    "details.mod[open]": {
@@ -192,10 +192,10 @@
     "nombre": 12,
     "entiersAlEcran": 12,
     "premier": {
-     "top": 206,
-     "bottom": 251,
+     "top": 210,
+     "bottom": 337,
      "left": 306,
-     "right": 372
+     "right": 364
     }
    },
    "details.mod[open]": {
@@ -218,10 +218,10 @@
     "nombre": 12,
     "entiersAlEcran": 12,
     "premier": {
-     "top": 244,
-     "bottom": 289,
+     "top": 248,
+     "bottom": 359,
      "left": 319,
-     "right": 384
+     "right": 401
     }
    },
    "details.mod[open]": {
@@ -244,10 +244,10 @@
     "nombre": 12,
     "entiersAlEcran": 12,
     "premier": {
-     "top": 244,
-     "bottom": 289,
+     "top": 248,
+     "bottom": 359,
      "left": 319,
-     "right": 384
+     "right": 401
     }
    },
    "details.mod[open]": {
@@ -267,13 +267,13 @@
   "tableauxQuiDefilent": [],
   "vus": {
    ".subtabs button": {
-    "nombre": 14,
-    "entiersAlEcran": 6,
+    "nombre": 12,
+    "entiersAlEcran": 4,
     "premier": {
-     "top": 204,
-     "bottom": 249,
-     "left": -124,
-     "right": -58
+     "top": 200,
+     "bottom": 248,
+     "left": 24,
+     "right": 366
     }
    },
    "details.mod[open]": {
@@ -293,13 +293,13 @@
   "tableauxQuiDefilent": [],
   "vus": {
    ".subtabs button": {
-    "nombre": 14,
-    "entiersAlEcran": 6,
+    "nombre": 12,
+    "entiersAlEcran": 4,
     "premier": {
-     "top": 206,
-     "bottom": 251,
-     "left": -124,
-     "right": -58
+     "top": 200,
+     "bottom": 248,
+     "left": 24,
+     "right": 366
     }
    },
    "details.mod[open]": {
@@ -322,10 +322,10 @@
     "nombre": 12,
     "entiersAlEcran": 12,
     "premier": {
-     "top": 206,
-     "bottom": 251,
+     "top": 297,
+     "bottom": 424,
      "left": 306,
-     "right": 372
+     "right": 364
     }
    },
    "details.mod[open]": {
@@ -348,10 +348,10 @@
     "nombre": 12,
     "entiersAlEcran": 12,
     "premier": {
-     "top": 206,
-     "bottom": 251,
+     "top": 297,
+     "bottom": 424,
      "left": 306,
-     "right": 372
+     "right": 364
     }
    },
    "details.mod[open]": {
@@ -374,10 +374,10 @@
     "nombre": 12,
     "entiersAlEcran": 12,
     "premier": {
-     "top": 244,
-     "bottom": 289,
+     "top": 308,
+     "bottom": 419,
      "left": 319,
-     "right": 384
+     "right": 401
     }
    },
    "details.mod[open]": {
@@ -400,10 +400,10 @@
     "nombre": 12,
     "entiersAlEcran": 12,
     "premier": {
-     "top": 244,
-     "bottom": 289,
+     "top": 308,
+     "bottom": 419,
      "left": 319,
-     "right": 384
+     "right": 401
     }
    },
    "details.mod[open]": {
@@ -423,13 +423,13 @@
   "tableauxQuiDefilent": [],
   "vus": {
    ".subtabs button": {
-    "nombre": 14,
-    "entiersAlEcran": 6,
+    "nombre": 12,
+    "entiersAlEcran": 4,
     "premier": {
-     "top": 204,
-     "bottom": 249,
-     "left": -124,
-     "right": -58
+     "top": 390,
+     "bottom": 438,
+     "left": 24,
+     "right": 366
     }
    },
    "details.mod[open]": {
@@ -449,175 +449,19 @@
   "tableauxQuiDefilent": [],
   "vus": {
    ".subtabs button": {
-    "nombre": 14,
-    "entiersAlEcran": 6,
+    "nombre": 12,
+    "entiersAlEcran": 4,
     "premier": {
-     "top": 204,
-     "bottom": 249,
-     "left": -124,
-     "right": -58
-    }
-   },
-   "details.mod[open]": {
-    "nombre": 0,
-    "entiersAlEcran": 0,
-    "premier": null
-   }
-  },
-  "sansIntitule": [],
-  "erreurs": []
- },
- {
-  "nom": "toolkits-associate-1047-apres.png",
-  "role": "Associate",
-  "adresse": "/formation/toolkits",
-  "debordementPage": 0,
-  "tableauxQuiDefilent": [],
-  "vus": {
-   ".subtabs button": {
-    "nombre": 0,
-    "entiersAlEcran": 0,
-    "premier": null
-   },
-   "details.mod[open]": {
-    "nombre": 1,
-    "entiersAlEcran": 0,
-    "premier": {
-     "top": 636,
-     "bottom": 2105,
-     "left": 306,
-     "right": 1005
-    }
-   }
-  },
-  "sansIntitule": [],
-  "erreurs": []
- },
- {
-  "nom": "toolkits-associate-1047-avant.png",
-  "role": "Associate",
-  "adresse": "/formation/toolkits",
-  "debordementPage": 0,
-  "tableauxQuiDefilent": [],
-  "vus": {
-   ".subtabs button": {
-    "nombre": 0,
-    "entiersAlEcran": 0,
-    "premier": null
-   },
-   "details.mod[open]": {
-    "nombre": 1,
-    "entiersAlEcran": 0,
-    "premier": {
-     "top": 572,
-     "bottom": 2041,
-     "left": 306,
-     "right": 1005
-    }
-   }
-  },
-  "sansIntitule": [],
-  "erreurs": []
- },
- {
-  "nom": "toolkits-associate-1366-apres.png",
-  "role": "Associate",
-  "adresse": "/formation/toolkits",
-  "debordementPage": 0,
-  "tableauxQuiDefilent": [],
-  "vus": {
-   ".subtabs button": {
-    "nombre": 0,
-    "entiersAlEcran": 0,
-    "premier": null
-   },
-   "details.mod[open]": {
-    "nombre": 1,
-    "entiersAlEcran": 0,
-    "premier": {
-     "top": 697,
-     "bottom": 2009,
-     "left": 319,
-     "right": 1311
-    }
-   }
-  },
-  "sansIntitule": [],
-  "erreurs": []
- },
- {
-  "nom": "toolkits-associate-1366-avant.png",
-  "role": "Associate",
-  "adresse": "/formation/toolkits",
-  "debordementPage": 0,
-  "tableauxQuiDefilent": [],
-  "vus": {
-   ".subtabs button": {
-    "nombre": 0,
-    "entiersAlEcran": 0,
-    "premier": null
-   },
-   "details.mod[open]": {
-    "nombre": 1,
-    "entiersAlEcran": 0,
-    "premier": {
-     "top": 634,
-     "bottom": 1946,
-     "left": 319,
-     "right": 1311
-    }
-   }
-  },
-  "sansIntitule": [],
-  "erreurs": []
- },
- {
-  "nom": "toolkits-associate-390-apres.png",
-  "role": "Associate",
-  "adresse": "/formation/toolkits",
-  "debordementPage": 0,
-  "tableauxQuiDefilent": [],
-  "vus": {
-   ".subtabs button": {
-    "nombre": 0,
-    "entiersAlEcran": 0,
-    "premier": null
-   },
-   "details.mod[open]": {
-    "nombre": 1,
-    "entiersAlEcran": 0,
-    "premier": {
-     "top": 967,
-     "bottom": 3320,
+     "top": 260,
+     "bottom": 308,
      "left": 24,
      "right": 366
     }
-   }
-  },
-  "sansIntitule": [],
-  "erreurs": []
- },
- {
-  "nom": "toolkits-associate-390-avant.png",
-  "role": "Associate",
-  "adresse": "/formation/toolkits",
-  "debordementPage": 0,
-  "tableauxQuiDefilent": [],
-  "vus": {
-   ".subtabs button": {
+   },
+   "details.mod[open]": {
     "nombre": 0,
     "entiersAlEcran": 0,
     "premier": null
-   },
-   "details.mod[open]": {
-    "nombre": 1,
-    "entiersAlEcran": 0,
-    "premier": {
-     "top": 849,
-     "bottom": 3202,
-     "left": 24,
-     "right": 366
-    }
    }
   },
   "sansIntitule": [],
