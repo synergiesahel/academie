@@ -24,6 +24,8 @@ export const S = {
   rh: {},
   week: null,
   csel: null,
+  /** Filtre par statut de la liste des congés. */
+  lfS: "",
   cands: {},
   postes: [],
   candSel: null,

@@ -1,5 +1,10 @@
 # Journal des modifications
 
+## Congés : les demandes à décider en tête (à paraître)
+
+- Un bloc « À décider », au-dessus des onglets, réunit les demandes que la personne connectée peut trancher, avec le commentaire et les deux réponses. Une demande décidée quitte aussitôt le bloc.
+- Les autres demandes restent dessous, avec un filtre par statut. Toute personne qui encadre voit les demandes avant le formulaire.
+
 ## 3.1.0 (comptabilité, achats et immobilisations)
 
 - Nouvel espace « Comptabilité », sept rubriques : Trésorerie, Achats, Factures, Immobilisations, Écritures, Résultat, Comptes.

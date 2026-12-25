@@ -141,7 +141,11 @@ async function saveLeave() {
 }
 async function decideLeave(id, status, tr) {
   const m = tr.querySelector("[data-lmsg]"),
-    j = tr.querySelector("[data-ljus]");
+    j = tr.querySelector("[data-ljus]"),
+    boutons = tr.querySelectorAll("[data-ldec]");
+  boutons.forEach((b) => (b.disabled = true));
+  /* Le commentaire part avec la décision : la page peut se rafraîchir et retirer la demande du bloc. */
+  S.dirty = false;
   try {
     await deciderConge(id, status, {
       comment: tr.querySelector("[data-lcom]").value.trim(),
@@ -152,6 +156,7 @@ async function decideLeave(id, status, tr) {
   } catch (e) {
     m.className = "err";
     m.textContent = messageErreur(e, "Refusé : validation réservée au manager direct.");
+    boutons.forEach((b) => (b.disabled = false));
   }
 }
 async function saveContract() {
@@ -329,10 +334,16 @@ export function bindRH() {
   document.querySelectorAll("[data-ldec]").forEach(
     (b) =>
       (b.onclick = () => {
-        const tr = b.closest("tr");
+        const tr = b.closest("[data-leave]");
         decideLeave(tr.dataset.leave, b.dataset.ldec, tr);
       }),
   );
+  const statut = $("#lfS");
+  if (statut)
+    statut.onchange = () => {
+      S.lfS = statut.value;
+      render();
+    };
   document.querySelectorAll("[data-csel]").forEach(
     (el) =>
       (el.onclick = () => {

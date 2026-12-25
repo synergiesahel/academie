@@ -1,13 +1,14 @@
 /**
  * Au quotidien · congés et absences
- * Demandes, décisions du manager direct et jours approuvés dans l'année.
+ * Demandes que la personne connectée peut trancher en tête de page, puis les
+ * autres demandes, le dépôt d'une demande et les jours approuvés dans l'année.
  */
 import { PERMS } from "../../config/constants.js";
 import { esc, fr, todayIso, workDays } from "../../core/format.js";
-import { meCid, peut, scopeIds, teamView } from "../../core/permissions.js";
+import { meCid, myReports, peut, scopeIds, teamView } from "../../core/permissions.js";
 import { S } from "../../core/state.js";
 import { coachName } from "../performance/service.js";
-import { canDecideLeave, lateRequest, leaveStatus, managerOf, permMax, rhs } from "./service.js";
+import { congesADecider, lateRequest, leaveStatus, managerOf, permMax, rhs } from "./service.js";
 import { pill } from "../../ui/badge.js";
 import { head } from "../../ui/page-header.js";
 
@@ -19,6 +20,21 @@ const LTYPES = [
   "Congé maternité",
   "Récupération",
 ];
+const STATUTS = ["En attente", "Approuvée", "Refusée"];
+/** Points à vérifier avant de décider : délai, urgence, durée permise, certificat. */
+function reserves(l) {
+  const d = S.decisions[l.id];
+  return `${lateRequest(l) ? ' <span class="pill Orange">moins de 48 h (art. 11)</span>' : ""}${l.urgence ? ' <span class="pill Orange">urgence</span>' : ""}${permMax(l) && workDays(l.from, l.to) > permMax(l) ? ` <span class="pill Rouge">dépasse ${permMax(l)} j (art. 17)</span>` : ""}${l.type === "Arrêt maladie" ? (d && d.justificatif ? ' <span class="pill Vert">certificat reçu</span>' : ' <span class="pill Orange">certificat attendu</span>') : ""}`;
+}
+const jours = (n) => `${n} ${n > 1 ? "jours ouvrables" : "jour ouvrable"}`;
+/** Une demande à trancher : qui, quoi, quand, puis la réponse. */
+function carteDecision(l) {
+  const nom = esc(coachName(l.cid)),
+    champ = `commentaire-${esc(l.id)}`;
+  return `<li data-leave="${esc(l.id)}"><div><p class="titre"><b>${nom}</b> · ${esc(l.type)}${reserves(l)}</p>
+   <p class="small">${l.from === l.to ? `Le ${fr(l.from)}` : `Du ${fr(l.from)} au ${fr(l.to)}`} · ${l.heures ? `${esc(l.heures)} h` : jours(workDays(l.from, l.to))}${l.permission ? ` · ${esc(l.permission)}` : ""}</p>${l.motif ? `<p class="small muted">${esc(l.motif)}</p>` : ""}</div>
+   <div class="reponse"><label for="${champ}">Commentaire <input id="${champ}" data-lcom></label>${l.type === "Arrêt maladie" ? '<label class="small coche"><input type="checkbox" data-ljus> certificat reçu</label>' : ""}<div class="row"><button type="button" class="btn" data-ldec="Approuvée" aria-label="Approuver la demande de ${nom}">Approuver</button><button type="button" class="btn ghost" data-ldec="Refusée" aria-label="Refuser la demande de ${nom}">Refuser</button><span class="small" data-lmsg role="status"></span></div></div></li>`;
+}
 export function vConges() {
   const r = rhs(),
     ro = !S.live || S.canWrite === false,
@@ -27,6 +43,9 @@ export function vConges() {
     "Congés et absences",
     "Le consultant dépose sa demande, la direction l'approuve ou la refuse. Les demandes approuvées apparaissent dans le planning de présence.",
   );
+  const aDecider = ro ? [] : congesADecider().sort((a, b) => a.from.localeCompare(b.from));
+  if (aDecider.length)
+    h += `<section class="panel a-decider" aria-labelledby="lDecT"><h3 id="lDecT">À décider (${aDecider.length})</h3><ul>${aDecider.map(carteDecision).join("")}</ul></section>`;
   let formulaire = "";
   if (!ro && (adm || meCid()))
     formulaire = `<h2>Nouvelle demande</h2><div class="panel"><div class="champs">
@@ -41,36 +60,35 @@ export function vConges() {
    <p class="small muted" style="margin:14px 0 0">Règlement intérieur, art. 11 : permission ou autorisation d'absence demandée par écrit au moins 48 heures à l'avance, avec justificatifs ; arrêt maladie justifié par certificat médical sous 48 heures ; en urgence, information immédiate puis demande écrite au plus tard au retour. Les demandes sont visibles de l'équipe : n'indiquez jamais de diagnostic, le certificat se remet à la direction.</p></div>`;
   const tvc = adm || teamView("tableau"),
     scL = scopeIds(),
-    L = S.leaves
-      .filter((l) => tvc || scL.includes(l.cid))
+    statut = STATUTS.includes(S.lfS) ? S.lfS : "",
+    visibles = S.leaves.filter((l) => (tvc || scL.includes(l.cid)) && !aDecider.includes(l)),
+    L = visibles
+      .filter((l) => !statut || leaveStatus(l) === statut)
       .sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
-  /* Qui décide voit d'abord les demandes ; les autres, le formulaire. */
-  if (!adm) h += formulaire;
-  h += `<h2>Demandes</h2>${
+  /* Qui administre ou encadre voit d'abord les demandes ; les autres, le formulaire. */
+  const encadre = adm || myReports().length > 0;
+  if (!encadre) h += formulaire;
+  h += `<h2>${aDecider.length ? "Autres demandes" : "Demandes"}</h2>${visibles.length ? `<div class="toolbar"><label class="small">Statut <select id="lfS"><option value="">Tous</option>${STATUTS.map((x) => `<option value="${x}" ${statut === x ? "selected" : ""}>${x}</option>`).join("")}</select></label></div>` : ""}${
     L.length
-      ? `<div class="tw"><table><thead><tr><th>Consultant</th><th>Type</th><th>Période</th><th class="num">Jours ouvrables</th><th>Motif</th><th>Statut</th><th>Validation</th></tr></thead><tbody>${L.map(
+      ? `<div class="tw"><table><thead><tr><th>Consultant</th><th>Type</th><th>Période</th><th class="num">Jours ouvrables</th><th>Motif</th><th>Statut</th><th>Décision</th></tr></thead><tbody>${L.map(
           (l) => {
             const st = leaveStatus(l),
               d = S.decisions[l.id];
-            return `<tr data-leave="${esc(l.id)}"><td style="white-space:nowrap">${esc(coachName(l.cid))}</td><td>${esc(l.type)}${l.permission ? `<div class="small muted">${esc(l.permission)}</div>` : ""}${lateRequest(l) ? ' <span class="pill Orange">moins de 48 h (art. 11)</span>' : ""}${l.urgence ? ' <span class="pill Orange">urgence</span>' : ""}${permMax(l) && workDays(l.from, l.to) > permMax(l) ? ` <span class="pill Rouge">dépasse ${permMax(l)} j (art. 17)</span>` : ""}${l.type === "Arrêt maladie" ? (d && d.justificatif ? ' <span class="pill Vert">certificat reçu</span>' : ' <span class="pill Orange">certificat attendu</span>') : ""}</td><td>${fr(l.from)} au ${fr(l.to)}</td><td class="num">${l.heures ? esc(l.heures) + " h" : workDays(l.from, l.to)}</td><td class="small">${esc(l.motif || "")}</td>
+            return `<tr data-leave="${esc(l.id)}"><td style="white-space:nowrap">${esc(coachName(l.cid))}</td><td>${esc(l.type)}${l.permission ? `<div class="small muted">${esc(l.permission)}</div>` : ""}${reserves(l)}</td><td>${fr(l.from)} au ${fr(l.to)}</td><td class="num">${l.heures ? esc(l.heures) + " h" : workDays(l.from, l.to)}</td><td class="small">${esc(l.motif || "")}</td>
     <td>${pill(st === "Approuvée" ? "Vert" : st === "Refusée" ? "Rouge" : "Orange", st)}${d && d.comment ? `<div class="small muted">${esc(d.comment)}</div>` : ""}</td>
-    <td>${
-      canDecideLeave(l) && st === "En attente"
-        ? `<input data-lcom placeholder="commentaire" style="width:140px">${l.type === "Arrêt maladie" ? ' <label class="small"><input type="checkbox" data-ljus> certificat reçu</label>' : ""} <button type="button" class="btn ghost" data-ldec="Approuvée">Approuver</button> <button type="button" class="btn ghost" data-ldec="Refusée">Refuser</button> <span class="small" data-lmsg></span>`
-        : `<span class="small">${
-            d && d.par
-              ? esc(d.par) + (d.date ? " · " + fr(d.date) : "")
-              : (() => {
-                  const mg = managerOf(l.cid);
-                  return mg ? esc(mg.nom) : "Direction";
-                })()
-          }</span>`
-    }</td></tr>`;
+    <td><span class="small">${
+      d && d.par
+        ? esc(d.par) + (d.date ? " · " + fr(d.date) : "")
+        : (() => {
+            const mg = managerOf(l.cid);
+            return mg ? esc(mg.nom) : "Direction";
+          })()
+    }</span></td></tr>`;
           },
         ).join("")}</tbody></table></div>`
-      : `<div class="panel empty">Aucune demande pour l'instant. Déposez la première dans « Nouvelle demande ».</div>`
+      : `<div class="panel empty">${visibles.length ? "Aucune demande avec ce statut." : aDecider.length ? "Aucune autre demande." : `Aucune demande pour l'instant.${formulaire ? " Déposez la première dans « Nouvelle demande »." : ""}`}</div>`
   }`;
-  if (adm) h += formulaire;
+  if (encadre) h += formulaire;
   const y = todayIso().slice(0, 4);
   h += `<h2>Jours approuvés en ${y}</h2><div class="tw"><table><thead><tr><th>Consultant</th>${LTYPES.map((t) => `<th class="num">${t}</th>`).join("")}<th class="num">Solde congé annuel</th></tr></thead><tbody>${S.team
     .filter((c) => tvc || c.id === meCid())
