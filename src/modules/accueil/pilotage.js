@@ -1,8 +1,9 @@
 /**
  * Accueil · pilotage
  * Partie haute de la page d'accueil, inspirée d'un tableau de bord d'équipe :
- * salutation, quatre compteurs, échéances des 14 prochains jours, liste
- * « À traiter en priorité », dernière activité et « Ce qui attend quelqu'un ».
+ * salutation, trois compteurs, échelle de la quinzaine (quinzaine.js), échéances
+ * des 14 prochains jours, liste « À traiter en priorité », dernière activité et
+ * « En attente d'une autre personne ».
  * Tout est calculé à partir de l'état S, c'est-à-dire des seules données que
  * la base renvoie à la personne connectée (RLS, docs/DROITS.md) ; les éléments
  * réservés à une capacité (peut) le restent ici. Aucune donnée n'est écrite.
@@ -15,6 +16,7 @@ import { PLAN, planLabel } from "../../core/plan.js";
 import { render } from "../../core/router.js";
 import { S } from "../../core/state.js";
 import { documentsEnAttente } from "../../core/signature.js";
+import { quinzaine, rendreQuinzaine } from "./quinzaine.js";
 import { deciderConge } from "../quotidien/decision-conge.js";
 import {
   achatsAAutoriser,
@@ -63,11 +65,13 @@ export function dateCourte(s) {
   const d = dateDe(s);
   return `${d.getDate()} ${MOIS_COURTS[d.getMonth()]}`;
 }
-/** « dimanche 20 décembre 2026 » */
-function dateLongue(s) {
+/** « dimanche 20 décembre » */
+function jourEtMois(s) {
   const d = dateDe(s);
-  return `${JOURS_LONGS[d.getDay()]} ${d.getDate()} ${moisLab(s.slice(0, 7)).split(" ")[0].toLowerCase()} ${d.getFullYear()}`;
+  return `${JOURS_LONGS[d.getDay()]} ${d.getDate()} ${moisLab(s.slice(0, 7)).split(" ")[0].toLowerCase()}`;
 }
+/** « dimanche 20 décembre 2026 » */
+const dateLongue = (s) => `${jourEtMois(s)} ${s.slice(0, 4)}`;
 function prenom() {
   const c = meCid() ? S.team.find((t) => t.id === meCid()) : null,
     nom = (c && c.nom) || myNom() || "";
@@ -336,12 +340,10 @@ export function faitesCetteSemaine(t = todayIso()) {
 }
 /** « À traiter » compte tous les éléments, retards compris : c'est le nombre affiché par le menu (ui/nav.js). */
 export function compteurs(E, t = todayIso()) {
-  const fin7 = addDays(t, 7);
   return {
     aTraiter: E.length,
     decisions: E.filter((e) => e.nature === "decision").length,
     enRetard: E.filter((e) => e.date && e.date < t).length,
-    prochains: E.filter((e) => e.date && e.date >= t && e.date <= fin7).length,
     faites: faitesCetteSemaine(t),
   };
 }
@@ -403,7 +405,7 @@ export function bande(E, t = todayIso()) {
   return { retard: E.filter((e) => e.date && e.date < t), jours };
 }
 
-/* ---------- Ce qui attend quelqu'un ---------- */
+/* ---------- En attente d'une autre personne ---------- */
 
 /** Ce qui attend une autre personne que celle connectée, parmi ce qu'elle a le droit de voir. */
 export function attentes(t = todayIso()) {
@@ -586,13 +588,12 @@ export function rendrePilotage(peutOuvrir) {
 
   /* Compteurs */
   const tuile = (k, v, sous, cls = "") =>
-    `<div class="compteur${cls}"><p class="k">${k}</p><p class="v">${v}</p><p class="h">${sous}</p></div>`;
+    `<div class="compteur${cls}"><p class="k">${k}</p><p class="v">${v}</p>${sous ? `<p class="h">${sous}</p>` : ""}</div>`;
   h += `<section class="compteurs" aria-label="Situation en chiffres">
     ${tuile("À traiter", C.aTraiter, C.enRetard ? `dont ${C.enRetard} en retard` : C.decisions ? `dont ${pl(C.decisions, "décision", "décisions")} à prendre` : C.aTraiter ? "votre action est attendue" : "rien d'autre en attente")}
-    ${tuile("En retard", C.enRetard, "date limite dépassée", C.enRetard ? " alerte" : "")}
-    ${tuile("7 prochains jours", C.prochains, "échéances à venir")}
+    ${tuile("En retard", C.enRetard, "", C.enRetard ? " alerte" : "")}
     ${tuile("Faites", C.faites, "depuis lundi")}
-  </section>`;
+  </section>${rendreQuinzaine(quinzaine(t, B.jours), jourEtMois)}`;
   parts.haut = h;
   h = "";
 
@@ -618,10 +619,9 @@ export function rendrePilotage(peutOuvrir) {
     ${
       listeJours.length
         ? `<ul class="liste-echeances">${listeJours
-            .slice(0, 6)
             .map(
               (x) =>
-                `<li><span class="date${x.date ? "" : " retard"}">${x.date ? (x.date === t ? "Aujourd'hui" : esc(dateCourte(x.date))) : "En retard"}</span><span>${x.items.slice(0, 3).map(esc).join(" ; ")}${x.items.length > 3 ? ` ; ${x.items.length - 3} de plus` : ""}</span></li>`,
+                `<li${x.date ? ` data-jour="${x.date}" tabindex="-1"` : ""}><span class="date${x.date ? "" : " retard"}">${x.date ? (x.date === t ? "Aujourd'hui" : esc(dateCourte(x.date))) : "En retard"}</span><span>${x.items.slice(0, 3).map(esc).join(" ; ")}${x.items.length > 3 ? ` ; ${x.items.length - 3} de plus` : ""}</span></li>`,
             )
             .join("")}</ul>`
         : `<p class="small muted">Aucune échéance dans les 14 prochains jours.</p>`
@@ -633,7 +633,7 @@ export function rendrePilotage(peutOuvrir) {
   /* À traiter en priorité */
   const PRIO = 8,
     ligne = (e) =>
-      `<li class="${e.date && e.date < t ? "en-retard" : ""}"><div class="quoi"><p class="titre">${esc(e.titre)}</p><p class="small muted">${esc(e.detail || "")}${e.detail && e.date ? " · " : ""}${quand(e, t)}</p></div>${lien(e)}</li>`,
+      `<li class="${[e.date && e.date < t && "en-retard", e === E[0] && "premiere"].filter(Boolean).join(" ")}"><div class="quoi"><p class="titre">${esc(e.titre)}</p><p class="small muted">${esc(e.detail || "")}${e.detail && e.date ? " · " : ""}${quand(e, t)}</p></div>${lien(e)}</li>`,
     liste = (L) => `<ol class="liste-priorites">${L.map(ligne).join("")}</ol>`;
   h += `<section class="panel priorites" aria-label="À traiter en priorité">${
     E.length
@@ -646,7 +646,7 @@ export function rendrePilotage(peutOuvrir) {
   parts.priorites = h;
   h = "";
 
-  /* Dernière activité et ce qui attend quelqu'un */
+  /* Dernière activité et ce qui est en attente d'une autre personne */
   h += `<div class="pilotage-bas">
     <section class="panel activite" aria-labelledby="titre-activite">
       <h2 id="titre-activite">Dernière activité</h2>
@@ -657,7 +657,7 @@ export function rendrePilotage(peutOuvrir) {
       }
     </section>
     <section class="panel attentes" aria-labelledby="titre-attentes">
-      <h2 id="titre-attentes">Ce qui attend quelqu'un</h2>
+      <h2 id="titre-attentes">En attente d'une autre personne</h2>
       ${
         A.length
           ? `<ul class="liste-attentes">${A.slice(0, 5)

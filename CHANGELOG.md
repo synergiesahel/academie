@@ -4,6 +4,15 @@
 
 - Aide : nouvelle rubrique « Procédures », en lecture pour tous les rôles. Une sous-page pour les achats, les missions, le courrier, les biens et les formations. Le manuel de procédures fait foi.
 
+## Accueil : la quinzaine sur une échelle (à paraître)
+
+- Le bandeau montre les quatorze jours, du lundi de la semaine au dimanche suivant. Le grand point orange est aujourd'hui ; un anneau porte le nombre d'échéances des jours à venir. Un clic ouvre l'onglet Échéances sur la bonne ligne.
+- L'échelle remplace le compteur « 7 prochains jours ». Les compteurs passent à trois, sur une seule ligne au téléphone, sans trait au-dessus.
+- La première tâche est plus grande, avec un bouton plein. Les suivantes ne changent pas.
+- L'onglet Échéances liste tous les jours concernés, et non plus les six premiers.
+- « Ce qui attend quelqu'un » devient « En attente d'une autre personne », sans barre sur le côté.
+- Mouvement : à l'arrivée sur l'accueil, le point avance du lundi à aujourd'hui en 0,4 s. Une donnée reçue, une recherche ou un filtre ne le relancent pas, et le réglage « réduire les animations » le supprime (`src/ui/mouvement.js`).
+
 ## Sous-pages allégées (à paraître)
 
 - Sur ordinateur, les sous-pages se parcourent par les onglets et les touches gauche et droite. Le compteur « 1 / 4 », ses flèches et le bouton « Suivant » n'y sont plus affichés.
