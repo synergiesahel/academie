@@ -30,6 +30,9 @@
     padding: 16px;
     background: var(--teinte);
   }
+  .cartes tr[hidden] {
+    display: none;
+  }
   .cartes tr.moi {
     order: -1;
   }
@@ -55,6 +58,15 @@
   .cartes td.entier {
     grid-column: 1 / -1;
   }
+  /* Listes de la Comptabilité : le nom en tête, les boutons en bas, sur toute la largeur. */
+  .cartes.liste td:first-child,
+  .cartes.liste td:last-child:has(button) {
+    grid-column: 1 / -1;
+  }
+  .cartes.liste td:last-child:has(button) .btn {
+    padding: 9px 16px;
+  }
+  .cartes.liste tbody td:first-child,
   .cartes tbody td.entier:first-child {
     font-size: 15px;
     font-weight: 600;
@@ -67,6 +79,10 @@
     font-size: 12.5px;
     font-weight: 600;
     color: var(--acier);
+  }
+  .cartes td > input:not([type="checkbox"], [type="radio"]) {
+    width: 100% !important;
+    box-sizing: border-box;
   }
   .cartes td > select {
     width: 100%;

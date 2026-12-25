@@ -1,5 +1,11 @@
 # Journal des modifications
 
+## Comptabilité : les tableaux sur téléphone (à paraître)
+
+- Prestataires, Bailleurs et les autres listes de la Comptabilité qui portent un bouton : sur téléphone, chaque ligne se lit en carte, avec l'intitulé de chaque valeur. Les montants ne passent plus sous les boutons.
+- Les seuils d'une fiche de bailleur se saisissent aussi en cartes.
+- Indicateurs : le montant suit la largeur de sa carte, et « FCFA » n'en sort plus.
+
 ## Sous-actions (à paraître)
 
 - Actions de la semaine : une action se découpe en sous-actions, ajoutées à la création (une par ligne) ou ensuite avec « Ajouter sous-action ». Chacune se coche ; le compte (« 2 sur 3 ») s'affiche sous l'action. Le statut de l'action reste choisi à la main.
