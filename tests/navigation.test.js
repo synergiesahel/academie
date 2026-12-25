@@ -11,9 +11,9 @@ const chemins = Object.fromEntries(
   [...nav.slice(nav.indexOf("export const CHEMINS")).matchAll(/^\s+(\w+): "([^"]+)",$/gm)].map((m) => [m[1], m[2]]),
 );
 
-test("le menu compte 37 rubriques (accueil compris)", () => {
-  assert.equal(vues.length, 37);
-  assert.equal(new Set(vues).size, 37);
+test("le menu compte 38 rubriques (accueil compris)", () => {
+  assert.equal(vues.length, 38);
+  assert.equal(new Set(vues).size, 38);
 });
 
 test("chaque rubrique a une adresse, toutes différentes", () => {

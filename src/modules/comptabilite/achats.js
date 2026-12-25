@@ -16,7 +16,9 @@ import { reste, somme } from "./calculs.js";
 import { MODELES, affichage, documentsDe, editer } from "./documents-achat.js";
 import { TYPES_BIENS } from "./plan-comptes.js";
 import {
+  ACCORD,
   MODES,
+  NATURES,
   NIVEAUX,
   PIECES_INTERNES,
   biensDe,
@@ -43,6 +45,7 @@ import {
   form,
   fr,
   libelleDe,
+  lierLignes,
   lien,
   lire,
   nomDe,
@@ -76,7 +79,8 @@ const estBien = (a) => /^2/.test(a.categorie);
 function suite(a) {
   if (a.statut === "Demande") return `Autorisation par ${NIVEAUX[exigences(regles(), a).qui]}`;
   if (a.statut === "Refusée") return "Refusé : " + (a.motifRefus || "");
-  if (a.statut === "Autorisée") return "Passer la commande";
+  if (a.statut === "Autorisée")
+    return exigences(regles(), a).accordManque ? "Obtenir l'accord du bailleur" : "Passer la commande";
   if (a.statut === "Commandée")
     return `Réception${a.commande.livraison ? " avant le " + fr(a.commande.livraison) : ""}`;
   if (!facturesDe(a).length) return "Enregistrer la facture";
@@ -98,13 +102,19 @@ function demande(a = {}) {
       optionsCategories("decaissement", (n) => /^(2|6)/.test(n) && !/^(63[18]|64|65|66|67|614)/.test(n)),
       a.categorie,
     ),
+    choix("Nature", "nature", [["", "Selon la catégorie"], ...NATURES], a.nature, 'data-regle="1"'),
     texte("Demandé par", "demandeur", a.demandeur || myNom()),
     date("Souhaité pour le", "pourLe", a.pourLe || ""),
     projet(a.projet),
     choix(
       "Bailleur",
       "bailleur",
-      [["", "Fonds propres"], ...bailleurs().map((b) => [b.id, b.nom])],
+      [
+        ["", "Fonds propres"],
+        ...bailleurs()
+          .filter((b) => !b.suspendu || b.id === a.bailleur)
+          .map((b) => [b.id, b.nom]),
+      ],
       a.bailleur,
       'data-regle="1"',
     ),
@@ -151,6 +161,7 @@ function lireDemande() {
   for (const k of [
     "objet",
     "categorie",
+    "nature",
     "demandeur",
     "pourLe",
     "projet",
@@ -175,7 +186,7 @@ function lireDemande() {
 }
 function regleHtml(a) {
   const E = exigences(regles(), a);
-  return `<div class="banner${E.blocages.length ? "" : " info"}"><b>${a.montant ? fcfa(a.montant) : "Montant à saisir"}</b> Autorisé par ${NIVEAUX[E.derogation ? "gerante" : E.qui]} · ${E.offres ? `${E.offres} offres au moins` : "une offre suffit"} · paiement : ${E.modes.join(", ").toLowerCase()}${E.pieces.length ? ` · pièces : ${E.pieces.join(", ")}` : ""}${E.blocages.length ? `<ul>${E.blocages.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}</div>`;
+  return `<div class="banner${E.blocages.length ? "" : " info"}"><b>${a.montant ? fcfa(a.montant) : "Montant à saisir"}</b> Autorisé par ${NIVEAUX[E.derogation ? "gerante" : E.qui]} · ${E.offres ? `${E.offres} offres au moins` : "une offre suffit"}${E.procedures.map((p) => ` · ${esc(p)}`).join("")}${E.accord ? " · accord écrit du bailleur avant la commande" : ""} · paiement : ${E.modes.join(", ").toLowerCase()}${E.pieces.length ? ` · pièces : ${E.pieces.map(esc).join(", ")}` : ""}${E.blocages.length ? `<ul>${E.blocages.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}</div>`;
 }
 /** Règles recalculées pendant la saisie, lignes ajoutées à la demande. */
 export function lierAchats() {
@@ -193,17 +204,7 @@ export function lierAchats() {
   };
   r.oninput = (e) => e.target.dataset.regle && maj();
   r.onchange = maj;
-  r.querySelectorAll("[data-plus]").forEach(
-    (b) =>
-      (b.onclick = () => {
-        const x = r.querySelector(`tr[data-rang="${b.dataset.plus}"][hidden]`);
-        if (x) {
-          x.hidden = false;
-          x.querySelector("input:not([type=radio])").focus();
-        }
-        b.hidden = !r.querySelector(`tr[data-rang="${b.dataset.plus}"][hidden]`);
-      }),
-  );
+  lierLignes(r);
   maj();
 }
 
@@ -233,7 +234,9 @@ function dossier(a) {
   }
   if (a.statut === "Refusée")
     h += `<div class="banner">Refusé : ${esc(a.motifRefus)}</div><div class="row">${bouton("Reprendre", "achReprendre", a.id, { ghost: true })}${bouton("Supprimer", "achSupprimer", a.id, { ghost: true })}</div>`;
-  if (a.statut === "Autorisée")
+  if (a.statut === "Autorisée" && E.accordManque)
+    h += `<div class="banner" style="margin-top:14px">${esc(E.bailleur.nom)} demande son accord écrit (avis de non-objection) pour ce montant. Classez-le dans les pièces du dossier, ligne « ${ACCORD} » : la commande s'ouvre ensuite.</div>`;
+  else if (a.statut === "Autorisée")
     h += `<h3>Commander</h3>${form("cxCom", [date("Date de la commande", "date", t), date("Livraison au plus tard", "livraison", addDays(t, 15)), texte("Lieu de livraison", "lieu", "Bureau de N'Djamena"), texte("Garantie (facultatif)", "garantie", "", { plus: 'placeholder="12 mois"' })], bouton("Commander", "achCommander", a.id))}`;
   if (a.statut === "Commandée")
     h += `<h3>Réceptionner</h3>${form("cxRec", [date("Reçu le", "date", t), texte("Bon de livraison n°", "bl"), texte("Observations", "observations", "", { large: true }), coche("Quantités, qualité et conformité à la commande vérifiées", "conforme", false)], bouton("Réceptionner", "achRecevoir", a.id))}`;
@@ -278,7 +281,7 @@ function dossier(a) {
 }
 
 /* ---------- Documents codés ---------- */
-const listePieces = (L) =>
+export const listePieces = (L) =>
   table(
     ["Code", "Document", "Édité le", "Par", ""],
     [...L]
@@ -288,9 +291,10 @@ const listePieces = (L) =>
           `<tr><td><span class="tag nb">${esc(p.id)}</span></td><td>${esc(p.titre)}</td><td>${fr(p.le.slice(0, 10))}</td><td>${esc(p.parNom)}</td><td>${bouton("Ouvrir", "pieceOuvrir", p.id, { ghost: true, titre: "Ouvrir le document " + p.id })}</td></tr>`,
       ),
   );
-function lecture() {
+/** Aperçu du document ouvert, s'il appartient à la rubrique affichée. */
+export function lecture(ici = () => true) {
   const p = parId(S.compta.pieces, S.pieceSel);
-  if (!p) return "";
+  if (!p || !ici(p)) return "";
   const v = S.cxVerif && S.cxVerif.id === p.id ? S.cxVerif : null;
   return `<h2>Document : ${esc(p.id)}</h2><div class="banner ${v && !v.ok ? "" : "info"}">${v ? (v.ok ? "Document authentique : le texte enregistré correspond à son empreinte. " : "Attention : le texte ne correspond pas à son empreinte. ") : ""}${esc(p.titre)}, édité le ${fr(p.le.slice(0, 10))} par ${esc(p.parNom)}.</div><div class="row" style="margin-bottom:12px">${bouton("Imprimer", "pieceImprimer", p.id)}<span class="small" data-msg role="status"></span></div><iframe title="Aperçu du document" sandbox="allow-same-origin" data-piece style="width:100%;max-width:1100px;height:900px;border:1px solid var(--line);background:#fff" srcdoc="${esc(affichage(p).html)}"></iframe>`;
 }

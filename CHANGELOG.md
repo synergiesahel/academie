@@ -1,5 +1,13 @@
 # Journal des modifications
 
+## 3.2.0 (bailleurs extensibles et prestataires)
+
+- Bailleurs : une fiche par bailleur ou par projet (Comptes, onglet Bailleurs). Autant de seuils que nécessaire, selon la nature du marché et le montant : nombre d'offres, procédure, accord écrit préalable, pièces. Pièces libres, source et date de vérification des règles, délais, clauses. Ajouter un bailleur ne demande aucun changement du code ; une fiche se duplique, se suspend et s'essaie sur un montant.
+- Un accord écrit exigé par le bailleur bloque la commande et le paiement tant qu'il n'est pas au dossier.
+- Nouvelle rubrique Prestataires, pour les personnes payées au mois : rapport, validation, facture, paiement, décharge. Préparation du mois, factures et paiements groupés, liste collée depuis un tableur.
+- Facture, état de paiement et décharge portent un code de vérification. La base donne à chaque facture un numéro unique, même pour deux personnes aux mêmes initiales.
+- Mise en service : appliquer `supabase/migrations/20261226090000_bailleurs_prestataires.sql` avant de publier la page.
+
 ## 3.1.0 (comptabilité, achats et immobilisations)
 
 - Nouvel espace « Comptabilité », sept rubriques : Trésorerie, Achats, Factures, Immobilisations, Écritures, Résultat, Comptes.

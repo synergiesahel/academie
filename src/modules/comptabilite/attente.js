@@ -1,10 +1,10 @@
 /**
  * Comptabilité · ce qui attend la personne connectée
  * Lu par l'accueil et le menu : décaissements à valider, achats à autoriser,
- * factures clients en retard. Aucune écriture.
+ * rapports de prestataires à valider, factures clients en retard. Aucune écriture.
  */
 import { todayIso } from "../../core/format.js";
-import { peut } from "../../core/permissions.js";
+import { meCid, peut } from "../../core/permissions.js";
 import { S } from "../../core/state.js";
 import { reste, validee } from "./calculs.js";
 import { exigences, peutAutoriser } from "./regles-achats.js";
@@ -19,6 +19,16 @@ export const achatsAAutoriser = () =>
     ? S.compta.achats.filter(
         (a) => a.statut === "Demande" && peutAutoriser(exigences(S.compta.cfg.regles, a), a, profil()),
       )
+    : [];
+/** Rapports à valider : jamais par la personne qui l'a enregistré ni par la personne payée, sauf la gérante. */
+export const prestationsAValider = () =>
+  S.live && peut("compta.valider")
+    ? S.compta.prestations.filter((x) => {
+        if (x.statut !== "Reçu") return false;
+        if (peut("compta.seul")) return true;
+        const p = S.compta.prestataires.find((y) => y.id === x.prestataire) || {};
+        return x.rapport.par !== S.uid && !(p.cid && p.cid === meCid());
+      })
     : [];
 export const facturesEnRetard = (t = todayIso()) =>
   S.live && peut("compta")

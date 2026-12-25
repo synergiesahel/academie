@@ -16,7 +16,13 @@ import { render } from "../../core/router.js";
 import { S } from "../../core/state.js";
 import { documentsEnAttente } from "../../core/signature.js";
 import { deciderConge } from "../quotidien/decision-conge.js";
-import { achatsAAutoriser, decaissementsAValider, facturesAPayer, facturesEnRetard } from "../comptabilite/attente.js";
+import {
+  achatsAAutoriser,
+  decaissementsAValider,
+  facturesAPayer,
+  facturesEnRetard,
+  prestationsAValider,
+} from "../comptabilite/attente.js";
 import { reste, somme } from "../comptabilite/calculs.js";
 import { pset } from "../documents/service.js";
 import { ECYCLES } from "../performance/evaluation.js";
@@ -141,6 +147,10 @@ export function elementsATraiter(t = todayIso()) {
   compta("achats", achatsAAutoriser(), "Autoriser un achat", ["Autoriser", "achats"], (a) => a.montant, {
     ...decision,
     vue: "achats",
+  });
+  compta("rapports", prestationsAValider(), "Valider un rapport", ["Valider", "rapports"], (x) => x.montant, {
+    ...decision,
+    vue: "prestataires",
   });
   compta("relances", facturesEnRetard(t), "Relancer un client", ["Relancer", "factures clients"], du, {
     vue: "factures",
