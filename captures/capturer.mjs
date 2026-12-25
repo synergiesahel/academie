@@ -74,6 +74,15 @@ async function ouvrir(base, depot, sc, largeur) {
   await page.goto(base + (sc.url || "/"), { waitUntil: "load" });
   await pret();
   await page.evaluate(() => document.fonts.ready);
+  /* L'adresse peut être lue avant l'annuaire : la rubrique est alors redemandée comme par un clic. */
+  if (sc.url && (await page.evaluate(() => location.pathname)) !== sc.url.split("?")[0]) {
+    await page.evaluate((a) => {
+      history.pushState(null, "", a);
+      dispatchEvent(new PopStateEvent("popstate"));
+    }, sc.url);
+    await page.waitForTimeout(250);
+    await pret();
+  }
   for (const e of sc.etapes || []) {
     if (e.clic) await page.locator(e.clic).first().click();
     if (e.choisir) await page.locator(e.choisir[0]).first().selectOption(e.choisir[1]);

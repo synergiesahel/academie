@@ -401,5 +401,284 @@
         "axe": true
       }
     ]
+  },
+  "t4": {
+    "avant": "08c2030",
+    "apres": "parcours/t4-presence-cartes",
+    "scenarios": [
+      {
+        "nom": "presence-direction",
+        "role": "Direction",
+        "url": "/presence",
+        "docs": [
+          {
+            "path": "presence/C02_2026-12-14",
+            "data": {
+              "cid": "C02",
+              "week": "2026-12-14",
+              "days": {
+                "lun": "P",
+                "mar": "P",
+                "mer": "T",
+                "jeu": "M",
+                "ven": "P"
+              }
+            }
+          },
+          {
+            "path": "presence/C05_2026-12-14",
+            "data": {
+              "cid": "C05",
+              "week": "2026-12-14",
+              "days": {
+                "lun": "P",
+                "mar": "P",
+                "mer": "T",
+                "jeu": "M",
+                "ven": "P"
+              }
+            }
+          },
+          {
+            "path": "presence/C06_2026-12-14",
+            "data": {
+              "cid": "C06",
+              "week": "2026-12-14",
+              "days": {
+                "lun": "P",
+                "mar": "P",
+                "mer": "T",
+                "jeu": "M",
+                "ven": "P"
+              }
+            }
+          }
+        ],
+        "mesurer": [
+          "tr.moi",
+          "tr.moi [data-pcopie]",
+          "tr.moi [data-psave]"
+        ]
+      },
+      {
+        "nom": "presence-senior-associate",
+        "role": "Senior Associate",
+        "url": "/presence",
+        "docs": [
+          {
+            "path": "presence/C02_2026-12-14",
+            "data": {
+              "cid": "C02",
+              "week": "2026-12-14",
+              "days": {
+                "lun": "P",
+                "mar": "P",
+                "mer": "T",
+                "jeu": "M",
+                "ven": "P"
+              }
+            }
+          },
+          {
+            "path": "presence/C05_2026-12-14",
+            "data": {
+              "cid": "C05",
+              "week": "2026-12-14",
+              "days": {
+                "lun": "P",
+                "mar": "P",
+                "mer": "T",
+                "jeu": "M",
+                "ven": "P"
+              }
+            }
+          },
+          {
+            "path": "presence/C06_2026-12-14",
+            "data": {
+              "cid": "C06",
+              "week": "2026-12-14",
+              "days": {
+                "lun": "P",
+                "mar": "P",
+                "mer": "T",
+                "jeu": "M",
+                "ven": "P"
+              }
+            }
+          }
+        ],
+        "mesurer": [
+          "tr.moi",
+          "tr.moi [data-pcopie]",
+          "tr.moi [data-psave]"
+        ]
+      },
+      {
+        "nom": "presence-associate",
+        "role": "Associate",
+        "url": "/presence",
+        "docs": [
+          {
+            "path": "presence/C02_2026-12-14",
+            "data": {
+              "cid": "C02",
+              "week": "2026-12-14",
+              "days": {
+                "lun": "P",
+                "mar": "P",
+                "mer": "T",
+                "jeu": "M",
+                "ven": "P"
+              }
+            }
+          },
+          {
+            "path": "presence/C05_2026-12-14",
+            "data": {
+              "cid": "C05",
+              "week": "2026-12-14",
+              "days": {
+                "lun": "P",
+                "mar": "P",
+                "mer": "T",
+                "jeu": "M",
+                "ven": "P"
+              }
+            }
+          },
+          {
+            "path": "presence/C06_2026-12-14",
+            "data": {
+              "cid": "C06",
+              "week": "2026-12-14",
+              "days": {
+                "lun": "P",
+                "mar": "P",
+                "mer": "T",
+                "jeu": "M",
+                "ven": "P"
+              }
+            }
+          }
+        ],
+        "mesurer": [
+          "tr.moi",
+          "tr.moi [data-pcopie]",
+          "tr.moi [data-psave]"
+        ]
+      },
+      {
+        "nom": "recopier-senior-associate",
+        "role": "Senior Associate",
+        "url": "/presence",
+        "docs": [
+          {
+            "path": "presence/C02_2026-12-14",
+            "data": {
+              "cid": "C02",
+              "week": "2026-12-14",
+              "days": {
+                "lun": "P",
+                "mar": "P",
+                "mer": "T",
+                "jeu": "M",
+                "ven": "P"
+              }
+            }
+          },
+          {
+            "path": "presence/C05_2026-12-14",
+            "data": {
+              "cid": "C05",
+              "week": "2026-12-14",
+              "days": {
+                "lun": "P",
+                "mar": "P",
+                "mer": "T",
+                "jeu": "M",
+                "ven": "P"
+              }
+            }
+          },
+          {
+            "path": "presence/C06_2026-12-14",
+            "data": {
+              "cid": "C06",
+              "week": "2026-12-14",
+              "days": {
+                "lun": "P",
+                "mar": "P",
+                "mer": "T",
+                "jeu": "M",
+                "ven": "P"
+              }
+            }
+          }
+        ],
+        "largeurs": [
+          390
+        ],
+        "cote": "apres",
+        "etapes": [
+          {
+            "clic": "tr.moi [data-pcopie]"
+          }
+        ],
+        "entiere": true
+      }
+    ]
+  },
+  "t5": {
+    "avant": "parcours/t2-conges-a-decider",
+    "apres": "parcours/t5-conges-cartes",
+    "scenarios": [
+      {
+        "nom": "conges-gerante",
+        "role": "Gérante",
+        "url": "/conges",
+        "etapes": [],
+        "entiere": true
+      },
+      {
+        "nom": "conges-senior-associate",
+        "role": "Senior Associate",
+        "url": "/conges",
+        "etapes": [],
+        "entiere": true
+      },
+      {
+        "nom": "conges-associate",
+        "role": "Associate",
+        "url": "/conges",
+        "etapes": [],
+        "entiere": true
+      },
+      {
+        "nom": "conges-stagiaire",
+        "role": "Stagiaire",
+        "url": "/conges",
+        "etapes": [
+          {
+            "clic": "[role=tab]:has-text('emandes')"
+          }
+        ],
+        "entiere": true
+      },
+      {
+        "nom": "jours-approuves-gerante",
+        "role": "Gérante",
+        "url": "/conges",
+        "etapes": [
+          {
+            "clic": "[role=tab]:has-text('Jours approuvés')"
+          }
+        ],
+        "largeurs": [
+          390,
+          1366
+        ]
+      }
+    ]
   }
 }
