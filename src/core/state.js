@@ -49,6 +49,11 @@ export const S = {
   /** Vrai dès que le document annuaire/main a été reçu (même absent). */
   annuLu: false,
   acces: {},
+  /** Comptabilité : réglages (compta/main), puis une liste par collection. */
+  compta: { cfg: {}, ops: [], factures: [], manuelles: [], biens: [], previsions: [], achats: [], pieces: [] },
+  achSel: null,
+  facSel: null,
+  immoSel: null,
   demandes: {},
   me: null,
   uid: null,

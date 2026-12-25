@@ -299,3 +299,120 @@ td.num {
     flex: 1;
   }
 }
+/* ---------- Comptabilité ---------- */
+.nb {
+  white-space: nowrap;
+}
+.champs textarea {
+  width: 100%;
+  box-sizing: border-box;
+}
+.champs .coche,
+.coche {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-weight: 500;
+}
+.champs .coche input {
+  width: auto;
+  flex: none;
+}
+.cases {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 8px 18px;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.cases legend {
+  padding: 0;
+  margin-bottom: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+table.saisie td {
+  vertical-align: middle;
+}
+table.saisie input:not([type="radio"]) {
+  width: 100%;
+  min-width: 130px;
+  box-sizing: border-box;
+}
+.etapes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+  counter-reset: etape;
+}
+.etapes li {
+  flex: 1 1 110px;
+  padding: 10px 0 0;
+  border-top: 3px solid var(--line);
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.etapes li.fait {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+.tile .v small {
+  font-size: 13px;
+  letter-spacing: 0;
+}
+.tile .v.texte {
+  font-size: 19px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+.panel .champs ~ h3,
+.panel .row + h3 {
+  margin: 26px 0 10px;
+}
+.panel .tw + .row {
+  margin-top: 12px;
+}
+.subsec > * + h3 {
+  margin: 28px 0 12px;
+}
+.subsec > .panel + :is(.tw, .tiles),
+.subsec > .tiles + .tw {
+  margin-top: 20px;
+}
+.champs .coche {
+  grid-column: 1 / -1;
+}
+.cases .coche {
+  grid-column: auto;
+}
+.tile .v.texte {
+  white-space: normal;
+}
+@media (max-width: 860px) {
+  .tile .v:has(small) {
+    font-size: 21px;
+  }
+  .tile .v small {
+    font-size: 11px;
+  }
+  .tile .v.texte {
+    font-size: 17px;
+  }
+}
+/* Sous 24 px, l'orange sur crème n'atteint pas le contraste de 4,5 : encre. */
+.tile .v small,
+.tile .v.texte {
+  color: var(--ink);
+}
+@media (max-width: 860px) {
+  .tile .v:has(small) {
+    color: var(--ink);
+  }
+}

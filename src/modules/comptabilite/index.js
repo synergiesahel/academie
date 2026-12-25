@@ -1,0 +1,25 @@
+/**
+ * Comptabilité · rubriques
+ * Trésorerie, achats, factures, immobilisations, écritures, résultat, réglages comptables.
+ */
+import { ORDRE_LIAISONS, registerBinder, registerViews } from "../../core/registry.js";
+import { lierAchats, vAchats } from "./achats.js";
+import { vEcritures } from "./ecritures.js";
+import { vFactures } from "./factures.js";
+import { vImmobilisations } from "./immobilisations.js";
+import { vComptes } from "./reglages.js";
+import { vResultat } from "./resultat.js";
+import { brancher } from "./service.js";
+import { vTresorerie } from "./tresorerie.js";
+
+registerViews({
+  tresorerie: vTresorerie,
+  achats: vAchats,
+  factures: vFactures,
+  immobilisations: vImmobilisations,
+  ecritures: vEcritures,
+  resultat: vResultat,
+  comptes: vComptes,
+});
+registerBinder(ORDRE_LIAISONS.comptabilite, brancher);
+registerBinder(ORDRE_LIAISONS.comptabilite, lierAchats);

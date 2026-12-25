@@ -1,0 +1,193 @@
+/**
+ * Comptabilité · aides communes aux rubriques
+ * Champs de formulaire, lecture d'une saisie, enregistrement avec message,
+ * téléchargement, noms. Chaque bouton porte data-cx="action|valeur" ; les
+ * rubriques déclarent leurs actions avec actions({ … }).
+ */
+import { $ } from "../../core/dom.js";
+import { messageErreur } from "../../core/errors.js";
+import { esc, fcfa, fr, todayIso } from "../../core/format.js";
+import { logAct } from "../../core/journal.js";
+import { peut } from "../../core/permissions.js";
+import { render } from "../../core/router.js";
+import { S } from "../../core/state.js";
+import { use } from "../../core/store.js";
+import { head, rhOnly } from "../../ui/page-header.js";
+import { tile } from "../../ui/indicator-card.js";
+import { csv } from "./calculs.js";
+import { categories, planDe } from "./plan-comptes.js";
+
+/** Montant sans l'unité, pour les tableaux et les champs. */
+export const nu = (n) => fcfa(n).replace(/\s*FCFA$/, "");
+
+/** Carte d'indicateur : l'unité en petit après un montant, un texte en corps réduit. */
+export const tuile = (k, v, f, h) => {
+  const t = tile(k, String(v).replace(/\s*FCFA$/, " <small>FCFA</small>"), f, h);
+  return /^\D*$/.test(v) || String(v).length > 22 ? t.replace('class="v"', 'class="v texte"') : t;
+};
+
+/* ---------- Page ---------- */
+/** En-tête d'une rubrique, avec le message du dernier enregistrement ; refus si la personne n'a pas accès. */
+export function page(titre, sous, corps) {
+  if (!S.live || !peut("compta")) return rhOnly(titre);
+  const f = S.cxFlash && Date.now() - S.cxFlash.at < 8000 ? S.cxFlash.texte : "";
+  return head(titre, sous) + (f ? `<div class="banner info" role="status">${esc(f)}</div>` : "") + corps();
+}
+export const vide = (t) => `<div class="panel empty">${t}</div>`;
+export const table = (T, lignes, pied = "") =>
+  `<div class="tw"><table><thead><tr>${T.map((t) => (t[0] === "#" ? `<th class="num">${t.slice(1)}</th>` : `<th>${t}</th>`)).join("")}</tr></thead><tbody>${lignes.join("")}</tbody>${pied ? `<tfoot>${pied}</tfoot>` : ""}</table></div>`;
+export const num = (n, vide0 = false) => `<td class="num nb">${vide0 && !n ? "" : nu(n)}</td>`;
+
+/* ---------- Formulaires ---------- */
+export const champ = (libelle, html, large = false) =>
+  `<label${large ? ' class="large"' : ""}><span>${libelle}</span>${html}</label>`;
+export const texte = (libelle, nom, v = "", { large, type = "text", plus = "" } = {}) =>
+  champ(libelle, `<input type="${type}" name="${nom}" value="${esc(v)}" ${plus}>`, large);
+/** Montant entier en FCFA : clavier numérique, espaces acceptées. */
+export const argent = (libelle, nom, v = "", plus = "") =>
+  champ(
+    libelle,
+    `<input name="${nom}" inputmode="numeric" autocomplete="off" data-type="argent" value="${v === "" || v == null ? "" : nu(v)}" ${plus}>`,
+  );
+export const date = (libelle, nom, v = todayIso()) => texte(libelle, nom, v, { type: "date" });
+/** options : [valeur, libellé] ou simple texte. */
+export const choix = (libelle, nom, options, v = "", plus = "") =>
+  champ(libelle, `<select name="${nom}" ${plus}>${optionsDe(options, v)}</select>`);
+export const optionsDe = (L, v) =>
+  L.map((o) => (Array.isArray(o) ? o : [o, o]))
+    .map(([k, l]) => `<option value="${esc(k)}" ${String(k) === String(v ?? "") ? "selected" : ""}>${esc(l)}</option>`)
+    .join("");
+export const coche = (libelle, nom, v) =>
+  `<label class="coche"><input type="checkbox" name="${nom}" ${v ? "checked" : ""}> <span>${libelle}</span></label>`;
+export const bouton = (libelle, action, valeur = "", { ghost = false, titre = "" } = {}) =>
+  `<button type="button" class="btn${ghost ? " ghost" : ""}" data-cx="${action}|${esc(valeur)}"${titre ? ` title="${esc(titre)}" aria-label="${esc(titre)}"` : ""}>${libelle}</button>`;
+export const form = (id, champs, boutons) =>
+  `<div class="panel" id="${id}"><div class="champs">${champs.join("")}</div><div class="row" style="margin-top:16px">${boutons}<span class="small" data-msg role="status"></span></div></div>`;
+
+const nombreDe = (s) => {
+  const t = String(s).replace(/[\s\u00a0\u202f]/g, "");
+  return /^-?\d+$/.test(t) ? Number(t) : null;
+};
+/** Saisie d'un formulaire : { nom: valeur }. Un montant vide vaut null, un montant illisible arrête l'enregistrement. */
+export function lire(racine) {
+  const V = {};
+  for (const e of (typeof racine === "string" ? $("#" + racine) : racine).querySelectorAll("[name]")) {
+    if (e.type === "checkbox") V[e.name] = e.checked;
+    else if (e.dataset.type === "argent") {
+      V[e.name] = e.value.trim() ? nombreDe(e.value) : null;
+      if (e.value.trim() && V[e.name] === null) {
+        e.focus();
+        throw { code: "regle", message: "Les montants sont des nombres entiers de FCFA, sans virgule." };
+      }
+    } else V[e.name] = e.value.trim();
+  }
+  return V;
+}
+export const exiger = (condition, message) => {
+  if (!condition) throw { code: "regle", message };
+};
+
+/* ---------- Listes ---------- */
+export const comptes = () => S.compta.cfg.comptes || [];
+export const optionsComptes = () => comptes().map((c) => [c.id, c.nom]);
+export const nomCompte = (id) => (comptes().find((c) => c.id === id) || { nom: "?" }).nom;
+export const libelleDe = (n) => planDe(S.compta.cfg)[n] || n;
+export const optionsCategories = (sens, garder = () => true) => [
+  ["", "Choisir"],
+  ...categories(sens, S.compta.cfg)
+    .filter(([n]) => garder(n))
+    .map(([n, l]) => [n, `${l} (${n})`]),
+];
+export const parId = (L, id) => L.find((x) => x.id === id) || null;
+/** Champ projet avec les projets déjà saisis en proposition. */
+export function projet(v = "") {
+  const C = S.compta,
+    P = [...new Set([...C.ops, ...C.factures, ...C.achats].map((x) => x.projet).filter(Boolean))].sort();
+  return champ(
+    "Projet (facultatif)",
+    `<input name="projet" list="cxProjets" value="${esc(v)}" autocomplete="off"><datalist id="cxProjets">${P.map((p) => `<option value="${esc(p)}">`).join("")}</datalist>`,
+  );
+}
+/** Nom d'une personne à partir de son compte. */
+export function nomDe(uid) {
+  if (!uid) return "–";
+  const cid = ((S.annu || {})[uid] || {}).cid,
+    t = cid && S.team.find((x) => x.id === cid),
+    a = Object.values(S.acces || {}).find((x) => x.uid === uid);
+  return (t && t.nom) || (a && a.nom) || (uid === S.uid ? "vous" : "une autre personne");
+}
+/** Lien vers une pièce classée ailleurs : adresse https, sinon texte. */
+export const lien = (u) =>
+  /^https:\/\//.test(u || "")
+    ? `<a href="${esc(u)}" target="_blank" rel="noopener">Ouvrir</a>`
+    : u
+      ? esc(u)
+      : '<span class="muted">–</span>';
+export { esc, fcfa, fr, todayIso };
+
+/* ---------- Actions ---------- */
+const ACTIONS = {};
+export const actions = (A) => Object.assign(ACTIONS, A);
+/** Message conservé après le nouveau rendu de la page. */
+export const flash = (t) => (S.cxFlash = { texte: t, at: Date.now() });
+/** Enregistre, note l'action au journal si « trace » est donné, puis réaffiche la page. */
+export async function ecrire(chemin, donnees, message, trace) {
+  const { id, ...v } = donnees;
+  if (chemin.includes("/")) await S.db.doc(chemin).set(v);
+  else ({ id: donnees.id } = await S.db.collection(chemin).add(v));
+  if (trace) logAct("compta", trace);
+  if (message) flash(message);
+  return donnees.id;
+}
+export async function supprimer(chemin, message, trace) {
+  await S.db.doc(chemin).delete();
+  if (trace) logAct("compta", trace);
+  flash(message);
+}
+export async function telecharger(filename, lignes) {
+  const dl = await use("downloads");
+  await dl.save({ filename, data: csv(lignes), type: "text/csv;charset=utf-8" });
+}
+/** Laisse le magasin prévenir ses abonnés avant le nouveau rendu. */
+const apres = () => new Promise((r) => setTimeout(r, 0));
+
+export function brancher() {
+  document.querySelectorAll("#main [data-cx]").forEach((el) => {
+    const [nom, ...reste] = el.dataset.cx.split("|"),
+      f = ACTIONS[nom];
+    if (!f) return;
+    const lancer = async (ev) => {
+      if (ev) ev.preventDefault();
+      S.cxFlash = null;
+      document.querySelectorAll("#main > .banner[role=status]").forEach((x) => x.remove());
+      const zone = el.closest(".panel, td, .toolbar, .row") || el.parentElement;
+      let m = zone.querySelector("[data-msg]");
+      if (!m) {
+        m = document.createElement("span");
+        m.className = "small";
+        m.dataset.msg = "";
+        m.setAttribute("role", "status");
+        zone.append(m);
+      }
+      m.className = "small";
+      m.textContent = "";
+      if ("disabled" in el) el.disabled = true;
+      try {
+        const garder = await f(reste.join("|"), el);
+        if (garder !== true) {
+          await apres();
+          S.dirty = false;
+          if (document.activeElement) document.activeElement.blur();
+          render();
+        }
+      } catch (e) {
+        if (!e || !e.code) console.error(e);
+        m.className = "err";
+        m.textContent = messageErreur(e, "Enregistrement refusé : droits insuffisants.");
+      }
+      if (el.isConnected && "disabled" in el) el.disabled = false;
+    };
+    if (/^(SELECT|INPUT)$/.test(el.tagName)) el.onchange = lancer;
+    else el.onclick = lancer;
+  });
+}

@@ -18,7 +18,7 @@ document.addEventListener(
     const t =
       ev.target.closest &&
       ev.target.closest(
-        "[data-csel],[data-esel],[data-lsel],[data-sel],[data-acc],[data-rsel],[data-psel],[data-fsel]",
+        "[data-csel],[data-esel],[data-lsel],[data-sel],[data-acc],[data-rsel],[data-psel],[data-fsel],[data-jump*='Sel|']",
       );
     if (t) S.subJump = true;
   },

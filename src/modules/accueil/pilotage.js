@@ -7,7 +7,7 @@
  * la base renvoie à la personne connectée (RLS, docs/DROITS.md) ; les éléments
  * réservés à une capacité (peut) le restent ici. Aucune donnée n'est écrite.
  */
-import { addDays, ech, esc, lastDay, moisLab, monday, todayIso } from "../../core/format.js";
+import { addDays, ech, esc, fcfa, lastDay, moisLab, monday, todayIso } from "../../core/format.js";
 import { pathOf } from "../../config/navigation.js";
 import { meCid, myNom, peut } from "../../core/permissions.js";
 import { messageErreur } from "../../core/errors.js";
@@ -16,6 +16,8 @@ import { render } from "../../core/router.js";
 import { S } from "../../core/state.js";
 import { documentsEnAttente } from "../../core/signature.js";
 import { deciderConge } from "../quotidien/decision-conge.js";
+import { achatsAAutoriser, decaissementsAValider, facturesAPayer, facturesEnRetard } from "../comptabilite/attente.js";
+import { reste, somme } from "../comptabilite/calculs.js";
 import { pset } from "../documents/service.js";
 import { ECYCLES } from "../performance/evaluation.js";
 import { applies, coachName, metrics } from "../performance/service.js";
@@ -113,6 +115,37 @@ export function elementsATraiter(t = todayIso()) {
       nature: "decision",
       vue: "signature",
     });
+
+  /* Comptabilité : une ligne par sorte de travail, avec son total */
+  const compta = (cle, L, un, plusieurs, montant, plus) =>
+    L.length &&
+    E.push({
+      cle: "compta-" + cle,
+      titre: L.length > 1 ? `${plusieurs[0]} ${L.length} ${plusieurs[1]}` : un,
+      detail: fcfa(somme(L, montant)),
+      nombre: L.length,
+      date: null,
+      nature: "action",
+      ...plus,
+    });
+  const du = (f) => reste(f, S.compta.ops),
+    decision = { nature: "decision" };
+  compta(
+    "decaissements",
+    decaissementsAValider(),
+    "Valider un décaissement",
+    ["Valider", "décaissements"],
+    (o) => o.montant,
+    { ...decision, vue: "tresorerie" },
+  );
+  compta("achats", achatsAAutoriser(), "Autoriser un achat", ["Autoriser", "achats"], (a) => a.montant, {
+    ...decision,
+    vue: "achats",
+  });
+  compta("relances", facturesEnRetard(t), "Relancer un client", ["Relancer", "factures clients"], du, {
+    vue: "factures",
+  });
+  compta("payer", facturesAPayer(addDays(t, 7)), "Payer une facture", ["Payer", "factures"], du, { vue: "factures" });
 
   if (me) {
     /* Mes actions de la semaine, non terminées, avec une échéance */

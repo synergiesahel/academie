@@ -53,6 +53,7 @@ export const ORDRE_LIAISONS = {
   renouvellements: 220,
   reglement: 230,
   evaluation: 240,
+  comptabilite: 250,
 };
 
 /** Fonction de rendu d'une rubrique, si son module est chargé. */

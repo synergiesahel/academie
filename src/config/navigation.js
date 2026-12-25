@@ -46,6 +46,18 @@ export const VIEWS = [
     ],
   ],
   [
+    "Comptabilité",
+    [
+      ["tresorerie", "Trésorerie"],
+      ["achats", "Achats"],
+      ["factures", "Factures"],
+      ["immobilisations", "Immobilisations"],
+      ["ecritures", "Écritures"],
+      ["resultat", "Résultat"],
+      ["comptes", "Comptes"],
+    ],
+  ],
+  [
     "Formation",
     [
       ["parcours", "Parcours"],
@@ -116,6 +128,11 @@ const MODULES = [
     charger: () => import("../modules/documents/index.js"),
   },
   {
+    id: "comptabilite",
+    vues: "tresorerie achats factures immobilisations ecritures resultat comptes",
+    charger: () => import("../modules/comptabilite/index.js"),
+  },
+  {
     id: "administration",
     vues: "acces validations journal equipe parametres",
     charger: () => import("../modules/administration/index.js"),
@@ -148,6 +165,13 @@ export const CHEMINS = {
   registre: "documents/registre",
   signature: "documents/signature",
   paie: "documents/paie",
+  tresorerie: "comptabilite/tresorerie",
+  achats: "comptabilite/achats",
+  factures: "comptabilite/factures",
+  immobilisations: "comptabilite/immobilisations",
+  ecritures: "comptabilite/ecritures",
+  resultat: "comptabilite/resultat",
+  comptes: "comptabilite/comptes",
   acces: "administration/acces",
   validations: "administration/validations",
   journal: "administration/journal",
@@ -192,6 +216,9 @@ export const SELECTION = {
   evaluation: "esel",
   paie: "psel",
   signature: "sigSel",
+  achats: "achSel",
+  factures: "facSel",
+  immobilisations: "immoSel",
 };
 
 /** Élément désigné par l'adresse courante, ou "". */

@@ -126,6 +126,16 @@ const doc = (p) => ({
       }
     }
   },
+  delete: async () => {
+    const { data, error } = await table().delete().eq("path", p).select("path");
+    if (error) throw erreurBase(error);
+    if (!data || !data.length) {
+      if (await relire(p)) throw permissionDenied("suppression refusée");
+      return;
+    }
+    oublier(p);
+    fire(p);
+  },
   onSnapshot: (cb) => sub(L.doc, p, cb, () => docSnap(p)),
 });
 const db = {
@@ -149,8 +159,8 @@ const user = {
   me: async () => ({ id: session.ME.id, email: session.ME.email || "", name: session.NOM || session.ME.email || "" }),
 };
 const downloads = {
-  save: async ({ filename, data }) => {
-    const b = new Blob([data], { type: "text/html;charset=utf-8" }),
+  save: async ({ filename, data, type = "text/html;charset=utf-8" }) => {
+    const b = new Blob([data], { type }),
       a = document.createElement("a");
     a.href = URL.createObjectURL(b);
     a.download = filename;
