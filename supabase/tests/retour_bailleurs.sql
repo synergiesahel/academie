@@ -6,7 +6,7 @@ begin
   select count(*) into f from pg_proc where pronamespace = 'academie_prive'::regnamespace
     and (proname in ('controler_bailleurs', 'controler_prestations', 'seuils_atteints', 'nature_achat', 'bailleur_regles', 'paye_facture', 'est_beneficiaire', 'bailleur_attendu')
       or pg_get_functiondef(oid) like '%prestations%'
-      or (proname = 'controler_compta' and pg_get_functiondef(oid) like '%- ''bailleurs''%'));
+      or (proname = 'controler_compta' and pg_get_functiondef(oid) like '%- ''propositions''%'));
   if n + f > 0 then raise exception 'Retour arrière des bailleurs incomplet (% déclencheurs, % fonctions)', n, f; end if;
   raise notice 'Retour arrière des bailleurs et des prestataires conforme.';
 end $$;

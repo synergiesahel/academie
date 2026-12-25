@@ -4,14 +4,19 @@
  * onglets des rubriques de l'espace ouvert. Les rubriques et les compteurs
  * affichés viennent de config/roles.js ; un espace sans rubrique disparaît.
  */
-import { PERSO, VIEWS, pathOf } from "../config/navigation.js";
+import { PERSO, VIEWS, VUES_MOI, pathOf } from "../config/navigation.js";
 import { COMPTEURS, VUES_PERSONNELLES } from "../config/roles.js";
 import { $ } from "../core/dom.js";
-import { meCid, myReports, peut, teamView, viewAllowed } from "../core/permissions.js";
+import { meCid, myReports, peut, teamView, viewAllowed, vueMoi } from "../core/permissions.js";
 import { go } from "../core/router.js";
 import { documentsEnAttente } from "../core/signature.js";
 import { S } from "../core/state.js";
-import { achatsAAutoriser, decaissementsAValider, prestationsAValider } from "../modules/comptabilite/attente.js";
+import {
+  achatsAAutoriser,
+  decaissementsAValider,
+  prestationsAValider,
+  propositionsAValider,
+} from "../modules/comptabilite/attente.js";
 import { paieDue } from "../modules/documents/service.js";
 import { elementsATraiter } from "../modules/accueil/pilotage.js";
 import { icone } from "./icones.js";
@@ -26,6 +31,7 @@ const COMPTES = {
   decaissementsAValider: () => decaissementsAValider().length,
   achatsAAutoriser: () => achatsAAutoriser().length,
   prestationsAValider: () => prestationsAValider().length,
+  propositionsAValider: () => propositionsAValider().length,
   documentsAValider: () => documentsEnAttente().length,
   /* Même total que la liste « À traiter en priorité » de l'accueil (modules/accueil/pilotage.js). */
   aFaire: () => elementsATraiter().filter((e) => viewAllowed(e.vue)).length,
@@ -35,11 +41,12 @@ export function compteur(k) {
   if (!c || !S.live || (c.capacite && !peut(c.capacite))) return 0;
   return COMPTES[c.compte]() || 0;
 }
+/** Entrées de « Mon espace ». Qui voit toute l'équipe y retrouve les mêmes rubriques, filtrées sur soi. */
 export function persoItems() {
   const me = meCid();
   if (!me) return [];
   const lead = teamView("tableau");
-  const P = PERSO.filter(([k]) => VUES_PERSONNELLES.includes(k) || (!lead && viewAllowed(k)));
+  const P = PERSO.filter(([k]) => VUES_PERSONNELLES.includes(k) || ((!lead || VUES_MOI.includes(k)) && viewAllowed(k)));
   if (!lead && myReports().length) P.splice(2, 0, ["equipe-moi", "Mon équipe"]);
   return P;
 }
@@ -67,12 +74,14 @@ export function espaces() {
       ? S.view === "fiche" && S.sel === me
       : k === "equipe-moi"
         ? S.view === "fiche" && S.sel !== me
-        : !lead && S.view === k;
+        : lead
+          ? vueMoi(k)
+          : S.view === k;
   const L = [];
   for (const [g, items0] of VIEWS) {
     const items = items0
       .filter(([k]) => !place.has(k) && viewAllowed(k) && (!VUES_PERSONNELLES.includes(k) || teamView(k)))
-      .map(([k, l]) => ({ k, l, cur: S.view === k && !(k === "fiche" && S.sel === me), n: compteur(k) }));
+      .map(([k, l]) => ({ k, l, cur: S.view === k && !(k === "fiche" && S.sel === me) && !vueMoi(k), n: compteur(k) }));
     if (items.length) L.push({ g, items });
     if (g === "Accueil" && P.length)
       L.push({
@@ -84,6 +93,7 @@ export function espaces() {
 }
 /** Espace affiché. Une fiche hors du menu garde l'espace d'où l'on vient. */
 export function espaceCourant(L = espaces()) {
+  if (S.introuvable) return null;
   return L.find((x) => x.items.some((i) => i.cur)) || null;
 }
 const badge = (n, lab) => (n ? ` <span class="pill Rouge" aria-label="${n} ${lab}">${n}</span>` : "");
@@ -92,14 +102,20 @@ function ouvrir(it) {
   const me = meCid();
   filtre = "";
   document.body.classList.remove("menu-ouvert");
-  if (!it.perso) return go(it.k);
+  /* Par le menu, la rubrique s'ouvre sur toute la liste, pas sur la dernière personne choisie. */
+  if (it.k === "renouvellement") S.rnPers = null;
+  if (!it.perso) {
+    /* « Équipe » montre une autre fiche que la sienne, qui est dans « Mon espace ». */
+    const autre = it.k === "fiche" && S.sel === me && me ? S.team.find((t) => t.id !== me) : null;
+    return go(it.k, autre ? autre.id : undefined);
+  }
   if (it.k === "equipe-moi") return go("fiche", myReports()[0].id);
   if (it.k === "actions") {
     S.afC = me;
     S.afB = "";
   }
   if (it.k === "livraison") S.lsel = me;
-  go(it.k, it.k === "fiche" ? me : undefined);
+  go(it.k, it.k === "fiche" ? me : undefined, { moi: true });
 }
 
 /** Résultats de la recherche : rubriques, puis personnes. */
@@ -206,7 +222,7 @@ export function poserRubriques() {
   n.innerHTML = ici.items
     .map(
       (it, i) =>
-        `<a href="${pathOf(it.k === "equipe-moi" ? "fiche" : it.k)}" data-i="${i}" ${it.cur ? 'aria-current="page"' : ""}>${it.l}${badge(it.n, "à traiter")}</a>`,
+        `<a href="${pathOf(it.k === "equipe-moi" ? "fiche" : it.k)}${it.perso && teamView("tableau") && VUES_MOI.includes(it.k) ? "?de=moi" : ""}" data-i="${i}" ${it.cur ? 'aria-current="page"' : ""}>${it.l}${badge(it.n, "à traiter")}</a>`,
     )
     .join("");
   n.querySelectorAll("a").forEach(

@@ -10,8 +10,9 @@
 --   enregistré ni par la personne payée (la gérante exceptée) ; une seule facture par mois et par personne
 --   (factures/p_<prestation>), numérotée par la base, du montant validé ; paiements limités à ce montant ;
 --   décharge après paiement validé.
--- La section comptabilite ajuste les fiches des bailleurs ; les autres réglages restent à la direction, et les paliers
---   d'autorisation et règles du cabinet à la gérante. Chaque fiche changée porte l'auteur et la date, inscrits par la base.
+-- Une fiche de bailleur, seuils compris, ne change qu'avec l'accord de la gérante. La section comptabilite et la
+--   direction déposent une proposition (regles.propositions[], une par bailleur) ; la fiche en vigueur ne bouge pas tant
+--   que la gérante n'a pas validé. La base inscrit qui propose, qui valide et quand. Un refus garde son motif.
 -- Un projet cité dans le programme d'un bailleur suit d'office ses règles : achat ou prestataire, sans exception.
 -- S'ajoute à 20261225090000_comptabilite.sql ; une seule condition de controler_compta() change (règles du cabinet).
 -- Voir docs/DROITS.md. Retour arrière : supabase/retour_arriere/20261226_bailleurs_prestataires.sql.
@@ -43,7 +44,7 @@ end $$;
 create or replace function academie_prive.ecrire_doc(p_col text, p_rid text, p_data jsonb)
 returns boolean language plpgsql stable security definer set search_path = '' as $$
 begin
-  if p_col = 'compta' then return academie_prive.voit_compta() and p_rid = 'main'; end if;   -- la comptabilité : fiches des bailleurs seulement (déclencheur)
+  if p_col = 'compta' then return academie_prive.voit_compta() and p_rid = 'main'; end if;   -- la comptabilité : propositions de fiche seulement (déclencheur)
   if p_col in ('compta', 'tresorerie', 'factures', 'previsions', 'ecritures', 'immobilisations', 'achats', 'pieces', 'prestataires', 'prestations') then
     return academie_prive.voit_compta();   -- le détail est contrôlé par le déclencheur
   end if;
@@ -115,6 +116,7 @@ declare
   u text := (select auth.uid())::text;
   c text := split_part(new.path, '/', 1);
   maintenant text := to_char(now() at time zone 'utc', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"');
+  suivi text[] := array['modifiePar', 'modifieLe', 'proposePar', 'proposeLe', 'refus'];
   d jsonb := new.data; v0 jsonb; L jsonb := '[]'; b jsonb; x jsonb; g jsonb; ach jsonb; aid text; manque text; n int;
 begin
   if u is null or c not in ('compta', 'achats', 'tresorerie') then return new; end if;
@@ -127,11 +129,11 @@ begin
 
   if c = 'compta' then
     if not academie_prive.est_dirigeant() and (v0 is null or not academie_prive.seuls_changent(v0, d, array['regles'])
-         or not academie_prive.seuls_changent(coalesce(v0->'regles', '{}'), coalesce(d->'regles', '{}'), array['bailleurs'])) then
-      perform academie_prive.refuser('La comptabilité ajuste les fiches des bailleurs ; les autres réglages reviennent à la direction ou à la gérante.');
+         or not academie_prive.seuls_changent(coalesce(v0->'regles', '{}'), coalesce(d->'regles', '{}'), array['propositions'])) then
+      perform academie_prive.refuser('La comptabilité propose une fiche de bailleur, la gérante la valide ; les autres réglages reviennent à la direction ou à la gérante.');
     end if;
     if d->'regles' is not distinct from v0->'regles' then return new; end if;
-    for b in select value from jsonb_array_elements(academie_prive.tableau_json(d->'regles'->'bailleurs')) loop
+    for b in select value from jsonb_array_elements(academie_prive.tableau_json(d->'regles'->'bailleurs') || academie_prive.tableau_json(d->'regles'->'propositions')) loop
       if btrim(coalesce(b->>'id', '')) = '' or btrim(coalesce(b->>'nom', '')) = '' then perform academie_prive.refuser('Un bailleur demande un nom.'); end if;
       if coalesce(b->>'prefixe', '') !~ '^[A-Z0-9-]{0,12}$' then perform academie_prive.refuser('Le préfixe des factures a au plus 12 signes : majuscules, chiffres, tirets.'); end if;
       for x in select value from jsonb_array_elements(academie_prive.tableau_json(b->'bareme')) loop
@@ -139,12 +141,39 @@ begin
           perform academie_prive.refuser('Chaque seuil demande un montant entier et un nombre d''offres de 0 à 20.');
         end if;
       end loop;
-      -- Auteur et date de la dernière modification, inscrits par la base
-      x := (select e.value from jsonb_array_elements(academie_prive.tableau_json(v0->'regles'->'bailleurs')) e where e.value->>'id' = b->>'id' limit 1);
-      L := L || jsonb_build_array(case when x is not null and academie_prive.seuls_changent(x, b, array['modifiePar', 'modifieLe']) then x
-        else b || jsonb_build_object('modifiePar', u, 'modifieLe', maintenant) end);
     end loop;
-    if d->'regles' ? 'bailleurs' then new.data := jsonb_set(d, '{regles,bailleurs}', L); end if;
+    -- Fiches en vigueur (gérante seule, controler_compta) : auteur, date et, si elle reprend une proposition, qui l'a faite
+    for b in select value from jsonb_array_elements(academie_prive.tableau_json(d->'regles'->'bailleurs')) loop
+      x := (select e.value from jsonb_array_elements(academie_prive.tableau_json(v0->'regles'->'bailleurs')) e where e.value->>'id' = b->>'id' limit 1);
+      if x is not null and academie_prive.seuls_changent(x, b, suivi) then L := L || jsonb_build_array(x); continue; end if;
+      x := (select e.value from jsonb_array_elements(academie_prive.tableau_json(v0->'regles'->'propositions')) e
+        where e.value->>'id' = b->>'id' and e.value->'refus' is null and academie_prive.seuls_changent(e.value, b, suivi) limit 1);
+      L := L || jsonb_build_array((b - suivi) || jsonb_build_object('modifiePar', u, 'modifieLe', maintenant)
+        || case when x is null then '{}' else jsonb_build_object('proposePar', x->'proposePar', 'proposeLe', x->'proposeLe') end);
+    end loop;
+    if d->'regles' ? 'bailleurs' then d := jsonb_set(d, '{regles,bailleurs}', L); end if;
+    -- Propositions : chacun la sienne ; la gérante valide ou refuse, sans en changer le contenu ni l'auteur
+    L := '[]';
+    for b in select value from jsonb_array_elements(academie_prive.tableau_json(d->'regles'->'propositions')) loop
+      x := (select e.value from jsonb_array_elements(academie_prive.tableau_json(v0->'regles'->'propositions')) e where e.value->>'id' = b->>'id' limit 1);
+      if x is not null and x = b then L := L || jsonb_build_array(x); continue; end if;
+      if x is not null and x->>'proposePar' <> u and (x->'refus' is null or academie_prive.est_gerante()) then
+        if not academie_prive.est_gerante() then perform academie_prive.refuser('Une autre personne a déjà une proposition pour ce bailleur : attendez la décision de la gérante.'); end if;
+        if btrim(coalesce(b->'refus'->>'motif', '')) = '' then perform academie_prive.refuser('Écrivez le motif du refus.'); end if;
+        L := L || jsonb_build_array(x || jsonb_build_object('refus', jsonb_build_object('motif', b->'refus'->>'motif', 'par', u, 'le', maintenant)));
+      else
+        L := L || jsonb_build_array((b - suivi) || jsonb_build_object('proposePar', u, 'proposeLe', maintenant));
+      end if;
+    end loop;
+    if d->'regles' ? 'propositions' then d := jsonb_set(d, '{regles,propositions}', L); end if;
+    if not academie_prive.est_gerante() and exists (select 1 from jsonb_array_elements(academie_prive.tableau_json(v0->'regles'->'propositions')) e
+         where e.value->>'proposePar' <> u and e.value->'refus' is null and not exists (select 1 from jsonb_array_elements(L) k where k.value->>'id' = e.value->>'id')) then
+      perform academie_prive.refuser('Seule la gérante, ou la personne qui l''a faite, retire une proposition.');
+    end if;
+    if (select count(*) <> count(distinct e.value->>'id') from jsonb_array_elements(L) e) then
+      perform academie_prive.refuser('Une seule proposition par bailleur.');
+    end if;
+    new.data := d;
     if (select count(*) <> count(distinct e.value->>'id') from jsonb_array_elements(academie_prive.tableau_json(d->'regles'->'bailleurs')) e) then
       perform academie_prive.refuser('Deux bailleurs portent le même identifiant.');
     end if;
@@ -393,10 +422,10 @@ returns boolean language sql stable security definer set search_path = '' as $$
     where e.path = 'prestataires/' || p_prestataire and coalesce(e.data->>'cid', '') <> '' and e.data->>'cid' = academie_prive.mon_cid())
 $$;
 
--- Règles du cabinet (paliers, espèces, offres, pièces) : gérante seule, comme avant. Les fiches des bailleurs en sortent.
+-- Règles du cabinet (paliers, espèces, offres, pièces) : gérante seule, comme avant. Seules les propositions en sortent.
 do $patch$
 declare f text := pg_get_functiondef('academie_prive.controler_compta()'::regprocedure);
-  avant text := $a$d->'regles' is distinct from v0->'regles' and not academie_prive.est_gerante()$a$; apres text := $a$coalesce(d->'regles', '{}') - 'bailleurs' is distinct from coalesce(v0->'regles', '{}') - 'bailleurs' and not academie_prive.est_gerante()$a$;
+  avant text := $a$d->'regles' is distinct from v0->'regles' and not academie_prive.est_gerante()$a$; apres text := $a$coalesce(d->'regles', '{}') - 'propositions' is distinct from coalesce(v0->'regles', '{}') - 'propositions' and not academie_prive.est_gerante()$a$;
 begin
   if strpos(f, apres) > 0 then return; end if;
   if strpos(f, avant) = 0 then raise exception 'controler_compta() a changé : condition des règles introuvable.'; end if;

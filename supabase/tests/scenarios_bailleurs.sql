@@ -9,6 +9,9 @@ $$;
 create function tests.ins(p_path text, p_data text) returns text language sql as $$
   select format('insert into academie.docs(path, data) values (%L, %L::jsonb) returning ''ok''', p_path, p_data)
 $$;
+create function tests.prop(p text) returns text language sql as $$
+  select format('update academie.docs set data = jsonb_set(data, ''{regles,propositions}'', %L::jsonb) where path = ''compta/main'' returning ''ok''', '[' || p || ']')
+$$;
 -- Dates relatives : le mois précédent, et aujourd'hui.
 create function tests.mois() returns text language sql stable as $$ select to_char(academie_prive.aujourdhui() - interval '1 month', 'YYYY-MM') $$;
 create function tests.auj() returns text language sql stable as $$ select academie_prive.aujourdhui()::text $$;
@@ -19,13 +22,13 @@ do $do$
 declare b text := '{"regles":{"paliers":[{"jusqua":50000,"qui":"comptable"},{"jusqua":5000000,"qui":"direction"},{"qui":"gerante"}],"especesMax":50000,"pieces":[],"bailleurs":[%s]}}';
   b2 text := '{"id":"b2","nom":"Fondation fictive","prefixe":"BETA","modes":["Virement","Espèces"],"especesMax":20000,"piecesPrestation":["Présence"],"bareme":[{"nature":"","des":100000,"offres":2},{"nature":"Fournitures","des":400000,"offres":3,"accord":true,"pieces":["Fiche projet"]}]}';
   a text := '{"objet":"Achat fictif","motif":"Besoin","categorie":"6055","mode":"Virement","bailleur":"b2","montant":%s,"lignes":[{"lib":"Lot","qte":1,"pu":%1$s}],"offres":%s,"retenue":0,"statut":"Demande"}';
-  m text := tests.mois(); j text := tests.auj(); p text; f text;
+  c2 text; m text := tests.mois(); j text := tests.auj(); p text; f text;
 begin
   -- ---------- Bailleurs ----------
   perform tests.sc('BA01', 'Bailleur : ajouté par RH sans section', 'refusé', 'rh', tests.maj('compta/main', format(b, b2)));
   perform tests.sc('BA02', 'Bailleur : seuil sans montant', 'refusé : Chaque seuil demande un montant entier et un nombre d''offres de 0 à 20.', 'gerante', tests.maj('compta/main', format(b, '{"id":"x","nom":"X","bareme":[{"offres":3}]}')));
   perform tests.sc('BA03', 'Bailleur : préfixe illisible', 'refusé : Le préfixe des factures a au plus 12 signes : majuscules, chiffres, tirets.', 'gerante', tests.maj('compta/main', format(b, '{"id":"x","nom":"X","prefixe":"a.*"}')));
-  perform tests.sc('BA04', 'Bailleur : ajouté par la comptabilité', 'ok', 'assoc_recrut', tests.maj('compta/main', format(b, b2)));
+  perform tests.sc('BA04', 'Bailleur : ajouté par la gérante', 'ok', 'gerante', tests.maj('compta/main', format(b, b2)));
   perform tests.sc('BA05', 'Achat sous les seuils : une offre', 'ok', 'assoc_recrut', tests.ins('achats/k1', format(a, 90000, '[{"fournisseur":"A","montant":90000}]')));
   perform tests.sc('BA06', 'Achat sous les seuils : autorisé', 'ok', 'direction', tests.maj('achats/k1', '{"statut":"Autorisée"}'));
   perform tests.sc('BA07', 'Seuil toutes natures : une seule offre', 'ok', 'assoc_recrut', tests.ins('achats/k2', format(a, 150000, '[{"fournisseur":"A","montant":150000}]')));
@@ -47,11 +50,24 @@ begin
   perform tests.sc('BA23', 'Pièce du seuil : paiement non validé sans elle', 'refusé : Pièce manquante dans le dossier d''achat : Fiche projet.', 'gerante', tests.maj('tresorerie/k4', '{"statut":"Validée"}'));
   perform tests.sc('BA24', 'Bailleur utilisé : retiré', 'refusé : Le bailleur « Fondation fictive » a des dossiers : suspendez-le au lieu de le retirer.', 'gerante', tests.maj('compta/main', format(b, '')));
 
-  -- La comptabilité ajuste les seuils des bailleurs, et rien d'autre
-  perform tests.sc('BA25', 'Seuil : ajusté par la comptabilité, programme ajouté', 'ok', 'assoc_recrut', tests.maj('compta/main', format(b, replace(replace(b2, '"des":100000', '"des":120000'), '"prefixe"', '"modifiePar":"faux","programme":"Alpha, Projet Beta","prefixe"'))));
-  perform tests.sc('BA26', 'Seuil : auteur inscrit par la base', '00000000-0000-4000-8000-000000000009 120000', 'gerante', $q$select (data->'regles'->'bailleurs'->0->>'modifiePar') || ' ' || (data->'regles'->'bailleurs'->0->'bareme'->0->>'des') from academie.docs where path='compta/main'$q$);
-  perform tests.sc('BA27', 'Palier du cabinet : relevé par la comptabilité', 'refusé : La comptabilité ajuste les fiches des bailleurs ; les autres réglages reviennent à la direction ou à la gérante.', 'assoc_recrut', $q$update academie.docs set data = jsonb_set(data, '{regles,paliers,0,jusqua}', '9000000') where path='compta/main' returning 'ok'$q$);
-  perform tests.sc('BA28', 'Espèces du cabinet : relevées par la comptabilité', 'refusé : La comptabilité ajuste les fiches des bailleurs ; les autres réglages reviennent à la direction ou à la gérante.', 'assoc_recrut', $q$update academie.docs set data = jsonb_set(data, '{regles,especesMax}', '9000000') where path='compta/main' returning 'ok'$q$);
+  -- La comptabilité propose un seuil, la gérante valide
+  c2 := replace(replace(b2, '"des":100000', '"des":120000'), '"prefixe"', '"modifiePar":"faux","programme":"Alpha, Projet Beta","prefixe"');
+  perform tests.sc('BA25', 'Seuil : changé directement par la comptabilité', 'refusé : La comptabilité propose une fiche de bailleur, la gérante la valide ; les autres réglages reviennent à la direction ou à la gérante.', 'assoc_recrut', tests.maj('compta/main', format(b, c2)));
+  perform tests.sc('BA33', 'Seuil : changé directement par la direction', 'refusé : Seule la gérante change les règles d''achat et de paiement.', 'direction', tests.maj('compta/main', format(b, c2)));
+  perform tests.sc('BA34', 'Seuil : proposé par la comptabilité', 'ok', 'assoc_recrut', tests.prop(c2));
+  perform tests.sc('BA35', 'Proposition : seuil en vigueur inchangé, auteur inscrit par la base', '100000 00000000-0000-4000-8000-000000000009', 'gerante', $q$select (data->'regles'->'bailleurs'->0->'bareme'->0->>'des') || ' ' || (data->'regles'->'propositions'->0->>'proposePar') from academie.docs where path='compta/main'$q$);
+  perform tests.sc('BA36', 'Proposition : remplacée par une autre personne', 'refusé : Une autre personne a déjà une proposition pour ce bailleur : attendez la décision de la gérante.', 'direction', tests.prop(b2));
+  perform tests.sc('BA37', 'Proposition : retirée par une autre personne', 'refusé : Seule la gérante, ou la personne qui l''a faite, retire une proposition.', 'direction', tests.prop(''));
+  perform tests.sc('BA38', 'Proposition : validée par son auteur', 'refusé : La comptabilité propose une fiche de bailleur, la gérante la valide ; les autres réglages reviennent à la direction ou à la gérante.', 'assoc_recrut', tests.maj('compta/main', format(b, c2)));
+  perform tests.sc('BA39', 'Proposition : refusée sans motif', 'refusé : Écrivez le motif du refus.', 'gerante', tests.prop(replace(c2, '120000', '900000')));
+  perform tests.sc('BA40', 'Proposition : refusée avec motif', 'ok', 'gerante', tests.prop(replace(replace(c2, '120000', '900000'), '"id"', '"refus":{"motif":"À revoir"},"id"')));
+  perform tests.sc('BA41', 'Refus : contenu et auteur gardés', '120000 À revoir 00000000-0000-4000-8000-000000000009', 'gerante', $q$select (e->'bareme'->0->>'des') || ' ' || (e->'refus'->>'motif') || ' ' || (e->>'proposePar') from academie.docs, jsonb_array_elements(data->'regles'->'propositions') e where path='compta/main'$q$);
+  perform tests.sc('BA42', 'Proposition refusée : reprise par son auteur, faux refus effacé', 'ok', 'assoc_recrut', tests.prop(replace(c2, '"id"', '"refus":{"motif":"x"},"proposePar":"faux","id"')));
+  perform tests.sc('BA43', 'Proposition : seuil illisible', 'refusé : Chaque seuil demande un montant entier et un nombre d''offres de 0 à 20.', 'assoc_recrut', tests.prop(replace(c2, '120000', '-5')));
+  perform tests.sc('BA44', 'Proposition : validée par la gérante', 'ok', 'gerante', tests.maj('compta/main', format(b, c2)));
+  perform tests.sc('BA26', 'Validée : seuil appliqué, qui propose et qui valide', '120000 00000000-0000-4000-8000-000000000009 true', 'gerante', $q$select (e->'bareme'->0->>'des') || ' ' || (e->>'proposePar') || ' ' || (e->>'modifiePar' = auth.uid()::text and not data->'regles' ? 'propositions') from academie.docs, jsonb_array_elements(data->'regles'->'bailleurs') e where path='compta/main'$q$);
+  perform tests.sc('BA27', 'Palier du cabinet : relevé par la comptabilité', 'refusé : La comptabilité propose une fiche de bailleur, la gérante la valide ; les autres réglages reviennent à la direction ou à la gérante.', 'assoc_recrut', $q$update academie.docs set data = jsonb_set(data, '{regles,paliers,0,jusqua}', '9000000') where path='compta/main' returning 'ok'$q$);
+  perform tests.sc('BA28', 'Espèces du cabinet : relevées par la comptabilité', 'refusé : La comptabilité propose une fiche de bailleur, la gérante la valide ; les autres réglages reviennent à la direction ou à la gérante.', 'assoc_recrut', $q$update academie.docs set data = jsonb_set(data, '{regles,especesMax}', '9000000') where path='compta/main' returning 'ok'$q$);
   perform tests.sc('BA29', 'Palier du cabinet : relevé par la direction', 'refusé : Seule la gérante change les règles d''achat et de paiement.', 'direction', $q$update academie.docs set data = jsonb_set(data, '{regles,paliers,0,jusqua}', '9000000') where path='compta/main' returning 'ok'$q$);
   -- Un projet du programme suit son bailleur
   perform tests.sc('BA30', 'Projet du bailleur : achat sur fonds propres', 'refusé : Ce projet suit les règles de « Fondation fictive » : choisissez ce bailleur.', 'assoc_recrut', tests.ins('achats/k5', replace(format(a, 90000, '[{"fournisseur":"A","montant":90000}]'), '"bailleur":"b2"', '"bailleur":"","projet":"projet beta "')));

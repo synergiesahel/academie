@@ -235,4 +235,5 @@ export const COMPTEURS = {
   tresorerie: { compte: "decaissementsAValider", capacite: "compta.valider" },
   achats: { compte: "achatsAAutoriser", capacite: "compta" },
   prestataires: { compte: "prestationsAValider", capacite: "compta.valider" },
+  comptes: { compte: "propositionsAValider", capacite: "compta.seul" },
 };

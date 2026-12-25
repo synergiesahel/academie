@@ -3,7 +3,7 @@
  * Personnes payées au mois : rapport, validation, facture, paiement, décharge.
  * Écrit dans prestataires, prestations, factures, tresorerie et pieces.
  */
-import { addDays, moisLab } from "../../core/format.js";
+import { addDays, moisLab, pluriel as pl } from "../../core/format.js";
 import { messageErreur } from "../../core/errors.js";
 import { peut } from "../../core/permissions.js";
 import { S } from "../../core/state.js";
@@ -89,9 +89,9 @@ function leMois() {
     M.map((x) => [x, moisLab(x)]),
     m,
   )}</select>${P.length > 1 ? `<select data-cx="prProjet|" aria-label="Projet">${optionsDe([["", "Tous les projets"], ...P], S.prProjet)}</select>` : ""}${L.length ? bouton("Exporter", "prExport", "", { ghost: true }) : ""}</div>
-<div class="tiles">${tuile("Rapports attendus", String(de("rapport").length), de("rapport").length ? "Orange" : "", `sur ${L.length}`)}${tuile("À valider", String(de("valider").length), de("valider").length ? "Orange" : "", "par la direction")}${tuile("Reste à payer", fcfa(somme([...de("facturer"), ...payer, ...de("attente")], (x) => x.montant)), "", "rapports validés")}${tuile("Total du mois", fcfa(somme(L, (x) => x.montant)), "", `${L.length} personne(s)`)}</div>`;
+<div class="tiles">${tuile("Rapports attendus", String(de("rapport").length), de("rapport").length ? "Orange" : "", `sur ${L.length}`)}${tuile("À valider", String(de("valider").length), de("valider").length ? "Orange" : "", "par la direction")}${tuile("Reste à payer", fcfa(somme([...de("facturer"), ...payer, ...de("attente")], (x) => x.montant)), "", "rapports validés")}${tuile("Total du mois", fcfa(somme(L, (x) => x.montant)), "", `${pl(L.length, "personne", "personnes")}`)}</div>`;
   if (absents.length)
-    h += `<div class="banner info" style="margin-top:14px">${absents.length} prestataire(s) en mission en ${moisLab(m)} sans suivi ouvert.</div><div class="row" style="margin-bottom:16px">${bouton("Préparer", "prPreparer", m)}<span class="small" data-msg role="status"></span></div>`;
+    h += `<div class="banner info" style="margin-top:14px">${pl(absents.length, "prestataire", "prestataires")} en mission en ${moisLab(m)} sans suivi ouvert.</div><div class="row" style="margin-bottom:16px">${bouton("Préparer", "prPreparer", m)}<span class="small" data-msg role="status"></span></div>`;
   h += L.length
     ? table(
         ["Prestataire", "Projet et bailleur", "#Montant", "Étape", ""],
@@ -106,9 +106,9 @@ function leMois() {
   if (de("facturer").length)
     h += `<h3>Facturer</h3>${form("cxPrFac", [date("Date des factures", "date")], bouton("Facturer", "prFacturerTout", m))}<p class="small muted">Une facture codée par rapport validé (${de("facturer").length}), à faire signer.</p>`;
   if (payer.length)
-    h += `<h3>Payer</h3>${form("cxPrPay", [date("Date", "date"), choix("Compte", "compte", optionsComptes()), texte("Justificatif", "piece", "", { plus: 'placeholder="Ordre de virement, bordereau"' })], bouton("Payer", "prPayerTout", m))}<p class="small muted">${payer.length} facture(s), ${fcfa(somme(payer, (x) => x.montant))}. Seules celles dont le mode de paiement va avec le compte choisi sont payées. Chaque paiement attend la validation.</p>`;
+    h += `<h3>Payer</h3>${form("cxPrPay", [date("Date", "date"), choix("Compte", "compte", optionsComptes()), texte("Justificatif", "piece", "", { plus: 'placeholder="Ordre de virement, bordereau"' })], bouton("Payer", "prPayerTout", m))}<p class="small muted">${pl(payer.length, "facture", "factures")}, ${fcfa(somme(payer, (x) => x.montant))}. Seules celles dont le mode de paiement va avec le compte choisi sont payées. Chaque paiement attend la validation.</p>`;
   if (factures.length)
-    h += `<h3>État de paiement</h3><div class="panel"><p>Liste à émarger des ${factures.length} personne(s) facturée(s), avec le total en lettres.</p><div class="row">${bouton("Éditer", "prEtat", m)}<span class="small" data-msg role="status"></span></div></div>`;
+    h += `<h3>État de paiement</h3><div class="panel"><p>Liste à émarger, ${pl(factures.length, "personne facturée", "personnes facturées")}, avec le total en lettres.</p><div class="row">${bouton("Éditer", "prEtat", m)}<span class="small" data-msg role="status"></span></div></div>`;
   const D = S.compta.pieces.filter((p) => p.mois === m);
   return h + (D.length ? listePieces(D) : "");
 }
@@ -349,7 +349,9 @@ actions({
       V = L.filter((x) => !connus.has(x.nom.toLowerCase())).map((x) => lirePrestataire({ ...commun, ...x }));
     exiger(V.length, "Toutes ces personnes sont déjà inscrites sur ce projet.");
     const n = await enSerie(V, (v) => ecrire("prestataires", v));
-    flash(`${n} prestataire(s) ajouté(s)${L.length > n ? `, ${L.length - n} déjà inscrit(s)` : ""}.`);
+    flash(
+      `${pl(n, "prestataire ajouté", "prestataires ajoutés")}${L.length > n ? `, ${L.length - n} déjà dans la liste` : ""}.`,
+    );
   },
   prSupprimer: async (id) => {
     const p = parId(S.compta.prestataires, id);
@@ -360,7 +362,7 @@ actions({
   prPreparer: async (m) => {
     const L = missions(m).filter((p) => !parId(S.compta.prestations, `${m}_${p.id}`)),
       n = await enSerie(L, (p) => S.db.doc(`prestations/${m}_${p.id}`).create({ mois: m, prestataire: p.id }));
-    flash(`${n} suivi(s) ouvert(s) pour ${moisLab(m)}.`);
+    flash(`${pl(n, "suivi ouvert", "suivis ouverts")} pour ${moisLab(m)}.`);
   },
   prRapport: async (id) => {
     const pr = parId(S.compta.prestations, id),
@@ -400,7 +402,7 @@ actions({
     const { date: le } = lire("cxPrFac"),
       L = duMois(m).filter((pr) => etapeDe(pr).cle === "facturer"),
       n = await enSerie(L, (pr) => facturer(pr, le));
-    flash(`${n} facture(s) éditée(s).`);
+    flash(`${pl(n, "facture éditée", "factures éditées")}.`);
   },
   prEditerFacture: async (id) => {
     const pr = parId(S.compta.prestations, id);
@@ -412,10 +414,14 @@ actions({
       L = duMois(m).filter((pr) => etapeDe(pr).cle === "payer" && c && modeVaAvec(pr.mode, c.num));
     exiger(c, "Choisissez le compte.");
     exiger(L.length, "Aucune de ces factures ne se paie depuis ce compte : vérifiez leur mode de paiement.");
-    if (!confirm(`Enregistrer ${L.length} paiement(s), ${fcfa(somme(L, (x) => x.montant))}, depuis ${c.nom} ?`))
+    if (
+      !confirm(
+        `Enregistrer ${pl(L.length, "paiement", "paiements")}, ${fcfa(somme(L, (x) => x.montant))}, depuis ${c.nom} ?`,
+      )
+    )
       return true;
     const n = await enSerie(L, (pr) => payer(pr, v, pr.mode));
-    flash(`${n} paiement(s) enregistré(s) : ils attendent la validation.`);
+    flash(`${pl(n, "paiement enregistré", "paiements enregistrés")} : en attente de validation.`);
   },
   prEtat: async (m) => {
     const L = duMois(m)

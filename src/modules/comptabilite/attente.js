@@ -30,6 +30,11 @@ export const prestationsAValider = () =>
         return x.rapport.par !== S.uid && !(p.cid && p.cid === meCid());
       })
     : [];
+/** Changements de règles d'un bailleur : la gérante seule les valide. */
+export const propositionsAValider = () =>
+  S.live && peut("compta.seul")
+    ? ((S.compta.cfg.regles || {}).propositions || []).filter((p) => !p.refus && p.proposePar !== S.uid)
+    : [];
 export const facturesEnRetard = (t = todayIso()) =>
   S.live && peut("compta")
     ? S.compta.factures.filter((f) => f.type === "client" && f.echeance < t && reste(f, S.compta.ops) > 0)

@@ -6,7 +6,7 @@
  * achats, factures, immobilisations et pieces.
  */
 import { $ } from "../../core/dom.js";
-import { addDays } from "../../core/format.js";
+import { addDays, pluriel } from "../../core/format.js";
 import { myNom } from "../../core/permissions.js";
 import { S } from "../../core/state.js";
 import { pill } from "../../ui/badge.js";
@@ -255,7 +255,7 @@ function dossier(a) {
     h += B.length
       ? `<h3>Biens inscrits</h3><p>${B.map((b) => `<button type="button" class="btn ghost" data-jump="immobilisations|immoSel|${esc(b.id)}">${esc(b.numero)}</button>`).join(" ")}</p>`
       : F.length
-        ? `<h3>Registre des biens</h3><div class="panel"><p>${biensDe(a).length} bien(s) à inscrire, un par unité reçue, avec leur numéro et leur amortissement.</p><div class="row">${bouton("Inscrire", "achBiens", a.id)}<span class="small" data-msg role="status"></span></div></div>`
+        ? `<h3>Registre des biens</h3><div class="panel"><p>${pluriel(biensDe(a).length, "bien")} à inscrire, un par unité reçue, avec leur numéro et leur amortissement.</p><div class="row">${bouton("Inscrire", "achBiens", a.id)}<span class="small" data-msg role="status"></span></div></div>`
         : "";
   /* Pièces du dossier */
   const attendues = [...new Set([...E.pieces, ...Object.keys(a.pieces || {})])];

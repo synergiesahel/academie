@@ -406,13 +406,50 @@ table.saisie input:not([type="radio"], [type="checkbox"]) {
     font-size: 17px;
   }
 }
-/* Sous 24 px, l'orange sur crème n'atteint pas le contraste de 4,5 : encre. */
-.tile .v small,
-.tile .v.texte {
-  color: var(--ink);
+/* ---------- Congés : demandes à décider, en tête de page ---------- */
+.a-decider {
+  margin-bottom: 24px;
+}
+.a-decider h3 {
+  margin: 0 0 4px;
+}
+.a-decider ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.a-decider li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 380px);
+  gap: 10px 28px;
+  align-items: end;
+  padding: 14px 0;
+}
+.a-decider li + li {
+  border-top: 1px solid var(--trait);
+}
+.a-decider p {
+  margin: 0 0 4px;
+}
+.a-decider .reponse {
+  display: grid;
+  gap: 10px;
+}
+.a-decider .reponse label:not(.coche) {
+  display: grid;
+  gap: 4px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.a-decider .reponse input:not([type="checkbox"]) {
+  width: 100%;
+  box-sizing: border-box;
 }
 @media (max-width: 860px) {
-  .tile .v:has(small) {
-    color: var(--ink);
+  .a-decider li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .a-decider .btn {
+    flex: 1;
   }
 }

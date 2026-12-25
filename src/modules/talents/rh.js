@@ -7,15 +7,16 @@
 import { JOURS, ORGF } from "../../config/constants.js";
 import { patchDoc, selfPatch } from "../../core/data.js";
 import { $ } from "../../core/dom.js";
-import { addDays, fr, monday, nowIso, todayIso, workDays } from "../../core/format.js";
-import { logAct, logVal } from "../../core/journal.js";
-import { canEditFor, meCid, myNom, myRole, peut, uidOf } from "../../core/permissions.js";
-import { go, render } from "../../core/router.js";
+import { addDays, monday, nowIso, pluriel, todayIso, workDays } from "../../core/format.js";
+import { logAct } from "../../core/journal.js";
+import { canEditFor, meCid, peut, uidOf } from "../../core/permissions.js";
+import { render } from "../../core/router.js";
 import { S } from "../../core/state.js";
 import { showDoc } from "../documents/generation.js";
 import { deciderConge } from "../quotidien/decision-conge.js";
 import { leaveStatus, rhs } from "../quotidien/service.js";
 import { messageErreur } from "../../core/errors.js";
+import { recopierSemaine } from "../quotidien/recopie.js";
 
 /* ---------- Écritures RH ---------- */
 async function savePresence(cid) {
@@ -88,7 +89,7 @@ async function saveLeave() {
         dem = workDays(from, to);
       if (r.congeAnnuel && pris + dem > r.congeAnnuel) {
         m.className = "err";
-        m.textContent = `Solde insuffisant : ${dem} jour(s) demandé(s), ${Math.max(0, r.congeAnnuel - pris)} disponible(s) en ${y}.`;
+        m.textContent = `Solde insuffisant : ${pluriel(dem, "jour demandé", "jours demandés")}, ${pluriel(Math.max(0, r.congeAnnuel - pris), "disponible")} en ${y}.`;
         return;
       }
     }
@@ -141,7 +142,11 @@ async function saveLeave() {
 }
 async function decideLeave(id, status, tr) {
   const m = tr.querySelector("[data-lmsg]"),
-    j = tr.querySelector("[data-ljus]");
+    j = tr.querySelector("[data-ljus]"),
+    boutons = tr.querySelectorAll("[data-ldec]");
+  boutons.forEach((b) => (b.disabled = true));
+  /* Le commentaire part avec la décision : la page peut se rafraîchir et retirer la demande du bloc. */
+  S.dirty = false;
   try {
     await deciderConge(id, status, {
       comment: tr.querySelector("[data-lcom]").value.trim(),
@@ -152,6 +157,7 @@ async function decideLeave(id, status, tr) {
   } catch (e) {
     m.className = "err";
     m.textContent = messageErreur(e, "Refusé : validation réservée au manager direct.");
+    boutons.forEach((b) => (b.disabled = false));
   }
 }
 async function saveContract() {
@@ -261,50 +267,17 @@ export async function saveOrg() {
     m.textContent = messageErreur(e, "Échec de l'enregistrement.");
   }
 }
+/** Date de notification et procédure de sortie. La décision se prend dans Renouvellements. */
 async function saveFin(cid) {
   const box = document.querySelector(`[data-fin="${CSS.escape(cid)}"]`),
-    m = box.querySelector("[data-fmsg]");
-  const chk = [...box.querySelectorAll("[data-fchk]")].filter((x) => x.checked).map((x) => Number(x.dataset.fchk));
-  const k = {
-    ...(S.rh[cid] || {}),
-    decision: box.querySelector("[data-fdec]").value,
-    renewedTo: box.querySelector("[data-fnew]").value,
-    notifiedAt: box.querySelector("[data-fnot]").value,
-    checklist: chk,
-  };
-  if (k.decision === "Renouveler" && !k.renewedTo) {
-    m.className = "err";
-    m.textContent = "Indiquez la nouvelle date de fin.";
-    return;
-  }
-  const chg = k.decision && k.decision !== (S.rh[cid] || {}).decision && k.decision !== "En discussion";
-  if (chg) {
-    k.decidePar = myNom();
-    k.decideRole = myRole();
-    k.decideLe = todayIso();
-  }
+    m = box.querySelector("[data-fmsg]"),
+    etapes = [...box.querySelectorAll("[data-fchk]")];
+  const k = { ...(S.rh[cid] || {}), notifiedAt: box.querySelector("[data-fnot]").value };
+  if (etapes.length) k.checklist = etapes.filter((x) => x.checked).map((x) => Number(x.dataset.fchk));
   try {
     await S.db.doc("rh/" + cid).set(k);
-    if (chg) {
-      const tt = S.team.find((z) => z.id === cid);
-      logVal(
-        k.decision === "Renouveler" ? "renouvellement" : "fin",
-        tt ? tt.nom : cid,
-        cid,
-        k.decision === "Renouveler"
-          ? k.renewForme === "CDI"
-            ? `Passage en CDI à compter du ${fr(addDays(k.end, 1))}`
-            : `Contrat renouvelé jusqu'au ${fr(k.renewedTo)}`
-          : `Non renouvelé : fin le ${fr(k.end)}`,
-      );
-    }
     m.className = "saved";
     m.textContent = "Enregistré";
-    if (k.decision && k.decision !== (S.rh[cid] || {}).decision) {
-      S.csel = cid;
-      S.next = { cid, step: k.decision === "Renouveler" ? "avenant" : "notification" };
-      go("contrats");
-    }
   } catch (e) {
     m.className = "err";
     m.textContent = messageErreur(e, "Réservé à la direction.");
@@ -319,6 +292,7 @@ export function bindRH() {
         render();
       }),
   );
+  document.querySelectorAll("[data-pcopie]").forEach((b) => (b.onclick = () => recopierSemaine(b.dataset.pcopie)));
   document.querySelectorAll("[data-psave]").forEach((b) => (b.onclick = () => savePresence(b.dataset.psave)));
   const ls = $("#lSave");
   if (ls) {
@@ -329,10 +303,16 @@ export function bindRH() {
   document.querySelectorAll("[data-ldec]").forEach(
     (b) =>
       (b.onclick = () => {
-        const tr = b.closest("tr");
+        const tr = b.closest("[data-leave]");
         decideLeave(tr.dataset.leave, b.dataset.ldec, tr);
       }),
   );
+  const statut = $("#lfS");
+  if (statut)
+    statut.onchange = () => {
+      S.lfS = statut.value;
+      render();
+    };
   document.querySelectorAll("[data-csel]").forEach(
     (el) =>
       (el.onclick = () => {

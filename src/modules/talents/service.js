@@ -35,6 +35,10 @@ export function orgForm() {
     repris = (x) => (o[x] && !champsManquants(o[x]).length ? o[x] : "");
   return `<details class="mod" id="orgIdent" style="margin-top:16px"><summary><span class="t">Identité de l'employeur dans les documents</span><span class="muted small">en-tête, signataire et pied de page</span></summary><div class="modbody">${ORGF.map(([x, l]) => `<div><div class="lbl">${l}</div><input id="o_${x}" value="${esc((S.settings.org || {})[x] || "")}" placeholder="${esc(repris(x))}" style="width:100%"></div>`).join("")}<div class="full row"><button type="button" class="btn ghost" id="oSave">Enregistrer l'identité</button><span class="small" id="oMsg"></span></div></div></details>`;
 }
+/** Contrat à terme sans décision arrêtée : rien de saisi, ou une discussion en cours. */
+export function enAttenteDeDecision(k) {
+  return !!(k && k.end && k.type !== CTYPES[2] && (!k.decision || k.decision === "En discussion"));
+}
 export function endFeu(c) {
   if (!c || !effEnd(c)) return "";
   const r = rhs(),

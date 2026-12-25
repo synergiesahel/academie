@@ -2,7 +2,7 @@
 update academie.docs set data = data || '{"sections":["recrutement","comptabilite"]}' where path = 'acces/assoc_recrut';
 insert into tests.scenarios values ('C01',$t$Réglages : créés par la direction$t$,$t$ok$t$,
   coalesce(tests.agir('direction', $q$insert into academie.docs(path,data) values ('compta/main','{"comptes":[{"id":"bq","nom":"Banque","num":"521","solde":1000000,"du":"2026-07-01"},{"id":"ca","nom":"Caisse","num":"571","solde":0,"du":"2026-07-01"}]}') returning 'ok'$q$), 'refusé'));
-insert into tests.scenarios values ('C02',$t$Réglages : non modifiables par la section comptabilité$t$,$t$refusé : La comptabilité ajuste les fiches des bailleurs ; les autres réglages reviennent à la direction ou à la gérante.$t$,
+insert into tests.scenarios values ('C02',$t$Réglages : non modifiables par la section comptabilité$t$,$t$refusé : La comptabilité propose une fiche de bailleur, la gérante la valide ; les autres réglages reviennent à la direction ou à la gérante.$t$,
   coalesce(tests.agir('assoc_recrut', $q$update academie.docs set data = data || '{"seuil":1}' where path='compta/main' returning 'ok'$q$), 'refusé'));
 insert into tests.scenarios values ('C03',$t$Lecture des réglages : gerante$t$,$t$1$t$,
   coalesce(tests.agir('gerante', $q$select count(*)::text from academie.docs where path='compta/main'$q$), 'refusé'));

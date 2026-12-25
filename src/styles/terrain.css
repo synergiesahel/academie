@@ -79,8 +79,43 @@ main > .top > :not(.top-photo) {
     order: -1;
     position: relative;
     flex: 0 0 calc(100% + 2 * var(--gouttiere));
-    height: clamp(124px, 26vw, 260px);
+    height: clamp(112px, 20vw, 150px);
     margin: -40px calc(-1 * var(--gouttiere)) 8px;
+  }
+}
+@media (min-width: 861px) and (max-width: 1099px) {
+  /* Accueil : la photo tient à droite du titre, les chiffres passent dessous. Cinq tâches restent visibles à 1047 x 898. */
+  main > .top-accueil {
+    gap: 20px;
+    padding-top: 0;
+    padding-bottom: 24px;
+    margin-bottom: 16px;
+  }
+  main > .top-accueil > div:first-child {
+    display: grid;
+    flex: 1 0 100%;
+    align-content: end;
+    box-sizing: border-box;
+    height: 140px;
+    padding-right: 42%;
+  }
+  main > .top-accueil .top-photo {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 40%;
+    height: 140px;
+    margin: 0;
+  }
+  /* À cette taille, la légende couvrirait la photo ; le texte de remplacement la reprend. */
+  main > .top-accueil .top-photo figcaption {
+    display: none;
+  }
+  .top-accueil .compteur .v {
+    font-size: 30px;
+  }
+  .liste-priorites li {
+    padding: 12px 0;
   }
 }
 
@@ -104,7 +139,9 @@ main > .top-accueil {
   border-top: 2px solid var(--palier-1);
 }
 .top-accueil .compteur.alerte {
-  border-top-color: var(--orange-clair);
+  padding: 12px 14px;
+  background: var(--alerte);
+  border-top-color: var(--alerte);
 }
 .top-accueil .compteur .k {
   color: #fff;
@@ -115,9 +152,8 @@ main > .top-accueil {
 .top-accueil .compteur .v {
   color: #fff;
 }
-.top-accueil .compteur.alerte .v,
-.top-accueil .compteur.alerte .k {
-  color: var(--orange-clair);
+.top-accueil .compteur.alerte :is(.k, .v, .h) {
+  color: #fff;
 }
 .compteur .v,
 .tile .v {
@@ -131,8 +167,13 @@ main > .top-accueil {
 .tile .v {
   margin: 8px 0 6px;
   font-size: clamp(28px, 2.5vw, 40px);
-  color: var(--orange);
+  color: var(--brun-1);
   white-space: nowrap;
+}
+/* Couleur réservée au sens : l'orange aux actions et aux compteurs, le rouge aux retards et aux refus. */
+.tile.alerte .v {
+  color: var(--alerte);
+  font-weight: 600;
 }
 
 /* ---------- Menu ---------- */
@@ -326,6 +367,11 @@ main > .foot-sig {
   .top-accueil .compteur .k,
   .top-accueil .compteur .v,
   .top-accueil .compteur .h {
+    color: var(--ink);
+  }
+  .top-accueil .compteur.alerte,
+  .top-accueil .compteur.alerte :is(.k, .v, .h) {
+    background: none;
     color: var(--ink);
   }
 }

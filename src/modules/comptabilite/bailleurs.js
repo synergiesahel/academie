@@ -3,13 +3,15 @@
  * Une fiche de règles par bailleur ou par projet : seuils selon la nature et le
  * montant, accord préalable, pièces, paiement, prestataires, clauses. Tout est
  * dans les données (compta/main, regles.bailleurs) : ajouter un bailleur ne
- * demande aucun changement du code. La comptabilité, la
- * direction et la gérante les ajustent ; la base inscrit qui et quand. Les paliers
- * d'autorisation du cabinet (reglages.js) restent à la gérante.
+ * demande aucun changement du code. La comptabilité et la direction proposent un
+ * changement (regles.propositions[]) ; il s'applique quand la gérante le valide.
+ * La base inscrit qui propose, qui valide et quand.
  */
 import { addDays } from "../../core/format.js";
+import { peut } from "../../core/permissions.js";
 import { S } from "../../core/state.js";
 import { pill } from "../../ui/badge.js";
+import { propositionsAValider } from "./attente.js";
 import { delaisDe, lireDelais } from "./prestations.js";
 import { MODES, NATURES, NIVEAUX, PIECES, baremeDe, exigences } from "./regles-achats.js";
 import {
@@ -44,6 +46,7 @@ import {
 
 const NB_SEUILS = 12;
 const liste = () => (S.compta.cfg.regles || {}).bailleurs || [];
+const propositions = () => (S.compta.cfg.regles || {}).propositions || [];
 const libres = (L) => (L || []).filter((p) => !PIECES.includes(p));
 /** « a, b ; c » donne ["a", "b", "c"], sans doublon. */
 const separer = (t) => [
@@ -76,7 +79,7 @@ function tableau() {
         B.map((b) => {
           const L = baremeDe(b),
             P = [...(b.pieces || []), ...(b.piecesPrestation || [])];
-          return `<tr><td><b>${esc(b.nom)}</b><div class="small muted">${esc(b.programme || "")}</div>${b.suspendu ? pill("Rouge", "suspendu") : ""}</td><td class="small">${L.length ? L.map(phrase).join("<br>") : "–"}</td><td class="small">${esc((b.modes || []).join(", ") || "Tous les modes")}<br>Espèces : ${ou(b.especesMax, fcfa)}</td><td class="small">${esc(P.join(", ") || "–")}</td><td>${aJour(b) ? pill("Vert", fr(b.verifieLe)) : pill("Orange", "à confirmer")}${b.source ? `<div class="small">${lien(b.source)}</div>` : ""}${b.modifieLe ? `<div class="small muted">modifié le ${fr(b.modifieLe.slice(0, 10))} par ${esc(nomDe(b.modifiePar))}</div>` : ""}</td><td><div class="row">${bouton("Modifier", "baiChoisir", b.id, { ghost: true, titre: "Modifier " + b.nom })}${bouton("Dupliquer", "baiDupliquer", b.id, { ghost: true, titre: "Dupliquer " + b.nom })}</div></td></tr>`;
+          return `<tr><td><b>${esc(b.nom)}</b><div class="small muted">${esc(b.programme || "")}</div>${b.suspendu ? pill("Rouge", "suspendu") : ""}</td><td class="small">${L.length ? L.map(phrase).join("<br>") : "–"}</td><td class="small">${esc((b.modes || []).join(", ") || "Tous les modes")}<br>Espèces : ${ou(b.especesMax, fcfa)}</td><td class="small">${esc(P.join(", ") || "–")}</td><td>${aJour(b) ? pill("Vert", fr(b.verifieLe)) : pill("Orange", "à confirmer")}${b.source ? `<div class="small">${lien(b.source)}</div>` : ""}${b.modifieLe ? `<div class="small muted">modifié le ${fr(b.modifieLe.slice(0, 10))} par ${esc(nomDe(b.modifiePar))}${b.proposePar ? `, proposé par ${esc(nomDe(b.proposePar))}` : ""}</div>` : ""}</td><td><div class="row">${bouton("Modifier", "baiChoisir", b.id, { ghost: true, titre: "Modifier " + b.nom })}${bouton("Dupliquer", "baiDupliquer", b.id, { ghost: true, titre: "Dupliquer " + b.nom })}</div></td></tr>`;
         }),
       )
     : vide("Aucun bailleur enregistré.");
@@ -135,7 +138,7 @@ function fiche(b) {
     ),
   ].join(
     "",
-  )}</div><div class="row" style="margin-top:16px">${bouton("Enregistrer", "baiEnregistrer", b.id || "")}${b.nom ? bouton("Nouveau", "baiChoisir", "", { ghost: true }) : ""}<span class="small" data-msg role="status"></span></div></div>`;
+  )}</div><div class="row" style="margin-top:16px">${bouton(peut("compta.seul") ? "Enregistrer" : "Proposer", "baiEnregistrer", b.id || "")}${b.nom ? bouton("Nouveau", "baiChoisir", "", { ghost: true }) : ""}<span class="small" data-msg role="status"></span></div></div>`;
 }
 
 /** Essai des règles sur un montant, sans créer de demande. */
@@ -159,9 +162,61 @@ function essai() {
   return h;
 }
 
+/** Ce qu'une proposition change dans la fiche en vigueur : [intitulé, avant, après], déjà échappés. */
+const CHAMPS = [
+  ["Nom", (b) => esc(b.nom)],
+  ["Projets", (b) => esc(b.programme)],
+  ["Texte des règles", (b) => esc(b.source)],
+  ["Règles vérifiées le", (b) => (b.verifieLe ? fr(b.verifieLe) : "")],
+  ["Suspendu", (b) => (b.suspendu ? "oui" : "non")],
+  ["Seuils", (b) => baremeDe(b).map(phrase).join("<br>")],
+  ["Espèces, au plus", (b) => (b.especesMax == null ? "" : fcfa(b.especesMax))],
+  ["Conservation (années)", (b) => esc(b.conservation || "")],
+  ["Modes de paiement", (b) => esc((b.modes || []).join(", ") || "tous")],
+  ["Pièces", (b) => esc((b.pieces || []).join(", "))],
+  ["Factures adressées à", (b) => esc(b.destinataire)],
+  ["Préfixe des factures", (b) => esc(b.prefixe)],
+  [
+    "Délais (rapport, validation, paiement)",
+    (b) => esc(["rapport", "validation", "paiement"].map((k) => (b.delais || {})[k] || "–").join(", ")),
+  ],
+  ["Pièces du rapport", (b) => esc((b.piecesPrestation || []).join(", "))],
+  ["Clauses", (b) => esc(b.clauses).replace(/\n/g, "<br>")],
+];
+const changements = (avant, apres) =>
+  CHAMPS.map(([k, f]) => [k, avant ? f(avant) : "", f(apres)]).filter(([, x, y]) => x !== y);
+
+function attente() {
+  const P = propositions(),
+    aValider = propositionsAValider();
+  if (!P.length) return "";
+  return `<h3>Changements proposés</h3>${P.map((p) => {
+    const avant = parId(liste(), p.id),
+      C = changements(avant, p);
+    const boutons = aValider.includes(p)
+      ? bouton("Valider", "baiValider", p.id, { titre: "Valider les règles de " + p.nom }) +
+        bouton("Refuser", "baiRefuser", p.id, { ghost: true, titre: "Refuser les règles de " + p.nom })
+      : p.proposePar === S.uid
+        ? bouton("Reprendre", "baiReprendre", p.id, { ghost: true, titre: "Reprendre la proposition " + p.nom }) +
+          bouton("Retirer", "baiRetirer", p.id, { ghost: true, titre: "Retirer la proposition " + p.nom })
+        : "";
+    return `<div class="panel" style="margin-bottom:14px"><p><b>${esc(p.nom)}</b>${avant ? "" : " (nouveau bailleur)"} ${p.refus ? pill("Rouge", "refusé") : pill("Orange", "à valider")}</p><p class="small muted">Proposé le ${fr((p.proposeLe || "").slice(0, 10))} par ${esc(nomDe(p.proposePar))}. ${p.refus ? `Motif du refus : ${esc(p.refus.motif)}` : "Les règles en vigueur ne changent pas avant la validation de la gérante."}</p>${
+      C.length
+        ? table(
+            ["Règle", "En vigueur", "Proposé"],
+            C.map(
+              ([k, x, y]) =>
+                `<tr><td>${k}</td><td class="small">${x || "–"}</td><td class="small"><b>${y || "–"}</b></td></tr>`,
+            ),
+          )
+        : '<p class="small">Aucune différence avec la fiche en vigueur.</p>'
+    }${boutons ? `<div class="row" style="margin-top:12px">${boutons}</div>` : ""}</div>`;
+  }).join("")}`;
+}
+
 export function bailleurs() {
   const b = S.baiCopie || parId(liste(), S.baiSel) || {};
-  return `<p class="sub">Chaque bailleur a sa fiche de règles. La règle la plus exigeante, du cabinet ou du bailleur, s'applique à chaque achat. Un projet cité dans une fiche suit d'office ses règles. Les seuils s'ajustent ici ; l'auteur et la date sont gardés.</p>${tableau()}${essai()}${fiche(b)}`;
+  return `<p class="sub">Chaque bailleur a sa fiche de règles. La règle la plus exigeante, du cabinet ou du bailleur, s'applique à chaque achat. Un projet cité dans une fiche suit d'office ses règles. Un changement de seuil est proposé ici et s'applique quand la gérante le valide.</p>${attente()}${tableau()}${essai()}${fiche(b)}`;
 }
 export function lierBailleurs() {
   const r = document.getElementById("cxBail");
@@ -177,6 +232,8 @@ const tracer = (avant, apres) => {
   const [x, y] = [avant ? dire(avant) : "aucun", dire(apres)];
   return x === y ? "" : ` · seuils : ${x} ; puis ${y}`;
 };
+const sansSuivi = ({ modifiePar: _a, modifieLe: _b, proposePar: _c, proposeLe: _d, refus: _e, ...b }) => b;
+const sansProposition = (id) => propositions().filter((p) => p.id !== id);
 const viser = (b, copie = null) => {
   S.baiSel = b;
   S.baiCopie = copie;
@@ -186,6 +243,44 @@ actions({
   baiDupliquer: (id) => {
     const { id: _, ...copie } = parId(liste(), id);
     viser(null, copie);
+  },
+  baiReprendre: (id) => viser(null, sansSuivi(parId(propositions(), id))),
+  baiRetirer: (id) =>
+    enregistrerReglages(
+      { regles: { ...S.compta.cfg.regles, propositions: sansProposition(id) } },
+      "Proposition retirée.",
+      `Règles proposées, retirées · ${parId(propositions(), id).nom}`,
+    ),
+  baiValider: (id) => {
+    const p = parId(propositions(), id),
+      B = liste(),
+      b = sansSuivi(p);
+    return enregistrerReglages(
+      {
+        regles: {
+          ...S.compta.cfg.regles,
+          bailleurs: parId(B, id) ? B.map((x) => (x.id === id ? b : x)) : [...B, b],
+          propositions: sansProposition(id),
+        },
+      },
+      "Règles validées : elles s'appliquent dès maintenant.",
+      `Règles validées · ${p.nom}${tracer(parId(B, id), b)}`,
+    );
+  },
+  baiRefuser: async (id) => {
+    const motif = (prompt("Motif du refus :") || "").trim();
+    if (!motif) return;
+    const p = parId(propositions(), id);
+    await enregistrerReglages(
+      {
+        regles: {
+          ...S.compta.cfg.regles,
+          propositions: propositions().map((x) => (x.id === id ? { ...x, refus: { motif } } : x)),
+        },
+      },
+      "Proposition refusée.",
+      `Règles refusées · ${p.nom} : ${motif}`,
+    );
   },
   baiEssayer: () => void (S.baiEssai = lire("cxEssai")),
   baiEnregistrer: async (id) => {
@@ -220,7 +315,7 @@ actions({
     const prefixe = v.prefixe.toUpperCase();
     exiger(/^[A-Z0-9-]{0,12}$/.test(prefixe), "Le préfixe des factures : lettres sans accent, chiffres et tirets.");
     const b = {
-      ...(parId(B, id) || {}),
+      ...sansSuivi(parId(B, id) || {}),
       id: id || "b" + Date.now().toString(36),
       nom: v.nom,
       programme: v.programme,
@@ -241,8 +336,22 @@ actions({
       piecesPrestation: separer(v.piecesPrestation),
       clauses: v.clauses,
     };
+    if (!peut("compta.seul")) {
+      const p = parId(propositions(), b.id);
+      exiger(
+        !p || p.refus || p.proposePar === S.uid,
+        "Une autre personne a déjà une proposition pour ce bailleur : attendez la décision de la gérante.",
+      );
+      exiger(changements(parId(B, id), b).length, "Rien n'a changé dans cette fiche.");
+      await enregistrerReglages(
+        { regles: { ...r, propositions: [...sansProposition(b.id), b] } },
+        "Proposition enregistrée : elle attend la validation de la gérante.",
+        `Règles proposées · ${b.nom}${tracer(parId(B, id), b)}`,
+      );
+      return viser(null);
+    }
     await enregistrerReglages(
-      { regles: { ...r, bailleurs: id ? B.map((x) => (x.id === id ? b : x)) : [...B, b] } },
+      { regles: { ...r, bailleurs: parId(B, id) ? B.map((x) => (x.id === id ? b : x)) : [...B, b] } },
       "Bailleur enregistré.",
       `Règles du bailleur · ${b.nom}${tracer(parId(B, id), b)}`,
     );

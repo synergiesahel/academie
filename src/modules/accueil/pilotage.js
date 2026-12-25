@@ -7,11 +7,11 @@
  * la base renvoie à la personne connectée (RLS, docs/DROITS.md) ; les éléments
  * réservés à une capacité (peut) le restent ici. Aucune donnée n'est écrite.
  */
-import { addDays, ech, esc, fcfa, lastDay, moisLab, monday, todayIso } from "../../core/format.js";
-import { pathOf } from "../../config/navigation.js";
+import { addDays, ech, esc, fcfa, lastDay, moisLab, monday, pluriel as pl, todayIso } from "../../core/format.js";
+import { adresseDe, pathOf } from "../../config/navigation.js";
 import { meCid, myNom, peut } from "../../core/permissions.js";
 import { messageErreur } from "../../core/errors.js";
-import { PLAN } from "../../core/plan.js";
+import { PLAN, planLabel } from "../../core/plan.js";
 import { render } from "../../core/router.js";
 import { S } from "../../core/state.js";
 import { documentsEnAttente } from "../../core/signature.js";
@@ -22,6 +22,7 @@ import {
   facturesAPayer,
   facturesEnRetard,
   prestationsAValider,
+  propositionsAValider,
 } from "../comptabilite/attente.js";
 import { reste, somme } from "../comptabilite/calculs.js";
 import { pset } from "../documents/service.js";
@@ -33,6 +34,7 @@ import {
   congesADecider,
   effEnd,
   leaveStatus,
+  mesActionsEnRetard,
   rhs,
   todo,
 } from "../quotidien/service.js";
@@ -52,7 +54,6 @@ const MOIS_COURTS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", 
 const JOURS_COURTS = ["D", "L", "M", "M", "J", "V", "S"];
 const JOURS_LONGS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
 
-const pl = (n, un, plusieurs) => `${n} ${n > 1 ? plusieurs : un}`;
 const dateDe = (s) => {
   const [y, m, d] = s.split("-").map(Number);
   return new Date(y, m - 1, d);
@@ -80,10 +81,19 @@ function moisCourant(ref) {
 
 /* ---------- Éléments à traiter ---------- */
 
+/** Titres des deux premiers livrables, avec leur code, puis le nombre des autres. */
+function titres(L) {
+  return (
+    L.slice(0, 2)
+      .map((e) => planLabel(e.code))
+      .join(" ; ") + (L.length > 2 ? ` ; ${L.length - 2} de plus` : "")
+  );
+}
+
 /**
  * Chaque élément : titre, détail, date limite (ISO ou null), nature
  * (« decision » : la personne décide ; « action » : la personne fait), et la
- * rubrique à ouvrir (vue, plus jump ou fiche).
+ * rubrique à ouvrir (vue, plus jump ou fiche ; de : personne inscrite dans l'adresse).
  */
 export function elementsATraiter(t = todayIso()) {
   const E = [],
@@ -152,22 +162,36 @@ export function elementsATraiter(t = todayIso()) {
     ...decision,
     vue: "prestataires",
   });
+  const regles = propositionsAValider();
+  if (regles.length)
+    E.push({
+      cle: "compta-regles",
+      titre: regles.length > 1 ? `Valider ${regles.length} changements de règles` : "Valider un changement de règles",
+      detail: regles.map((p) => p.nom).join(", "),
+      nombre: regles.length,
+      date: null,
+      nature: "decision",
+      vue: "comptes",
+    });
   compta("relances", facturesEnRetard(t), "Relancer un client", ["Relancer", "factures clients"], du, {
     vue: "factures",
   });
   compta("payer", facturesAPayer(addDays(t, 7)), "Payer une facture", ["Payer", "factures"], du, { vue: "factures" });
 
   if (me) {
-    /* Mes actions de la semaine, non terminées, avec une échéance */
-    const wk = monday(t);
+    /* Mes actions de la semaine, non terminées, avec une échéance, et celles que le menu compte en retard */
+    const wk = monday(t),
+      retards = mesActionsEnRetard();
     for (const a of S.actions.filter(
-      (a) => a.cid === me && a.week === wk && a.echeance && a.statut !== "Terminé" && a.statut !== "Reporté",
+      (a) =>
+        retards.includes(a) ||
+        (a.cid === me && a.week === wk && a.echeance && a.statut !== "Terminé" && a.statut !== "Reporté"),
     ))
       E.push({
         cle: "action-" + a.id,
         titre: a.titre || "Action sans titre",
-        detail: `Action de la semaine, ${String(a.statut || "À faire").toLowerCase()}`,
-        date: a.echeance,
+        detail: `Action de la semaine${a.week === wk ? "" : " du " + dateCourte(a.week)}, ${String(a.statut || "À faire").toLowerCase()}`,
+        date: a.echeance || addDays(a.week, 4),
         nature: "action",
         vue: "actions",
         jump: `actions|afC|${me}`,
@@ -186,13 +210,7 @@ export function elementsATraiter(t = todayIso()) {
             retard.length > 1
               ? `${retard.length} livrables des mois précédents à terminer`
               : `Livrable ${premier.code} : ${premier.title}`,
-          detail:
-            retard.length > 1
-              ? retard
-                  .slice(0, 4)
-                  .map((e) => e.code)
-                  .join(", ") + (retard.length > 4 ? "…" : "")
-              : `Mois ${premier.m} du parcours`,
+          detail: retard.length > 1 ? titres(retard) : `Mois ${premier.m} du parcours`,
           date: ech(premier.m),
           nature: "action",
           vue: "fiche",
@@ -210,10 +228,7 @@ export function elementsATraiter(t = todayIso()) {
         E.push({
           cle: "livrables-mois",
           titre: `${pl(ouverts.length, "livrable", "livrables")} du mois ${m} à terminer`,
-          detail: ouverts
-            .slice(0, 3)
-            .map((e) => e.code)
-            .join(", "),
+          detail: titres(ouverts),
           date: ech(m),
           nature: "action",
           vue: "fiche",
@@ -246,23 +261,27 @@ export function elementsATraiter(t = todayIso()) {
   }
 
   if (admin) {
-    const r = rhs();
-    /* Fins de contrat et préavis, une ligne par personne, datées */
+    const r = rhs(),
+      decide = peut("renouvellements.decider");
+    /* Fins de contrat et préavis, une ligne par personne, datées. La décision se prend dans
+       Renouvellements ; qui ne décide pas (RH et support) suit l'échéance dans Fins de contrat. */
     for (const p of S.team) {
       const k = S.rh[p.id],
         fin = effEnd(k);
       if (!k || !fin) continue;
-      if (!k.decision && addDays(t, r.alertOrange) >= fin)
+      const preavis = addDays(fin, -(Number(k.preavis) || 0)),
+        discussion = k.decision === "En discussion";
+      if (discussion ? addDays(t, 7) >= preavis : !k.decision && addDays(t, r.alertOrange) >= fin)
         E.push({
           cle: "fin-" + p.id,
-          titre: `Décider de la fin de contrat de ${p.nom}`,
-          detail: "Aucune décision de renouvellement",
+          titre: decide ? `Décider de la fin de contrat de ${p.nom}` : `Suivre la fin de contrat de ${p.nom}`,
+          detail: discussion ? "Discussion en cours" : "Aucune décision de renouvellement",
           date: fin,
-          nature: "decision",
-          vue: "fins",
+          ...(decide
+            ? { nature: "decision", vue: "renouvellement", jump: `renouvellement|rnPers|${p.id}`, de: p.id }
+            : { nature: "action", vue: "fins" }),
         });
-      const preavis = addDays(fin, -(Number(k.preavis) || 0));
-      if (k.decision && k.decision !== "Renouveler" && !k.notifiedAt && addDays(t, 7) >= preavis)
+      if (k.decision === "Ne pas renouveler" && !k.notifiedAt && addDays(t, 7) >= preavis)
         E.push({
           cle: "preavis-" + p.id,
           titre: `Notifier le préavis de ${p.nom}`,
@@ -315,11 +334,12 @@ export function faitesCetteSemaine(t = todayIso()) {
   if (v) n += Object.values(v.e || {}).filter((e) => e && String(e.at).slice(0, 10) >= wk).length;
   return n;
 }
+/** « À traiter » compte tous les éléments, retards compris : c'est le nombre affiché par le menu (ui/nav.js). */
 export function compteurs(E, t = todayIso()) {
   const fin7 = addDays(t, 7);
   return {
-    aTraiter: E.filter((e) => !(e.date && e.date < t)).length,
-    decisions: E.filter((e) => e.nature === "decision" && !(e.date && e.date < t)).length,
+    aTraiter: E.length,
+    decisions: E.filter((e) => e.nature === "decision").length,
     enRetard: E.filter((e) => e.date && e.date < t).length,
     prochains: E.filter((e) => e.date && e.date >= t && e.date <= fin7).length,
     faites: faitesCetteSemaine(t),
@@ -474,7 +494,7 @@ export function activite(t = todayIso(), n = 6) {
           L.push({
             at: r.at || r.d,
             qui: c.id === me ? "Vous" : c.nom,
-            texte: `livrable ${code} terminé`,
+            texte: `livrable terminé, ${planLabel(code)}`,
           });
   return L.sort((a, b) => b.at.localeCompare(a.at)).slice(0, n);
 }
@@ -524,7 +544,7 @@ function lien(e) {
   const verbe = e.vue === "signature" ? "Valider" : e.nature === "decision" ? "Décider" : "Ouvrir";
   if (e.conge)
     return `<div class="decider" data-conge="${esc(e.conge)}"><button type="button" class="btn" data-dec="Approuvée" aria-label="Approuver : ${esc(e.titre)}">Approuver</button><button type="button" class="btn ghost" data-dec="Refusée" aria-label="Refuser : ${esc(e.titre)}">Refuser</button></div>`;
-  return `<a href="${pathOf(e.vue)}" ${attr} aria-label="${verbe} : ${esc(e.titre)}">${verbe}</a>`;
+  return `<a href="${e.de ? adresseDe(e.vue, e.de) : pathOf(e.vue)}" ${attr} aria-label="${verbe} : ${esc(e.titre)}">${verbe}</a>`;
 }
 function quand(e, t) {
   if (!e.date) return "";
@@ -568,7 +588,7 @@ export function rendrePilotage(peutOuvrir) {
   const tuile = (k, v, sous, cls = "") =>
     `<div class="compteur${cls}"><p class="k">${k}</p><p class="v">${v}</p><p class="h">${sous}</p></div>`;
   h += `<section class="compteurs" aria-label="Situation en chiffres">
-    ${tuile("À traiter", C.aTraiter, C.decisions ? `dont ${pl(C.decisions, "décision", "décisions")} à prendre` : C.aTraiter ? "votre action est attendue" : "rien d'autre en attente")}
+    ${tuile("À traiter", C.aTraiter, C.enRetard ? `dont ${C.enRetard} en retard` : C.decisions ? `dont ${pl(C.decisions, "décision", "décisions")} à prendre` : C.aTraiter ? "votre action est attendue" : "rien d'autre en attente")}
     ${tuile("En retard", C.enRetard, "date limite dépassée", C.enRetard ? " alerte" : "")}
     ${tuile("7 prochains jours", C.prochains, "échéances à venir")}
     ${tuile("Faites", C.faites, "depuis lundi")}

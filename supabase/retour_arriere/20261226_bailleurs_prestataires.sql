@@ -12,10 +12,10 @@ drop function if exists academie_prive.paye_facture(text, text, boolean);
 drop function if exists academie_prive.est_beneficiaire(text);
 drop function if exists academie_prive.bailleur_attendu(text, text);
 
--- Fiches des bailleurs de nouveau réservées à la gérante.
+-- Plus de proposition de fiche : les règles se changent de nouveau par la gérante seule.
 do $patch$
 declare f text := pg_get_functiondef('academie_prive.controler_compta()'::regprocedure);
-  avant text := $a$coalesce(d->'regles', '{}') - 'bailleurs' is distinct from coalesce(v0->'regles', '{}') - 'bailleurs' and not academie_prive.est_gerante()$a$; apres text := $a$d->'regles' is distinct from v0->'regles' and not academie_prive.est_gerante()$a$;
+  avant text := $a$coalesce(d->'regles', '{}') - 'propositions' is distinct from coalesce(v0->'regles', '{}') - 'propositions' and not academie_prive.est_gerante()$a$; apres text := $a$d->'regles' is distinct from v0->'regles' and not academie_prive.est_gerante()$a$;
 begin
   if strpos(f, apres) > 0 then return; end if;
   if strpos(f, avant) = 0 then raise exception 'controler_compta() a changé : condition des règles introuvable.'; end if;
