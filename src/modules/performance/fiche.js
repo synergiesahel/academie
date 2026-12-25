@@ -26,7 +26,7 @@ import {
   todayIso,
   workDays,
 } from "../../core/format.js";
-import { logVal } from "../../core/journal.js";
+import { logFormation } from "../../core/journal.js";
 import { canEditFor, canNote, isCoachOf, meCid, peut, scopeIds, teamView } from "../../core/permissions.js";
 import { PLAN_INDEX } from "../../core/plan-index.js";
 import { PLAN, planLabel } from "../../core/plan.js";
@@ -250,8 +250,7 @@ async function saveRow(k) {
     msg.className = "saved";
     msg.textContent = "Enregistré";
     if ((peut("equipe.ecrire") || isCoachOf(cid)) && cid !== meCid() && (r.s === "Terminé" || r.n != null))
-      logVal(
-        "formation",
+      logFormation(
         planLabel(code),
         cid,
         [

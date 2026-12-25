@@ -9,6 +9,18 @@
 - Les changements reçus au même moment donnent une seule relecture par collection. Les longs tableaux sont repliés avant la mise en page.
 - Aucun changement de la base, des droits ni des écrans.
 
+## 3.3.0 (circuits de validation)
+
+- Trésorerie : un paiement, un virement ou une annulation attend une signature. La gérante signe chaque opération, la direction signe celles de la gérante ; au-dessus d'un montant fixé dans Comptes, les deux signent. Un refus garde son motif.
+- Services : payés depuis Achats ou Prestataires. Salaires et honoraires nets : versés dans la limite des bulletins validés du mois.
+- Achats : une personne qui a préparé ou modifié une demande ne l'autorise pas ; celle de la gérante revient à la direction ; la réception revient à une personne qui n'a ni autorisé ni commandé ; avis aux soumissionnaires et délai de contestation avant la commande ; alerte sur les achats semblables du trimestre ; pièces figées après le paiement.
+- Prestataires : la gérante valide les honoraires et chacun de leurs changements.
+- Contrats : la rémunération et la suite reviennent à la gérante ou à la direction, jamais pour soi.
+- Congés : sans réponse du manager, la gérante prend le relais ; la direction décide pour la gérante. Une demande décidée ne change plus.
+- Évaluations : étapes dans l'ordre, clôture par la gérante.
+- Validations : l'historique couvre tous les circuits. La base l'écrit, sans montant.
+- Mise en service : appliquer `supabase/migrations/20261227090000_circuits_validation.sql` avant de publier la page, puis fixer les deux nouvelles règles dans Comptes.
+
 ## Sous-actions (à paraître)
 
 - Actions de la semaine : une action se découpe en sous-actions, ajoutées à la création (une par ligne) ou ensuite avec « Ajouter sous-action ». Chacune se coche ; le compte (« 2 sur 3 ») s'affiche sous l'action. Le statut de l'action reste choisi à la main.
@@ -31,6 +43,10 @@
 - Sur ordinateur, les sous-pages se parcourent par les onglets et les touches gauche et droite. Le compteur « 1 / 4 », ses flèches et le bouton « Suivant » n'y sont plus affichés.
 - Les onglets passent à la ligne quand ils sont nombreux (Parcours, Accès et rôles) : tous restent visibles, en un clic.
 - Sur téléphone, rien ne change : glissement horizontal, flèches et « Suivant ».
+
+## Procédures (à paraître)
+
+- Aide : nouvelle rubrique « Procédures », en lecture pour tous les rôles. Une sous-page pour les achats, les missions, le courrier, les biens et les formations. Le manuel de procédures fait foi.
 
 ## Fiches de poste (à paraître)
 

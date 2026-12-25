@@ -46,6 +46,7 @@ const BASE_VIEWS = [
   "catalogue",
   "programmes",
   "reglement",
+  "procedures",
   "fichesPoste",
   "guide",
 ];
@@ -105,9 +106,9 @@ export const CAPACITES = {
   "renouvellements.decider": DIRIGEANTS,
   /* Comptabilité, achats et immobilisations : lire et saisir (ouvert aussi par la section du même nom) */
   compta: DIRIGEANTS,
-  /* Valider un décaissement, clore une période, gérer les comptes, sortir un bien */
+  /* Signer un paiement saisi par une autre personne, gérer les comptes, sortir un bien */
   "compta.valider": DIRIGEANTS,
-  /* Fixer les règles d'achat, valider sa propre saisie, rouvrir une période close */
+  /* Fixer les règles d'achat, valider les honoraires, clore et rouvrir une période */
   "compta.seul": GERANTE,
   /* Lire la page Accès et rôles */
   "acces.lire": DIRIGEANTS,
@@ -122,8 +123,10 @@ export const CAPACITES = {
   journal: GERANTE,
   /* Voir le bandeau « Mode simulation » */
   simulation: GERANTE,
-  /* Décider du congé d'une personne qui n'a pas de manager actif */
+  /* Décider du congé d'une personne sans manager actif, ou dont le manager n'a pas répondu dans le délai */
   "conges.sans-manager": GERANTE,
+  /* Décider du congé de la gérante */
+  "conges.gerante": DIRIGEANTS,
 };
 
 /** Capacités ouvertes par une section supplémentaire (en plus des rubriques du même nom). */

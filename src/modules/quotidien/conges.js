@@ -8,7 +8,16 @@ import { esc, fr, todayIso, workDays } from "../../core/format.js";
 import { meCid, myReports, peut, scopeIds, teamView, vueMoi } from "../../core/permissions.js";
 import { S } from "../../core/state.js";
 import { coachName } from "../performance/service.js";
-import { congesADecider, lateRequest, leaveStatus, managerOf, permMax, rhs } from "./service.js";
+import {
+  activeManagerOf,
+  congesADecider,
+  joursDAttente,
+  lateRequest,
+  leaveStatus,
+  managerOf,
+  permMax,
+  rhs,
+} from "./service.js";
 import { pill } from "../../ui/badge.js";
 import { head } from "../../ui/page-header.js";
 
@@ -30,9 +39,11 @@ const jours = (n) => `${n} ${n > 1 ? "jours ouvrables" : "jour ouvrable"}`;
 /** Une demande à trancher : qui, quoi, quand, puis la réponse. */
 function carteDecision(l) {
   const nom = esc(coachName(l.cid)),
+    mg = activeManagerOf(l.cid),
+    relais = mg && mg.id !== meCid(),
     champ = `commentaire-${esc(l.id)}`;
   return `<li data-leave="${esc(l.id)}"><div><p class="titre"><b>${nom}</b> · ${esc(l.type)}${reserves(l)}</p>
-   <p class="small">${l.from === l.to ? `Le ${fr(l.from)}` : `Du ${fr(l.from)} au ${fr(l.to)}`} · ${l.heures ? `${esc(l.heures)} h` : jours(workDays(l.from, l.to))}${l.permission ? ` · ${esc(l.permission)}` : ""}</p>${l.motif ? `<p class="small muted">${esc(l.motif)}</p>` : ""}</div>
+   <p class="small">${l.from === l.to ? `Le ${fr(l.from)}` : `Du ${fr(l.from)} au ${fr(l.to)}`} · ${l.heures ? `${esc(l.heures)} h` : jours(workDays(l.from, l.to))}${l.permission ? ` · ${esc(l.permission)}` : ""}</p>${l.motif ? `<p class="small muted">${esc(l.motif)}</p>` : ""}${relais ? `<p class="small muted">Relais : ${esc(mg.nom)} n'a pas répondu depuis ${jours(joursDAttente(l))}.</p>` : ""}</div>
    <div class="reponse"><label for="${champ}">Commentaire <input id="${champ}" data-lcom></label>${l.type === "Arrêt maladie" ? '<label class="small coche"><input type="checkbox" data-ljus> certificat reçu</label>' : ""}<div class="row"><button type="button" class="btn" data-ldec="Approuvée" aria-label="Approuver la demande de ${nom}">Approuver</button><button type="button" class="btn ghost" data-ldec="Refusée" aria-label="Refuser la demande de ${nom}">Refuser</button><span class="small" data-lmsg role="status"></span></div></div></li>`;
 }
 export function vConges() {
@@ -42,7 +53,7 @@ export function vConges() {
     adm = !moi && S.live && peut("equipe.ecrire");
   let h = head(
     "Congés et absences",
-    "Le consultant dépose sa demande, la direction l'approuve ou la refuse. Les demandes approuvées apparaissent dans le planning de présence.",
+    `Le consultant dépose sa demande, son manager direct l'approuve ou la refuse. Sans réponse après ${jours(r.relaisConge)}, la gérante décide. Une demande décidée ne change plus. Les demandes approuvées apparaissent dans le planning de présence.`,
   );
   const aDecider = ro || moi ? [] : congesADecider().sort((a, b) => a.from.localeCompare(b.from));
   if (aDecider.length)
