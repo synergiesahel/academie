@@ -1,5 +1,10 @@
 # Journal des modifications
 
+## Un seul total à traiter (à paraître)
+
+- L'accueil et le menu affichent le même nombre d'éléments à traiter ; l'accueil précise « dont 4 en retard ». Jusqu'ici, l'accueil retirait les retards de son total.
+- La liste de l'accueil reprend toutes les actions que le menu compte en retard.
+
 ## 3.1.0 (comptabilité, achats et immobilisations)
 
 - Nouvel espace « Comptabilité », sept rubriques : Trésorerie, Achats, Factures, Immobilisations, Écritures, Résultat, Comptes.
