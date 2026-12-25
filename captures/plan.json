@@ -3434,5 +3434,218 @@
         "entiere": true
       }
     ]
+  },
+  "sous-actions-managers": {
+    "avant": "ca7241f",
+    "apres": "actions/sous-actions-managers",
+    "scenarios": [
+      {
+        "nom": "proposer-manager",
+        "role": "Senior Associate",
+        "url": "/actions",
+        "docs": [
+          {
+            "path": "actions/aC060",
+            "data": {
+              "id": "aC060",
+              "cid": "C06",
+              "week": "2026-12-21",
+              "titre": "Relire le rapport de mission",
+              "statut": "En cours",
+              "echeance": "2026-12-28",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "sousActions": {
+                "s1": {
+                  "titre": "Relire les annexes",
+                  "fait": true,
+                  "etat": "",
+                  "par": "",
+                  "at": "2026-12-21T08:00:00Z"
+                },
+                "s2": {
+                  "titre": "Vérifier les chiffres du tableau 3",
+                  "fait": false,
+                  "etat": "",
+                  "par": "",
+                  "at": "2026-12-22T08:00:00Z"
+                }
+              }
+            }
+          }
+        ],
+        "etapes": [
+          {
+            "choisir": [
+              "#afC",
+              "C06"
+            ]
+          }
+        ],
+        "apres": {
+          "etapes": [
+            {
+              "choisir": [
+                "#afC",
+                "C06"
+              ]
+            },
+            {
+              "clic": "tr[data-act='aC060'] .sous summary"
+            },
+            {
+              "ecrire": [
+                "tr[data-act='aC060'] [data-stitre]",
+                "Ajouter une synthèse d'une page"
+              ]
+            },
+            {
+              "clic": "tr[data-act='aC060'] [data-sadd]"
+            }
+          ]
+        },
+        "mesurer": [
+          ".sous .attente",
+          ".sous .case:not(:disabled)"
+        ],
+        "axe": true
+      },
+      {
+        "nom": "repondre-associate",
+        "role": "Associate",
+        "url": "/actions",
+        "docs": [
+          {
+            "path": "actions/aC060",
+            "data": {
+              "id": "aC060",
+              "cid": "C06",
+              "week": "2026-12-21",
+              "titre": "Relire le rapport de mission",
+              "statut": "En cours",
+              "echeance": "2026-12-28",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "sousActions": {
+                "s1": {
+                  "titre": "Relire les annexes",
+                  "fait": true,
+                  "etat": "",
+                  "par": "",
+                  "at": "2026-12-21T08:00:00Z"
+                },
+                "s2": {
+                  "titre": "Vérifier les chiffres du tableau 3",
+                  "fait": false,
+                  "etat": "",
+                  "par": "",
+                  "at": "2026-12-22T08:00:00Z"
+                }
+              }
+            }
+          },
+          {
+            "path": "notes/C06_C05",
+            "data": {
+              "cid": "C06",
+              "coach": "C05",
+              "items": {},
+              "sous": {
+                "aC060": {
+                  "m1": {
+                    "titre": "Ajouter une synthèse d'une page",
+                    "par": "Salma Démo",
+                    "at": "2026-12-23T08:00:00Z"
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "mesurer": [
+          ".a-decider li"
+        ],
+        "axe": true
+      },
+      {
+        "nom": "reponse-vue-manager",
+        "role": "Senior Associate",
+        "url": "/actions",
+        "cote": "apres",
+        "docs": [
+          {
+            "path": "actions/aC060",
+            "data": {
+              "id": "aC060",
+              "cid": "C06",
+              "week": "2026-12-21",
+              "titre": "Relire le rapport de mission",
+              "statut": "En cours",
+              "echeance": "2026-12-28",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "sousActions": {
+                "s1": {
+                  "titre": "Relire les annexes",
+                  "fait": true,
+                  "etat": "",
+                  "par": "",
+                  "at": "2026-12-21T08:00:00Z"
+                },
+                "s2": {
+                  "titre": "Vérifier les chiffres du tableau 3",
+                  "fait": false,
+                  "etat": "",
+                  "par": "",
+                  "at": "2026-12-22T08:00:00Z"
+                },
+                "m1": {
+                  "titre": "Ajouter une synthèse d'une page",
+                  "par": "Salma Démo",
+                  "at": "2026-12-23T08:00:00Z",
+                  "fait": false,
+                  "etat": "déclinée"
+                }
+              }
+            }
+          },
+          {
+            "path": "notes/C06_C05",
+            "data": {
+              "cid": "C06",
+              "coach": "C05",
+              "items": {},
+              "sous": {
+                "aC060": {
+                  "m1": {
+                    "titre": "Ajouter une synthèse d'une page",
+                    "par": "Salma Démo",
+                    "at": "2026-12-23T08:00:00Z"
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "etapes": [
+          {
+            "choisir": [
+              "#afC",
+              "C06"
+            ]
+          }
+        ],
+        "largeurs": [
+          1366
+        ],
+        "entiere": true
+      }
+    ]
   }
 }
