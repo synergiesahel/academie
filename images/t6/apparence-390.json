@@ -1,46 +1,22 @@
 {
   "Gérante · 390 px": {
     "rubriques": 42,
-    "ecarts": {
-      "/performance/evaluation?de=moi": {
-        "debordement": 140,
-        "cause": "table",
-        "ecarts": []
-      }
-    },
+    "ecarts": {},
     "erreurs": []
   },
   "Direction · 390 px": {
     "rubriques": 40,
-    "ecarts": {
-      "/performance/evaluation?de=moi": {
-        "debordement": 140,
-        "cause": "table",
-        "ecarts": []
-      }
-    },
+    "ecarts": {},
     "erreurs": []
   },
   "Responsable de bureau · 390 px": {
     "rubriques": 21,
-    "ecarts": {
-      "/performance/evaluation?de=moi": {
-        "debordement": 140,
-        "cause": "table",
-        "ecarts": []
-      }
-    },
+    "ecarts": {},
     "erreurs": []
   },
   "RH et support · 390 px": {
     "rubriques": 35,
-    "ecarts": {
-      "/performance/evaluation?de=moi": {
-        "debordement": 140,
-        "cause": "table",
-        "ecarts": []
-      }
-    },
+    "ecarts": {},
     "erreurs": []
   },
   "Senior Associate · 390 px": {
