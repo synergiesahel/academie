@@ -63,6 +63,7 @@ async function ouvrir(base, depot, sc, largeur) {
       const off = Number(u.searchParams.get("offset") || 0), lim = Number(u.searchParams.get("limit") || 1000);
       return json(r, Object.values(docs).slice(off, off + lim));
     }
+    if (sc.refus) return r.fulfill({ status: 403, contentType: "application/json", body: JSON.stringify({ code: "42501", message: "new row violates row-level security policy" }) });
     const c = JSON.parse(r.request().postData() || "{}"), p = c.path || vise;
     docs[p] = { path: p, data: c.data, updated_at: new Date(++h).toISOString() };
     return json(r, [docs[p]]);

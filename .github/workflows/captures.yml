@@ -68,6 +68,15 @@ jobs:
           done
           wait
           tail -n 1 sortie/"$LOT"/apparence-*.txt
+      - name: Messages après un enregistrement réussi ou refusé (tests/profils/confirmations.mjs)
+        if: always() && matrix.lot == 'e2'
+        env:
+          LOT: ${{ matrix.lot }}
+          PLAYWRIGHT_CORE: ${{ github.workspace }}/node_modules/playwright-core/index.mjs
+          CHROMIUM: /usr/bin/google-chrome
+        run: |
+          (cd apres && node tests/profils/confirmations.mjs "$GITHUB_WORKSPACE/sortie/$LOT/essais" > "$GITHUB_WORKSPACE/sortie/$LOT/confirmations.txt" 2>&1 || true)
+          cat sortie/"$LOT"/confirmations.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
