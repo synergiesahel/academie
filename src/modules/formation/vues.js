@@ -29,7 +29,13 @@ function ligneElement(e, st) {
             : "À faire",
     details = [
       e.code,
-      e.p === "Commun" ? "Tronc commun" : e.type === "Module toolkit" ? "Atelier interne" : "Formation en ligne",
+      e.type === "Module toolkit"
+        ? e.p === "Commun"
+          ? "Tronc commun, atelier interne"
+          : "Atelier interne"
+        : e.p === "Commun"
+          ? "Tronc commun"
+          : "Formation en ligne",
       typeof e.h === "number" ? `${nombre(e.h)} h` : "durée non indiquée",
       etat,
     ].filter(Boolean),
@@ -84,15 +90,17 @@ const TOOLKIT = {
     "Les ateliers Senior Associate, élargis à plusieurs projets : le budget au mois 5, l'arbitrage entre projets au mois 6, la réception d'un mandat au mois 9 et l'offre technique au mois 12.",
   ],
 };
+/** Atelier commun à tous les parcours, annoncé sous chaque présentation. */
+const TRONC_COMMUN = " Un atelier de procédures, commun à tous les parcours, s'y ajoute au mois 4.";
 export function vToolkits() {
   const t = S.track || pisteDe(S.team.find((x) => x.id === meCid())),
     mods = Object.values(TOOLKITS)
       .filter((m) => applies(PLANBY[m.code], t))
       .sort((a, b) => a.mois - b.mois);
-  let h = head(TOOLKIT[t][0], TOOLKIT[t][1], choixPiste(t, "data-track"));
+  let h = head(TOOLKIT[t][0], TOOLKIT[t][1] + TRONC_COMMUN, choixPiste(t, "data-track"));
   for (const md of mods) {
     const on = PLAN.filter((e) => e.m === md.mois && e.type === "Formation en ligne" && applies(e, t));
-    h += `<details class="mod" id="m-${md.code}" ${S.mod === md.code ? "open" : ""}><summary><span class="code">${md.code}</span><span class="t">${esc(md.t)}</span><span class="muted small">mois ${md.mois} · atelier ${md.h} h</span></summary><div class="modbody">
+    h += `<details class="mod" id="m-${md.code}" ${S.mod === md.code ? "open" : ""}><summary><span class="code">${md.code}</span><span class="t">${esc(md.t)}</span><span class="muted small">mois ${md.mois} · ${md.track === "Commun" ? "tronc commun, " : ""}atelier ${md.h} h</span></summary><div class="modbody">
      <div class="full"><div class="lbl">Objectif</div><p><b>${esc(md.obj)}</b></p></div>
      <div class="full"><div class="lbl">Contenus clés</div><p>${esc(md.cont)}</p></div>
      <div><div class="lbl">Cas pratique de l'atelier (fictif)</div><p>${esc(md.cas)}</p></div>
