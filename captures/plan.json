@@ -808,5 +808,132 @@
         ]
       }
     ]
+  },
+  "t9": {
+    "avant": "08c2030",
+    "apres": "parcours/t9-accueil-compact",
+    "scenarios": [
+      {
+        "nom": "accueil-gerante",
+        "role": "Gérante",
+        "url": "/accueil",
+        "mesurer": [
+          ".priorites > .liste-priorites > li",
+          "main > .top"
+        ]
+      },
+      {
+        "nom": "accueil-direction",
+        "role": "Direction",
+        "url": "/accueil",
+        "mesurer": [
+          ".priorites > .liste-priorites > li",
+          "main > .top"
+        ]
+      },
+      {
+        "nom": "accueil-bureau",
+        "role": "Responsable de bureau",
+        "url": "/accueil",
+        "mesurer": [
+          ".priorites > .liste-priorites > li",
+          "main > .top"
+        ]
+      },
+      {
+        "nom": "accueil-rh",
+        "role": "RH et support",
+        "url": "/accueil",
+        "mesurer": [
+          ".priorites > .liste-priorites > li",
+          "main > .top"
+        ]
+      },
+      {
+        "nom": "accueil-senior-associate",
+        "role": "Senior Associate",
+        "url": "/accueil",
+        "mesurer": [
+          ".priorites > .liste-priorites > li",
+          "main > .top"
+        ]
+      },
+      {
+        "nom": "accueil-associate",
+        "role": "Associate",
+        "url": "/accueil",
+        "mesurer": [
+          ".priorites > .liste-priorites > li",
+          "main > .top"
+        ]
+      },
+      {
+        "nom": "accueil-implementation",
+        "role": "Implementation Associate",
+        "url": "/accueil",
+        "mesurer": [
+          ".priorites > .liste-priorites > li",
+          "main > .top"
+        ]
+      },
+      {
+        "nom": "accueil-stagiaire",
+        "role": "Stagiaire",
+        "url": "/accueil",
+        "mesurer": [
+          ".priorites > .liste-priorites > li",
+          "main > .top"
+        ]
+      },
+      {
+        "nom": "accueil-largeurs",
+        "role": "Gérante",
+        "url": "/accueil",
+        "largeurs": [
+          900,
+          768
+        ],
+        "mesurer": [
+          ".priorites > .liste-priorites > li",
+          "main > .top"
+        ]
+      }
+    ]
+  },
+  "t10": {
+    "avant": "08c2030",
+    "apres": "parcours/t10-couleur-du-sens",
+    "scenarios": [
+      {
+        "nom": "accueil-gerante",
+        "role": "Gérante",
+        "url": "/accueil"
+      },
+      {
+        "nom": "accueil-associate",
+        "role": "Associate",
+        "url": "/accueil"
+      },
+      {
+        "nom": "tableau-gerante",
+        "role": "Gérante",
+        "url": "/tableau-de-bord"
+      },
+      {
+        "nom": "actions-gerante",
+        "role": "Gérante",
+        "url": "/actions"
+      },
+      {
+        "nom": "tresorerie-gerante",
+        "role": "Gérante",
+        "url": "/comptabilite/tresorerie"
+      },
+      {
+        "nom": "fiche-associate",
+        "role": "Associate",
+        "url": "/performance/fiche?de=C06"
+      }
+    ]
   }
 }
