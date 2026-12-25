@@ -9,10 +9,11 @@ import { S } from "../core/state.js";
 
 /* ---------- Sous-pages ----------
  * Chaque section h2 de #main devient une sous-page. Une seule sous-page est
- * affichée : on passe de l'une à l'autre par les onglets, les flèches de la
- * barre, le bouton « Suivant » en bas de page, les touches ← → ou un glissé
- * horizontal sur écran tactile. Aucune vue ne déroule toutes les sections
- * les unes sous les autres. Styles : styles/sous-pages.css. */
+ * affichée : on passe de l'une à l'autre par les onglets, les touches ← → ou
+ * un glissé horizontal sur écran tactile. Les flèches de la barre et le bouton
+ * « Suivant » en bas de page ne s'affichent que sur téléphone (860 px au plus).
+ * Aucune vue ne déroule toutes les sections les unes sous les autres.
+ * Styles : styles/sous-pages.css. */
 document.addEventListener(
   "click",
   (ev) => {
@@ -151,7 +152,7 @@ export function sectionize() {
     )
     .join(
       "",
-    )}</div><div class="subtabs-pas"><span class="subtabs-pos" aria-live="polite"></span><button type="button" class="subtabs-fl" data-pas="-1" aria-label="Sous-page précédente">${FLECHE_G}</button><button type="button" class="subtabs-fl" data-pas="1" aria-label="Sous-page suivante">${FLECHE_D}</button></div>`;
+    )}</div><div class="subtabs-pas"><button type="button" class="subtabs-fl" data-pas="-1" aria-label="Sous-page précédente">${FLECHE_G}</button><button type="button" class="subtabs-fl" data-pas="1" aria-label="Sous-page suivante">${FLECHE_D}</button></div>`;
   main.insertBefore(bar, main.querySelector("section.subsec"));
   main.classList.add("sub-one");
   const liste = bar.querySelector(".subtabs-liste");
@@ -169,7 +170,6 @@ export function sectionize() {
           behavior: "auto",
         });
     });
-    bar.querySelector(".subtabs-pos").textContent = `${sel + 1} / ${secs.length}`;
     main.querySelectorAll("[data-carrousel]").forEach((c) => c.maj && requestAnimationFrame(c.maj));
     bar.querySelector('[data-pas="-1"]').disabled = sel === 0;
     bar.querySelector('.subtabs-pas [data-pas="1"]').disabled = sel === secs.length - 1;
