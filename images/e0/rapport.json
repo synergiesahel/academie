@@ -78,10 +78,10 @@
   "vus": {
    ".tw.cartes tbody tr": {
     "nombre": 4,
-    "entiersAlEcran": 1,
+    "entiersAlEcran": 0,
     "premier": {
-     "top": 523,
-     "bottom": 838,
+     "top": 531,
+     "bottom": 845,
      "left": 24,
      "right": 366
     }
@@ -90,8 +90,8 @@
     "nombre": 4,
     "entiersAlEcran": 1,
     "premier": {
-     "top": 782,
-     "bottom": 822,
+     "top": 789,
+     "bottom": 829,
      "left": 40,
      "right": 113
     }
@@ -154,8 +154,8 @@
     "nombre": 5,
     "entiersAlEcran": 2,
     "premier": {
-     "top": 388,
-     "bottom": 486,
+     "top": 408,
+     "bottom": 506,
      "left": 306,
      "right": 1005
     }
@@ -164,8 +164,8 @@
     "nombre": 4,
     "entiersAlEcran": 4,
     "premier": {
-     "top": 398,
-     "bottom": 432,
+     "top": 418,
+     "bottom": 452,
      "left": 901,
      "right": 977
     }
@@ -216,8 +216,8 @@
     "nombre": 5,
     "entiersAlEcran": 2,
     "premier": {
-     "top": 426,
-     "bottom": 524,
+     "top": 446,
+     "bottom": 544,
      "left": 319,
      "right": 1311
     }
@@ -226,8 +226,8 @@
     "nombre": 4,
     "entiersAlEcran": 4,
     "premier": {
-     "top": 436,
-     "bottom": 470,
+     "top": 456,
+     "bottom": 490,
      "left": 1174,
      "right": 1251
     }
@@ -276,8 +276,8 @@
     "nombre": 5,
     "entiersAlEcran": 1,
     "premier": {
-     "top": 418,
-     "bottom": 767,
+     "top": 438,
+     "bottom": 787,
      "left": 24,
      "right": 366
     }
@@ -286,8 +286,8 @@
     "nombre": 4,
     "entiersAlEcran": 2,
     "premier": {
-     "top": 710,
-     "bottom": 751,
+     "top": 730,
+     "bottom": 771,
      "left": 40,
      "right": 126
     }
@@ -339,8 +339,8 @@
     "nombre": 5,
     "entiersAlEcran": 1,
     "premier": {
-     "top": 418,
-     "bottom": 767,
+     "top": 438,
+     "bottom": 787,
      "left": 24,
      "right": 366
     }
@@ -349,8 +349,8 @@
     "nombre": 4,
     "entiersAlEcran": 2,
     "premier": {
-     "top": 710,
-     "bottom": 751,
+     "top": 730,
+     "bottom": 771,
      "left": 40,
      "right": 126
     }
@@ -404,8 +404,8 @@
     "nombre": 5,
     "entiersAlEcran": 2,
     "premier": {
-     "top": 388,
-     "bottom": 486,
+     "top": 408,
+     "bottom": 506,
      "left": 306,
      "right": 1005
     }
@@ -414,8 +414,8 @@
     "nombre": 4,
     "entiersAlEcran": 4,
     "premier": {
-     "top": 398,
-     "bottom": 432,
+     "top": 418,
+     "bottom": 452,
      "left": 901,
      "right": 977
     }
@@ -466,8 +466,8 @@
     "nombre": 5,
     "entiersAlEcran": 2,
     "premier": {
-     "top": 426,
-     "bottom": 524,
+     "top": 446,
+     "bottom": 544,
      "left": 319,
      "right": 1311
     }
@@ -476,8 +476,8 @@
     "nombre": 4,
     "entiersAlEcran": 4,
     "premier": {
-     "top": 436,
-     "bottom": 470,
+     "top": 456,
+     "bottom": 490,
      "left": 1174,
      "right": 1251
     }
@@ -526,8 +526,8 @@
     "nombre": 5,
     "entiersAlEcran": 1,
     "premier": {
-     "top": 418,
-     "bottom": 767,
+     "top": 438,
+     "bottom": 787,
      "left": 24,
      "right": 366
     }
@@ -536,8 +536,8 @@
     "nombre": 4,
     "entiersAlEcran": 2,
     "premier": {
-     "top": 710,
-     "bottom": 751,
+     "top": 730,
+     "bottom": 771,
      "left": 40,
      "right": 126
     }
@@ -776,8 +776,8 @@
     "nombre": 16,
     "entiersAlEcran": 0,
     "premier": {
-     "top": 647,
-     "bottom": 931,
+     "top": 655,
+     "bottom": 939,
      "left": 24,
      "right": 366
     }
@@ -915,10 +915,10 @@
   "vus": {
    ".tw.cartes tbody tr": {
     "nombre": 5,
-    "entiersAlEcran": 1,
+    "entiersAlEcran": 0,
     "premier": {
-     "top": 516,
-     "bottom": 832,
+     "top": 531,
+     "bottom": 847,
      "left": 24,
      "right": 366
     }
@@ -927,8 +927,8 @@
     "nombre": 5,
     "entiersAlEcran": 1,
     "premier": {
-     "top": 776,
-     "bottom": 816,
+     "top": 791,
+     "bottom": 831,
      "left": 40,
      "right": 113
     }
@@ -938,7 +938,7 @@
     "entiersAlEcran": 3,
     "premier": {
      "top": 242,
-     "bottom": 265,
+     "bottom": 272,
      "left": 40,
      "right": 173
     }
@@ -1131,20 +1131,20 @@
     "nombre": 15,
     "entiersAlEcran": 0,
     "premier": {
-     "top": 641,
-     "bottom": 955,
+     "top": 651,
+     "bottom": 913,
      "left": 24,
      "right": 366
     }
    },
    ".tw.cartes button": {
-    "nombre": 15,
+    "nombre": 13,
     "entiersAlEcran": 0,
     "premier": {
-     "top": 899,
-     "bottom": 939,
+     "top": 1202,
+     "bottom": 1242,
      "left": 40,
-     "right": 140
+     "right": 122
     }
    },
    ".tile .v": {
@@ -1152,7 +1152,7 @@
     "entiersAlEcran": 4,
     "premier": {
      "top": 242,
-     "bottom": 265,
+     "bottom": 272,
      "left": 40,
      "right": 173
     }
@@ -1166,7 +1166,7 @@
   "adresse": "/comptabilite/tresorerie",
   "debordementPage": 0,
   "tableauxQuiDefilent": [
-   "tw 665/342"
+   "tw 647/342"
   ],
   "vus": {
    ".tw.cartes tbody tr": {
@@ -1233,7 +1233,7 @@
   "adresse": "/comptabilite/prestataires",
   "debordementPage": 0,
   "tableauxQuiDefilent": [
-   "tw 466/342"
+   "tw 501/342"
   ],
   "vus": {
    ".tw.cartes tbody tr": {
@@ -1275,8 +1275,8 @@
     "nombre": 4,
     "entiersAlEcran": 0,
     "premier": {
-     "top": -130,
-     "bottom": -107,
+     "top": -138,
+     "bottom": -108,
      "left": 40,
      "right": 173
     }
@@ -1465,8 +1465,8 @@
     "nombre": 5,
     "entiersAlEcran": 0,
     "premier": {
-     "top": 713,
-     "bottom": 992,
+     "top": 720,
+     "bottom": 999,
      "left": 24,
      "right": 366
     }
@@ -1475,8 +1475,8 @@
     "nombre": 5,
     "entiersAlEcran": 0,
     "premier": {
-     "top": 935,
-     "bottom": 976,
+     "top": 943,
+     "bottom": 983,
      "left": 40,
      "right": 113
     }
@@ -1537,8 +1537,8 @@
     "nombre": 5,
     "entiersAlEcran": 0,
     "premier": {
-     "top": 713,
-     "bottom": 992,
+     "top": 720,
+     "bottom": 999,
      "left": 24,
      "right": 366
     }
@@ -1547,8 +1547,8 @@
     "nombre": 5,
     "entiersAlEcran": 0,
     "premier": {
-     "top": 935,
-     "bottom": 976,
+     "top": 943,
+     "bottom": 983,
      "left": 40,
      "right": 113
     }
@@ -1749,8 +1749,8 @@
     "nombre": 5,
     "entiersAlEcran": 0,
     "premier": {
-     "top": 713,
-     "bottom": 992,
+     "top": 720,
+     "bottom": 999,
      "left": 24,
      "right": 366
     }
@@ -1759,8 +1759,8 @@
     "nombre": 5,
     "entiersAlEcran": 0,
     "premier": {
-     "top": 935,
-     "bottom": 976,
+     "top": 943,
+     "bottom": 983,
      "left": 40,
      "right": 113
     }
@@ -1961,8 +1961,8 @@
     "nombre": 5,
     "entiersAlEcran": 0,
     "premier": {
-     "top": 711,
-     "bottom": 990,
+     "top": 719,
+     "bottom": 998,
      "left": 24,
      "right": 366
     }
@@ -1971,8 +1971,8 @@
     "nombre": 5,
     "entiersAlEcran": 0,
     "premier": {
-     "top": 934,
-     "bottom": 974,
+     "top": 941,
+     "bottom": 982,
      "left": 40,
      "right": 113
     }
@@ -2023,126 +2023,6 @@
   "erreurs": []
  },
  {
-  "nom": "resultat-entier-1047-apres.png",
-  "role": "Gérante",
-  "adresse": "/comptabilite/resultat",
-  "debordementPage": 0,
-  "tableauxQuiDefilent": [],
-  "vus": {
-   ".tw.cartes tbody tr": {
-    "nombre": 0,
-    "entiersAlEcran": 0,
-    "premier": null
-   },
-   ".tw.cartes button": {
-    "nombre": 0,
-    "entiersAlEcran": 0,
-    "premier": null
-   },
-   ".tile .v": {
-    "nombre": 3,
-    "entiersAlEcran": 3,
-    "premier": {
-     "top": 246,
-     "bottom": 278,
-     "left": 324,
-     "right": 513
-    }
-   }
-  },
-  "erreurs": []
- },
- {
-  "nom": "resultat-entier-1047-avant.png",
-  "role": "Gérante",
-  "adresse": "/comptabilite/resultat",
-  "debordementPage": 0,
-  "tableauxQuiDefilent": [],
-  "vus": {
-   ".tw.cartes tbody tr": {
-    "nombre": 0,
-    "entiersAlEcran": 0,
-    "premier": null
-   },
-   ".tw.cartes button": {
-    "nombre": 0,
-    "entiersAlEcran": 0,
-    "premier": null
-   },
-   ".tile .v": {
-    "nombre": 3,
-    "entiersAlEcran": 3,
-    "premier": {
-     "top": 246,
-     "bottom": 276,
-     "left": 324,
-     "right": 513
-    }
-   }
-  },
-  "erreurs": []
- },
- {
-  "nom": "resultat-entier-390-apres.png",
-  "role": "Gérante",
-  "adresse": "/comptabilite/resultat",
-  "debordementPage": 0,
-  "tableauxQuiDefilent": [],
-  "vus": {
-   ".tw.cartes tbody tr": {
-    "nombre": 0,
-    "entiersAlEcran": 0,
-    "premier": null
-   },
-   ".tw.cartes button": {
-    "nombre": 0,
-    "entiersAlEcran": 0,
-    "premier": null
-   },
-   ".tile .v": {
-    "nombre": 3,
-    "entiersAlEcran": 3,
-    "premier": {
-     "top": 242,
-     "bottom": 265,
-     "left": 40,
-     "right": 173
-    }
-   }
-  },
-  "erreurs": []
- },
- {
-  "nom": "resultat-entier-390-avant.png",
-  "role": "Gérante",
-  "adresse": "/comptabilite/resultat",
-  "debordementPage": 0,
-  "tableauxQuiDefilent": [],
-  "vus": {
-   ".tw.cartes tbody tr": {
-    "nombre": 0,
-    "entiersAlEcran": 0,
-    "premier": null
-   },
-   ".tw.cartes button": {
-    "nombre": 0,
-    "entiersAlEcran": 0,
-    "premier": null
-   },
-   ".tile .v": {
-    "nombre": 3,
-    "entiersAlEcran": 3,
-    "premier": {
-     "top": 242,
-     "bottom": 264,
-     "left": 40,
-     "right": 173
-    }
-   }
-  },
-  "erreurs": []
- },
- {
   "nom": "tresorerie-entier-1047-apres.png",
   "role": "Gérante",
   "adresse": "/comptabilite/tresorerie",
@@ -2164,7 +2044,7 @@
     "entiersAlEcran": 4,
     "premier": {
      "top": 246,
-     "bottom": 268,
+     "bottom": 276,
      "left": 324,
      "right": 454
     }
@@ -2226,7 +2106,7 @@
     "entiersAlEcran": 4,
     "premier": {
      "top": 242,
-     "bottom": 265,
+     "bottom": 272,
      "left": 40,
      "right": 173
     }
@@ -2262,6 +2142,43 @@
      "left": 40,
      "right": 173
     }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "valider-tresorerie-entier-390-apres.png",
+  "role": "Gérante",
+  "adresse": "/comptabilite/tresorerie",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".tw.cartes tbody tr": {
+    "nombre": 2,
+    "entiersAlEcran": 0,
+    "premier": {
+     "top": 546,
+     "bottom": 879,
+     "left": 24,
+     "right": 366
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "valider-tresorerie-entier-390-avant.png",
+  "role": "Gérante",
+  "adresse": "/comptabilite/tresorerie",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 552/342"
+  ],
+  "vus": {
+   ".tw.cartes tbody tr": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
    }
   },
   "erreurs": []
