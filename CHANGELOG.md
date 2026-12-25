@@ -3,6 +3,7 @@
 ## « Mon espace » complet (à paraître)
 
 - Gérante, Direction, RH et support, et Responsable de bureau trouvent aussi dans « Mon espace » leurs congés, leur présence et leur évaluation, limités à eux-mêmes ; « Mes actions » suit la même règle. L'adresse porte `?de=moi`.
+- Sur téléphone, les notes de la fiche d'évaluation se remplissent en cartes, sans sortir de l'écran.
 - « Équipe » et « Pilotage » gardent les vues de toute l'équipe.
 
 ## Congés : les demandes à décider en tête (à paraître)
