@@ -53,7 +53,7 @@ backup/                  sauvegarde du 19 décembre 2026 (schéma, page d'origin
 
 Le noyau ne charge que ce qu'il faut pour le menu et l'écran de connexion. Chaque groupe de rubriques est un module chargé à la première visite d'une de ses rubriques (`config/navigation.js`, objet `MODULES`). Les services (`service.js`) contiennent les règles dont le menu a besoin (compteurs, demandes à traiter) ; ils font partie du chargement initial.
 
-Une rubrique a une adresse lisible, par exemple `/conges` ou `/administration/acces`. Les anciennes adresses en `#conges` restent reconnues et sont converties. La personne ouverte dans une fiche, un contrat ou un bulletin s'ajoute à l'adresse (`?de=C05`). GitHub Pages sert `404.html`, copie de `index.html`, pour une adresse de rubrique ouverte directement.
+Une rubrique a une adresse lisible, par exemple `/conges` ou `/administration/acces`. Les anciennes adresses en `#conges` restent reconnues et sont converties. La personne ouverte dans une fiche, un contrat ou un bulletin s'ajoute à l'adresse (`?de=C05`). Une rubrique d'équipe ouverte depuis « Mon espace » par qui voit toute l'équipe porte `?de=moi` et se limite à la personne connectée. GitHub Pages sert `404.html`, copie de `index.html`, pour une adresse de rubrique ouverte directement.
 
 ## Ajouter une rubrique
 

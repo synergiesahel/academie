@@ -222,6 +222,12 @@ export const SELECTION = {
   immobilisations: "immoSel",
 };
 
+/**
+ * Rubriques ouvertes aussi dans « Mon espace » par qui voit toute l'équipe, filtrées sur
+ * soi-même : l'adresse porte alors ?de=moi au lieu d'un code.
+ */
+export const VUES_MOI = ["actions", "conges", "presence", "evaluation"];
+
 /** Élément désigné par l'adresse courante, ou "". */
 export function selectionOfLocation(loc = location) {
   return new URLSearchParams(loc.search).get("de") || "";

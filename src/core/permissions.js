@@ -64,6 +64,10 @@ export function viewAllowed(k) {
   if (VUES_PERSONNELLES.includes(k) && meCid()) return true;
   return teamView(k);
 }
+/** La rubrique est ouverte depuis « Mon espace » par une personne qui voit toute l'équipe. */
+export function vueMoi(v) {
+  return S.moi === v && teamView("tableau") && !!meCid();
+}
 export function myReports() {
   const me = meCid();
   return me ? S.team.filter((x) => x.coach === me && x.id !== me) : [];

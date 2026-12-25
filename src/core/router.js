@@ -4,11 +4,19 @@
  * #main puis branche les gestionnaires d'événements. Une rubrique a une
  * adresse lisible (config/navigation.js), avec l'élément ouvert.
  */
-import { adresseDe, CHEMINS, SELECTION, selectionOfLocation, viewOfLocation } from "../config/navigation.js";
+import {
+  adresseDe,
+  CHEMINS,
+  pathOf,
+  SELECTION,
+  selectionOfLocation,
+  viewOfLocation,
+  VUES_MOI,
+} from "../config/navigation.js";
 import { $ } from "./dom.js";
 import { messageChargementRubrique } from "./errors.js";
 import { fr, sit } from "./format.js";
-import { homeView, meCid, peut, roleNow, viewAllowed } from "./permissions.js";
+import { homeView, meCid, peut, roleNow, viewAllowed, vueMoi } from "./permissions.js";
 import { PLAN_INDEX } from "./plan-index.js";
 import { ORDRE_LIAISONS, loadView, registerBinder, runBinders, viewFn } from "./registry.js";
 import { S } from "./state.js";
@@ -17,8 +25,9 @@ import { staleChip } from "../ui/stale-chip.js";
 import { paginate } from "../ui/table.js";
 import { sectionize } from "../ui/tabs.js";
 
-export function go(v, sel) {
+export function go(v, sel, { moi = false } = {}) {
   if (!viewAllowed(v)) v = homeView();
+  S.moi = moi && VUES_MOI.includes(v) ? v : "";
   S.view = v;
   if (sel) S.sel = sel;
   if (sel && SELECTION[v]) S[SELECTION[v]] = sel;
@@ -33,7 +42,7 @@ export function go(v, sel) {
 let nouvelleEtape = false;
 function suivreAdresse() {
   const k = SELECTION[S.view],
-    a = adresseDe(S.view, k && S[k]),
+    a = vueMoi(S.view) ? pathOf(S.view) + "?de=moi" : adresseDe(S.view, k && S[k]),
     ici = location.pathname + location.search,
     /* Une autre personne choisie dans la même rubrique compte aussi pour une étape. */
     autre = location.pathname === a.split("?")[0] && !!location.search && a.includes("?");
@@ -50,7 +59,8 @@ export function lireAdresse() {
   S.view = v;
   const k = SELECTION[v],
     de = selectionOfLocation();
-  if (!k) return;
+  S.moi = de === "moi" && VUES_MOI.includes(v) ? v : "";
+  if (!k || S.moi) return;
   if (de) S[k] = de;
   else if (v === "renouvellement") S.rnPers = null;
   if (v === "paie") S.pdraft = null;

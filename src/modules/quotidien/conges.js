@@ -5,7 +5,7 @@
  */
 import { PERMS } from "../../config/constants.js";
 import { esc, fr, todayIso, workDays } from "../../core/format.js";
-import { meCid, myReports, peut, scopeIds, teamView } from "../../core/permissions.js";
+import { meCid, myReports, peut, scopeIds, teamView, vueMoi } from "../../core/permissions.js";
 import { S } from "../../core/state.js";
 import { coachName } from "../performance/service.js";
 import { congesADecider, lateRequest, leaveStatus, managerOf, permMax, rhs } from "./service.js";
@@ -37,13 +37,14 @@ function carteDecision(l) {
 }
 export function vConges() {
   const r = rhs(),
+    moi = vueMoi("conges"),
     ro = !S.live || S.canWrite === false,
-    adm = S.live && peut("equipe.ecrire");
+    adm = !moi && S.live && peut("equipe.ecrire");
   let h = head(
     "Congés et absences",
     "Le consultant dépose sa demande, la direction l'approuve ou la refuse. Les demandes approuvées apparaissent dans le planning de présence.",
   );
-  const aDecider = ro ? [] : congesADecider().sort((a, b) => a.from.localeCompare(b.from));
+  const aDecider = ro || moi ? [] : congesADecider().sort((a, b) => a.from.localeCompare(b.from));
   if (aDecider.length)
     h += `<section class="panel a-decider" aria-labelledby="lDecT"><h3 id="lDecT">À décider (${aDecider.length})</h3><ul>${aDecider.map(carteDecision).join("")}</ul></section>`;
   let formulaire = "";
@@ -58,15 +59,15 @@ export function vConges() {
    <label class="row small urgence"><input type="checkbox" id="lU"> urgence (régularisation, art. 11)</label>
    <div class="row"><button type="button" class="btn" id="lSave">Envoyer</button><span class="small" id="lMsg"></span></div>
    <p class="small muted" style="margin:14px 0 0">Règlement intérieur, art. 11 : permission ou autorisation d'absence demandée par écrit au moins 48 heures à l'avance, avec justificatifs ; arrêt maladie justifié par certificat médical sous 48 heures ; en urgence, information immédiate puis demande écrite au plus tard au retour. Les demandes sont visibles de l'équipe : n'indiquez jamais de diagnostic, le certificat se remet à la direction.</p></div>`;
-  const tvc = adm || teamView("tableau"),
-    scL = scopeIds(),
+  const tvc = !moi && (adm || teamView("tableau")),
+    scL = moi ? [meCid()] : scopeIds(),
     statut = STATUTS.includes(S.lfS) ? S.lfS : "",
     visibles = S.leaves.filter((l) => (tvc || scL.includes(l.cid)) && !aDecider.includes(l)),
     L = visibles
       .filter((l) => !statut || leaveStatus(l) === statut)
       .sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
   /* Qui administre ou encadre voit d'abord les demandes ; les autres, le formulaire. */
-  const encadre = adm || myReports().length > 0;
+  const encadre = !moi && (adm || myReports().length > 0);
   if (!encadre) h += formulaire;
   h += `<h2>${aDecider.length ? "Autres demandes" : "Demandes"}</h2>${visibles.length ? `<div class="toolbar"><label class="small">Statut <select id="lfS"><option value="">Tous</option>${STATUTS.map((x) => `<option value="${x}" ${statut === x ? "selected" : ""}>${x}</option>`).join("")}</select></label></div>` : ""}${
     L.length

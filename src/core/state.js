@@ -24,6 +24,8 @@ export const S = {
   rh: {},
   week: null,
   csel: null,
+  /** Rubrique d'équipe ouverte depuis « Mon espace », filtrée sur soi-même (vueMoi). */
+  moi: "",
   /** Filtre par statut de la liste des congés. */
   lfS: "",
   /** Personne ouverte dans Renouvellements, liste « Tout appliquer » à confirmer. */

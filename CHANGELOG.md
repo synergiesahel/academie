@@ -1,5 +1,10 @@
 # Journal des modifications
 
+## « Mon espace » complet (à paraître)
+
+- Gérante, Direction, RH et support, et Responsable de bureau trouvent aussi dans « Mon espace » leurs congés, leur présence et leur évaluation, limités à eux-mêmes ; « Mes actions » suit la même règle. L'adresse porte `?de=moi`.
+- « Équipe » et « Pilotage » gardent les vues de toute l'équipe.
+
 ## Congés : les demandes à décider en tête (à paraître)
 
 - Un bloc « À décider », au-dessus des onglets, réunit les demandes que la personne connectée peut trancher, avec le commentaire et les deux réponses. Une demande décidée quitte aussitôt le bloc.

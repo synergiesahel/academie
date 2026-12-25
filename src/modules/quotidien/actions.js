@@ -8,7 +8,7 @@ import { BUREAUX } from "../../config/constants.js";
 import { patchDoc, selfPatch } from "../../core/data.js";
 import { $ } from "../../core/dom.js";
 import { addDays, esc, fr, monday, pct, semaine, todayIso } from "../../core/format.js";
-import { canEditFor, meCid, peut, scopeIds, teamView, uidOf } from "../../core/permissions.js";
+import { canEditFor, meCid, peut, scopeIds, teamView, uidOf, vueMoi } from "../../core/permissions.js";
 import { render } from "../../core/router.js";
 import { S } from "../../core/state.js";
 import { coachName, feu } from "../performance/service.js";
@@ -38,10 +38,11 @@ export function vActions() {
   const RO0 = !S.live || S.canWrite === false,
     ro = RO0 || !(peut("equipe.ecrire") || meCid()),
     t = todayIso();
-  const tva = teamView("actions"),
+  const moi = vueMoi("actions"),
+    tva = !moi && teamView("actions"),
     fb = tva ? S.afB || "" : "",
     fs = S.afS || "",
-    sc = scopeIds(),
+    sc = moi ? [meCid()] : scopeIds(),
     fc = tva ? S.afC || "" : sc.includes(S.afC) ? S.afC : sc.length > 1 ? "" : meCid() || "";
   const late = (a) => actionEnRetard(a, t),
     limite = (a) => a.echeance || addDays(a.week, 4);
@@ -75,7 +76,7 @@ export function vActions() {
   if (!ro)
     suite += `<h2>Nouvelle action</h2><div class="panel"><div class="champs">
     <label>Personne <select id="naC">${S.team
-      .filter((c) => peut("equipe.ecrire") || c.id === meCid())
+      .filter((c) => (!moi && peut("equipe.ecrire")) || c.id === meCid())
       .map((c) => `<option value="${esc(c.id)}" ${c.id === (fc || meCid()) ? "selected" : ""}>${esc(c.nom)}</option>`)
       .join("")}</select></label>
     <label>Priorité <select id="naP"><option>Normale</option><option>Haute</option><option>Basse</option></select></label>
