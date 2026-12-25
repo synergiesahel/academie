@@ -1,0 +1,723 @@
+[
+ {
+  "nom": "conges-associate-1047-apres.png",
+  "role": "Associate",
+  "adresse": "/conges",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".a-decider li": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 251,
+     "bottom": 395,
+     "left": 328,
+     "right": 983
+    }
+   },
+   "[data-ldec]": {
+    "nombre": 2,
+    "entiersAlEcran": 2,
+    "premier": {
+     "top": 339,
+     "bottom": 381,
+     "left": 603,
+     "right": 709
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "conges-associate-1047-avant.png",
+  "role": "Associate",
+  "adresse": "/conges",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".a-decider li": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-ldec]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "conges-associate-1366-apres.png",
+  "role": "Associate",
+  "adresse": "/conges",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".a-decider li": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 288,
+     "bottom": 432,
+     "left": 341,
+     "right": 1289
+    }
+   },
+   "[data-ldec]": {
+    "nombre": 2,
+    "entiersAlEcran": 2,
+    "premier": {
+     "top": 376,
+     "bottom": 418,
+     "left": 909,
+     "right": 1015
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "conges-associate-1366-avant.png",
+  "role": "Associate",
+  "adresse": "/conges",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".a-decider li": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-ldec]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "conges-associate-390-apres.png",
+  "role": "Associate",
+  "adresse": "/conges",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 617/342"
+  ],
+  "vus": {
+   ".a-decider li": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 249,
+     "bottom": 477,
+     "left": 46,
+     "right": 344
+    }
+   },
+   "[data-ldec]": {
+    "nombre": 2,
+    "entiersAlEcran": 2,
+    "premier": {
+     "top": 421,
+     "bottom": 463,
+     "left": 46,
+     "right": 185
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "conges-associate-390-avant.png",
+  "role": "Associate",
+  "adresse": "/conges",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".a-decider li": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-ldec]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "conges-direction-1047-apres.png",
+  "role": "Direction",
+  "adresse": "/conges",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   "[data-ldec]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "conges-direction-1047-avant.png",
+  "role": "Direction",
+  "adresse": "/conges",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   "[data-ldec]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "conges-direction-1366-apres.png",
+  "role": "Direction",
+  "adresse": "/conges",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   "[data-ldec]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "conges-direction-1366-avant.png",
+  "role": "Direction",
+  "adresse": "/conges",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   "[data-ldec]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "conges-direction-390-apres.png",
+  "role": "Direction",
+  "adresse": "/conges",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 684/342"
+  ],
+  "vus": {
+   "[data-ldec]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "conges-direction-390-avant.png",
+  "role": "Direction",
+  "adresse": "/conges",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 684/342"
+  ],
+  "vus": {
+   "[data-ldec]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "conges-gerante-1047-apres.png",
+  "role": "Gérante",
+  "adresse": "/conges",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".a-decider li": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 251,
+     "bottom": 395,
+     "left": 328,
+     "right": 983
+    }
+   },
+   "[data-ldec]": {
+    "nombre": 2,
+    "entiersAlEcran": 2,
+    "premier": {
+     "top": 339,
+     "bottom": 381,
+     "left": 603,
+     "right": 709
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "conges-gerante-1047-avant.png",
+  "role": "Gérante",
+  "adresse": "/conges",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 753/699"
+  ],
+  "vus": {
+   ".a-decider li": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-ldec]": {
+    "nombre": 2,
+    "entiersAlEcran": 0,
+    "premier": {
+     "top": 931,
+     "bottom": 965,
+     "left": 855,
+     "right": 946
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "conges-gerante-1366-apres.png",
+  "role": "Gérante",
+  "adresse": "/conges",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".a-decider li": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 288,
+     "bottom": 432,
+     "left": 341,
+     "right": 1289
+    }
+   },
+   "[data-ldec]": {
+    "nombre": 2,
+    "entiersAlEcran": 2,
+    "premier": {
+     "top": 376,
+     "bottom": 418,
+     "left": 909,
+     "right": 1015
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "conges-gerante-1366-avant.png",
+  "role": "Gérante",
+  "adresse": "/conges",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".a-decider li": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-ldec]": {
+    "nombre": 2,
+    "entiersAlEcran": 2,
+    "premier": {
+     "top": 784,
+     "bottom": 819,
+     "left": 1194,
+     "right": 1285
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "conges-gerante-390-apres.png",
+  "role": "Gérante",
+  "adresse": "/conges",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 684/342"
+  ],
+  "vus": {
+   ".a-decider li": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 249,
+     "bottom": 477,
+     "left": 46,
+     "right": 344
+    }
+   },
+   "[data-ldec]": {
+    "nombre": 2,
+    "entiersAlEcran": 2,
+    "premier": {
+     "top": 421,
+     "bottom": 463,
+     "left": 46,
+     "right": 185
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "conges-gerante-390-avant.png",
+  "role": "Gérante",
+  "adresse": "/conges",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 753/342"
+  ],
+  "vus": {
+   ".a-decider li": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-ldec]": {
+    "nombre": 2,
+    "entiersAlEcran": 0,
+    "premier": {
+     "top": 929,
+     "bottom": 963,
+     "left": 216,
+     "right": 307
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "conges-responsable-1047-apres.png",
+  "role": "Responsable de bureau",
+  "adresse": "/conges",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".a-decider li": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 251,
+     "bottom": 395,
+     "left": 328,
+     "right": 983
+    }
+   },
+   "[data-ldec]": {
+    "nombre": 2,
+    "entiersAlEcran": 2,
+    "premier": {
+     "top": 339,
+     "bottom": 381,
+     "left": 603,
+     "right": 709
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "conges-responsable-1047-avant.png",
+  "role": "Responsable de bureau",
+  "adresse": "/conges",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".a-decider li": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-ldec]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "conges-responsable-1366-apres.png",
+  "role": "Responsable de bureau",
+  "adresse": "/conges",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".a-decider li": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 288,
+     "bottom": 432,
+     "left": 341,
+     "right": 1289
+    }
+   },
+   "[data-ldec]": {
+    "nombre": 2,
+    "entiersAlEcran": 2,
+    "premier": {
+     "top": 376,
+     "bottom": 418,
+     "left": 909,
+     "right": 1015
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "conges-responsable-1366-avant.png",
+  "role": "Responsable de bureau",
+  "adresse": "/conges",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".a-decider li": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-ldec]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "conges-responsable-390-apres.png",
+  "role": "Responsable de bureau",
+  "adresse": "/conges",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 654/342"
+  ],
+  "vus": {
+   ".a-decider li": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 249,
+     "bottom": 477,
+     "left": 46,
+     "right": 344
+    }
+   },
+   "[data-ldec]": {
+    "nombre": 2,
+    "entiersAlEcran": 2,
+    "premier": {
+     "top": 421,
+     "bottom": 463,
+     "left": 46,
+     "right": 185
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "conges-responsable-390-avant.png",
+  "role": "Responsable de bureau",
+  "adresse": "/conges",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".a-decider li": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-ldec]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "conges-senior-associate-1047-apres.png",
+  "role": "Senior Associate",
+  "adresse": "/conges",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".a-decider li": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 250,
+     "bottom": 394,
+     "left": 328,
+     "right": 983
+    }
+   },
+   "[data-ldec]": {
+    "nombre": 2,
+    "entiersAlEcran": 2,
+    "premier": {
+     "top": 338,
+     "bottom": 380,
+     "left": 603,
+     "right": 709
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "conges-senior-associate-1047-avant.png",
+  "role": "Senior Associate",
+  "adresse": "/conges",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".a-decider li": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-ldec]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "conges-senior-associate-1366-apres.png",
+  "role": "Senior Associate",
+  "adresse": "/conges",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".a-decider li": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 288,
+     "bottom": 432,
+     "left": 341,
+     "right": 1289
+    }
+   },
+   "[data-ldec]": {
+    "nombre": 2,
+    "entiersAlEcran": 2,
+    "premier": {
+     "top": 376,
+     "bottom": 418,
+     "left": 909,
+     "right": 1015
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "conges-senior-associate-1366-avant.png",
+  "role": "Senior Associate",
+  "adresse": "/conges",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".a-decider li": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-ldec]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "conges-senior-associate-390-apres.png",
+  "role": "Senior Associate",
+  "adresse": "/conges",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 617/342"
+  ],
+  "vus": {
+   ".a-decider li": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 248,
+     "bottom": 476,
+     "left": 46,
+     "right": 344
+    }
+   },
+   "[data-ldec]": {
+    "nombre": 2,
+    "entiersAlEcran": 2,
+    "premier": {
+     "top": 420,
+     "bottom": 462,
+     "left": 46,
+     "right": 185
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "conges-senior-associate-390-avant.png",
+  "role": "Senior Associate",
+  "adresse": "/conges",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".a-decider li": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-ldec]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ }
+]

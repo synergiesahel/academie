@@ -1,0 +1,480 @@
+[
+ {
+  "nom": "accueil-gerante-1366-apres.png",
+  "role": "Gérante",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "accueil-gerante-1366-avant.png",
+  "role": "Gérante",
+  "adresse": "/accueil",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "decider-gerante-1047-apres.png",
+  "role": "Gérante",
+  "adresse": "/talents/renouvellements?de=C11",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   "#rnChoisie": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 202,
+     "bottom": 458,
+     "left": 306,
+     "right": 1005
+    }
+   },
+   "[data-rnok='C11']": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 351,
+     "bottom": 385,
+     "left": 780,
+     "right": 848
+    }
+   },
+   "[data-rnno='C11']": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 351,
+     "bottom": 385,
+     "left": 858,
+     "right": 942
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "decider-gerante-1047-avant.png",
+  "role": "Gérante",
+  "adresse": "/talents/fins-de-contrat",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   "#rnChoisie": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-rnok='C11']": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-rnno='C11']": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "decider-gerante-1366-apres.png",
+  "role": "Gérante",
+  "adresse": "/talents/renouvellements?de=C11",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   "#rnChoisie": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 240,
+     "bottom": 452,
+     "left": 319,
+     "right": 1311
+    }
+   },
+   "[data-rnok='C11']": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 389,
+     "bottom": 423,
+     "left": 912,
+     "right": 980
+    }
+   },
+   "[data-rnno='C11']": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 389,
+     "bottom": 423,
+     "left": 990,
+     "right": 1074
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "decider-gerante-1366-avant.png",
+  "role": "Gérante",
+  "adresse": "/talents/fins-de-contrat",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   "#rnChoisie": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-rnok='C11']": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-rnno='C11']": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "decider-gerante-390-apres.png",
+  "role": "Gérante",
+  "adresse": "/talents/renouvellements?de=C11",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 546/298",
+   "tw 546/342"
+  ],
+  "vus": {
+   "#rnChoisie": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 200,
+     "bottom": 531,
+     "left": 24,
+     "right": 366
+    }
+   },
+   "[data-rnok='C11']": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 349,
+     "bottom": 383,
+     "left": 243,
+     "right": 311
+    }
+   },
+   "[data-rnno='C11']": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 393,
+     "bottom": 428,
+     "left": 243,
+     "right": 328
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "decider-gerante-390-avant.png",
+  "role": "Gérante",
+  "adresse": "/talents/fins-de-contrat",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   "#rnChoisie": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-rnok='C11']": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "[data-rnno='C11']": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "fins-direction-1047-apres.png",
+  "role": "Direction",
+  "adresse": "/talents/fins-de-contrat",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "fins-direction-1047-avant.png",
+  "role": "Direction",
+  "adresse": "/talents/fins-de-contrat",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "fins-direction-1366-apres.png",
+  "role": "Direction",
+  "adresse": "/talents/fins-de-contrat",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "fins-direction-1366-avant.png",
+  "role": "Direction",
+  "adresse": "/talents/fins-de-contrat",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "fins-direction-390-apres.png",
+  "role": "Direction",
+  "adresse": "/talents/fins-de-contrat",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "fins-direction-390-avant.png",
+  "role": "Direction",
+  "adresse": "/talents/fins-de-contrat",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "fins-rh-1047-apres.png",
+  "role": "RH et support",
+  "adresse": "/talents/fins-de-contrat",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "fins-rh-1047-avant.png",
+  "role": "RH et support",
+  "adresse": "/talents/fins-de-contrat",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "fins-rh-1366-apres.png",
+  "role": "RH et support",
+  "adresse": "/talents/fins-de-contrat",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "fins-rh-1366-avant.png",
+  "role": "RH et support",
+  "adresse": "/talents/fins-de-contrat",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "fins-rh-390-apres.png",
+  "role": "RH et support",
+  "adresse": "/talents/fins-de-contrat",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "fins-rh-390-avant.png",
+  "role": "RH et support",
+  "adresse": "/talents/fins-de-contrat",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "tout-appliquer-direction-1047-apres.png",
+  "role": "Direction",
+  "adresse": "/talents/renouvellements",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   "#rnConf": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 483,
+     "bottom": 898,
+     "left": 306,
+     "right": 1005
+    }
+   },
+   "#rnOui": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 836,
+     "bottom": 878,
+     "left": 328,
+     "right": 430
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "tout-appliquer-direction-1047-avant.png",
+  "role": "Direction",
+  "adresse": "/talents/renouvellements",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   "#rnConf": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "#rnOui": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "tout-appliquer-direction-1366-apres.png",
+  "role": "Direction",
+  "adresse": "/talents/renouvellements",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   "#rnConf": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 457,
+     "bottom": 872,
+     "left": 319,
+     "right": 1311
+    }
+   },
+   "#rnOui": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 810,
+     "bottom": 852,
+     "left": 341,
+     "right": 443
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "tout-appliquer-direction-1366-avant.png",
+  "role": "Direction",
+  "adresse": "/talents/renouvellements",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   "#rnConf": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "#rnOui": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "tout-appliquer-direction-390-apres.png",
+  "role": "Direction",
+  "adresse": "/talents/renouvellements",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 546/342"
+  ],
+  "vus": {
+   "#rnConf": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 150,
+     "bottom": 844,
+     "left": 24,
+     "right": 366
+    }
+   },
+   "#rnOui": {
+    "nombre": 1,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 782,
+     "bottom": 824,
+     "left": 46,
+     "right": 148
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "tout-appliquer-direction-390-avant.png",
+  "role": "Direction",
+  "adresse": "/talents/renouvellements",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 609/342"
+  ],
+  "vus": {
+   "#rnConf": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   "#rnOui": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ }
+]
