@@ -10,6 +10,7 @@ import { S } from "../../core/state.js";
 import { payables } from "../documents/service.js";
 import { qc } from "../performance/service.js";
 import { actionEnRetard } from "./retards.js";
+import { proposees } from "./sous-actions.js";
 import { candCurrent, candFeu } from "../talents/service.js";
 
 export function todo() {
@@ -126,6 +127,11 @@ export function connexionsARelier() {
 export function mesActionsEnRetard() {
   const me = meCid();
   return me ? S.actions.filter((a) => a.cid === me && actionEnRetard(a)) : [];
+}
+/** Sous-actions proposées à la personne connectée, sans réponse : [{ a, x }]. */
+export function mesPropositions() {
+  const me = meCid();
+  return me ? S.actions.filter((a) => a.cid === me).flatMap((a) => proposees(a).map((x) => ({ a, x }))) : [];
 }
 export function lateRequest(l) {
   return (

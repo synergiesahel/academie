@@ -1,8 +1,12 @@
 # Journal des modifications
 
-## Procédures (à paraître)
+## Sous-actions (à paraître)
 
-- Aide : nouvelle rubrique « Procédures », en lecture pour tous les rôles. Une sous-page pour les achats, les missions, le courrier, les biens et les formations. Le manuel de procédures fait foi.
+- Actions de la semaine : une action se découpe en sous-actions, ajoutées à la création (une par ligne) ou ensuite avec « Ajouter sous-action ». Chacune se coche ; le compte (« 2 sur 3 ») s'affiche sous l'action. Le statut de l'action reste choisi à la main.
+- La gérante, la direction et RH et support proposent une sous-action à une autre personne. La proposition apparaît en haut de la page Actions de cette personne et dans son accueil ; elle répond « Accepter » ou « Décliner ». Une proposition déclinée reste visible de l'administration, qui peut la retirer.
+- « Reporter » reprend les sous-actions, faites ou non, et les propositions sans réponse.
+- Sur téléphone, chaque action se lit en carte, sans défilement de côté.
+- Aucun changement de la base ni des droits : les sous-actions sont rangées dans l'action. Un manager direct sans rôle d'administration les lit, sans pouvoir en proposer.
 
 ## Accueil : la quinzaine sur une échelle (à paraître)
 
@@ -18,6 +22,10 @@
 - Sur ordinateur, les sous-pages se parcourent par les onglets et les touches gauche et droite. Le compteur « 1 / 4 », ses flèches et le bouton « Suivant » n'y sont plus affichés.
 - Les onglets passent à la ligne quand ils sont nombreux (Parcours, Accès et rôles) : tous restent visibles, en un clic.
 - Sur téléphone, rien ne change : glissement horizontal, flèches et « Suivant ».
+
+## Procédures (à paraître)
+
+- Aide : nouvelle rubrique « Procédures », en lecture pour tous les rôles. Une sous-page pour les achats, les missions, le courrier, les biens et les formations. Le manuel de procédures fait foi.
 
 ## Fiches de poste (à paraître)
 

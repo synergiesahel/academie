@@ -1,0 +1,83 @@
+/* ---------- Actions : sous-actions à cocher, sous le titre de l'action ---------- */
+.sous {
+  margin-top: 8px;
+  font-size: 13.5px;
+  font-weight: 400;
+}
+.sous .compte {
+  font-weight: 600;
+}
+.sous ul {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+}
+.sous li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.sous .case,
+.sous .attente {
+  flex: 1;
+  min-width: 0;
+  padding: 5px 0;
+  overflow-wrap: anywhere;
+}
+.sous .case {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.sous .case:disabled {
+  cursor: default;
+}
+.sous .case::before {
+  content: "";
+  flex: none;
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  border: 1.5px solid var(--acier);
+  background: #fff;
+}
+.sous .case[aria-checked="true"]::before {
+  border-color: var(--ok);
+  background: var(--ok)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.2 6.7 11.4 12.5 5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E")
+    center / 14px no-repeat;
+}
+.sous .case[aria-checked="true"] span {
+  color: var(--acier);
+  text-decoration: line-through;
+}
+.sous .case:focus-visible {
+  outline: 2px solid var(--marine);
+  outline-offset: 2px;
+}
+.sous li .btn {
+  flex: none;
+  min-width: 28px;
+  padding: 2px 8px;
+}
+.sous summary {
+  width: fit-content;
+  padding: 5px 0;
+  color: var(--marine);
+  cursor: pointer;
+}
+.sous details .row {
+  gap: 6px;
+  margin: 4px 0;
+}
+.sous details input {
+  flex: 1;
+  min-width: 160px;
+}
