@@ -5,19 +5,18 @@
  * puis débloque use("db"). Ajoute les boutons de mot de passe et de déconnexion.
  * Un mot de passe provisoire ou jamais choisi est remplacé avant le chargement des documents.
  */
+import { anticiper } from "../core/anticipation.js";
+import { lireTout, suivie } from "../core/lots.js";
+import { chargerModule } from "../core/registry.js";
+import { S } from "../core/state.js";
 import { D, fire, markReady, oublier, recevoir, session } from "../core/store.js";
 import { HERE, createSupabase, sb } from "../core/supabase.js";
-import { lireDocuments } from "./chargement.js";
 import { etatConnexion } from "../ui/etat-connexion.js";
 import { hideGate, showConnecting, showGate } from "./gate.js";
 import { choisirMotDePasse, doitChoisir } from "./mots-de-passe.js";
 
 let started = false;
 
-const lireTout = () =>
-  lireDocuments((de, a) =>
-    sb().schema("academie").from("docs").select("path,data,updated_at").order("path").range(de, a),
-  );
 /** Panne du service ou du réseau : ce n'est pas un refus d'accès, et réessayer suffit souvent. */
 function panne(e) {
   started = false;
@@ -51,10 +50,22 @@ async function suivreCanal(etat) {
   }
 }
 
+/* À la toute première connexion, rattacher() relie le compte à sa fiche : une lecture partie avant
+   serait incomplète. On ne la garde que si elle contient déjà la fiche d'accès reliée à ce compte. */
+const relie = (lignes) => lignes.some((r) => r.path.startsWith("acces/") && r.data && r.data.uid === session.ME.id);
+
 async function start(s) {
   if (started || !s) return;
   started = true;
   session.ME = s.user;
+  /* Sans attendre : les documents et le code de la première rubrique partent en même temps que rattacher(). */
+  const avance = doitChoisir(s.user)
+    ? null
+    : lireTout().then(
+        (lignes) => (relie(lignes) ? lignes : null),
+        () => null,
+      );
+  if (avance) chargerModule(S.view).catch(() => {});
   const { data: role, error } = await sb().schema("academie").rpc("rattacher");
   if (error) return panne(error);
   if (!role) {
@@ -76,7 +87,7 @@ async function start(s) {
   }
   session.ROLE = role;
   try {
-    (await lireTout()).forEach(recevoir);
+    ((await avance) || (await lireTout())).forEach(recevoir);
   } catch (e) {
     return panne(e);
   }
@@ -94,7 +105,7 @@ async function start(s) {
         return;
       }
       const r = pl.new;
-      if (r && r.path) {
+      if (r && r.path && suivie(r.path, r.data)) {
         recevoir(r);
         fire(r.path);
       }
@@ -117,6 +128,7 @@ async function start(s) {
   mdp.onclick = () => choisirMotDePasse(session.ME, { apres: hideGate });
   (document.querySelector(".rail") || document.body).append(mdp, out);
   markReady();
+  anticiper();
 }
 
 function boot(client) {

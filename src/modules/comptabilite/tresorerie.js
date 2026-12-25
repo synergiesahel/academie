@@ -59,8 +59,18 @@ const objet = (o) => {
       : libelleDe(o.categorie);
 };
 const signe = (o) => (o.sens === "virement" ? "" : o.sens === "encaissement" ? "+" : "−");
+/* Annulations par opération, recalculées seulement quand la liste change. */
+let vues = null,
+  annulations = new Map();
 /** Annulation d'une opération : elle attend une signature, ou elle est faite. */
-const annulation = (o) => S.compta.ops.find((x) => x.annule === o.id && !refusee(x));
+const annulation = (o) => {
+  if (vues !== S.compta.ops) {
+    vues = S.compta.ops;
+    annulations = new Map();
+    for (const x of vues) if (x.annule && !refusee(x) && !annulations.has(x.annule)) annulations.set(x.annule, x);
+  }
+  return annulations.get(o.id);
+};
 const MANQUE = { Gérante: "la gérante", Direction: "la direction" };
 /** Signatures reçues et attendues, en une ligne. */
 const signatures = (o) => {

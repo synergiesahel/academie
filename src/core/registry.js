@@ -8,6 +8,7 @@
  * bind() : quand deux liaisons visent le même élément, la dernière l'emporte.
  */
 import { groupOf } from "../config/navigation.js";
+import { chargerLot, lotPret } from "./lots.js";
 
 const vues = new Map();
 const liaisons = [];
@@ -57,9 +58,11 @@ export const ORDRE_LIAISONS = {
   comptabilite: 250,
 };
 
-/** Fonction de rendu d'une rubrique, si son module est chargé. */
+const lotDe = (v) => (groupOf(v) || {}).lot || [];
+
+/** Fonction de rendu d'une rubrique, si son module et ses données sont là. */
 export function viewFn(v) {
-  return vues.get(v);
+  return lotPret(lotDe(v)) ? vues.get(v) : undefined;
 }
 
 /** Exécute toutes les liaisons enregistrées. */
@@ -67,8 +70,8 @@ export function runBinders() {
   for (const l of liaisons) l.fn();
 }
 
-/** Charge le module d'une rubrique (une seule fois). */
-export function loadView(v) {
+/** Charge le code d'une rubrique, sans ses données (une seule fois). */
+export function chargerModule(v) {
   const g = groupOf(v);
   if (!g) return Promise.reject(new Error("Rubrique inconnue : " + v));
   if (!chargements.has(g.id)) {
@@ -80,3 +83,5 @@ export function loadView(v) {
   }
   return chargements.get(g.id);
 }
+/** Charge le code et les données d'une rubrique, en même temps. */
+export const loadView = (v) => Promise.all([chargerModule(v), chargerLot(lotDe(v))]);

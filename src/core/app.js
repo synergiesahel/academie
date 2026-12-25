@@ -9,6 +9,7 @@ import { DEFAULTS } from "../config/constants.js";
 import { contratAu } from "./contrat.js";
 import { announce, remerge } from "./data.js";
 import { todayIso } from "./format.js";
+import { viderLot } from "./lots.js";
 import { meCid, peut } from "./permissions.js";
 import { lireAdresse, render, rerender } from "./router.js";
 import { setSigImg } from "./signature.js";
@@ -210,7 +211,7 @@ export function init() {
         if (!peut("documents.valider")) {
           setSigImg(null);
           delete D["secure/signature"];
-          if (!peut("rh")) for (const k of Object.keys(D)) if (k.startsWith("edites/")) delete D[k];
+          if (!peut("rh")) viderLot("edites");
           if (!peut("rh")) S.edites = {};
         }
         rerender();
