@@ -1,5 +1,11 @@
 # Journal des modifications
 
+## Comptabilité : les tableaux sur téléphone (à paraître)
+
+- Prestataires, Bailleurs et les autres listes de la Comptabilité qui portent un bouton : sur téléphone, chaque ligne se lit en carte, avec l'intitulé de chaque valeur. Les montants ne passent plus sous les boutons.
+- Les seuils d'une fiche de bailleur se saisissent aussi en cartes.
+- Indicateurs : le montant suit la largeur de sa carte, et « FCFA » n'en sort plus.
+
 ## Grades (à paraître)
 
 - Deux grades de plus : Chef de projet et Responsable de programme. Ils se choisissent dans Personnes et à l'ouverture d'un poste, et ont leur ligne dans le tableau « Par grade » dès qu'une personne les porte.

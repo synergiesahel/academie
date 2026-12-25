@@ -35,8 +35,26 @@ export function page(titre, sous, corps) {
   return head(titre, sous) + (f ? `<div class="banner info" role="status">${esc(f)}</div>` : "") + corps();
 }
 export const vide = (t) => `<div class="panel empty">${t}</div>`;
-export const table = (T, lignes, pied = "") =>
-  `<div class="tw"><table><thead><tr>${T.map((t) => (t[0] === "#" ? `<th class="num">${t.slice(1)}</th>` : `<th>${t}</th>`)).join("")}</tr></thead><tbody>${lignes.join("")}</tbody>${pied ? `<tfoot>${pied}</tfoot>` : ""}</table></div>`;
+/** Ajoute à chaque cellule l'intitulé de sa colonne, lu quand la ligne devient une carte. */
+const etiqueter = (T, ligne) => {
+  let i = 0;
+  return ligne.replace(/<td(?=[\s>])/g, () => {
+    const t = i && T[i];
+    i++;
+    return t ? `<td data-label="${esc(t.replace(/^#/, ""))}"` : "<td";
+  });
+};
+/**
+ * Tableau : T donne les intitulés, « # » devant une colonne de nombres. Une dernière colonne sans
+ * intitulé porte les boutons : sur téléphone, chaque ligne devient alors une carte (styles/cartes.css),
+ * car des boutons fixés à droite cacheraient les montants.
+ */
+export const table = (T, lignes, pied = "") => {
+  const cartes = T.length > 3 && !T[T.length - 1];
+  return tableau(T, cartes ? lignes.map((l) => etiqueter(T, l)) : lignes, pied, cartes);
+};
+const tableau = (T, lignes, pied, cartes) =>
+  `<div class="tw${cartes ? " cartes liste" : ""}"><table><thead><tr>${T.map((t) => (t[0] === "#" ? `<th class="num">${t.slice(1)}</th>` : `<th>${t}</th>`)).join("")}</tr></thead><tbody>${lignes.join("")}</tbody>${pied ? `<tfoot>${pied}</tfoot>` : ""}</table></div>`;
 export const num = (n, vide0 = false) => `<td class="num nb">${vide0 && !n ? "" : nu(n)}</td>`;
 
 /* ---------- Formulaires ---------- */
