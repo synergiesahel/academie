@@ -200,7 +200,8 @@ async function saveContract() {
     m.textContent = neg[1] + " doit être un nombre positif.";
     return;
   }
-  if (k.modePaie === "Mensuel" && !(Number(k.remuneration) > 0)) {
+  const decide = peut("renouvellements.decider");
+  if (decide && k.modePaie === "Mensuel" && !(Number(k.remuneration) > 0)) {
     m.className = "err";
     m.textContent = "Indiquez la rémunération (paiement mensuel).";
     return;
@@ -221,7 +222,7 @@ async function saveContract() {
     return;
   }
   k.livrables = k.livrables.map(({ echeanceInvalide, ...l }) => l);
-  if (k.modePaie === "Par livrable" && !k.livrables.length) {
+  if (decide && k.modePaie === "Par livrable" && !k.livrables.length) {
     m.className = "err";
     m.textContent = "Saisissez au moins un livrable payable.";
     return;

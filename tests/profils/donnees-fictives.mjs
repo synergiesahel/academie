@@ -532,6 +532,7 @@ function comptabilite(put) {
       tel: "00 00 00 00",
       adresse: "Adresse fictive",
       saisiPar: compta,
+      accord: { montant, par: uidDe("C01"), le: jour(-140) + "T10:00:00Z" },
       ...plus,
     });
   const moisDe = (k, nom, fonction, montant, statut, plus = {}) =>

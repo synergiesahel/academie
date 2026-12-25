@@ -45,7 +45,7 @@ begin
   perform tests.sc('BA18', 'Accord : classé au dossier', 'ok', 'assoc_recrut', tests.maj('achats/k4', '{"pieces":{"Accord du bailleur":{"ref":"Lettre 12"}}}'));
   perform tests.sc('BA19', 'Accord : commande', 'ok', 'assoc_recrut', tests.maj('achats/k4', format('{"statut":"Commandée","commande":{"date":"%s"}}', j)));
   perform tests.sc('BA20', 'Accord : retiré après la commande', 'refusé : Ce bailleur demande son accord écrit avant la commande : classez-le au dossier.', 'assoc_recrut', tests.maj('achats/k4', '{"pieces":{}}'));
-  perform tests.sc('BA21', 'Accord : réception', 'ok', 'assoc_recrut', tests.maj('achats/k4', format('{"statut":"Reçue","reception":{"date":"%s","conforme":true}}', j)));
+  perform tests.sc('BA21', 'Accord : réception', 'ok', 'gerante', tests.maj('achats/k4', format('{"statut":"Reçue","reception":{"date":"%s","conforme":true}}', j)));
   perform tests.sc('BA22', 'Pièce du seuil : paiement saisi', 'ok', 'assoc_recrut', tests.ins('tresorerie/k4', format('{"date":"%s","sens":"decaissement","compte":"bq","montant":500000,"mode":"Virement","achat":"k4","categorie":"6055"}', j)));
   perform tests.sc('BA23', 'Pièce du seuil : paiement non validé sans elle', 'refusé : Pièce manquante dans le dossier d''achat : Fiche projet.', 'gerante', tests.maj('tresorerie/k4', '{"statut":"Validée"}'));
   perform tests.sc('BA24', 'Bailleur utilisé : retiré', 'refusé : Le bailleur « Fondation fictive » a des dossiers : suspendez-le au lieu de le retirer.', 'gerante', tests.maj('compta/main', format(b, '')));
@@ -85,6 +85,11 @@ begin
   perform tests.sc('PR06', 'Prestataire : mêmes initiales, autre personne', 'ok', 'assoc_recrut', tests.ins('prestataires/q2', format(p, 'Personne B', '')));
   perform tests.sc('PR07', 'Prestataire : relié à la direction', 'ok', 'assoc_recrut', tests.ins('prestataires/q3', format(p, 'Personne C', 'C02')));
   perform tests.sc('PR08', 'Prestataires : invisibles à RH sans section', '0', 'rh', $q$select count(*)::text from academie.docs where col in ('prestataires','prestations')$q$);
+  perform tests.sc('PR08a', 'Mois ouvert avant la validation des honoraires', 'refusé : Les honoraires de ce prestataire attendent la validation de la gérante.', 'assoc_recrut', tests.ins('prestations/' || m || '_q1', format('{"mois":"%s","prestataire":"q1"}', m)));
+  perform tests.sc('PR08b', 'Honoraires : accord écrit par la comptabilité, ignoré par la base', 'sans accord', 'assoc_recrut', $q$update academie.docs set data = data || '{"accord":{"montant":300000}}' where path='prestataires/q1' returning case when data ? 'accord' then 'accord' else 'sans accord' end$q$);
+  perform tests.sc('PR08c', 'Honoraires : validés par la gérante (A)', 'ok', 'gerante', tests.maj('prestataires/q1', '{"accord":{"montant":300000}}'));
+  perform tests.sc('PR08d', 'Honoraires : validés par la gérante (B)', 'ok', 'gerante', tests.maj('prestataires/q2', '{"accord":{"montant":300000}}'));
+  perform tests.sc('PR08e', 'Honoraires : validés par la gérante (C)', 'ok', 'gerante', tests.maj('prestataires/q3', '{"accord":{"montant":300000}}'));
   perform tests.sc('PR09', 'Mois : à venir', 'refusé : Ce mois n''a pas commencé.', 'assoc_recrut', tests.ins('prestations/2999-01_q1', '{"mois":"2999-01","prestataire":"q1"}'));
   perform tests.sc('PR10', 'Mois : avant la mission', 'refusé : Ce prestataire n''était pas en mission ce mois-là.', 'assoc_recrut', tests.ins('prestations/2020-01_q1', '{"mois":"2020-01","prestataire":"q1"}'));
   perform tests.sc('PR11', 'Mois : identifiant détourné', 'refusé : Mois invalide.', 'assoc_recrut', tests.ins('prestations/' || m || '_q1bis', format('{"mois":"%s","prestataire":"q1"}', m)));
@@ -117,7 +122,7 @@ begin
   -- Factures
   f := '{"type":"fournisseur","tiers":"%s","numero":"x","date":"' || j || '","echeance":"' || j || '","ht":%s,"tva":0,"categorie":"632","prestation":"' || m || '_%s"}';
   perform tests.sc('PR34', 'Facture : autre montant', 'refusé : La facture reprend le prestataire, la catégorie et le montant validés.', 'assoc_recrut', tests.ins('factures/p_' || m || '_q1', format(f, 'Personne A', 350000, 'q1')));
-  perform tests.sc('PR35', 'Facture : second exemplaire sous un autre identifiant', 'refusé : Mois du prestataire inconnu.', 'assoc_recrut', tests.ins('factures/autre', format(f, 'Personne A', 300000, 'q1')));
+  perform tests.sc('PR35', 'Facture : second exemplaire sous un autre identifiant', 'refusé : La facture d''un service se rattache à un achat autorisé, ou au mois validé d''un prestataire.', 'assoc_recrut', tests.ins('factures/autre', format(f, 'Personne A', 300000, 'q1')));
   perform tests.sc('PR36', 'Facture : personne A', 'ok', 'assoc_recrut', tests.ins('factures/p_' || m || '_q1', format(f, 'Personne A', 300000, 'q1')));
   perform tests.sc('PR37', 'Facture : personne B, mêmes initiales', 'ok', 'assoc_recrut', tests.ins('factures/p_' || m || '_q2', format(f, 'Personne B', 300000, 'q2')));
   perform tests.sc('PR38', 'Facture : personne C', 'ok', 'assoc_recrut', tests.ins('factures/p_' || m || '_q3', format(f, 'Personne C', 300000, 'q3')));
@@ -131,7 +136,7 @@ begin
   perform tests.sc('PR44', 'Paiement : saisi', 'ok', 'assoc_recrut', tests.ins('tresorerie/p1', format(f, 300000, 'Virement', 'q1')));
   perform tests.sc('PR45', 'Paiement : en double', 'refusé : Ce paiement dépasse le montant dû au prestataire pour ce mois.', 'assoc_recrut', tests.ins('tresorerie/p2', format(f, 1, 'Virement', 'q1')));
   perform tests.sc('PR46', 'Décharge avant la validation du paiement', 'refusé : La décharge se signe après le paiement, une fois celui-ci validé.', 'assoc_recrut', tests.maj('prestations/' || m || '_q1', format('{"decharge":{"le":"%s","ref":"D1"}}', j)));
-  perform tests.sc('PR47', 'Paiement : validé par la direction', 'ok', 'direction', tests.maj('tresorerie/p1', '{"statut":"Validée"}'));
+  perform tests.sc('PR47', 'Paiement : validé par la gérante', 'ok', 'gerante', tests.maj('tresorerie/p1', '{"statut":"Validée"}'));
   perform tests.sc('PR48', 'Décharge classée', 'ok', 'assoc_recrut', tests.maj('prestations/' || m || '_q1', format('{"decharge":{"le":"%s","ref":"D1"}}', j)));
   perform tests.sc('PR49', 'Personne payée : paiement saisi', 'ok', 'assoc_recrut', tests.ins('tresorerie/p3', format(f, 300000, 'Virement', 'q3')));
   perform tests.sc('PR50', 'Personne payée : valide son paiement', 'refusé : La personne payée ne valide pas son propre paiement.', 'direction', tests.maj('tresorerie/p3', '{"statut":"Validée"}'));

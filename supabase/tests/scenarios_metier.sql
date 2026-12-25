@@ -8,16 +8,20 @@ insert into tests.scenarios values ('M03',$t$Évaluation : la personne écrit so
   coalesce(tests.agir('associate', $q$update academie.docs set data = data || '{"verso":{"note":4}}' where path='evaluations/2027-06_C10' returning 'ok'$q$), 'refusé'));
 insert into tests.scenarios values ('M04',$t$Évaluation : la personne note la décision du comité$t$,$t$refusé : Dans votre propre évaluation, vous ne modifiez que le recto.$t$,
   coalesce(tests.agir('associate', $q$update academie.docs set data = data || '{"comite":{"decision":"Promotion"}}' where path='evaluations/2027-06_C10' returning 'ok'$q$), 'refusé'));
-insert into tests.scenarios values ('M05',$t$Évaluation : la personne fait avancer l'étape$t$,$t$refusé : Vous pouvez remettre votre fiche, pas franchir les étapes suivantes.$t$,
+insert into tests.scenarios values ('M05',$t$Évaluation : la personne fait avancer l'étape$t$,$t$refusé : Les étapes de l'évaluation se suivent : fiche remise, 1x1, comité, clôture.$t$,
   coalesce(tests.agir('associate', $q$update academie.docs set data = data || '{"statut":"Examiné en comité"}' where path='evaluations/2027-06_C10' returning 'ok'$q$), 'refusé'));
 insert into tests.scenarios values ('M06',$t$Évaluation : la personne change son reviewer$t$,$t$refusé : Dans votre propre évaluation, vous ne modifiez que le recto.$t$,
   coalesce(tests.agir('associate', $q$update academie.docs set data = data || '{"reviewer":"C10"}' where path='evaluations/2027-06_C10' returning 'ok'$q$), 'refusé'));
 insert into tests.scenarios values ('M07',$t$Évaluation : le reviewer remplit le verso et confirme le 1x1$t$,'ok',
-  coalesce(tests.agir('senior', $q$update academie.docs set data = data || '{"verso":{"note":3},"actions":[],"unaunLe":"2027-06-10","statut":"1x1 d''évaluation fait"}' where path='evaluations/2027-06_C10' returning 'ok'$q$), 'refusé'));
+  coalesce(tests.agir('senior', $q$update academie.docs set data = data || '{"verso":{"notes":{"q":{"n":3},"a":{"n":3},"b":{"n":3},"c":{"n":3}}},"actions":[],"unaunLe":"2027-06-10","statut":"1x1 d''évaluation fait"}' where path='evaluations/2027-06_C10' returning 'ok'$q$), 'refusé'));
 insert into tests.scenarios values ('M08',$t$Évaluation : le reviewer inscrit la décision du comité$t$,$t$refusé : Les suites du comité sont réservées à l'administration.$t$,
   coalesce(tests.agir('senior', $q$update academie.docs set data = data || '{"comite":{"decision":"Promotion"},"statut":"Examiné en comité"}' where path='evaluations/2027-06_C10' returning 'ok'$q$), 'refusé'));
-insert into tests.scenarios values ('M09',$t$Évaluation : l'administration inscrit le comité et clôt$t$,'ok',
-  coalesce(tests.agir('direction', $q$update academie.docs set data = data || '{"comite":{"decision":"Maintien"},"statut":"Clos et signé","signe":{"rh":"2027-06-20"}}' where path='evaluations/2027-06_C10' returning 'ok'$q$), 'refusé'));
+insert into tests.scenarios values ('M09',$t$Évaluation : l'administration inscrit le comité$t$,'ok',
+  coalesce(tests.agir('direction', $q$update academie.docs set data = data || '{"comite":{"decision":"Maintien"},"statut":"Examiné en comité","signe":{"gerante":"2027-06-20"}}' where path='evaluations/2027-06_C10' returning 'ok'$q$), 'refusé'));
+insert into tests.scenarios values ('M09a',$t$Évaluation : clôture par la direction$t$,$t$refusé : La gérante clôt et signe l'évaluation ; la direction, pour celle de la gérante.$t$,
+  coalesce(tests.agir('direction', $q$update academie.docs set data = data || '{"statut":"Clos et signé"}' where path='evaluations/2027-06_C10' returning 'ok'$q$), 'refusé'));
+insert into tests.scenarios values ('M09b',$t$Évaluation : clôture par la gérante, signature datée par la base$t$,'oui',
+  coalesce(tests.agir('gerante', $q$update academie.docs set data = data || '{"statut":"Clos et signé","signe":{"gerante":"2020-01-01"}}' where path='evaluations/2027-06_C10' returning case when data->'signe'->>'gerante' = academie_prive.aujourdhui()::text then 'oui' else 'non' end$q$), 'refusé'));
 insert into tests.scenarios values ('M10',$t$Évaluation close : plus de modification, même par la gérante$t$,$t$refusé : Cette évaluation est close et signée : elle ne se modifie plus.$t$,
   coalesce(tests.agir('gerante', $q$update academie.docs set data = data || '{"verso":{"note":1}}' where path='evaluations/2027-06_C10' returning 'ok'$q$), 'refusé'));
 insert into tests.scenarios values ('M11',$t$Journal des 1x1 : le reviewer inscrit$t$,'ok',
@@ -47,7 +51,7 @@ insert into tests.scenarios values ('M23',$t$Paie : bulletin numéroté marqué 
   coalesce(tests.agir('rh', $q$update academie.docs set data = data || '{"statut":"Envoyé","envoyeLe":"2027-01-31"}' where path='paie/C06_2027-01' returning 'ok'$q$), 'refusé'));
 insert into tests.scenarios values ('M24',$t$Paie : montant d'un bulletin numéroté changé, même par la gérante$t$,$t$refusé : Un bulletin numéroté ne change plus : la correction demande une nouvelle référence.$t$,
   coalesce(tests.agir('gerante', $q$update academie.docs set data = data || '{"base":900000}' where path='paie/C06_2027-01' returning 'ok'$q$), 'refusé'));
-insert into tests.scenarios values ('M25',$t$Paie : suppression d'un bulletin numéroté$t$,$t$refusé : Un bulletin numéroté ne se supprime pas.$t$,
+insert into tests.scenarios values ('M25',$t$Paie : suppression d'un bulletin numéroté$t$,$t$refusé : Un bulletin validé ne se supprime pas : repassez-le d'abord en brouillon.$t$,
   coalesce(tests.agir('gerante', $q$delete from academie.docs where path='paie/C06_2027-01' returning 'ok'$q$), 'refusé'));
 insert into tests.scenarios values ('M26',$t$Paie : correction rouverte en brouillon, sans référence$t$,'ok',
   coalesce(tests.agir('rh', $q$update academie.docs set data = data || '{"base":360000,"statut":"Brouillon","ref":"","refsRemplacees":["SS/RH/2027/001"]}' where path='paie/C06_2027-01' returning 'ok'$q$), 'refusé'));
@@ -70,5 +74,5 @@ insert into tests.scenarios values ('M34',$t$Équipe : une personne RH change so
   coalesce(tests.agir('rh', $q$update academie.docs set data = data || '{"coach":"C06"}' where path='team/C04' returning 'ok'$q$), 'refusé'));
 insert into tests.scenarios values ('M35',$t$Équipe : une personne RH change le manager d'une autre$t$,'ok',
   coalesce(tests.agir('rh', $q$update academie.docs set data = data || '{"coach":"C05"}' where path='team/C07' returning 'ok'$q$), 'refusé'));
-select tests.agir('senior', $q$insert into academie.docs(path,data) values ('validations/00000000-0000-4000-8000-000000000005','{"uid":"00000000-0000-4000-8000-000000000005","e":{"v1":{"par":"Personne C01"}}}') returning 'ok'$q$);
+select tests.agir('senior', $q$update academie.docs set data = jsonb_set(data, '{e,v1}', '{"type":"formation","par":"Personne C01"}') where path='validations/00000000-0000-4000-8000-000000000005' returning 'ok'$q$);
 insert into tests.scenarios select 'M36','Validations : auteur donné par la base','Personne C05', data->'e'->'v1'->>'par' from academie.docs where path='validations/00000000-0000-4000-8000-000000000005';

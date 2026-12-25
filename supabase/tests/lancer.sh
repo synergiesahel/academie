@@ -21,6 +21,10 @@ Q -f "$ICI/donnees_fictives.sql" -f "$ICI/personas.sql" -f "$ICI/outils.sql"
 Q -v phase=avant -f "$ICI/test_droits.sql"
 
 for f in "$RACINE"/supabase/migrations/*.sql; do
+  # Relevé des fonctions avant les circuits de validation, pour contrôler leur retour arrière.
+  case "$(basename "$f")" in 20261227090000_*)
+    Q -c "create table tests.defs_circuits as select p.proname, md5(pg_get_functiondef(p.oid)) h from pg_proc p where p.pronamespace = 'academie_prive'::regnamespace";;
+  esac
   # Relevé des fonctions de droits avant la migration des notes, pour contrôler son retour arrière.
   case "$(basename "$f")" in 20261220010000_*)
     Q -c "create table tests.defs_t3 as select p.proname, md5(pg_get_functiondef(p.oid)) h from pg_proc p where p.pronamespace = 'academie_prive'::regnamespace";;
@@ -35,7 +39,12 @@ Q -f "$ICI/scenarios_signature.sql"
 Q -f "$ICI/scenarios_metier.sql"
 Q -f "$ICI/scenarios_compta.sql"
 Q -f "$ICI/scenarios_bailleurs.sql"
+Q -f "$ICI/scenarios_circuits.sql"
 Q -f "$ICI/verification.sql"
+
+# Retour arrière des circuits de validation : fonctions identiques à celles d'avant.
+Q -1 -f "$RACINE/supabase/retour_arriere/20261227_circuits_validation.sql"
+Q -f "$ICI/retour_circuits.sql"
 
 # Retour arrière des bailleurs et des prestataires, puis de la comptabilité.
 Q -1 -f "$RACINE/supabase/retour_arriere/20261226_bailleurs_prestataires.sql"

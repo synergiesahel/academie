@@ -9,11 +9,12 @@ import { COMPTEURS, VUES_PERSONNELLES } from "../config/roles.js";
 import { $ } from "../core/dom.js";
 import { meCid, myReports, peut, teamView, viewAllowed, vueMoi } from "../core/permissions.js";
 import { go } from "../core/router.js";
-import { documentsEnAttente } from "../core/signature.js";
+import { documentsAValider } from "../core/signature.js";
 import { S } from "../core/state.js";
 import {
   achatsAAutoriser,
   decaissementsAValider,
+  honorairesAValider,
   prestationsAValider,
   propositionsAValider,
 } from "../modules/comptabilite/attente.js";
@@ -30,9 +31,9 @@ const COMPTES = {
   paieDue: () => paieDue(),
   decaissementsAValider: () => decaissementsAValider().length,
   achatsAAutoriser: () => achatsAAutoriser().length,
-  prestationsAValider: () => prestationsAValider().length,
+  prestationsAValider: () => prestationsAValider().length + honorairesAValider().length,
   propositionsAValider: () => propositionsAValider().length,
-  documentsAValider: () => documentsEnAttente().length,
+  documentsAValider: () => documentsAValider().length,
   /* Même total que la liste « À traiter en priorité » de l'accueil (modules/accueil/pilotage.js). */
   aFaire: () => elementsATraiter().filter((e) => viewAllowed(e.vue)).length,
 };
