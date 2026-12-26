@@ -260,6 +260,13 @@ export function init() {
       },
       () => {},
     );
+    db.collection("cas").onSnapshot(
+      (s) => {
+        S.cas = Object.fromEntries(s.docs.map((d) => [d.id, { ...d.data(), code: d.id }]));
+        rerender();
+      },
+      () => {},
+    );
     db.collection("postes").onSnapshot(
       (s) => {
         S.postes = s.docs.map((d) => ({ id: d.id, ...d.data() }));

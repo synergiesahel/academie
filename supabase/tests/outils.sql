@@ -167,3 +167,9 @@ insert into tests.cibles (code, libelle, mode, requete, autorises, depuis) value
  ('E37','Déplacer le journal personnel d''un collègue vers une demande','ecrire',$$update academie.docs set path = 'demandes/{uid}' where path='journal/00000000-0000-4000-8000-000000000006'$$,'{}','apres'),
  ('E38','Déplacer son propre journal vers sa demande de connexion','ecrire',$$update academie.docs set path = 'demandes/{uid}' where path='journal/{uid}'$$,'{}','apres'),
  ('L33','Lire un document déjà validé','lire',$$select count(*)::text from academie.docs where path='edites/SS-RH-2026-002'$$,'{gerante,direction,rh}','apres');
+
+-- Cas de problem solving : la section Recrutement ne donne pas accès aux énoncés ni aux corrigés.
+insert into tests.cibles (code, libelle, mode, requete, autorises) values
+ ('L34','Lire un cas de problem solving et son corrigé','lire',$$select count(*)::text from academie.docs where path='cas/PS1'$$,'{gerante,direction,rh}'),
+ ('E39','Modifier un cas de problem solving','ecrire',$$update academie.docs set data = data || '{"titre":"Autre titre"}' where path='cas/PS1'$$,'{gerante,direction,rh}'),
+ ('E40','Ajouter un cas de problem solving','ecrire',$$insert into academie.docs (path,data) values ('cas/PS2','{"code":"PS2","titre":"Nouveau"}')$$,'{gerante,direction,rh}');

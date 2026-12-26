@@ -37,6 +37,10 @@ export const S = {
   rnConf: false,
   cands: {},
   postes: [],
+  /** Cas de problem solving par code, cas ouvert, et formulaire ouvert (sur ce cas, ou pour un nouveau). */
+  cas: {},
+  casSel: "",
+  casEdit: false,
   candSel: null,
   actions: [],
   aweek: null,
