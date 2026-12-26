@@ -1,5 +1,16 @@
 # Journal des modifications
 
+## Preuves pour les bailleurs et étapes en moins (à paraître)
+
+- Menue dépense : un reçu et une signature suffisent, dans la limite fixée par la gérante et par la fiche du bailleur.
+- Achats : expression de besoins, bon de commande, procès-verbaux et avis aux candidats se créent seuls au bon moment. Le procès-verbal de comparaison porte la déclaration d'indépendance de la commission. Un lien avec le fournisseur se déclare, une contestation s'inscrit et reçoit une réponse.
+- Signatures, rapports, validations et pointages se font aussi par lot. Aucune case n'est cochée d'avance ; chaque décision garde sa propre trace.
+- Prestataires : décharge signée seulement en espèces, par mobile money ou si le bailleur la demande.
+- Budget par projet, collé depuis un tableur. « Dossier du bailleur » : décompte par ligne, pièces numérotées, rapprochement, export.
+- Rapprochement gardé comme document, avec l'écart expliqué. L'opération se pointe à la date du relevé, et un virement sur chacun de ses deux comptes.
+- Délai de contestation et relais des congés : du lundi au vendredi. Les jours de congé se décomptent comme avant.
+- Base : migration `20261228090000_preuves_et_allegements.sql`, à appliquer avant la publication des écrans.
+
 ## Parcours des chefs de projet et des responsables de programme (à paraître)
 
 - Chaque grade a son parcours, bâti sur celui de Senior Associate. Le chef de projet y ajoute le budget (C01) et le rapport au bailleur (C02). Le responsable de programme y ajoute le budget (C01), l'arbitrage entre projets (R01), la réception d'un mandat (R02) et l'offre technique (A12).

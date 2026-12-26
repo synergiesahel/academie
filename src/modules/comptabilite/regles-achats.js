@@ -35,6 +35,18 @@ export const PIECES = [...PIECES_INTERNES, ...PIECES_EXTERNES];
 export const NATURES = ["Fournitures", "Services", "Travaux", "Consultant individuel", "Bureau d'études"];
 /** Accord écrit préalable (avis de non-objection) : une pièce du dossier, exigée avant la commande. */
 export const ACCORD = "Accord du bailleur";
+/** Lien déclaré avec le fournisseur sur les fonds d'un bailleur : il en est informé avant la commande. */
+export const INFORMATION = "Information du bailleur";
+/** Signé par la commission, avec sa déclaration d'indépendance, avant une commande à plusieurs offres. */
+export const PV = "PV comparatif";
+/** Lien déclaré avec le fournisseur : le cabinet lui-même, ou la personne liée (son identifiant). */
+export const CABINET = "cabinet";
+/** Nom de projet comparable : espaces en trop retirées, insécables comprises, casse ignorée (nom_net dans la base). */
+export const cleProjet = (t) =>
+  String(t || "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
 /** Nature d'un achat : celle de la demande, sinon déduite de la catégorie. */
 export const natureDe = (a) => a.nature || (achatRequis(a.categorie) ? "Fournitures" : "Services");
 /** Seuils d'un bailleur atteints par une nature et un montant, du plus bas au plus haut. */
@@ -50,11 +62,9 @@ export const projetsDe = (b) =>
     .filter(Boolean);
 /** Bailleurs dont un projet suit les règles : le choix est alors imposé (même règle que la base). */
 export const bailleursDuProjet = (regles, projet) => {
-  const p = String(projet || "")
-    .trim()
-    .toLowerCase();
+  const p = cleProjet(projet);
   return ((regles && regles.bailleurs) || []).filter(
-    (b) => p && !b.suspendu && projetsDe(b).some((x) => x.toLowerCase() === p),
+    (b) => p && !b.suspendu && projetsDe(b).some((x) => cleProjet(x) === p),
   );
 };
 /** Barème à afficher : les anciens champs « plusieurs offres à partir de » en forment la première ligne. */
@@ -69,6 +79,17 @@ export const NIVEAUX = {
   gerante: "la gérante",
 };
 
+/**
+ * Montant jusqu'auquel un reçu et une signature suffisent, ou null : celui du cabinet et, sur le projet
+ * d'un bailleur, celui de sa fiche (le plus bas ; sans montant, la règle ne vaut pas pour ce projet).
+ */
+export function plafondMenues(regles, projet = "") {
+  const r = regles || {},
+    p = cleProjet(projet),
+    B = (r.bailleurs || []).filter((b) => p && projetsDe(b).some((x) => cleProjet(x) === p));
+  if (r.menues == null || B.some((b) => b.suspendu || b.menues == null)) return null;
+  return Math.min(r.menues, ...B.map((b) => b.menues)) || null;
+}
 const seuil = (r, montant) => (r && r.offresDes != null && montant >= r.offresDes ? Number(r.offresNb) || 0 : 0);
 const plafond = (...L) => {
   const v = L.filter((x) => x != null && x !== "").map(Number);
@@ -91,7 +112,11 @@ export function exigences(regles, a) {
     especesMax = plafond(r.especesMax, b && b.especesMax);
   let modes = b && b.modes && b.modes.length ? MODES.filter((x) => b.modes.includes(x)) : MODES;
   if (especesMax != null && m > especesMax) modes = modes.filter((x) => x !== "Espèces");
-  const demandees = [
+  const commission = offres > 1 && (a.offres || []).length > 1,
+    informer = !!(a.lien && b),
+    demandees = [
+      ...(commission ? [PV] : []),
+      ...(informer ? [INFORMATION] : []),
       ...(r.pieces || []),
       ...((b && b.pieces) || []),
       ...seuils.flatMap((s) => s.pieces || []),
@@ -108,6 +133,9 @@ export function exigences(regles, a) {
     nature: natureDe(a),
     accord,
     accordManque: accord && !((a.pieces || {})[ACCORD] || {}).ref,
+    commission,
+    pvManque: commission && !((a.pieces || {})[PV] || {}).ref,
+    informationManque: informer && !((a.pieces || {})[INFORMATION] || {}).ref,
     procedures: [...new Set(seuils.map((s) => s.procedure).filter(Boolean))].slice(-1),
     conservation: Number((b && b.conservation) || r.conservation) || 0,
     piecesManquantes: pieces.filter((p) => !(a.pieces || {})[p]),
@@ -115,6 +143,7 @@ export function exigences(regles, a) {
     derogation: false,
   };
   const L = a.offres || [];
+  if (a.lien && !String(a.lienDetail || "").trim()) E.blocages.push("Décrivez le lien avec le fournisseur.");
   if (a.bailleur && !b) E.blocages.push("Le bailleur n'a pas de règles enregistrées.");
   const attendus = bailleursDuProjet(r, a.projet);
   if (attendus.length && !attendus.includes(b))
@@ -136,15 +165,17 @@ export function exigences(regles, a) {
 
 /** Personnes qui ont préparé ou modifié la demande : aucune ne l'autorise. */
 const auteurs = (a) => [...(a.auteurs || []), a.saisiPar];
-const deLaGerante = (a, roleDe) => auteurs(a).some((u) => roleDe(u) === "Gérante");
-/** Qui autorise cet achat, en clair. La demande de la gérante revient à la direction, dérogation comprise. */
+const deLaGerante = (a, roleDe) =>
+  (a.lien && roleDe(a.lien) === "Gérante") || auteurs(a).some((u) => roleDe(u) === "Gérante");
+/** Qui autorise cet achat, en clair. La demande de la gérante, ou celle où elle a un lien, revient à la direction, dérogation comprise. */
 export const quiAutorise = (E, a, roleDe = () => "") =>
-  deLaGerante(a, roleDe) ? "la direction" : NIVEAUX[E.derogation ? "gerante" : E.qui];
+  deLaGerante(a, roleDe) ? "la direction" : NIVEAUX[E.derogation || a.lien ? "gerante" : E.qui];
 /** La personne peut-elle autoriser ce montant ? Même règle que la base : jamais sa propre demande. */
-export function peutAutoriser(E, a, { uid, dirigeant, gerante, roleDe = () => "" }) {
-  if (auteurs(a).includes(uid)) return false;
+export function peutAutoriser(E, a, { uid, cid, dirigeant, gerante, roleDe = () => "" }) {
+  if (auteurs(a).includes(uid) || (a.lien && (a.lien === cid || (gerante && roleDe(a.lien) === "Gérante"))))
+    return false;
   if (gerante || (dirigeant && deLaGerante(a, roleDe))) return true;
-  if (E.derogation || E.qui === "gerante") return false;
+  if (E.derogation || a.lien || E.qui === "gerante") return false;
   return E.qui !== "direction" || !!dirigeant;
 }
 

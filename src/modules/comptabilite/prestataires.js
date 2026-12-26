@@ -4,7 +4,6 @@
  * Écrit dans prestataires, prestations, factures, tresorerie et pieces.
  */
 import { addDays, moisLab, pluriel as pl } from "../../core/format.js";
-import { messageErreur } from "../../core/errors.js";
 import { peut } from "../../core/permissions.js";
 import { S } from "../../core/state.js";
 import { pill } from "../../ui/badge.js";
@@ -14,17 +13,30 @@ import { moisPlus, somme } from "./calculs.js";
 import { honoraires, honorairesEnAttente } from "./circuits.js";
 import { editerDecharge, editerEtat, editerFacture } from "./documents-prestation.js";
 import { achatRequis } from "./plan-comptes.js";
-import { ETAPES, delaisDe, enMission, etape, idFacture, initialesDe, lireListe } from "./prestations.js";
+import {
+  ETAPES,
+  dechargeRequise,
+  delaisDe,
+  enMission,
+  etape,
+  idFacture,
+  initialesDe,
+  lireListe,
+} from "./prestations.js";
 import { MODES, modeVaAvec } from "./regles-achats.js";
 import {
   actions,
   argent,
   bouton,
+  caseLot,
   champ,
+  champLigne,
   choix,
+  cochesLot,
   comptes,
   date,
   ecrire,
+  enSerie,
   esc,
   exiger,
   fcfa,
@@ -40,6 +52,8 @@ import {
   optionsDe,
   page,
   parId,
+  piedLot,
+  poserLigne,
   projet,
   supprimer,
   table,
@@ -54,7 +68,8 @@ const regles = () => S.compta.cfg.regles || {};
 const bailleurs = () => regles().bailleurs || [];
 const bailleurDe = (x) => parId(bailleurs(), x.bailleur);
 const factureDe = (pr) => parId(S.compta.factures, idFacture(pr));
-const etapeDe = (pr) => etape(pr, factureDe(pr), S.compta.ops, delaisDe(regles(), bailleurDe(pr)));
+const etapeDe = (pr) =>
+  etape(pr, factureDe(pr), S.compta.ops, delaisDe(regles(), bailleurDe(pr)), dechargeRequise(pr, bailleurDe(pr)));
 const moisVu = () => S.prMois || moisPlus(todayIso().slice(0, 7), -1);
 const missions = (m) => S.compta.prestataires.filter((p) => enMission(p, m));
 const duMois = (m) =>
@@ -108,6 +123,7 @@ function leMois() {
     : sansSuivi.length
       ? ""
       : vide("Aucun prestataire en mission ce mois-là.");
+  h += rapportsDuMois(m, de("rapport")) + validationsDuMois(m);
   if (de("facturer").length)
     h += `<h3>Facturer</h3>${form("cxPrFac", [date("Date des factures", "date")], bouton("Facturer", "prFacturerTout", m))}<p class="small muted">Une facture codée par rapport validé (${de("facturer").length}), à faire signer.</p>`;
   if (payer.length)
@@ -118,6 +134,31 @@ function leMois() {
   return h + (D.length ? listePieces(D) : "");
 }
 
+/** Rapports au forfait, sans autre pièce demandée par le bailleur : un classement par ligne, un seul enregistrement. */
+function rapportsDuMois(m, L) {
+  const S1 = L.filter((pr) => !((bailleurDe(pr) || {}).piecesPrestation || []).length);
+  if (S1.length < 2) return "";
+  return `<h3>Rapports reçus</h3><div class="panel" id="cxPrRaps"><div class="champs">${date("Reçus le", "le")}</div>${table(
+    ["Prestataire", "Classement du rapport"],
+    S1.map(
+      (pr) =>
+        `<tr><td>${esc(pr.nom)}${pr.renvoi ? `<div class="small muted">À corriger : ${esc(pr.renvoi.motif)}</div>` : ""}</td><td><input name="ref_${esc(pr.id)}" aria-label="Classement du rapport : ${esc(pr.nom)}" placeholder="Lien ou référence"></td></tr>`,
+    ),
+  )}<div class="row" style="margin-top:12px">${bouton("Enregistrer", "prRapportsTout", m)}<span class="small" data-msg role="status"></span></div><p class="small muted">Une ligne vide reste attendue. Pour un montant réduit, ouvrez la personne.</p></div>`;
+}
+/** Rapports à valider ensemble : la personne coche ceux qu'elle a lus. */
+function validationsDuMois(m) {
+  const L = prestationsAValider().filter((x) => x.mois === m && (!S.prProjet || x.projet === S.prProjet));
+  if (L.length < 2) return "";
+  return `<h3>Valider les rapports</h3>${table(
+    ["Prestataire", "Rapport", "#Montant", ""],
+    L.map(
+      (x) =>
+        `<tr><td>${esc(x.nom)}${x.observation ? `<div class="small muted">${esc(x.observation)}</div>` : ""}</td><td>${lien(x.rapport.ref)}</td>${num(x.montant)}<td>${caseLot("rapports", x.id, x.montant, "Rapport lu : " + x.nom)}</td></tr>`,
+    ),
+  )}${piedLot("rapports", "Valider sélection", "prValiderTout", m)}`;
+}
+
 /* ---------- Détail d'un mois ---------- */
 function detail(pr) {
   const e = etapeDe(pr),
@@ -126,7 +167,7 @@ function detail(pr) {
     aJoindre = (bailleurDe(pr) || {}).piecesPrestation || [],
     r = pr.rapport,
     t = todayIso();
-  let h = `<h2>${esc(pr.nom)} : ${moisLab(pr.mois)}</h2><ol class="etapes">${ETAPES.map((x, i) => `<li${i < e.rang ? ' class="fait"' : ""}>${x}</li>`).join("")}</ol><div class="tiles">${tuile(esc(pr.fonction), fcfa(pr.montant), "", pr.montant < pr.forfait ? `forfait ${fcfa(pr.forfait)}` : "forfait du mois")}${tuile("Projet", esc(pr.projet || "–"), "", esc((bailleurDe(pr) || { nom: "Fonds propres" }).nom))}${tuile("Paiement", esc(pr.mode), "", f ? `facture ${esc(f.numero)}` : "après la facture")}${tuile("Suite", esc(e.texte), "", e.pour ? `avant le ${fr(e.pour)}` : "")}</div>`;
+  let h = `<h2>${esc(pr.nom)} : ${moisLab(pr.mois)}</h2><ol class="etapes">${(dechargeRequise(pr, bailleurDe(pr)) ? ETAPES : ETAPES.slice(0, 4)).map((x, i) => `<li${i < e.rang ? ' class="fait"' : ""}>${x}</li>`).join("")}</ol><div class="tiles">${tuile(esc(pr.fonction), fcfa(pr.montant), "", pr.montant < pr.forfait ? `forfait ${fcfa(pr.forfait)}` : "forfait du mois")}${tuile("Projet", esc(pr.projet || "–"), "", esc((bailleurDe(pr) || { nom: "Fonds propres" }).nom))}${tuile("Paiement", esc(pr.mode), "", f ? `facture ${esc(f.numero)}` : "après la facture")}${tuile("Suite", esc(e.texte), "", e.pour ? `avant le ${fr(e.pour)}` : "")}</div>`;
   if (pr.renvoi && e.cle === "rapport") h += `<div class="banner">À corriger : ${esc(pr.renvoi.motif)}</div>`;
   if (r)
     h += table(
@@ -182,6 +223,7 @@ const categorie = (v) =>
   );
 const cadre = (p) => [
   projet(p.projet),
+  champLigne(p.projet, p.ligne),
   choix(
     "Bailleur",
     "bailleur",
@@ -319,23 +361,8 @@ const payer = (pr, v, mode) => {
     libelle: `${pr.nom} · ${f.numero}`,
   });
 };
-/** Traite une liste l'une après l'autre ; au premier refus, dit combien sont passées. */
-async function enSerie(L, faire) {
-  let n = 0;
-  for (const x of L) {
-    try {
-      await faire(x);
-    } catch (e) {
-      throw {
-        code: "regle",
-        message: `${n} sur ${L.length} faits. Arrêt sur ${x.nom} : ${messageErreur(e, "enregistrement refusé.")}`,
-      };
-    }
-    n++;
-  }
-  return n;
-}
 const lirePrestataire = (v) => {
+  poserLigne(v);
   exiger(v.nom && v.fonction && v.montant > 0 && v.du, "Indiquez le nom, la fonction, le montant et le début.");
   const initiales = (v.initiales || initialesDe(v.nom)).toUpperCase();
   exiger(/^[A-Z]{1,6}$/.test(initiales), "Les initiales : une à six lettres sans accent.");
@@ -364,6 +391,7 @@ actions({
     const { liste, ...commun } = lire("cxPrListe"),
       L = lireListe(liste);
     exiger(L.length, "Collez au moins une ligne.");
+    poserLigne(commun);
     /* Une liste reprise après un arrêt : les personnes déjà inscrites sur ce projet sont passées. */
     const connus = new Set(
         S.compta.prestataires
@@ -424,6 +452,30 @@ actions({
       { statut: "Reçu", rapport: { le: v.le, ref: v.ref }, montant: v.montant, observation: v.observation, pieces },
       "Rapport enregistré : il attend la validation.",
     );
+  },
+  prRapportsTout: async (m) => {
+    const v = lire("cxPrRaps"),
+      L = duMois(m).filter((pr) => v["ref_" + pr.id]);
+    exiger(L.length, "Indiquez où au moins un rapport est classé.");
+    exiger(v.le && v.le <= todayIso(), "La date de réception ne peut pas être à venir.");
+    const n = await enSerie(L, (pr) =>
+      ecrire("prestations/" + pr.id, { ...pr, statut: "Reçu", rapport: { le: v.le, ref: v["ref_" + pr.id] } }),
+    );
+    flash(`${pl(n, "rapport enregistré", "rapports enregistrés")} : en attente de validation.`);
+  },
+  prValiderTout: async (m) => {
+    const ids = new Set(cochesLot("rapports")),
+      L = duMois(m).filter((pr) => ids.has(pr.id));
+    exiger(L.length, "Cochez les rapports lus.");
+    const n = await enSerie(L, (pr) =>
+      ecrire(
+        "prestations/" + pr.id,
+        { ...pr, statut: "Validé" },
+        null,
+        `Rapport validé · ${pr.nom} · ${pr.mois} · ${fcfa(pr.montant)}`,
+      ),
+    );
+    flash(`${pl(n, "rapport validé", "rapports validés")}.`);
   },
   prValider: (id) => change(id, { statut: "Validé" }, "Rapport validé.", "Rapport validé"),
   prRenvoyer: async (id) => {

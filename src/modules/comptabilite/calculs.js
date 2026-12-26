@@ -33,13 +33,18 @@ export function effet(o, compte) {
   if (o.sens === "virement") return o.vers === compte ? o.montant : o.compte === compte ? -o.montant : 0;
   return o.compte !== compte ? 0 : o.sens === "encaissement" ? o.montant : -o.montant;
 }
-/** Solde d'un compte à une date, opérations validées seulement ; `pointe` : celles retrouvées sur le relevé. */
+/** Date du relevé où l'opération a été vue pour ce compte : un virement se pointe une fois sur chaque compte. */
+export const champPointe = (o, compte) => (o.sens === "virement" && o.vers === compte ? "pointeVersLe" : "pointeLe");
+export const pointeeAu = (o, compte, au) => !!o[champPointe(o, compte)] && o[champPointe(o, compte)] <= au;
+/** Opération retrouvée sur tous les relevés où elle figure. */
+export const pointee = (o) => !!o.pointeLe && (o.sens !== "virement" || !!o.pointeVersLe);
+/** Solde d'un compte à une date, opérations validées seulement ; `pointe` : celles retrouvées sur un relevé à cette date. */
 export function solde(c, ops, au, pointe = false) {
   if (c.du > au) return 0;
   return (
     c.solde +
     somme(
-      ops.filter((o) => validee(o) && o.date >= c.du && o.date <= au && (!pointe || o.pointeLe)),
+      ops.filter((o) => validee(o) && o.date >= c.du && o.date <= au && (!pointe || pointeeAu(o, c.id, au))),
       (o) => effet(o, c.id),
     )
   );

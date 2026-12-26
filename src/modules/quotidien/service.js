@@ -4,7 +4,7 @@
  * fin de contrat effective, bureau d'une personne.
  */
 import { PERMS } from "../../config/constants.js";
-import { addDays, daysTo, moisLab, todayIso, workDays } from "../../core/format.js";
+import { addDays, daysTo, joursTravailles, moisLab, todayIso } from "../../core/format.js";
 import { meCid, peut, uidOf } from "../../core/permissions.js";
 import { S } from "../../core/state.js";
 import { payables } from "../documents/service.js";
@@ -170,8 +170,8 @@ export function activeManagerOf(cid) {
 /** Rôle d'une personne, d'après l'annuaire des comptes actifs. */
 export const roleDuCid = (cid) =>
   (Object.values(S.annu || {}).find((x) => x.cid === cid && x.actif !== false) || {}).role || "";
-/** Jours ouvrables écoulés depuis le dépôt d'une demande. */
-export const joursDAttente = (l) => (l.createdAt ? workDays(addDays(l.createdAt.slice(0, 10), 1), todayIso()) : 0);
+/** Jours travaillés écoulés depuis le dépôt d'une demande. */
+export const joursDAttente = (l) => (l.createdAt ? joursTravailles(l.createdAt.slice(0, 10), todayIso()) : 0);
 /** La personne connectée est la gérante, et aucun autre compte n'a un rôle de direction. */
 export const seuleADiriger = () =>
   peut("signer") &&

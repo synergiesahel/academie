@@ -4,7 +4,7 @@
  * autres demandes (en cartes sur téléphone), le dépôt d'une demande et les jours approuvés dans l'année.
  */
 import { PERMS } from "../../config/constants.js";
-import { esc, fr, todayIso, workDays } from "../../core/format.js";
+import { esc, fr, pluriel, todayIso, workDays } from "../../core/format.js";
 import { meCid, myReports, peut, scopeIds, teamView, vueMoi } from "../../core/permissions.js";
 import { S } from "../../core/state.js";
 import { coachName } from "../performance/service.js";
@@ -53,7 +53,7 @@ export function vConges() {
     adm = !moi && S.live && peut("equipe.ecrire");
   let h = head(
     "Congés et absences",
-    `Le consultant dépose sa demande, son manager direct l'approuve ou la refuse. Sans réponse après ${jours(r.relaisConge)}, la gérante décide. Une demande décidée ne change plus. Les demandes approuvées apparaissent dans le planning de présence.`,
+    `Le consultant dépose sa demande, son manager direct l'approuve ou la refuse. Sans réponse après ${pluriel(r.relaisConge, "jour travaillé", "jours travaillés")}, du lundi au vendredi, la gérante décide. Une demande décidée ne change plus. Les demandes approuvées apparaissent dans le planning de présence.`,
   );
   const aDecider = ro || moi ? [] : congesADecider().sort((a, b) => a.from.localeCompare(b.from));
   if (aDecider.length)

@@ -13,14 +13,17 @@ import { pill } from "../../ui/badge.js";
 import { ecranTactile, imprimer } from "../documents/export.js";
 import { achatsAAutoriser, profil, roleDe } from "./attente.js";
 import { reste, somme } from "./calculs.js";
-import { aEngage, delaiContestation, joursOuvrables, semblables } from "./circuits.js";
+import { aEngage, contestationsOuvertes, delaiContestation, joursOuvrables, semblables } from "./circuits.js";
 import { MODELES, affichage, documentsDe, editer } from "./documents-achat.js";
 import { TYPES_BIENS } from "./plan-comptes.js";
 import {
   ACCORD,
+  INFORMATION,
+  CABINET,
   MODES,
   NATURES,
   PIECES_INTERNES,
+  PV,
   biensDe,
   empreinte,
   exigences,
@@ -35,6 +38,7 @@ import {
   argent,
   bouton,
   champ,
+  champLigne,
   choix,
   coche,
   date,
@@ -56,6 +60,7 @@ import {
   optionsDe,
   page,
   parId,
+  poserLigne,
   projet,
   supprimer,
   table,
@@ -76,12 +81,21 @@ const paye = (a) => {
   return F.length > 0 && !F.some((f) => reste(f, S.compta.ops)) && somme(F, (f) => f.ht + f.tva) >= a.montant;
 };
 const estBien = (a) => /^2/.test(a.categorie);
+/** Étapes qui restent avant la commande, de la plus longue à la plus courte. Même règle que la base. */
+function avantCommande(a) {
+  const E = exigences(regles(), a);
+  return [
+    E.accordManque && "Obtenir l'accord du bailleur",
+    E.informationManque && "Informer le bailleur du lien déclaré",
+    E.pvManque && "Faire signer et classer le PV comparatif",
+    contestationsOuvertes(a).length && "Répondre à la contestation",
+  ].filter(Boolean);
+}
 /** Ce qui reste à faire sur un dossier, en une ligne. */
 function suite(a) {
   if (a.statut === "Demande") return `Autorisation par ${quiAutorise(exigences(regles(), a), a, roleDe)}`;
   if (a.statut === "Refusée") return "Refusé : " + (a.motifRefus || "");
-  if (a.statut === "Autorisée")
-    return exigences(regles(), a).accordManque ? "Obtenir l'accord du bailleur" : "Passer la commande";
+  if (a.statut === "Autorisée") return avantCommande(a)[0] || "Passer la commande";
   if (a.statut === "Commandée")
     return `Réception${a.commande.livraison ? " avant le " + fr(a.commande.livraison) : ""}`;
   if (!facturesDe(a).length) return "Enregistrer la facture";
@@ -107,6 +121,7 @@ function demande(a = {}) {
     texte("Demandé par", "demandeur", a.demandeur || myNom()),
     date("Souhaité pour le", "pourLe", a.pourLe || ""),
     projet(a.projet),
+    champLigne(a.projet, a.ligne),
     choix(
       "Bailleur",
       "bailleur",
@@ -153,11 +168,15 @@ function demande(a = {}) {
         plus: 'data-regle="1"',
       },
     ),
+    choix("Lien d'intérêt avec le fournisseur", "lien", liens(), a.lien, 'data-regle="1"'),
+    texte("Si un lien existe : lequel", "lienDetail", a.lienDetail, { plus: 'data-regle="1"' }),
     coche("Avance au fournisseur avant la livraison", "avance", a.avance),
   ].join(
     "",
   )}</div><div data-exigences aria-live="polite"></div><div class="row" style="margin-top:16px">${bouton("Enregistrer", "achEnregistrer", a.id || "")}${a.id ? bouton("Abandonner", "achEdition", "", { ghost: true }) : ""}<span class="small" data-msg role="status"></span></div></div>`;
 }
+/** Personne liée au fournisseur, ou le cabinet lui-même. */
+const liens = () => [["", "Aucun"], [CABINET, "Le cabinet"], ...S.team.map((m) => [m.id, m.nom])];
 /** Saisie du formulaire de demande, dans la forme enregistrée. */
 function lireDemande() {
   const r = $("#cxAch"),
@@ -176,9 +195,12 @@ function lireDemande() {
     "motif",
     "justification",
     "derogation",
+    "lien",
+    "lienDetail",
     "avance",
+    "ligne",
   ])
-    a[k] = v[k];
+    if (v[k] !== undefined) a[k] = v[k];
   for (let i = 0; i < 12; i++)
     if (v["l" + i] || v["p" + i] != null)
       a.lignes.push({ lib: v["l" + i], qte: Number(String(v["q" + i] || "1").replace(",", ".")), pu: v["p" + i] ?? 0 });
@@ -224,7 +246,32 @@ function alerteSemblables(a) {
 /** Commande : avis aux soumissionnaires et délai de contestation quand les règles en demandent un. */
 function commander(a, t) {
   const n = delaiContestation(regles(), a);
-  return `<h3>Commander</h3>${form("cxCom", [...(n ? [date("Avis aux soumissionnaires envoyé le", "avis", "")] : []), date("Date de la commande", "date", t), date("Livraison au plus tard", "livraison", addDays(t, 15)), texte("Lieu de livraison", "lieu", "Bureau de N'Djamena"), texte("Garantie (facultatif)", "garantie", "", { plus: 'placeholder="12 mois"' })], bouton("Commander", "achCommander", a.id))}${n ? `<p class="small muted">Informez tous les fournisseurs du résultat le même jour. La commande se signe après ${pluriel(n, "jour ouvrable complet", "jours ouvrables complets")}, le temps des contestations.</p>` : ""}`;
+  return `<h3>Commander</h3>${form("cxCom", [...(n ? [date("Avis aux soumissionnaires envoyé le", "avis", "")] : []), date("Date de la commande", "date", t), date("Livraison au plus tard", "livraison", addDays(t, 15)), texte("Lieu de livraison", "lieu", "Bureau de N'Djamena"), texte("Garantie (facultatif)", "garantie", "", { plus: 'placeholder="12 mois"' })], bouton("Commander", "achCommander", a.id))}${n ? `<p class="small muted">Envoyez l'avis aux candidats, édité au dossier, le même jour à tous. La commande se signe après ${pluriel(n, "jour ouvrable complet", "jours ouvrables complets")}, le temps des contestations.</p>` : ""}`;
+}
+/** Contestations reçues après l'avis : inscrites au dossier, la gérante ou la direction répond. */
+function contestations(a, P) {
+  const L = a.contestations || [],
+    peutInscrire = ["Autorisée", "Commandée"].includes(a.statut) && (a.offres || []).length > 1;
+  if (!L.length && !peutInscrire) return "";
+  return `<h3>Contestations</h3>${
+    L.length
+      ? table(
+          ["Reçue le", "De", "Objet", "Réponse", ""],
+          L.map(
+            (x, i) =>
+              `<tr><td>${fr(x.le)}</td><td>${esc(x.de)}</td><td>${esc(x.objet)}</td><td>${
+                x.reponse
+                  ? `${esc(x.reponse)}<div class="small muted">${esc(nomDe(x.reponduPar))}, le ${fr((x.reponduLe || "").slice(0, 10))}</div>`
+                  : pill("Orange", "attendue")
+              }</td><td>${
+                !x.reponse && P.dirigeant && (!a.lien || a.lien !== P.cid)
+                  ? bouton("Répondre", "achRepondre", `${a.id}|${i}`, { ghost: true })
+                  : ""
+              }</td></tr>`,
+          ),
+        )
+      : ""
+  }${peutInscrire ? form("cxCont", [date("Reçue le", "le"), texte("De", "de", "", { plus: 'placeholder="Candidat"' }), texte("Objet", "objet", "", { large: true })], bouton("Inscrire", "achContester", a.id, { ghost: true })) : ""}`;
 }
 /** Réception : réservée à une personne qui n'a ni autorisé ni commandé, sauf dérogation écrite de la gérante. */
 function receptionner(a, t, P) {
@@ -250,7 +297,7 @@ function dossier(a) {
     })
     .join(
       "",
-    )}</ol><div class="tiles">${tuile(esc(a.objet), fcfa(a.montant), "", esc(libelleDe(a.categorie)))}${tuile("Bailleur", esc(E.bailleur ? E.bailleur.nom : "Fonds propres"), "", esc(a.projet || "sans projet"))}${tuile("Paiement", esc(a.mode), "", a.avance ? "avance prévue" : "après réception")}${tuile("Suite", esc(suite(a)), FEU[a.statut], a.autorisePar ? `autorisé par ${esc(nomDe(a.autorisePar))}` : `préparé par ${esc(nomDe(a.saisiPar))}`)}</div>`;
+    )}</ol><div class="tiles">${tuile(esc(a.objet), fcfa(a.montant), "", esc(libelleDe(a.categorie)))}${tuile("Bailleur", esc(E.bailleur ? E.bailleur.nom : "Fonds propres"), "", esc(a.projet || "sans projet"))}${tuile("Paiement", esc(a.mode), "", a.avance ? "avance prévue" : "après réception")}${tuile("Suite", esc(suite(a)), FEU[a.statut], a.lien ? `lien déclaré : ${esc([a.lien === CABINET ? "cabinet" : (S.team.find((m) => m.id === a.lien) || {}).nom, a.lienDetail].filter(Boolean).join(", "))}` : a.autorisePar ? `autorisé par ${esc(nomDe(a.autorisePar))}` : `préparé par ${esc(nomDe(a.saisiPar))}`)}</div>`;
   if (a.statut === "Demande") {
     h += regleHtml(a) + alerteSemblables(a);
     const peut = peutAutoriser(E, a, P);
@@ -260,9 +307,17 @@ function dossier(a) {
     h += `<div class="banner">Refusé : ${esc(a.motifRefus)}</div><div class="row">${bouton("Reprendre", "achReprendre", a.id, { ghost: true })}${bouton("Supprimer", "achSupprimer", a.id, { ghost: true })}</div>`;
   if (a.statut === "Autorisée" && E.accordManque)
     h += `<div class="banner" style="margin-top:14px">${esc(E.bailleur.nom)} demande son accord écrit (avis de non-objection) pour ce montant. Classez-le dans les pièces du dossier, ligne « ${ACCORD} » : la commande s'ouvre ensuite.</div>`;
-  else if (a.statut === "Autorisée") h += commander(a, t);
+  else if (a.statut === "Autorisée") {
+    const manque = avantCommande(a);
+    h += manque.length
+      ? `<div class="banner" style="margin-top:14px">Avant la commande : ${manque.map((x) => esc(x[0].toLowerCase() + x.slice(1))).join(" ; ")}.${E.pvManque ? " Imprimez le PV comparatif du dossier. Les membres de la commission y signent la comparaison et leur déclaration d'indépendance ; indiquez ensuite son classement ci-dessous." : ""}${E.informationManque ? ` Le courrier au bailleur se classe ligne « ${INFORMATION} ».` : ""}</div>`
+      : commander(a, t);
+  }
+  h += contestations(a, P);
   if (a.statut === "Commandée") h += receptionner(a, t, P);
-  const avance = a.avance && k >= 1 && k < 3;
+  /* Une avance suit les règles de la commande : elle s'ouvre après elle s'il y a plusieurs offres, un lien ou une contestation. */
+  const avance =
+    a.avance && k < 3 && (k === 2 || (k === 1 && !E.commission && !a.lien && !contestationsOuvertes(a).length));
   if ((k === 3 || avance) && somme(F, (f) => f.ht + f.tva) < a.montant)
     h += `<h3>${k === 3 ? "Facture du fournisseur" : "Facture d'avance"}</h3>${form("cxFA", [texte("Fournisseur", "tiers", (o || {}).fournisseur || a.fournisseur || ""), texte("Numéro", "numero"), date("Date", "date", t), date("Échéance", "echeance", addDays(t, 30)), argent("Total TTC", "ttc", k === 3 ? a.montant - somme(F, (f) => f.ht + f.tva) : ""), argent("Dont TVA", "tva", 0), texte("Pièce", "piece", "", { large: true, plus: 'placeholder="Lien https:// ou référence de classement"' })], bouton("Enregistrer", "achFacture", a.id))}`;
   if (F.length)
@@ -287,8 +342,9 @@ function dossier(a) {
           ["Pièce", "État", "Classement", ""],
           attendues.map((p) => {
             const x = (a.pieces || {})[p],
-              interne = PIECES_INTERNES.includes(p);
-            return `<tr><td>${esc(p)}</td><td>${x ? pill("Vert", "au dossier") : pill("Orange", interne ? "à éditer" : "manquante")}</td><td class="small">${x ? (x.code ? `<span class="tag">${esc(x.code)}</span>` : lien(x.ref)) : ""}</td><td>${!x && !interne ? `<div class="row"><input name="ref" aria-label="Classement : ${esc(p)}" placeholder="Lien ou référence" style="width:170px">${bouton("Classer", "achPiece", a.id + "|" + p, { ghost: true })}</div>` : ""}</td></tr>`;
+              signer = p === PV && E.commission && x && !x.ref,
+              interne = PIECES_INTERNES.includes(p) && !signer;
+            return `<tr><td>${esc(p)}</td><td>${signer ? pill("Orange", "à signer") : x ? pill("Vert", "au dossier") : pill("Orange", interne ? "à éditer" : "manquante")}</td><td class="small">${x ? [x.code && `<span class="tag">${esc(x.code)}</span>`, x.ref && lien(x.ref)].filter(Boolean).join(" ") : ""}</td><td>${(!x && !interne) || signer ? `<div class="row"><input name="ref" aria-label="Classement : ${esc(p)}" placeholder="Lien ou référence" style="width:170px">${bouton("Classer", "achPiece", a.id + "|" + p, { ghost: true })}</div>` : ""}</td></tr>`;
           }),
         )
       : `<p class="small muted">Aucune pièce exigée par les règles enregistrées.</p>`
@@ -356,6 +412,28 @@ const change = async (id, v, message, trace) => {
   await ecrire("achats/" + id, { ...a, ...v }, message, trace && `${trace} · ${a.numero} · ${fcfa(a.montant)}`);
   ouvrir(id);
 };
+const AVIS = "Avis aux candidats";
+/**
+ * Documents créés seuls quand une étape est franchie : seulement ceux que les règles demandent.
+ * Un échec ne défait pas l'étape : le document reste « à éditer » au dossier.
+ */
+async function produire(id, modeles) {
+  const a = { ...(await S.db.doc("achats/" + id).get()).data(), id },
+    demandees = exigences(regles(), a).pieces,
+    pieces = { ...(a.pieces || {}) },
+    faits = [];
+  try {
+    for (const m of modeles) {
+      if (pieces[m] || !(demandees.includes(m) || (m === AVIS && delaiContestation(regles(), a)))) continue;
+      pieces[m] = { le: todayIso(), code: await editer(a, m) };
+      faits.push(m);
+    }
+  } catch (e) {
+    console.error(e);
+  }
+  if (faits.length) await ecrire("achats/" + id, { ...a, pieces });
+  return faits.length ? ` Au dossier : ${faits.join(", ")}.` : "";
+}
 actions({
   achOuvrir: ouvrir,
   achEdition: (id) => {
@@ -370,6 +448,8 @@ actions({
       "Chaque article demande un nom et une quantité.",
     );
     exiger(a.montant > 0, "Indiquez les prix.");
+    exiger(!a.lien || a.lienDetail, "Décrivez le lien avec le fournisseur.");
+    poserLigne(a);
     exiger(
       a.offres.every((o) => o.fournisseur && o.montant > 0),
       "Chaque offre demande un fournisseur et un prix.",
@@ -382,7 +462,10 @@ actions({
     S.achEdit = null;
     ouvrir(id);
   },
-  achAutoriser: (id) => change(id, { statut: "Autorisée" }, "Achat autorisé.", "Achat autorisé"),
+  achAutoriser: async (id) => {
+    await change(id, { statut: "Autorisée" }, null, "Achat autorisé");
+    flash("Achat autorisé." + (await produire(id, [PV, AVIS])));
+  },
   achRefuser: async (id) => {
     const motif = prompt("Motif du refus :");
     if (!motif || !motif.trim()) return true;
@@ -404,13 +487,38 @@ actions({
       !n || joursOuvrables(v.avis, v.date) > n,
       `Le délai de contestation court encore : ${pluriel(n, "jour ouvrable", "jours ouvrables")} après l'avis.`,
     );
-    await change(id, { statut: "Commandée", commande: v }, "Commande enregistrée.");
+    await change(id, { statut: "Commandée", commande: v });
+    flash("Commande enregistrée." + (await produire(id, ["Expression de besoins", "Bon de commande"])));
   },
   achRecevoir: async (id) => {
     const v = lire("cxRec");
     exiger(v.conforme, "Cochez la vérification. Si la livraison n'est pas conforme, attendez le remplacement.");
     exiger(v.derogation !== "", "Écrivez pourquoi vous réceptionnez vous-même cet achat.");
-    await change(id, { statut: "Reçue", reception: v }, "Réception enregistrée.");
+    await change(id, { statut: "Reçue", reception: v });
+    flash("Réception enregistrée." + (await produire(id, ["PV de réception"])));
+  },
+  achContester: async (id) => {
+    const a = parId(S.compta.achats, id),
+      v = lire("cxCont");
+    exiger(v.le && v.de && v.objet, "Indiquez la date, le candidat et l'objet de sa contestation.");
+    await change(
+      id,
+      { contestations: [...(a.contestations || []), v] },
+      "Contestation inscrite : la gérante ou la direction répond avant la commande.",
+      "Contestation inscrite",
+    );
+  },
+  achRepondre: async (cle) => {
+    const [id, i] = cle.split("|"),
+      a = parId(S.compta.achats, id),
+      reponse = (prompt("Réponse donnée au candidat :") || "").trim();
+    if (!reponse) return true;
+    await change(
+      id,
+      { contestations: a.contestations.map((x, k) => (k === Number(i) ? { ...x, reponse } : x)) },
+      "Réponse inscrite.",
+      "Contestation : réponse",
+    );
   },
   achFacture: async (id) => {
     const a = parId(S.compta.achats, id),
@@ -458,7 +566,11 @@ actions({
       r = el.closest("td").querySelector('[name="ref"]').value.trim();
     exiger(r, "Indiquez où la pièce est classée.");
     const a = parId(S.compta.achats, id);
-    await change(id, { pieces: { ...a.pieces, [p]: { le: todayIso(), ref: r } } }, `${p} : pièce au dossier.`);
+    await change(
+      id,
+      { pieces: { ...a.pieces, [p]: { ...(a.pieces || {})[p], le: todayIso(), ref: r } } },
+      `${p} : pièce au dossier.`,
+    );
   },
   achEditer: async (id) => {
     const a = parId(S.compta.achats, id),
@@ -466,7 +578,8 @@ actions({
     exiger(MODELES[m], "Choisissez un document.");
     S.cxModele = m;
     const code = await editer(a, m);
-    if (PIECES_INTERNES.includes(m))
+    /* Un PV déjà signé et classé reste celui du dossier. */
+    if (PIECES_INTERNES.includes(m) && !((a.pieces || {})[m] || {}).ref)
       await ecrire("achats/" + id, { ...a, pieces: { ...a.pieces, [m]: { le: todayIso(), code } } });
     flash(`${m} édité, code ${code}.`);
     S.achSel = id;
