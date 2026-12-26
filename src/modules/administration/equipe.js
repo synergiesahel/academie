@@ -10,13 +10,17 @@ import { render } from "../../core/router.js";
 import { S } from "../../core/state.js";
 import { coachName } from "../performance/service.js";
 import { head } from "../../ui/page-header.js";
-import { peut } from "../../core/permissions.js";
+import { meCid, peut } from "../../core/permissions.js";
 import { messageErreur } from "../../core/errors.js";
 
 const opt = (v, l, choisi) => `<option value="${esc(v)}" ${choisi ? "selected" : ""}>${esc(l)}</option>`;
 const optCoach = (v) =>
   opt("Direction des programmes", "Direction des programmes", v === "Direction des programmes") +
-  S.team.map((t) => opt(t.id, t.nom, v === t.id)).join("");
+  /* Personne ne se désigne manager, sauf la gérante : même règle que la base. */
+  S.team
+    .filter((t) => t.id === v || t.id !== meCid() || peut("signer"))
+    .map((t) => opt(t.id, t.nom, v === t.id))
+    .join("");
 const optBureau = (v) => opt("", "non rattaché", !v) + BUREAUX.map((b) => opt(b, b, v === b)).join("");
 
 /** Personne enregistrée à l'instant : le message reste affiché après un nouveau rendu. */

@@ -84,7 +84,7 @@ begin
   perform tests.sc('W51', 'Achat payé : pièce ajoutée', 'ok', 'assoc_recrut', tests.maj('achats/w1', '{"pieces":{"Facture":{"ref":"F12"},"Bon de livraison":{"ref":"B3"}}}'));
   -- Délai de contestation
   perform tests.sc('W55', 'Achat à deux offres', 'ok', 'assoc_recrut', tests.ins('achats/w2', replace(format(a, '6055', 400000, '{"fournisseur":"A","montant":400000},{"fournisseur":"B","montant":410000}', ''), '"derogation"', '"retenue":0,"derogation"')));
-  perform tests.sc('W56', 'Achat à deux offres : autorisé', 'ok', 'gerante', tests.maj('achats/w2', '{"statut":"Autorisée"}'));
+  perform tests.sc('W56', 'Achat à deux offres : autorisé', 'ok', 'gerante', tests.maj('achats/w2', '{"statut":"Autorisée","pieces":{"PV comparatif":{"ref":"PV 1"}}}'));
   perform tests.sc('W57', 'Commande sans avis aux soumissionnaires', 'refusé : Indiquez la date de l''avis envoyé aux soumissionnaires, après l''autorisation.', 'assoc_recrut', tests.maj('achats/w2', format('{"statut":"Commandée","commande":{"date":"%s"}}', j)));
   perform tests.sc('W58', 'Commande le jour de l''avis', 'refusé : Le délai de contestation court encore : 5 jours ouvrables après l''avis aux soumissionnaires.', 'assoc_recrut', tests.maj('achats/w2', format('{"statut":"Commandée","commande":{"date":"%s","avis":"%1$s"}}', j)));
   update academie.docs set data = jsonb_set(data, '{autoriseLe}', to_jsonb(tests.il_y_a(8) || 'T08:00:00.000Z')) where path = 'achats/w2';
@@ -168,7 +168,7 @@ begin
   perform tests.sc('W184', 'Demande reprise : auteurs effacés par le navigateur', 'refusé : Double validation : une personne qui a préparé ou modifié la demande ne l''autorise pas. Celle de la gérante revient à la direction.', 'direction', tests.maj('achats/z1', '{"statut":"Autorisée","auteurs":[]}'));
   perform tests.sc('W185', 'Demande reprise : la gérante autorise', 'ok', 'gerante', tests.maj('achats/z1', '{"statut":"Autorisée"}'));
   perform tests.sc('W186', 'Dérogation écrite alors que les offres sont réunies', 'ok', 'assoc_recrut', tests.ins('achats/z2', replace(format(a, '6055', 400000, '{"fournisseur":"A","montant":400000},{"fournisseur":"B","montant":410000}', 'Urgence'), '"derogation"', '"retenue":0,"derogation"')));
-  perform tests.sc('W187', 'Dérogation sans objet : autorisé', 'ok', 'gerante', tests.maj('achats/z2', '{"statut":"Autorisée"}'));
+  perform tests.sc('W187', 'Dérogation sans objet : autorisé', 'ok', 'gerante', tests.maj('achats/z2', '{"statut":"Autorisée","pieces":{"PV comparatif":{"ref":"PV 2"}}}'));
   perform tests.sc('W188', 'Dérogation sans objet : le délai de contestation reste dû', 'refusé : Indiquez la date de l''avis envoyé aux soumissionnaires, après l''autorisation.', 'assoc_recrut', tests.maj('achats/z2', format('{"statut":"Commandée","commande":{"date":"%s"}}', j)));
   perform tests.sc('W190', 'Congé décidé par la gérante : renversé par le manager', 'refusé : Une autre personne a déjà décidé de cette demande.', 'direction', tests.maj('leavedecisions/w2', '{"status":"Refusée"}'));
   perform tests.sc('W191', 'Congé : date de dépôt donnée par la base', 'oui', 'rh', $q$insert into academie.docs(path,data) values ('leaves/z1', '{"cid":"C06","type":"Congé annuel","from":"2027-09-06","to":"2027-09-10","createdAt":"2026-01-01T00:00:00Z"}') returning case when left(data->>'createdAt', 10) = academie_prive.aujourdhui()::text then 'oui' else 'non' end$q$);

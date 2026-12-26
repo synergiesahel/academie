@@ -64,9 +64,9 @@ test("une opération refusée ne compte nulle part, une annulation compte une fo
   assert.equal(P.mois[0].sorties, 0);
 });
 test("délai de contestation : jours ouvrables entiers, achats à plusieurs offres seulement", () => {
-  /* 18 décembre 2026 : vendredi. Le dimanche ne compte pas. */
+  /* 18 décembre 2026 : vendredi. Le samedi et le dimanche ne comptent pas. */
   assert.equal(joursOuvrables("2026-12-18", "2026-12-18"), 0);
-  assert.equal(joursOuvrables("2026-12-18", "2026-12-24"), 5);
+  assert.equal(joursOuvrables("2026-12-18", "2026-12-24"), 4);
   assert.equal(joursOuvrables("2026-12-19", "2026-12-20"), 0);
   const r = { offresDes: 500, offresNb: 3, contestation: 5 };
   assert.equal(delaiContestation(r, { montant: 499 }), 0);

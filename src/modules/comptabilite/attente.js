@@ -11,8 +11,8 @@ import { honorairesEnAttente, peutSigner } from "./circuits.js";
 import { exigences, peutAutoriser } from "./regles-achats.js";
 import { roleDuCid } from "../quotidien/service.js";
 
-/** Rôle d'un compte, d'après l'annuaire. */
-export const roleDe = (uid) => ((S.annu || {})[uid] || {}).role || "";
+/** Rôle d'un compte ou d'une personne (identifiant de l'équipe), d'après l'annuaire. */
+export const roleDe = (id) => ((S.annu || {})[id] || {}).role || roleDuCid(id) || "";
 export const seuilDouble = () => (S.compta.cfg.regles || {}).doubleDes ?? null;
 /** Personne payée par une opération sur facture de prestataire : { cid, role }, ou null. */
 export function payeeDe(o) {

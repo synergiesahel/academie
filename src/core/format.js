@@ -71,6 +71,13 @@ export function workDays(a, b) {
   }
   return n;
 } /* jours ouvrables : du lundi au samedi (RI, art. 16 et 17) */
+/** Jours travaillés (lundi au vendredi ; RI, art. 9) écoulés après a, jusqu'à b compris : délais de réponse, jamais les droits à congé. */
+export function joursTravailles(a, b) {
+  let n = 0;
+  for (let t = Date.parse(a + "T00:00:00Z") + 864e5; t <= Date.parse(b + "T00:00:00Z"); t += 864e5)
+    if (new Date(t).getUTCDay() % 6) n++;
+  return n;
+}
 export function daysTo(isoStr) {
   const [y, m, d] = isoStr.split("-").map(Number);
   const [a, b, c] = todayIso().split("-").map(Number);

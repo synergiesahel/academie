@@ -41,7 +41,16 @@ const D = {
   },
   ops: [
     { id: "1", ...V, date: "2026-01-10", sens: "encaissement", compte: "bq", montant: 500, facture: "f1" },
-    { id: "2", ...V, date: "2026-01-12", sens: "virement", compte: "bq", vers: "ca", montant: 200, pointeLe: "x" },
+    {
+      id: "2",
+      ...V,
+      date: "2026-01-12",
+      sens: "virement",
+      compte: "bq",
+      vers: "ca",
+      montant: 200,
+      pointeLe: "2026-01-31",
+    },
     { id: "3", ...V, date: "2026-02-01", sens: "decaissement", compte: "ca", montant: 50, categorie: "622" },
     {
       id: "4",
