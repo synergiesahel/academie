@@ -90,10 +90,7 @@ const signatures = (o) => {
   return [...S1, L.length ? `attend ${L.join(" et ")}` : ""].filter(Boolean).join(", ");
 };
 
-const natures = () => [
-  ...(menuesOuvertes() ? [["menue", `Menue dépense, jusqu'à ${fcfa(plafondMenues(S.compta.cfg.regles))}`]] : []),
-  ...Object.entries(SENS),
-];
+const natures = () => [...(menuesOuvertes() ? [["menue", "Menue dépense"]] : []), ...Object.entries(SENS)];
 function saisieMenue() {
   return (
     form(
@@ -119,7 +116,7 @@ function saisieMenue() {
       ],
       bouton("Enregistrer", "opAjouter"),
     ) +
-    `<p class="small muted">Le reçu suffit : ni demande, ni bon de commande. La dépense attend une signature. Un même besoin ne se partage pas en plusieurs reçus. Sur le projet d'un bailleur, sa fiche doit admettre les menues dépenses.</p>`
+    `<p class="small muted">Jusqu'à ${fcfa(plafondMenues(S.compta.cfg.regles))}, le reçu suffit : ni demande, ni bon de commande. La dépense attend une signature. Un même besoin ne se partage pas en plusieurs reçus. Sur le projet d'un bailleur, sa fiche doit admettre les menues dépenses.</p>`
   );
 }
 function saisie() {
@@ -227,7 +224,7 @@ function rapprochement(t) {
               `<tr><td>${fr(o.date)}</td><td>${esc(o.libelle || objet(o))}</td><td class="num nb">${o.sens === "encaissement" || o.vers === c.id ? "+" : "−"} ${nu(o.montant)}</td><td>${caseLot("pointer", o.id, 0, "Vue sur le relevé : " + (o.libelle || objet(o)))}</td></tr>`,
           ),
         ) + piedLot("pointer", "Pointer sélection", "opPointerLot")
-      : vide("Toutes les opérations de ce compte sont pointées à cette date.")) +
+      : `<div style="margin-top:14px">${vide("Toutes les opérations de ce compte sont pointées à cette date.")}</div>`) +
     garder(c, au, pointe, releve, ecart)
   );
 }

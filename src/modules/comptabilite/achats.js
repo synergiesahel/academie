@@ -256,15 +256,17 @@ function contestations(a, P) {
   return `<h3>Contestations</h3>${
     L.length
       ? table(
-          ["Reçue le", "De", "Objet", "Réponse"],
+          ["Reçue le", "De", "Objet", "Réponse", ""],
           L.map(
             (x, i) =>
               `<tr><td>${fr(x.le)}</td><td>${esc(x.de)}</td><td>${esc(x.objet)}</td><td>${
                 x.reponse
                   ? `${esc(x.reponse)}<div class="small muted">${esc(nomDe(x.reponduPar))}, le ${fr((x.reponduLe || "").slice(0, 10))}</div>`
-                  : P.dirigeant && (!a.lien || a.lien !== P.cid)
-                    ? bouton("Répondre", "achRepondre", `${a.id}|${i}`, { ghost: true })
-                    : pill("Orange", "attend la réponse")
+                  : pill("Orange", "attendue")
+              }</td><td>${
+                !x.reponse && P.dirigeant && (!a.lien || a.lien !== P.cid)
+                  ? bouton("Répondre", "achRepondre", `${a.id}|${i}`, { ghost: true })
+                  : ""
               }</td></tr>`,
           ),
         )
