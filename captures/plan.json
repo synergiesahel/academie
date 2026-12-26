@@ -5711,7 +5711,11 @@
         "nom": "banque-direction",
         "role": "Direction",
         "url": "/talents/recrutement",
-        "etapes": [],
+        "etapes": [
+          {
+            "clic": "[role=tab]:has-text('Banque')"
+          }
+        ],
         "mesurer": [
           ".saved",
           ".err",
@@ -5725,6 +5729,9 @@
         "role": "Gérante",
         "url": "/talents/recrutement",
         "etapes": [
+          {
+            "clic": "[role=tab]:has-text('Banque')"
+          },
           {
             "clic": "[data-cas='PS1']"
           },
@@ -5748,6 +5755,9 @@
         "url": "/talents/recrutement",
         "etapes": [
           {
+            "clic": "[role=tab]:has-text('Banque')"
+          },
+          {
             "clic": "[data-cas='PS1']"
           },
           {
@@ -5769,6 +5779,9 @@
         "role": "Direction",
         "url": "/talents/recrutement",
         "etapes": [
+          {
+            "clic": "[role=tab]:has-text('Banque')"
+          },
           {
             "clic": "[data-cas='PS1']"
           },
@@ -5799,6 +5812,9 @@
         "url": "/talents/recrutement",
         "etapes": [
           {
+            "clic": "[role=tab]:has-text('Banque')"
+          },
+          {
             "clic": "[data-cas='PS1']"
           },
           {
@@ -5828,6 +5844,9 @@
         "role": "RH et support",
         "url": "/talents/recrutement",
         "etapes": [
+          {
+            "clic": "[role=tab]:has-text('Banque')"
+          },
           {
             "clic": "#casNouveau"
           },
