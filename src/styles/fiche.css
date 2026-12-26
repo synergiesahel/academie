@@ -1,0 +1,213 @@
+/**
+ * Tête de la fiche (modules/performance/progression.js) : le score en grand,
+ * l'année en points, puis les critères. Un point plein est un élément terminé,
+ * un anneau un élément à faire. Sous les points, le chemin du parcours
+ * (chemin.css) en version réduite.
+ */
+.fiche-tete {
+  display: grid;
+  grid-template-columns: minmax(200px, 280px) minmax(0, 1fr);
+  gap: 28px 56px;
+  margin: 4px 0 28px;
+}
+.fiche-tete h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.fiche-score p {
+  margin: 0 0 10px;
+}
+.fiche-score .v {
+  margin: 4px 0 10px;
+  font-size: clamp(64px, 6.4vw, 92px);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: var(--brun-1);
+  font-variant-numeric: tabular-nums;
+}
+.fiche-score .v small {
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--acier);
+}
+.fiche-score .v.texte {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+/* ---------- L'année en points ---------- */
+.annee {
+  --pt: 13px;
+}
+.annee ol {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  margin: 14px 0 12px;
+  padding: 0;
+  list-style: none;
+}
+.annee li {
+  position: relative;
+  display: grid;
+}
+.annee li > * {
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  justify-items: center;
+  padding: 6px 0 8px;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--acier);
+}
+.annee button {
+  cursor: pointer;
+}
+.annee button:hover {
+  background: var(--teinte);
+}
+.annee button:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: -2px;
+}
+.annee .points {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 5px;
+  min-height: var(--pt);
+}
+.annee i {
+  display: block;
+  box-sizing: border-box;
+  width: var(--pt);
+  height: var(--pt);
+  border: 2px solid var(--sable-moyen);
+  border-radius: 50%;
+  background: #fff;
+}
+.annee i.fait {
+  border-color: var(--orange);
+  background: var(--orange);
+}
+.annee i.retard {
+  border-color: var(--alerte);
+}
+/* Le chemin : pointillé d'un mois au suivant, grand point sur le mois en cours. */
+.annee .noeud {
+  position: relative;
+  width: 100%;
+  height: 22px;
+  margin-top: 6px;
+  background: radial-gradient(circle, var(--sable-moyen) 1.3px, transparent 1.8px) 50% / 7px 7px repeat-x;
+}
+.annee .passe .noeud {
+  background-image: radial-gradient(circle, var(--orange) 1.3px, transparent 1.8px);
+}
+.annee .cours .noeud::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 20px;
+  height: 20px;
+  margin: auto;
+  border: 5px solid var(--orange);
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: #fff;
+}
+.annee .nom {
+  font-size: 13px;
+}
+.annee .passe .nom {
+  color: var(--ink);
+}
+.annee .cours .nom {
+  font-weight: 700;
+  color: var(--ink);
+}
+.annee-legende {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 0;
+  font-size: 13.5px;
+}
+.annee-legende span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+/* Les points se remplissent une fois, à l'arrivée sur la page (ui/mouvement.js). */
+.arrivee .annee ol i.fait {
+  animation: remplir 200ms ease-out calc(var(--ecoule, 0ms) + var(--rang) * 16ms) backwards;
+}
+@keyframes remplir {
+  from {
+    border-color: var(--sable-moyen);
+    background: #fff;
+  }
+}
+
+/* ---------- Les critères ---------- */
+.criteres {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px 24px;
+  margin: 0 0 20px;
+}
+.criteres dt {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--acier);
+}
+.criteres dd {
+  margin: 0;
+}
+.criteres b {
+  display: block;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+.criteres .alerte b {
+  color: var(--alerte);
+}
+.criteres span {
+  font-size: 13px;
+  color: var(--acier);
+}
+details.mod[data-garder] {
+  scroll-margin-top: 56px;
+}
+
+@media (max-width: 860px) {
+  .fiche-tete {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .fiche-score .v {
+    font-size: 72px;
+  }
+  .criteres {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .annee ol {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    row-gap: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arrivee .annee ol i.fait {
+    animation: none;
+  }
+}
