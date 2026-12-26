@@ -16,114 +16,59 @@ import { showDoc } from "../documents/generation.js";
 import { deciderConge } from "../quotidien/decision-conge.js";
 import { leaveStatus, rhs } from "../quotidien/service.js";
 import { messageErreur } from "../../core/errors.js";
-import { recopierSemaine } from "../quotidien/recopie.js";
+import { recopierSemaine, zonePresence } from "../quotidien/recopie.js";
+import { coachName } from "../performance/service.js";
+import { dire, memeEssai, suivre } from "../../ui/retour.js";
 
 /* ---------- Écritures RH ---------- */
-async function savePresence(cid) {
-  const tr = document.querySelector(`tr[data-pres="${CSS.escape(cid)}"]`),
-    msg = document.querySelector(`[data-pmsg="${CSS.escape(cid)}"]`);
-  const days = {};
-  tr.querySelectorAll("[data-pd]").forEach((s) => {
+function savePresence(cid) {
+  const ligne = `tr[data-pres="${CSS.escape(cid)}"]`,
+    semaine = S.week,
+    days = {};
+  document.querySelectorAll(`${ligne} [data-pd]`).forEach((s) => {
     if (s.value) days[s.dataset.pd] = s.value;
   });
-  try {
-    if (!canEditFor(cid)) throw 0;
-    const u = uidOf(cid);
-    if (!peut("equipe.ecrire")) {
-      const full = {};
-      JOURS.forEach((j) => (full[j] = days[j] || null));
-      await selfPatch("suivi", { presence: { [S.week]: { days: full, at: nowIso() } } });
-    } else if (u) {
-      const full = {};
-      JOURS.forEach((j) => (full[j] = days[j] || null));
-      await patchDoc("suivi/" + u, { presence: { [S.week]: { days: full, at: nowIso() } } }, { uid: u, cid });
-    } else await S.db.doc(`presence/${cid}_${S.week}`).set({ cid, week: S.week, days });
-    msg.className = "saved";
-    msg.textContent = "Enregistré";
-  } catch (e) {
-    msg.className = "err";
-    msg.textContent = messageErreur(e, "Refusé");
-  }
+  const full = Object.fromEntries(JOURS.map((j) => [j, days[j] || null])),
+    ecrire = async () => {
+      if (!canEditFor(cid)) throw { code: "permission_denied" };
+      const u = uidOf(cid),
+        presence = { [semaine]: { days: full, at: nowIso() } };
+      if (!peut("equipe.ecrire")) await selfPatch("suivi", { presence });
+      else if (u) await patchDoc("suivi/" + u, { presence }, { uid: u, cid });
+      else await S.db.doc(`presence/${cid}_${semaine}`).set({ cid, week: semaine, days });
+    };
+  return suivre(ecrire, { zone: zonePresence(cid, semaine), ligne, focus: `[data-psave="${CSS.escape(cid)}"]` });
 }
-async function saveLeave() {
-  const m = $("#lMsg"),
-    from = $("#lF").value,
+function saveLeave() {
+  const from = $("#lF").value,
     to = $("#lTo").value || from,
-    h = $("#lH").value;
-  if (!from) {
-    m.className = "err";
-    m.textContent = "Indiquez la date de début.";
-    return;
+    h = $("#lH").value,
+    cid = $("#lC").value,
+    ty = $("#lT").value,
+    perm = $("#lP").value,
+    faute = (t) => dire("#lMsg", t);
+  if (!from) return faute("Indiquez la date de début.");
+  if (to < from) return faute("La fin précède le début.");
+  if (ty === "Permission exceptionnelle" && !perm) return faute("Choisissez le motif de la permission (art. 17).");
+  if (h !== "" && !(Number(h) > 0)) return faute("Le nombre d'heures doit être positif.");
+  const mine = S.leaves.filter((l) => l.cid === cid && leaveStatus(l) !== "Refusée");
+  if (mine.some((l) => l.from <= to && from <= l.to)) return faute("Une demande existe déjà sur cette période.");
+  if (ty === "Congé annuel" && !h) {
+    const r = rhs(),
+      y = from.slice(0, 4),
+      pris = mine
+        .filter((l) => l.type === "Congé annuel" && !l.heures && l.from.slice(0, 4) === y)
+        .reduce((s, l) => s + workDays(l.from, l.to), 0),
+      dem = workDays(from, to);
+    if (r.congeAnnuel && pris + dem > r.congeAnnuel)
+      return faute(
+        `Solde insuffisant : ${pluriel(dem, "jour demandé", "jours demandés")}, ${pluriel(Math.max(0, r.congeAnnuel - pris), "disponible")} en ${y}.`,
+      );
   }
-  if (to < from) {
-    m.className = "err";
-    m.textContent = "La fin précède le début.";
-    return;
-  }
-  const ty = $("#lT").value,
-    perm = $("#lP").value;
-  if (ty === "Permission exceptionnelle" && !perm) {
-    m.className = "err";
-    m.textContent = "Choisissez le motif de la permission (art. 17).";
-    return;
-  }
-  if (h !== "" && !(Number(h) > 0)) {
-    m.className = "err";
-    m.textContent = "Le nombre d'heures doit être positif.";
-    return;
-  }
-  {
-    const cid = $("#lC").value,
-      mine = S.leaves.filter((l) => l.cid === cid && leaveStatus(l) !== "Refusée");
-    if (mine.some((l) => l.from <= to && from <= l.to)) {
-      m.className = "err";
-      m.textContent = "Une demande existe déjà sur cette période.";
-      return;
-    }
-    if (ty === "Congé annuel" && !h) {
-      const r = rhs(),
-        y = from.slice(0, 4),
-        pris = mine
-          .filter((l) => l.type === "Congé annuel" && !l.heures && l.from.slice(0, 4) === y)
-          .reduce((s, l) => s + workDays(l.from, l.to), 0),
-        dem = workDays(from, to);
-      if (r.congeAnnuel && pris + dem > r.congeAnnuel) {
-        m.className = "err";
-        m.textContent = `Solde insuffisant : ${pluriel(dem, "jour demandé", "jours demandés")}, ${pluriel(Math.max(0, r.congeAnnuel - pris), "disponible")} en ${y}.`;
-        return;
-      }
-    }
-  }
-  const L0 = {
-    cid: $("#lC").value,
-    type: ty,
-    permission: ty === "Permission exceptionnelle" ? perm : "",
-    from,
-    to,
-    heures: h ? Number(h) : null,
-    motif: $("#lM").value.trim(),
-    urgence: $("#lU").checked,
-    createdAt: new Date().toISOString(),
-  };
-  if (!peut("equipe.ecrire")) {
-    if (L0.cid !== meCid()) {
-      m.className = "err";
-      m.textContent = "Vous ne pouvez déposer une demande que pour vous-même.";
-      return;
-    }
-    try {
-      await selfPatch("perso", { leaves: { [Date.now().toString(36)]: L0 } });
-      m.className = "saved";
-      m.textContent = "Demande envoyée";
-    } catch (e) {
-      m.className = "err";
-      m.textContent = messageErreur(e, "Envoi refusé : accès non activé.");
-    }
-    return;
-  }
-  try {
-    await S.db.collection("leaves").add({
-      cid: $("#lC").value,
+  const adm = peut("equipe.ecrire");
+  if (!adm && cid !== meCid()) return faute("Vous ne pouvez déposer une demande que pour vous-même.");
+  const saisie = {
+      cid,
       type: ty,
       permission: ty === "Permission exceptionnelle" ? perm : "",
       from,
@@ -131,34 +76,40 @@ async function saveLeave() {
       heures: h ? Number(h) : null,
       motif: $("#lM").value.trim(),
       urgence: $("#lU").checked,
-      createdAt: new Date().toISOString(),
-    });
-    m.className = "saved";
-    m.textContent = "Demande envoyée";
-  } catch (e) {
-    m.className = "err";
-    m.textContent = messageErreur(e, "Envoi refusé : droits insuffisants.");
-  }
+    },
+    { id, demande } = memeEssai("#lMsg", saisie, () => ({
+      id: adm ? S.db.collection("leaves").doc().id : Date.now().toString(36),
+      demande: { ...saisie, createdAt: new Date().toISOString() },
+    })),
+    ecrire = () => (adm ? S.db.doc("leaves/" + id).set(demande) : selfPatch("perso", { leaves: { [id]: demande } }));
+  return suivre(ecrire, {
+    zone: "#lMsg",
+    ligne: "#lForm",
+    essai: "#lMsg",
+    eclairer: "",
+    fait: "Demande envoyée",
+    refus: adm ? "droits insuffisants" : "accès non activé",
+  });
 }
-async function decideLeave(id, status, tr) {
-  const m = tr.querySelector("[data-lmsg]"),
-    j = tr.querySelector("[data-ljus]"),
-    boutons = tr.querySelectorAll("[data-ldec]");
-  boutons.forEach((b) => (b.disabled = true));
-  /* Le commentaire part avec la décision : la page peut se rafraîchir et retirer la demande du bloc. */
-  S.dirty = false;
-  try {
-    await deciderConge(id, status, {
-      comment: tr.querySelector("[data-lcom]").value.trim(),
-      justificatif: j ? j.checked : false,
-    });
-    m.className = "saved";
-    m.textContent = status;
-  } catch (e) {
-    m.className = "err";
-    m.textContent = messageErreur(e, "Refusé : validation réservée au manager direct.");
-    boutons.forEach((b) => (b.disabled = false));
-  }
+/** Trancher une demande : elle quitte le bloc « À décider » et rejoint les autres demandes. */
+function decideLeave(id, status, li) {
+  const cle = `[data-leave="${CSS.escape(id)}"]`,
+    ligne = `.a-decider li${cle}`,
+    demande = S.leaves.find((l) => l.id === id),
+    certificat = li.querySelector("[data-ljus]"),
+    reponse = {
+      comment: li.querySelector("[data-lcom]").value.trim(),
+      justificatif: certificat ? certificat.checked : false,
+    };
+  return suivre(() => deciderConge(id, status, reponse), {
+    zone: `${ligne} [data-lmsg]`,
+    ligne,
+    eclairer: `tr${cle}`,
+    liste: ".a-decider ul",
+    fait: status,
+    secours: (h) => `Demande de ${coachName(demande ? demande.cid : "")} ${status.toLowerCase()} à ${h}`,
+    refus: "validation réservée au manager direct",
+  });
 }
 async function saveContract() {
   const g = (id) => $("#" + id).value,

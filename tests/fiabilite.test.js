@@ -115,6 +115,39 @@ test("écriture partielle : les champs des deux personnes sont gardés", async (
   assert.deepEqual(Object.keys(client.lignes["suivi/u1"].data.actions), ["a", "b", "c"]);
 });
 
+test("réponse perdue après l'envoi : le second essai ne voit ni conflit ni doublon", async () => {
+  const { patchDoc } = await import("../src/core/data.js");
+  const { S } = await import("../src/core/state.js");
+  const { recevoir, db } = await base();
+  S.db = db;
+  /* Document nouveau, puis document déjà connu ; la base inscrit elle-même la date de dépôt. */
+  const conge = db.doc("leaves/n1"),
+    L = { cid: "C01", from: "2027-01-04", createdAt: "a" };
+  client.perdre();
+  await assert.rejects(conge.set(L), { code: "reseau" });
+  client.lignes["leaves/n1"].data.createdAt = "b";
+  await conge.set(L);
+  recevoir(client.ailleurs("presence/n1", { days: { Lundi: "P" } }));
+  client.perdre();
+  await assert.rejects(db.doc("presence/n1").set({ days: { Lundi: "M" } }), { code: "reseau" });
+  await db.doc("presence/n1").set({ days: { Lundi: "M" } });
+  /* Champs ajoutés à un document créé par le premier essai. */
+  const ajouter = () => patchDoc("suivi/n1", { actions: { a1: { titre: "Une" } } }, { uid: "n1" });
+  client.perdre();
+  await assert.rejects(ajouter(), { code: "reseau" });
+  await ajouter();
+  assert.deepEqual(client.lignes["suivi/n1"].data, { uid: "n1", actions: { a1: { titre: "Une" } } });
+});
+
+test("réponse perdue : la décision d'une autre personne reste un conflit", async () => {
+  const { db } = await base();
+  client.perdre();
+  await assert.rejects(db.doc("leavedecisions/n2").set({ status: "Approuvée" }), { code: "reseau" });
+  client.ailleurs("leavedecisions/n2", { status: "Refusée" });
+  await assert.rejects(db.doc("leavedecisions/n2").set({ status: "Approuvée" }), { code: "conflict" });
+  assert.equal(client.lignes["leavedecisions/n2"].data.status, "Refusée");
+});
+
 test("numérotation : une création ne remplace jamais un document existant", async () => {
   const { D, db } = await base();
   client.ailleurs("registre/SS-RH-2026-001", { ref: "SS/RH/2026/001", nom: "Autre" });

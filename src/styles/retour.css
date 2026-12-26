@@ -1,0 +1,106 @@
+/**
+ * Retour après un geste (ui/retour.js) : message avec l'heure, « Réessayer »,
+ * ligne qui s'éclaire une fois, place d'une ligne traitée qui se referme.
+ */
+.saved,
+.err {
+  font-size: 13px;
+  font-weight: 600;
+}
+.retour-page {
+  margin: 0 0 16px;
+  font-size: 14px;
+}
+.retour-page:empty,
+[data-decmsg]:empty {
+  display: none;
+}
+.retour-page:focus {
+  outline: none;
+}
+.reessayer {
+  margin-left: 4px;
+  padding: 4px 10px;
+  font-size: 13px;
+}
+.liste-priorites li:has([data-decmsg]:not(:empty)) {
+  flex-wrap: wrap;
+}
+[data-decmsg] {
+  flex-basis: 100%;
+  text-align: right;
+}
+/* Lu par les lecteurs d'écran, invisible à l'écran : sauf quand le message est hors de la vue. */
+#annonce:not(.visible) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+#annonce.visible {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 60;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  padding: 12px 18px;
+  transform: translateX(-50%);
+  background: var(--noir);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+.eclaire,
+tr.eclaire > td {
+  animation: eclaire var(--duree-eclair) ease-out var(--ecoule, 0ms) backwards;
+}
+@keyframes eclaire {
+  from,
+  35% {
+    background-color: var(--eclair);
+  }
+}
+/* La ligne suivante, choisie au clavier ou après une décision */
+li[tabindex="-1"]:focus {
+  outline: none;
+}
+li[tabindex="-1"]:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+li.referme {
+  display: block;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  animation: referme var(--duree-ferme) var(--ease) backwards;
+}
+@keyframes referme {
+  from {
+    height: var(--hauteur);
+  }
+  to {
+    height: 0;
+  }
+}
+@media (max-width: 860px) {
+  #annonce.visible {
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  }
+  [data-decmsg] {
+    text-align: left;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eclaire,
+  tr.eclaire > td,
+  li.referme {
+    animation: none;
+  }
+  li.referme {
+    display: none;
+  }
+}

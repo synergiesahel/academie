@@ -26,6 +26,8 @@ export const fr = (s) => {
   return `${d}/${m}/${y}`;
 };
 export const todayIso = () => iso(new Date());
+/** Heure locale : « 14 h 32 », en espaces insécables pour ne pas se couper en fin de ligne. */
+export const heure = (d = new Date()) => `${d.getHours()}\u00a0h\u00a0${String(d.getMinutes()).padStart(2, "0")}`;
 export function sit() {
   return S.settings.situation || todayIso();
 }
