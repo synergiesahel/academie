@@ -350,8 +350,8 @@
     "nombre": 1,
     "entiersAlEcran": 0,
     "premier": {
-     "top": 0,
-     "bottom": 1776,
+     "top": 72,
+     "bottom": 1848,
      "left": 306,
      "right": 1005
     }
@@ -360,8 +360,8 @@
     "nombre": 3,
     "entiersAlEcran": 0,
     "premier": {
-     "top": -224,
-     "bottom": -190,
+     "top": -152,
+     "bottom": -118,
      "left": 932,
      "right": 995
     }
@@ -391,8 +391,8 @@
     "nombre": 1,
     "entiersAlEcran": 0,
     "premier": {
-     "top": 0,
-     "bottom": 1710,
+     "top": 72,
+     "bottom": 1782,
      "left": 319,
      "right": 1311
     }
@@ -401,8 +401,8 @@
     "nombre": 3,
     "entiersAlEcran": 0,
     "premier": {
-     "top": -201,
-     "bottom": -167,
+     "top": -129,
+     "bottom": -95,
      "left": 1231,
      "right": 1294
     }
@@ -432,8 +432,8 @@
     "nombre": 1,
     "entiersAlEcran": 0,
     "premier": {
-     "top": 0,
-     "bottom": 1952,
+     "top": 72,
+     "bottom": 2024,
      "left": 24,
      "right": 366
     }
@@ -442,8 +442,8 @@
     "nombre": 3,
     "entiersAlEcran": 0,
     "premier": {
-     "top": -504,
-     "bottom": -470,
+     "top": -432,
+     "bottom": -398,
      "left": 40,
      "right": 103
     }
@@ -608,8 +608,8 @@
     "nombre": 1,
     "entiersAlEcran": 0,
     "premier": {
-     "top": 0,
-     "bottom": 1032,
+     "top": 72,
+     "bottom": 1104,
      "left": 306,
      "right": 1005
     }
@@ -618,8 +618,8 @@
     "nombre": 4,
     "entiersAlEcran": 0,
     "premier": {
-     "top": -224,
-     "bottom": -190,
+     "top": -152,
+     "bottom": -118,
      "left": 932,
      "right": 995
     }
@@ -649,18 +649,18 @@
     "nombre": 1,
     "entiersAlEcran": 0,
     "premier": {
-     "top": 25,
-     "bottom": 963,
+     "top": 72,
+     "bottom": 1010,
      "left": 319,
      "right": 1311
     }
    },
    "[data-cas]": {
     "nombre": 4,
-    "entiersAlEcran": 1,
+    "entiersAlEcran": 0,
     "premier": {
-     "top": -176,
-     "bottom": -142,
+     "top": -129,
+     "bottom": -95,
      "left": 1231,
      "right": 1294
     }
@@ -690,8 +690,8 @@
     "nombre": 1,
     "entiersAlEcran": 0,
     "premier": {
-     "top": 0,
-     "bottom": 1314,
+     "top": 72,
+     "bottom": 1386,
      "left": 24,
      "right": 366
     }
@@ -700,8 +700,8 @@
     "nombre": 4,
     "entiersAlEcran": 0,
     "premier": {
-     "top": -504,
-     "bottom": -470,
+     "top": -432,
+     "bottom": -398,
      "left": 40,
      "right": 103
     }
