@@ -1,13 +1,10 @@
-conges-1366 : juste
 accueil-1366 : juste
+conges-1366 : juste
 presence-1366 : juste
-sous-action-1366 : juste
 nouvelle-action-1366 : juste
 nouvelle-demande-1366 : juste
-fiche-1366 : Expected values to be strictly equal:
-
-'' !== 'Plan envoyé'
-
+sous-action-1366 : juste
+fiche-1366 : juste
 actions-1366 : juste
 conges-390 : juste
 accueil-390 : juste
@@ -15,9 +12,6 @@ presence-390 : juste
 nouvelle-action-390 : juste
 nouvelle-demande-390 : juste
 sous-action-390 : juste
-fiche-390 : Expected values to be strictly equal:
-
-'' !== 'Plan envoyé'
-
+fiche-390 : juste
 actions-390 : juste
-2 contrôle(s) en échec
+Tous les messages sont justes
