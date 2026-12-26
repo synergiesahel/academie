@@ -1,0 +1,149 @@
+/**
+ * Étapes d'un dossier (ui/etapes.js) : le chemin du parcours, en version
+ * courte. Franchie : point plein. En cours : grand point orange, avec ce qui
+ * reste à faire dessous. À venir : anneau gris. Sur téléphone, le chemin est
+ * vertical.
+ */
+.etapes {
+  --rond: 26px;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  margin: 4px 0 28px;
+  padding: 0;
+  list-style: none;
+}
+.etapes li {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 3px;
+  padding: 0 8px;
+  text-align: center;
+}
+.etapes li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100%;
+  height: var(--rond);
+  background: radial-gradient(circle, var(--sable-moyen) 1.4px, transparent 1.9px) 0 50% / 8px 8px repeat-x;
+}
+.etapes li.fait:not(:last-child)::before {
+  background-image: radial-gradient(circle, var(--orange) 1.4px, transparent 1.9px);
+}
+.etapes .rond {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--rond);
+  height: var(--rond);
+  margin-bottom: 5px;
+}
+.etapes .rond::before {
+  content: "";
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  border: 2.5px solid var(--sable-moyen);
+  border-radius: 50%;
+  background: #fff;
+}
+.etapes .fait .rond::before {
+  border-color: var(--orange);
+  background: var(--orange);
+}
+.etapes .cours .rond::before {
+  width: var(--rond);
+  height: var(--rond);
+  border-color: var(--orange);
+  background: var(--orange);
+}
+.etapes .arret .rond::before {
+  width: 20px;
+  height: 20px;
+  border: 5px solid var(--alerte);
+}
+.etapes .nom {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--acier);
+}
+.etapes :is(.fait, .cours, .arret) .nom {
+  color: var(--ink);
+}
+.etapes .cours .nom {
+  font-weight: 700;
+}
+.etapes .le,
+.etapes .detail {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--acier);
+  font-variant-numeric: tabular-nums;
+}
+.etapes .detail {
+  display: grid;
+  gap: 2px;
+  max-width: 230px;
+}
+.etapes .detail b {
+  font-weight: 600;
+  color: var(--ink);
+}
+.etapes .detail .tard {
+  font-weight: 600;
+  color: var(--alerte);
+}
+/* Le dossier a avancé : le point part de l'étape précédente (--dx, --dy mesurés par ui/etapes.js). */
+.etapes.avance .cours .rond {
+  z-index: 2;
+  animation: glisse var(--duree-point) var(--ease) var(--ecoule, 0ms) backwards;
+}
+@keyframes glisse {
+  from {
+    transform: translate(var(--dx), var(--dy));
+  }
+}
+
+@media (max-width: 700px) {
+  .etapes {
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+  }
+  .etapes li {
+    grid-template-columns: var(--rond) minmax(0, 1fr) auto;
+    justify-items: start;
+    align-items: center;
+    gap: 0 12px;
+    min-height: 44px;
+    padding: 0 0 12px;
+    text-align: left;
+  }
+  .etapes li:not(:last-child)::before {
+    top: calc(var(--rond) / 2);
+    left: 0;
+    width: var(--rond);
+    height: 100%;
+    background: radial-gradient(circle, var(--sable-moyen) 1.4px, transparent 1.9px) 50% 0 / 8px 8px repeat-y;
+  }
+  .etapes .rond {
+    margin: 0;
+  }
+  .etapes .nom {
+    font-size: 15px;
+  }
+  .etapes .detail {
+    grid-column: 2 / -1;
+    max-width: none;
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .etapes.avance .cours .rond {
+    animation: none;
+  }
+}

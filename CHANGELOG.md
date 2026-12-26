@@ -1,5 +1,13 @@
 # Journal des modifications
 
+## Dossiers : où en est l'achat, où en est le paiement (à paraître)
+
+- Achats et Prestataires : les étapes d'un dossier se lisent sur un chemin en pointillés, avec la date de chaque étape franchie. Il remplace les traits de couleur.
+- Sous l'étape en cours : ce qui reste à faire, la fonction qui doit agir et depuis quand. Une donnée absente n'est pas écrite.
+- Quand la base a confirmé une étape, le point glisse vers la suivante. Un achat refusé s'arrête à l'autorisation, avec le mot écrit.
+- La colonne « Suite » des achats distingue deux cas de plus : « Demande à compléter » quand une règle bloque l'autorisation, « Paiement à signer » quand il est saisi.
+- Aucun changement des circuits, des seuils ni des droits.
+
 ## Recrutement : cas de problem solving modifiables en ligne (à paraître)
 
 - La gérante, la direction et RH et support lisent, ajoutent, corrigent et retirent les cas depuis la rubrique Recrutement. Un tableau se colle depuis un tableur.

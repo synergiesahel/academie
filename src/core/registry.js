@@ -57,6 +57,7 @@ export const ORDRE_LIAISONS = {
   evaluation: 240,
   comptabilite: 250,
   retour: 260,
+  etapes: 270,
 };
 
 const lotDe = (v) => (groupOf(v) || {}).lot || [];

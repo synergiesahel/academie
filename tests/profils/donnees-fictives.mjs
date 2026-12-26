@@ -501,6 +501,7 @@ function comptabilite(put) {
     });
   const code = "SS-7K4Q-M2XR-9ABC";
   ach("a1", 1, "Ordinateurs portables", "2442", 900000, "Reçue", {
+    saisiLe: jour(-34) + "T09:00:00Z",
     lignes: [{ lib: "Ordinateur portable", qte: 2, pu: 460000 }],
     bailleur: "b1",
     offres: [

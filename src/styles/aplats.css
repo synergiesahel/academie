@@ -341,27 +341,6 @@ table.saisie input:not([type="radio"], [type="checkbox"]) {
   min-width: 130px;
   box-sizing: border-box;
 }
-.etapes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  list-style: none;
-  margin: 0 0 18px;
-  padding: 0;
-  counter-reset: etape;
-}
-.etapes li {
-  flex: 1 1 110px;
-  padding: 10px 0 0;
-  border-top: 3px solid var(--line);
-  color: var(--muted);
-  font-size: 13.5px;
-  font-weight: 600;
-}
-.etapes li.fait {
-  border-color: var(--accent);
-  color: var(--ink);
-}
 .tile .v small {
   font-size: 13px;
   letter-spacing: 0;
