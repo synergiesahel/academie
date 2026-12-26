@@ -1,139 +1,6 @@
 [
  {
-  "nom": "budgets-1047-apres.png",
-  "role": "Gérante",
-  "adresse": "/comptabilite/comptes",
-  "debordementPage": 0,
-  "tableauxQuiDefilent": [],
-  "vus": {},
-  "sansIntitule": [],
-  "erreurs": []
- },
- {
-  "nom": "budgets-1366-apres.png",
-  "role": "Gérante",
-  "adresse": "/comptabilite/comptes",
-  "debordementPage": 0,
-  "tableauxQuiDefilent": [],
-  "vus": {},
-  "sansIntitule": [],
-  "erreurs": []
- },
- {
-  "nom": "budgets-390-apres.png",
-  "role": "Gérante",
-  "adresse": "/comptabilite/comptes",
-  "debordementPage": 0,
-  "tableauxQuiDefilent": [],
-  "vus": {},
-  "sansIntitule": [],
-  "erreurs": []
- },
- {
-  "nom": "conges-1047-apres.png",
-  "role": "Direction",
-  "adresse": "/conges",
-  "debordementPage": 0,
-  "tableauxQuiDefilent": [],
-  "vus": {},
-  "erreurs": []
- },
- {
-  "nom": "conges-1366-apres.png",
-  "role": "Direction",
-  "adresse": "/conges",
-  "debordementPage": 0,
-  "tableauxQuiDefilent": [],
-  "vus": {},
-  "erreurs": []
- },
- {
-  "nom": "conges-390-apres.png",
-  "role": "Direction",
-  "adresse": "/conges",
-  "debordementPage": 0,
-  "tableauxQuiDefilent": [],
-  "vus": {},
-  "erreurs": []
- },
- {
-  "nom": "demander-1047-apres.png",
-  "role": "RH et support",
-  "adresse": "/comptabilite/achats",
-  "debordementPage": 0,
-  "tableauxQuiDefilent": [],
-  "vus": {},
-  "sansIntitule": [],
-  "erreurs": []
- },
- {
-  "nom": "demander-1047-avant.png",
-  "role": "RH et support",
-  "adresse": "/comptabilite/achats",
-  "debordementPage": 0,
-  "tableauxQuiDefilent": [],
-  "vus": {},
-  "sansIntitule": [],
-  "erreurs": []
- },
- {
-  "nom": "demander-1366-apres.png",
-  "role": "RH et support",
-  "adresse": "/comptabilite/achats",
-  "debordementPage": 0,
-  "tableauxQuiDefilent": [],
-  "vus": {},
-  "sansIntitule": [],
-  "erreurs": []
- },
- {
-  "nom": "demander-1366-avant.png",
-  "role": "RH et support",
-  "adresse": "/comptabilite/achats",
-  "debordementPage": 0,
-  "tableauxQuiDefilent": [],
-  "vus": {},
-  "sansIntitule": [],
-  "erreurs": []
- },
- {
-  "nom": "demander-390-apres.png",
-  "role": "RH et support",
-  "adresse": "/comptabilite/achats",
-  "debordementPage": 0,
-  "tableauxQuiDefilent": [
-   "tw 460/298",
-   "tw 528/298"
-  ],
-  "vus": {},
-  "sansIntitule": [],
-  "erreurs": []
- },
- {
-  "nom": "demander-390-avant.png",
-  "role": "RH et support",
-  "adresse": "/comptabilite/achats",
-  "debordementPage": 0,
-  "tableauxQuiDefilent": [
-   "tw 460/298",
-   "tw 528/298"
-  ],
-  "vus": {},
-  "sansIntitule": [],
-  "erreurs": []
- },
- {
   "nom": "dossier-achat-1047-apres.png",
-  "role": "Gérante",
-  "adresse": "/comptabilite/achats?de=a9",
-  "debordementPage": 0,
-  "tableauxQuiDefilent": [],
-  "vus": {},
-  "sansIntitule": [],
-  "erreurs": []
- },
- {
-  "nom": "dossier-achat-1047-avant.png",
   "role": "Gérante",
   "adresse": "/comptabilite/achats?de=a9",
   "debordementPage": 0,
@@ -153,66 +20,11 @@
   "erreurs": []
  },
  {
-  "nom": "dossier-achat-1366-avant.png",
-  "role": "Gérante",
-  "adresse": "/comptabilite/achats?de=a9",
-  "debordementPage": 0,
-  "tableauxQuiDefilent": [],
-  "vus": {},
-  "sansIntitule": [],
-  "erreurs": []
- },
- {
   "nom": "dossier-achat-390-apres.png",
   "role": "Gérante",
   "adresse": "/comptabilite/achats?de=a9",
   "debordementPage": 0,
-  "tableauxQuiDefilent": [
-   "tw 406/342"
-  ],
-  "vus": {},
-  "sansIntitule": [],
-  "erreurs": []
- },
- {
-  "nom": "dossier-achat-390-avant.png",
-  "role": "Gérante",
-  "adresse": "/comptabilite/achats?de=a9",
-  "debordementPage": 0,
   "tableauxQuiDefilent": [],
-  "vus": {},
-  "sansIntitule": [],
-  "erreurs": []
- },
- {
-  "nom": "dossier-bailleur-1047-apres.png",
-  "role": "Gérante",
-  "adresse": "/comptabilite/resultat",
-  "debordementPage": 0,
-  "tableauxQuiDefilent": [],
-  "vus": {},
-  "sansIntitule": [],
-  "erreurs": []
- },
- {
-  "nom": "dossier-bailleur-1366-apres.png",
-  "role": "Gérante",
-  "adresse": "/comptabilite/resultat",
-  "debordementPage": 0,
-  "tableauxQuiDefilent": [],
-  "vus": {},
-  "sansIntitule": [],
-  "erreurs": []
- },
- {
-  "nom": "dossier-bailleur-390-apres.png",
-  "role": "Gérante",
-  "adresse": "/comptabilite/resultat",
-  "debordementPage": 0,
-  "tableauxQuiDefilent": [
-   "tw 564/342",
-   "tw 528/342"
-  ],
   "vus": {},
   "sansIntitule": [],
   "erreurs": []
@@ -248,66 +60,6 @@
   "erreurs": []
  },
  {
-  "nom": "prestataires-1047-apres.png",
-  "role": "Direction",
-  "adresse": "/comptabilite/prestataires",
-  "debordementPage": 0,
-  "tableauxQuiDefilent": [],
-  "vus": {},
-  "sansIntitule": [],
-  "erreurs": []
- },
- {
-  "nom": "prestataires-1047-avant.png",
-  "role": "Direction",
-  "adresse": "/comptabilite/prestataires",
-  "debordementPage": 0,
-  "tableauxQuiDefilent": [],
-  "vus": {},
-  "sansIntitule": [],
-  "erreurs": []
- },
- {
-  "nom": "prestataires-1366-apres.png",
-  "role": "Direction",
-  "adresse": "/comptabilite/prestataires",
-  "debordementPage": 0,
-  "tableauxQuiDefilent": [],
-  "vus": {},
-  "sansIntitule": [],
-  "erreurs": []
- },
- {
-  "nom": "prestataires-1366-avant.png",
-  "role": "Direction",
-  "adresse": "/comptabilite/prestataires",
-  "debordementPage": 0,
-  "tableauxQuiDefilent": [],
-  "vus": {},
-  "sansIntitule": [],
-  "erreurs": []
- },
- {
-  "nom": "prestataires-390-apres.png",
-  "role": "Direction",
-  "adresse": "/comptabilite/prestataires",
-  "debordementPage": 0,
-  "tableauxQuiDefilent": [],
-  "vus": {},
-  "sansIntitule": [],
-  "erreurs": []
- },
- {
-  "nom": "prestataires-390-avant.png",
-  "role": "Direction",
-  "adresse": "/comptabilite/prestataires",
-  "debordementPage": 0,
-  "tableauxQuiDefilent": [],
-  "vus": {},
-  "sansIntitule": [],
-  "erreurs": []
- },
- {
   "nom": "rapprocher-1047-apres.png",
   "role": "RH et support",
   "adresse": "/comptabilite/tresorerie",
@@ -330,36 +82,6 @@
  {
   "nom": "rapprocher-390-apres.png",
   "role": "RH et support",
-  "adresse": "/comptabilite/tresorerie",
-  "debordementPage": 0,
-  "tableauxQuiDefilent": [],
-  "vus": {},
-  "sansIntitule": [],
-  "erreurs": []
- },
- {
-  "nom": "signer-1047-apres.png",
-  "role": "Gérante",
-  "adresse": "/comptabilite/tresorerie",
-  "debordementPage": 0,
-  "tableauxQuiDefilent": [],
-  "vus": {},
-  "sansIntitule": [],
-  "erreurs": []
- },
- {
-  "nom": "signer-1366-apres.png",
-  "role": "Gérante",
-  "adresse": "/comptabilite/tresorerie",
-  "debordementPage": 0,
-  "tableauxQuiDefilent": [],
-  "vus": {},
-  "sansIntitule": [],
-  "erreurs": []
- },
- {
-  "nom": "signer-390-apres.png",
-  "role": "Gérante",
   "adresse": "/comptabilite/tresorerie",
   "debordementPage": 0,
   "tableauxQuiDefilent": [],
