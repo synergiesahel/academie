@@ -752,8 +752,8 @@
     "premier": {
      "top": 628,
      "bottom": 674,
-     "left": 904,
-     "right": 1299
+     "left": 906,
+     "right": 1300
     }
    },
    ".err": {
@@ -823,7 +823,7 @@
      "top": 433,
      "bottom": 449,
      "left": 218,
-     "right": 337
+     "right": 330
     }
    },
    ".err": {
@@ -2285,7 +2285,7 @@
      "top": 441,
      "bottom": 457,
      "left": 40,
-     "right": 160
+     "right": 152
     }
    },
    ".err": {
