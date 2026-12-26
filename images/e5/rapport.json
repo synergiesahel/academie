@@ -1,0 +1,1426 @@
+[
+ {
+  "nom": "fiche-associate-1047-apres.png",
+  "role": "Associate",
+  "adresse": "/performance/fiche?de=C06",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".annee [data-mois]": {
+    "nombre": 12,
+    "entiersAlEcran": 12,
+    "premier": {
+     "top": 274,
+     "bottom": 439,
+     "left": 642,
+     "right": 672
+    }
+   },
+   ".annee ol i": {
+    "nombre": 37,
+    "entiersAlEcran": 37,
+    "premier": {
+     "top": 370,
+     "bottom": 383,
+     "left": 651,
+     "right": 664
+    }
+   },
+   ".criteres > div": {
+    "nombre": 5,
+    "entiersAlEcran": 5,
+    "premier": {
+     "top": 500,
+     "bottom": 596,
+     "left": 306,
+     "right": 427
+    }
+   },
+   ".tiles .tile": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-associate-1047-avant.png",
+  "role": "Associate",
+  "adresse": "/performance/fiche?de=C06",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".annee [data-mois]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".annee ol i": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".criteres > div": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".tiles .tile": {
+    "nombre": 6,
+    "entiersAlEcran": 6,
+    "premier": {
+     "top": 233,
+     "bottom": 348,
+     "left": 306,
+     "right": 472
+    }
+   }
+  },
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-associate-1366-apres.png",
+  "role": "Associate",
+  "adresse": "/performance/fiche?de=C06",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".annee [data-mois]": {
+    "nombre": 12,
+    "entiersAlEcran": 12,
+    "premier": {
+     "top": 311,
+     "bottom": 476,
+     "left": 655,
+     "right": 709
+    }
+   },
+   ".annee ol i": {
+    "nombre": 37,
+    "entiersAlEcran": 37,
+    "premier": {
+     "top": 407,
+     "bottom": 420,
+     "left": 675,
+     "right": 688
+    }
+   },
+   ".criteres > div": {
+    "nombre": 5,
+    "entiersAlEcran": 5,
+    "premier": {
+     "top": 541,
+     "bottom": 614,
+     "left": 319,
+     "right": 498
+    }
+   },
+   ".tiles .tile": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-associate-1366-avant.png",
+  "role": "Associate",
+  "adresse": "/performance/fiche?de=C06",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".annee [data-mois]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".annee ol i": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".criteres > div": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".tiles .tile": {
+    "nombre": 6,
+    "entiersAlEcran": 6,
+    "premier": {
+     "top": 270,
+     "bottom": 410,
+     "left": 319,
+     "right": 474
+    }
+   }
+  },
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-associate-390-apres.png",
+  "role": "Associate",
+  "adresse": "/performance/fiche?de=C06",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 404/342"
+  ],
+  "vus": {
+   ".annee [data-mois]": {
+    "nombre": 12,
+    "entiersAlEcran": 6,
+    "premier": {
+     "top": 641,
+     "bottom": 806,
+     "left": 24,
+     "right": 81
+    }
+   },
+   ".annee ol i": {
+    "nombre": 37,
+    "entiersAlEcran": 25,
+    "premier": {
+     "top": 737,
+     "bottom": 750,
+     "left": 46,
+     "right": 59
+    }
+   },
+   ".criteres > div": {
+    "nombre": 5,
+    "entiersAlEcran": 0,
+    "premier": {
+     "top": 988,
+     "bottom": 1061,
+     "left": 24,
+     "right": 183
+    }
+   },
+   ".tiles .tile": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-associate-390-avant.png",
+  "role": "Associate",
+  "adresse": "/performance/fiche?de=C06",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 404/342"
+  ],
+  "vus": {
+   ".annee [data-mois]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".annee ol i": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".criteres > div": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".tiles .tile": {
+    "nombre": 6,
+    "entiersAlEcran": 6,
+    "premier": {
+     "top": 352,
+     "bottom": 463,
+     "left": 24,
+     "right": 189
+    }
+   }
+  },
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-associate-entiere-1366-apres.png",
+  "role": "Associate",
+  "adresse": "/performance/fiche?de=C06",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-associate-entiere-1366-avant.png",
+  "role": "Associate",
+  "adresse": "/performance/fiche?de=C06",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-associate-entiere-390-apres.png",
+  "role": "Associate",
+  "adresse": "/performance/fiche?de=C06",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 404/342"
+  ],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-associate-entiere-390-avant.png",
+  "role": "Associate",
+  "adresse": "/performance/fiche?de=C06",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 404/342"
+  ],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-direction-1047-apres.png",
+  "role": "Direction",
+  "adresse": "/performance/fiche?de=C09",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".annee [data-mois]": {
+    "nombre": 12,
+    "entiersAlEcran": 12,
+    "premier": {
+     "top": 295,
+     "bottom": 460,
+     "left": 642,
+     "right": 672
+    }
+   },
+   ".annee ol i": {
+    "nombre": 37,
+    "entiersAlEcran": 37,
+    "premier": {
+     "top": 391,
+     "bottom": 404,
+     "left": 651,
+     "right": 664
+    }
+   },
+   ".criteres > div": {
+    "nombre": 5,
+    "entiersAlEcran": 5,
+    "premier": {
+     "top": 521,
+     "bottom": 617,
+     "left": 306,
+     "right": 427
+    }
+   },
+   ".tiles .tile": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-direction-1047-avant.png",
+  "role": "Direction",
+  "adresse": "/performance/fiche?de=C09",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".annee [data-mois]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".annee ol i": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".criteres > div": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".tiles .tile": {
+    "nombre": 6,
+    "entiersAlEcran": 6,
+    "premier": {
+     "top": 253,
+     "bottom": 368,
+     "left": 306,
+     "right": 472
+    }
+   }
+  },
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-direction-1366-apres.png",
+  "role": "Direction",
+  "adresse": "/performance/fiche?de=C09",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".annee [data-mois]": {
+    "nombre": 12,
+    "entiersAlEcran": 12,
+    "premier": {
+     "top": 311,
+     "bottom": 476,
+     "left": 655,
+     "right": 709
+    }
+   },
+   ".annee ol i": {
+    "nombre": 37,
+    "entiersAlEcran": 37,
+    "premier": {
+     "top": 407,
+     "bottom": 420,
+     "left": 675,
+     "right": 688
+    }
+   },
+   ".criteres > div": {
+    "nombre": 5,
+    "entiersAlEcran": 5,
+    "premier": {
+     "top": 541,
+     "bottom": 614,
+     "left": 319,
+     "right": 498
+    }
+   },
+   ".tiles .tile": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-direction-1366-avant.png",
+  "role": "Direction",
+  "adresse": "/performance/fiche?de=C09",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".annee [data-mois]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".annee ol i": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".criteres > div": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".tiles .tile": {
+    "nombre": 6,
+    "entiersAlEcran": 6,
+    "premier": {
+     "top": 270,
+     "bottom": 410,
+     "left": 319,
+     "right": 474
+    }
+   }
+  },
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-direction-390-apres.png",
+  "role": "Direction",
+  "adresse": "/performance/fiche?de=C09",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".annee [data-mois]": {
+    "nombre": 12,
+    "entiersAlEcran": 6,
+    "premier": {
+     "top": 640,
+     "bottom": 805,
+     "left": 24,
+     "right": 81
+    }
+   },
+   ".annee ol i": {
+    "nombre": 37,
+    "entiersAlEcran": 25,
+    "premier": {
+     "top": 736,
+     "bottom": 749,
+     "left": 46,
+     "right": 59
+    }
+   },
+   ".criteres > div": {
+    "nombre": 5,
+    "entiersAlEcran": 0,
+    "premier": {
+     "top": 987,
+     "bottom": 1060,
+     "left": 24,
+     "right": 183
+    }
+   },
+   ".tiles .tile": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-direction-390-avant.png",
+  "role": "Direction",
+  "adresse": "/performance/fiche?de=C09",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".annee [data-mois]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".annee ol i": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".criteres > div": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".tiles .tile": {
+    "nombre": 6,
+    "entiersAlEcran": 6,
+    "premier": {
+     "top": 351,
+     "bottom": 462,
+     "left": 24,
+     "right": 189
+    }
+   }
+  },
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-gerante-implementation-1366-apres.png",
+  "role": "Gérante",
+  "adresse": "/performance/fiche?de=C07",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".annee [data-mois]": {
+    "nombre": 3,
+    "entiersAlEcran": 3,
+    "premier": {
+     "top": 311,
+     "bottom": 458,
+     "left": 655,
+     "right": 709
+    }
+   },
+   ".annee ol i": {
+    "nombre": 9,
+    "entiersAlEcran": 9,
+    "premier": {
+     "top": 389,
+     "bottom": 402,
+     "left": 675,
+     "right": 688
+    }
+   },
+   ".criteres > div": {
+    "nombre": 5,
+    "entiersAlEcran": 5,
+    "premier": {
+     "top": 541,
+     "bottom": 614,
+     "left": 319,
+     "right": 498
+    }
+   },
+   ".tiles .tile": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-gerante-implementation-1366-avant.png",
+  "role": "Gérante",
+  "adresse": "/performance/fiche?de=C07",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".annee [data-mois]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".annee ol i": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".criteres > div": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".tiles .tile": {
+    "nombre": 6,
+    "entiersAlEcran": 6,
+    "premier": {
+     "top": 270,
+     "bottom": 391,
+     "left": 319,
+     "right": 474
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-gerante-implementation-390-apres.png",
+  "role": "Gérante",
+  "adresse": "/performance/fiche?de=C07",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".annee [data-mois]": {
+    "nombre": 3,
+    "entiersAlEcran": 3,
+    "premier": {
+     "top": 641,
+     "bottom": 788,
+     "left": 24,
+     "right": 81
+    }
+   },
+   ".annee ol i": {
+    "nombre": 9,
+    "entiersAlEcran": 9,
+    "premier": {
+     "top": 719,
+     "bottom": 732,
+     "left": 46,
+     "right": 59
+    }
+   },
+   ".criteres > div": {
+    "nombre": 5,
+    "entiersAlEcran": 0,
+    "premier": {
+     "top": 934,
+     "bottom": 1007,
+     "left": 24,
+     "right": 183
+    }
+   },
+   ".tiles .tile": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-gerante-implementation-390-avant.png",
+  "role": "Gérante",
+  "adresse": "/performance/fiche?de=C07",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".annee [data-mois]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".annee ol i": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".criteres > div": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".tiles .tile": {
+    "nombre": 6,
+    "entiersAlEcran": 6,
+    "premier": {
+     "top": 352,
+     "bottom": 463,
+     "left": 24,
+     "right": 189
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-janvier-1047-apres.png",
+  "role": "Associate",
+  "adresse": "/performance/fiche?de=C06",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".annee [data-mois]": {
+    "nombre": 12,
+    "entiersAlEcran": 12,
+    "premier": {
+     "top": 274,
+     "bottom": 439,
+     "left": 642,
+     "right": 672
+    }
+   },
+   ".annee ol i": {
+    "nombre": 37,
+    "entiersAlEcran": 37,
+    "premier": {
+     "top": 370,
+     "bottom": 383,
+     "left": 651,
+     "right": 664
+    }
+   },
+   ".criteres > div": {
+    "nombre": 5,
+    "entiersAlEcran": 5,
+    "premier": {
+     "top": 500,
+     "bottom": 596,
+     "left": 306,
+     "right": 427
+    }
+   },
+   ".tiles .tile": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-janvier-1047-avant.png",
+  "role": "Associate",
+  "adresse": "/performance/fiche?de=C06",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".annee [data-mois]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".annee ol i": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".criteres > div": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".tiles .tile": {
+    "nombre": 6,
+    "entiersAlEcran": 6,
+    "premier": {
+     "top": 233,
+     "bottom": 348,
+     "left": 306,
+     "right": 472
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-janvier-1366-apres.png",
+  "role": "Associate",
+  "adresse": "/performance/fiche?de=C06",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".annee [data-mois]": {
+    "nombre": 12,
+    "entiersAlEcran": 12,
+    "premier": {
+     "top": 311,
+     "bottom": 476,
+     "left": 655,
+     "right": 709
+    }
+   },
+   ".annee ol i": {
+    "nombre": 37,
+    "entiersAlEcran": 37,
+    "premier": {
+     "top": 407,
+     "bottom": 420,
+     "left": 675,
+     "right": 688
+    }
+   },
+   ".criteres > div": {
+    "nombre": 5,
+    "entiersAlEcran": 5,
+    "premier": {
+     "top": 537,
+     "bottom": 610,
+     "left": 319,
+     "right": 498
+    }
+   },
+   ".tiles .tile": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-janvier-1366-avant.png",
+  "role": "Associate",
+  "adresse": "/performance/fiche?de=C06",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".annee [data-mois]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".annee ol i": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".criteres > div": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".tiles .tile": {
+    "nombre": 6,
+    "entiersAlEcran": 6,
+    "premier": {
+     "top": 270,
+     "bottom": 410,
+     "left": 319,
+     "right": 474
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-janvier-390-apres.png",
+  "role": "Associate",
+  "adresse": "/performance/fiche?de=C06",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 404/342"
+  ],
+  "vus": {
+   ".annee [data-mois]": {
+    "nombre": 12,
+    "entiersAlEcran": 12,
+    "premier": {
+     "top": 544,
+     "bottom": 709,
+     "left": 24,
+     "right": 81
+    }
+   },
+   ".annee ol i": {
+    "nombre": 37,
+    "entiersAlEcran": 37,
+    "premier": {
+     "top": 640,
+     "bottom": 653,
+     "left": 46,
+     "right": 59
+    }
+   },
+   ".criteres > div": {
+    "nombre": 5,
+    "entiersAlEcran": 0,
+    "premier": {
+     "top": 892,
+     "bottom": 965,
+     "left": 24,
+     "right": 183
+    }
+   },
+   ".tiles .tile": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-janvier-390-avant.png",
+  "role": "Associate",
+  "adresse": "/performance/fiche?de=C06",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 404/342"
+  ],
+  "vus": {
+   ".annee [data-mois]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".annee ol i": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".criteres > div": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".tiles .tile": {
+    "nombre": 6,
+    "entiersAlEcran": 6,
+    "premier": {
+     "top": 352,
+     "bottom": 463,
+     "left": 24,
+     "right": 189
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-mois-ouvert-1366-apres.png",
+  "role": "Associate",
+  "adresse": "/performance/fiche?de=C06",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 1033/993",
+   "tw 1033/993",
+   "tw 1033/993",
+   "tw 1033/993",
+   "tw 1033/993",
+   "tw 1033/993",
+   "tw 1033/993",
+   "tw 1033/993",
+   "tw 1033/993",
+   "tw 1033/993",
+   "tw 1033/993",
+   "tw 1033/993"
+  ],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-mois-ouvert-390-apres.png",
+  "role": "Associate",
+  "adresse": "/performance/fiche?de=C06",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 1033/342",
+   "tw 1033/342",
+   "tw 1033/342",
+   "tw 1033/342",
+   "tw 1033/342",
+   "tw 1033/342",
+   "tw 1033/342",
+   "tw 1033/342",
+   "tw 1033/342",
+   "tw 1033/342",
+   "tw 1033/342",
+   "tw 1033/342"
+  ],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-senior-1047-apres.png",
+  "role": "Senior Associate",
+  "adresse": "/performance/fiche?de=C05",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".annee [data-mois]": {
+    "nombre": 12,
+    "entiersAlEcran": 12,
+    "premier": {
+     "top": 295,
+     "bottom": 460,
+     "left": 642,
+     "right": 672
+    }
+   },
+   ".annee ol i": {
+    "nombre": 35,
+    "entiersAlEcran": 35,
+    "premier": {
+     "top": 391,
+     "bottom": 404,
+     "left": 651,
+     "right": 664
+    }
+   },
+   ".criteres > div": {
+    "nombre": 5,
+    "entiersAlEcran": 5,
+    "premier": {
+     "top": 521,
+     "bottom": 617,
+     "left": 306,
+     "right": 427
+    }
+   },
+   ".tiles .tile": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-senior-1047-avant.png",
+  "role": "Senior Associate",
+  "adresse": "/performance/fiche?de=C05",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".annee [data-mois]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".annee ol i": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".criteres > div": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".tiles .tile": {
+    "nombre": 6,
+    "entiersAlEcran": 6,
+    "premier": {
+     "top": 253,
+     "bottom": 368,
+     "left": 306,
+     "right": 472
+    }
+   }
+  },
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-senior-1366-apres.png",
+  "role": "Senior Associate",
+  "adresse": "/performance/fiche?de=C05",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".annee [data-mois]": {
+    "nombre": 12,
+    "entiersAlEcran": 12,
+    "premier": {
+     "top": 311,
+     "bottom": 476,
+     "left": 655,
+     "right": 709
+    }
+   },
+   ".annee ol i": {
+    "nombre": 35,
+    "entiersAlEcran": 35,
+    "premier": {
+     "top": 407,
+     "bottom": 420,
+     "left": 675,
+     "right": 688
+    }
+   },
+   ".criteres > div": {
+    "nombre": 5,
+    "entiersAlEcran": 5,
+    "premier": {
+     "top": 541,
+     "bottom": 614,
+     "left": 319,
+     "right": 498
+    }
+   },
+   ".tiles .tile": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-senior-1366-avant.png",
+  "role": "Senior Associate",
+  "adresse": "/performance/fiche?de=C05",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".annee [data-mois]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".annee ol i": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".criteres > div": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".tiles .tile": {
+    "nombre": 6,
+    "entiersAlEcran": 6,
+    "premier": {
+     "top": 270,
+     "bottom": 410,
+     "left": 319,
+     "right": 474
+    }
+   }
+  },
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-senior-390-apres.png",
+  "role": "Senior Associate",
+  "adresse": "/performance/fiche?de=C05",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 368/342"
+  ],
+  "vus": {
+   ".annee [data-mois]": {
+    "nombre": 12,
+    "entiersAlEcran": 6,
+    "premier": {
+     "top": 640,
+     "bottom": 805,
+     "left": 24,
+     "right": 81
+    }
+   },
+   ".annee ol i": {
+    "nombre": 35,
+    "entiersAlEcran": 23,
+    "premier": {
+     "top": 736,
+     "bottom": 749,
+     "left": 46,
+     "right": 59
+    }
+   },
+   ".criteres > div": {
+    "nombre": 5,
+    "entiersAlEcran": 0,
+    "premier": {
+     "top": 987,
+     "bottom": 1060,
+     "left": 24,
+     "right": 183
+    }
+   },
+   ".tiles .tile": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-senior-390-avant.png",
+  "role": "Senior Associate",
+  "adresse": "/performance/fiche?de=C05",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 368/342"
+  ],
+  "vus": {
+   ".annee [data-mois]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".annee ol i": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".criteres > div": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".tiles .tile": {
+    "nombre": 6,
+    "entiersAlEcran": 6,
+    "premier": {
+     "top": 351,
+     "bottom": 462,
+     "left": 24,
+     "right": 189
+    }
+   }
+  },
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-vide-1366-apres.png",
+  "role": "Associate",
+  "adresse": "/performance/fiche?de=C06",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".annee [data-mois]": {
+    "nombre": 12,
+    "entiersAlEcran": 12,
+    "premier": {
+     "top": 311,
+     "bottom": 476,
+     "left": 655,
+     "right": 709
+    }
+   },
+   ".annee ol i": {
+    "nombre": 37,
+    "entiersAlEcran": 37,
+    "premier": {
+     "top": 407,
+     "bottom": 420,
+     "left": 675,
+     "right": 688
+    }
+   },
+   ".criteres > div": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".tiles .tile": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-vide-1366-avant.png",
+  "role": "Associate",
+  "adresse": "/performance/fiche?de=C06",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {
+   ".annee [data-mois]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".annee ol i": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".criteres > div": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".tiles .tile": {
+    "nombre": 6,
+    "entiersAlEcran": 6,
+    "premier": {
+     "top": 270,
+     "bottom": 391,
+     "left": 319,
+     "right": 474
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-vide-390-apres.png",
+  "role": "Associate",
+  "adresse": "/performance/fiche?de=C06",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 376/342"
+  ],
+  "vus": {
+   ".annee [data-mois]": {
+    "nombre": 12,
+    "entiersAlEcran": 6,
+    "premier": {
+     "top": 568,
+     "bottom": 733,
+     "left": 24,
+     "right": 81
+    }
+   },
+   ".annee ol i": {
+    "nombre": 37,
+    "entiersAlEcran": 37,
+    "premier": {
+     "top": 664,
+     "bottom": 677,
+     "left": 46,
+     "right": 59
+    }
+   },
+   ".criteres > div": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".tiles .tile": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "fiche-vide-390-avant.png",
+  "role": "Associate",
+  "adresse": "/performance/fiche?de=C06",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw 376/342"
+  ],
+  "vus": {
+   ".annee [data-mois]": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".annee ol i": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".criteres > div": {
+    "nombre": 0,
+    "entiersAlEcran": 0,
+    "premier": null
+   },
+   ".tiles .tile": {
+    "nombre": 6,
+    "entiersAlEcran": 6,
+    "premier": {
+     "top": 352,
+     "bottom": 463,
+     "left": 24,
+     "right": 189
+    }
+   }
+  },
+  "erreurs": []
+ },
+ {
+  "nom": "parcours-janvier-1366-apres.png",
+  "role": "Associate",
+  "adresse": "/formation/parcours",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "parcours-janvier-1366-avant.png",
+  "role": "Associate",
+  "adresse": "/formation/parcours",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "parcours-janvier-390-apres.png",
+  "role": "Associate",
+  "adresse": "/formation/parcours",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "parcours-janvier-390-avant.png",
+  "role": "Associate",
+  "adresse": "/formation/parcours",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ }
+]
