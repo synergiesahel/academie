@@ -69,7 +69,7 @@ jobs:
           wait
           tail -n 1 sortie/"$LOT"/apparence-*.txt
       - name: Messages après un enregistrement réussi ou refusé (tests/profils/confirmations.mjs)
-        if: always() && matrix.lot == 'e2'
+        if: always() && (matrix.lot == 'e2' || matrix.lot == 'e6')
         env:
           LOT: ${{ matrix.lot }}
           PLAYWRIGHT_CORE: ${{ github.workspace }}/node_modules/playwright-core/index.mjs

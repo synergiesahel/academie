@@ -5941,5 +5941,929 @@
         "cote": "apres"
       }
     ]
+  },
+  "e6": {
+    "avant": "7e03a09",
+    "apres": "design/e6-dossiers",
+    "scenarios": [
+      {
+        "nom": "achat-demande",
+        "role": "Gérante",
+        "url": "/comptabilite/achats",
+        "docs": [],
+        "mesurer": [
+          ".etapes li",
+          ".etapes .cours",
+          ".etapes .arret",
+          ".etapes .detail"
+        ],
+        "largeurs": [
+          1366,
+          1047,
+          390
+        ],
+        "etapes": [
+          {
+            "clic": "[data-cx='achOuvrir|a3']:visible"
+          }
+        ],
+        "axe": true
+      },
+      {
+        "nom": "achat-a-completer",
+        "role": "Gérante",
+        "url": "/comptabilite/achats",
+        "docs": [],
+        "mesurer": [
+          ".etapes li",
+          ".etapes .cours",
+          ".etapes .arret",
+          ".etapes .detail"
+        ],
+        "largeurs": [
+          1366,
+          390
+        ],
+        "cote": "apres",
+        "etapes": [
+          {
+            "clic": "[data-cx='achOuvrir|a4']:visible"
+          }
+        ]
+      },
+      {
+        "nom": "achat-autorise",
+        "role": "Gérante",
+        "url": "/comptabilite/achats",
+        "docs": [
+          {
+            "path": "achats/a3",
+            "data": {
+              "numero": "ACH-2026-003",
+              "objet": "Papier et cartouches",
+              "categorie": "6055",
+              "montant": 90000,
+              "statut": "Autorisée",
+              "motif": "Besoin fictif du bureau",
+              "demandeur": "Youssouf Démo",
+              "mode": "Virement",
+              "projet": "Projet Alpha",
+              "bailleur": "",
+              "lignes": [
+                {
+                  "lib": "Papier",
+                  "qte": 1,
+                  "pu": 90000
+                }
+              ],
+              "offres": [],
+              "pieces": {},
+              "saisiPar": "00000000-0000-4000-8000-000000000004",
+              "saisiLe": "2026-12-17T09:00:00Z",
+              "autorisePar": "00000000-0000-4000-8000-000000000002",
+              "autoriseLe": "2026-12-20T09:00:00Z"
+            }
+          }
+        ],
+        "mesurer": [
+          ".etapes li",
+          ".etapes .cours",
+          ".etapes .arret",
+          ".etapes .detail"
+        ],
+        "largeurs": [
+          1366,
+          390
+        ],
+        "cote": "apres",
+        "etapes": [
+          {
+            "clic": "[data-cx='achOuvrir|a3']:visible"
+          }
+        ]
+      },
+      {
+        "nom": "achat-contestation",
+        "role": "Gérante",
+        "url": "/comptabilite/achats",
+        "docs": [
+          {
+            "path": "achats/a3",
+            "data": {
+              "numero": "ACH-2026-003",
+              "objet": "Papier et cartouches",
+              "categorie": "6055",
+              "montant": 90000,
+              "statut": "Autorisée",
+              "motif": "Besoin fictif du bureau",
+              "demandeur": "Youssouf Démo",
+              "mode": "Virement",
+              "projet": "Projet Alpha",
+              "bailleur": "",
+              "lignes": [
+                {
+                  "lib": "Papier",
+                  "qte": 1,
+                  "pu": 90000
+                }
+              ],
+              "offres": [
+                {
+                  "fournisseur": "Papeterie fictive",
+                  "montant": 90000
+                },
+                {
+                  "fournisseur": "Bureautique Démo",
+                  "montant": 95000
+                }
+              ],
+              "pieces": {},
+              "saisiPar": "00000000-0000-4000-8000-000000000004",
+              "saisiLe": "2026-12-17T09:00:00Z",
+              "autorisePar": "00000000-0000-4000-8000-000000000002",
+              "autoriseLe": "2026-12-20T09:00:00Z",
+              "retenue": 0,
+              "contestations": [
+                {
+                  "le": "2026-12-24",
+                  "de": "Bureautique Démo",
+                  "objet": "Délai de réponse trop court"
+                }
+              ]
+            }
+          }
+        ],
+        "mesurer": [
+          ".etapes li",
+          ".etapes .cours",
+          ".etapes .arret",
+          ".etapes .detail"
+        ],
+        "largeurs": [
+          1366,
+          390
+        ],
+        "cote": "apres",
+        "etapes": [
+          {
+            "clic": "[data-cx='achOuvrir|a3']:visible"
+          }
+        ]
+      },
+      {
+        "nom": "achat-commande",
+        "role": "Gérante",
+        "url": "/comptabilite/achats",
+        "docs": [],
+        "mesurer": [
+          ".etapes li",
+          ".etapes .cours",
+          ".etapes .arret",
+          ".etapes .detail"
+        ],
+        "largeurs": [
+          1366,
+          1047,
+          390
+        ],
+        "etapes": [
+          {
+            "clic": "[data-cx='achOuvrir|a2']:visible"
+          }
+        ],
+        "axe": true
+      },
+      {
+        "nom": "achat-commande-retard",
+        "role": "Gérante",
+        "url": "/comptabilite/achats",
+        "docs": [
+          {
+            "path": "achats/a3",
+            "data": {
+              "numero": "ACH-2026-003",
+              "objet": "Papier et cartouches",
+              "categorie": "6055",
+              "montant": 90000,
+              "statut": "Commandée",
+              "motif": "Besoin fictif du bureau",
+              "demandeur": "Youssouf Démo",
+              "mode": "Virement",
+              "projet": "Projet Alpha",
+              "bailleur": "",
+              "lignes": [
+                {
+                  "lib": "Papier",
+                  "qte": 1,
+                  "pu": 90000
+                }
+              ],
+              "offres": [],
+              "pieces": {},
+              "saisiPar": "00000000-0000-4000-8000-000000000004",
+              "saisiLe": "2026-12-17T09:00:00Z",
+              "autorisePar": "00000000-0000-4000-8000-000000000002",
+              "autoriseLe": "2026-12-20T09:00:00Z",
+              "commande": {
+                "date": "2026-12-21",
+                "livraison": "2026-12-25",
+                "lieu": "Bureau de N'Djamena"
+              }
+            }
+          }
+        ],
+        "mesurer": [
+          ".etapes li",
+          ".etapes .cours",
+          ".etapes .arret",
+          ".etapes .detail"
+        ],
+        "largeurs": [
+          1366,
+          390
+        ],
+        "cote": "apres",
+        "etapes": [
+          {
+            "clic": "[data-cx='achOuvrir|a3']:visible"
+          }
+        ]
+      },
+      {
+        "nom": "achat-recu",
+        "role": "Gérante",
+        "url": "/comptabilite/achats",
+        "docs": [
+          {
+            "path": "achats/a3",
+            "data": {
+              "numero": "ACH-2026-003",
+              "objet": "Papier et cartouches",
+              "categorie": "6055",
+              "montant": 90000,
+              "statut": "Reçue",
+              "motif": "Besoin fictif du bureau",
+              "demandeur": "Youssouf Démo",
+              "mode": "Virement",
+              "projet": "Projet Alpha",
+              "bailleur": "",
+              "lignes": [
+                {
+                  "lib": "Papier",
+                  "qte": 1,
+                  "pu": 90000
+                }
+              ],
+              "offres": [],
+              "pieces": {},
+              "saisiPar": "00000000-0000-4000-8000-000000000004",
+              "saisiLe": "2026-12-17T09:00:00Z",
+              "autorisePar": "00000000-0000-4000-8000-000000000002",
+              "autoriseLe": "2026-12-20T09:00:00Z",
+              "commande": {
+                "date": "2026-12-21",
+                "livraison": "2026-12-25",
+                "lieu": "Bureau de N'Djamena"
+              },
+              "reception": {
+                "date": "2026-12-23",
+                "bl": "BL-9",
+                "conforme": true,
+                "par": "Youssouf Démo"
+              }
+            }
+          }
+        ],
+        "mesurer": [
+          ".etapes li",
+          ".etapes .cours",
+          ".etapes .arret",
+          ".etapes .detail"
+        ],
+        "largeurs": [
+          1366,
+          390
+        ],
+        "cote": "apres",
+        "etapes": [
+          {
+            "clic": "[data-cx='achOuvrir|a3']:visible"
+          }
+        ]
+      },
+      {
+        "nom": "achat-biens",
+        "role": "Gérante",
+        "url": "/comptabilite/achats",
+        "docs": [],
+        "mesurer": [
+          ".etapes li",
+          ".etapes .cours",
+          ".etapes .arret",
+          ".etapes .detail"
+        ],
+        "largeurs": [
+          1366,
+          390
+        ],
+        "cote": "apres",
+        "etapes": [
+          {
+            "clic": "[data-cx='achOuvrir|a1']:visible"
+          }
+        ]
+      },
+      {
+        "nom": "achat-a-payer",
+        "role": "Gérante",
+        "url": "/comptabilite/achats",
+        "docs": [
+          {
+            "path": "achats/a3",
+            "data": {
+              "numero": "ACH-2026-003",
+              "objet": "Papier et cartouches",
+              "categorie": "6055",
+              "montant": 90000,
+              "statut": "Reçue",
+              "motif": "Besoin fictif du bureau",
+              "demandeur": "Youssouf Démo",
+              "mode": "Virement",
+              "projet": "Projet Alpha",
+              "bailleur": "",
+              "lignes": [
+                {
+                  "lib": "Papier",
+                  "qte": 1,
+                  "pu": 90000
+                }
+              ],
+              "offres": [],
+              "pieces": {},
+              "saisiPar": "00000000-0000-4000-8000-000000000004",
+              "saisiLe": "2026-12-17T09:00:00Z",
+              "autorisePar": "00000000-0000-4000-8000-000000000002",
+              "autoriseLe": "2026-12-20T09:00:00Z",
+              "commande": {
+                "date": "2026-12-21",
+                "livraison": "2026-12-25",
+                "lieu": "Bureau de N'Djamena"
+              },
+              "reception": {
+                "date": "2026-12-23",
+                "bl": "BL-9",
+                "conforme": true,
+                "par": "Youssouf Démo"
+              }
+            }
+          },
+          {
+            "path": "factures/fx",
+            "data": {
+              "type": "fournisseur",
+              "numero": "F-905",
+              "tiers": "Papeterie fictive",
+              "date": "2026-12-24",
+              "echeance": "2027-01-23",
+              "ht": 90000,
+              "tva": 0,
+              "categorie": "6055",
+              "libelle": "",
+              "projet": "Projet Alpha",
+              "achat": "a3"
+            }
+          }
+        ],
+        "mesurer": [
+          ".etapes li",
+          ".etapes .cours",
+          ".etapes .arret",
+          ".etapes .detail"
+        ],
+        "largeurs": [
+          1366,
+          390
+        ],
+        "cote": "apres",
+        "etapes": [
+          {
+            "clic": "[data-cx='achOuvrir|a3']:visible"
+          }
+        ]
+      },
+      {
+        "nom": "achat-a-signer",
+        "role": "Gérante",
+        "url": "/comptabilite/achats",
+        "docs": [
+          {
+            "path": "achats/a3",
+            "data": {
+              "numero": "ACH-2026-003",
+              "objet": "Papier et cartouches",
+              "categorie": "6055",
+              "montant": 90000,
+              "statut": "Reçue",
+              "motif": "Besoin fictif du bureau",
+              "demandeur": "Youssouf Démo",
+              "mode": "Virement",
+              "projet": "Projet Alpha",
+              "bailleur": "",
+              "lignes": [
+                {
+                  "lib": "Papier",
+                  "qte": 1,
+                  "pu": 90000
+                }
+              ],
+              "offres": [],
+              "pieces": {},
+              "saisiPar": "00000000-0000-4000-8000-000000000004",
+              "saisiLe": "2026-12-17T09:00:00Z",
+              "autorisePar": "00000000-0000-4000-8000-000000000002",
+              "autoriseLe": "2026-12-20T09:00:00Z",
+              "commande": {
+                "date": "2026-12-21",
+                "livraison": "2026-12-25",
+                "lieu": "Bureau de N'Djamena"
+              },
+              "reception": {
+                "date": "2026-12-23",
+                "bl": "BL-9",
+                "conforme": true,
+                "par": "Youssouf Démo"
+              }
+            }
+          },
+          {
+            "path": "factures/fx",
+            "data": {
+              "type": "fournisseur",
+              "numero": "F-905",
+              "tiers": "Papeterie fictive",
+              "date": "2026-12-24",
+              "echeance": "2027-01-23",
+              "ht": 90000,
+              "tva": 0,
+              "categorie": "6055",
+              "libelle": "",
+              "projet": "Projet Alpha",
+              "achat": "a3"
+            }
+          },
+          {
+            "path": "tresorerie/ox",
+            "data": {
+              "date": "2026-12-25",
+              "sens": "decaissement",
+              "compte": "bq",
+              "montant": 90000,
+              "categorie": "",
+              "libelle": "Papeterie fictive · F-905",
+              "statut": "À valider",
+              "saisiPar": "00000000-0000-4000-8000-000000000004",
+              "saisiLe": "2026-12-25T09:00:00Z",
+              "pointeLe": "2026-11-26",
+              "projet": "Projet Alpha",
+              "mode": "Virement",
+              "facture": "fx",
+              "signatures": []
+            }
+          }
+        ],
+        "mesurer": [
+          ".etapes li",
+          ".etapes .cours",
+          ".etapes .arret",
+          ".etapes .detail"
+        ],
+        "largeurs": [
+          1366,
+          1047,
+          390
+        ],
+        "etapes": [
+          {
+            "clic": "[data-cx='achOuvrir|a3']:visible"
+          }
+        ],
+        "axe": true
+      },
+      {
+        "nom": "achat-termine",
+        "role": "Gérante",
+        "url": "/comptabilite/achats",
+        "docs": [
+          {
+            "path": "achats/a3",
+            "data": {
+              "numero": "ACH-2026-003",
+              "objet": "Papier et cartouches",
+              "categorie": "6055",
+              "montant": 90000,
+              "statut": "Reçue",
+              "motif": "Besoin fictif du bureau",
+              "demandeur": "Youssouf Démo",
+              "mode": "Virement",
+              "projet": "Projet Alpha",
+              "bailleur": "",
+              "lignes": [
+                {
+                  "lib": "Papier",
+                  "qte": 1,
+                  "pu": 90000
+                }
+              ],
+              "offres": [],
+              "pieces": {},
+              "saisiPar": "00000000-0000-4000-8000-000000000004",
+              "saisiLe": "2026-12-17T09:00:00Z",
+              "autorisePar": "00000000-0000-4000-8000-000000000002",
+              "autoriseLe": "2026-12-20T09:00:00Z",
+              "commande": {
+                "date": "2026-12-21",
+                "livraison": "2026-12-25",
+                "lieu": "Bureau de N'Djamena"
+              },
+              "reception": {
+                "date": "2026-12-23",
+                "bl": "BL-9",
+                "conforme": true,
+                "par": "Youssouf Démo"
+              }
+            }
+          },
+          {
+            "path": "factures/fx",
+            "data": {
+              "type": "fournisseur",
+              "numero": "F-905",
+              "tiers": "Papeterie fictive",
+              "date": "2026-12-24",
+              "echeance": "2027-01-23",
+              "ht": 90000,
+              "tva": 0,
+              "categorie": "6055",
+              "libelle": "",
+              "projet": "Projet Alpha",
+              "achat": "a3"
+            }
+          },
+          {
+            "path": "tresorerie/ox",
+            "data": {
+              "date": "2026-12-25",
+              "sens": "decaissement",
+              "compte": "bq",
+              "montant": 90000,
+              "categorie": "",
+              "libelle": "Papeterie fictive · F-905",
+              "statut": "Validée",
+              "saisiPar": "00000000-0000-4000-8000-000000000004",
+              "saisiLe": "2026-12-25T09:00:00Z",
+              "validePar": "00000000-0000-4000-8000-000000000002",
+              "valideLe": "2026-09-12T15:00:00Z",
+              "pointeLe": "2026-11-26",
+              "projet": "Projet Alpha",
+              "mode": "Virement",
+              "facture": "fx"
+            }
+          }
+        ],
+        "mesurer": [
+          ".etapes li",
+          ".etapes .cours",
+          ".etapes .arret",
+          ".etapes .detail"
+        ],
+        "largeurs": [
+          1366,
+          390
+        ],
+        "cote": "apres",
+        "etapes": [
+          {
+            "clic": "[role=tab]:has-text('Tous')"
+          },
+          {
+            "clic": "[data-cx='achOuvrir|a3']:visible"
+          }
+        ]
+      },
+      {
+        "nom": "achat-refuse",
+        "role": "Gérante",
+        "url": "/comptabilite/achats",
+        "docs": [
+          {
+            "path": "achats/a3",
+            "data": {
+              "numero": "ACH-2026-003",
+              "objet": "Papier et cartouches",
+              "categorie": "6055",
+              "montant": 90000,
+              "statut": "Refusée",
+              "motif": "Besoin fictif du bureau",
+              "demandeur": "Youssouf Démo",
+              "mode": "Virement",
+              "projet": "Projet Alpha",
+              "bailleur": "",
+              "lignes": [
+                {
+                  "lib": "Papier",
+                  "qte": 1,
+                  "pu": 90000
+                }
+              ],
+              "offres": [],
+              "pieces": {},
+              "saisiPar": "00000000-0000-4000-8000-000000000004",
+              "saisiLe": "2026-12-17T09:00:00Z",
+              "motifRefus": "Le stock couvre encore deux mois"
+            }
+          }
+        ],
+        "mesurer": [
+          ".etapes li",
+          ".etapes .cours",
+          ".etapes .arret",
+          ".etapes .detail"
+        ],
+        "largeurs": [
+          1366,
+          1047,
+          390
+        ],
+        "etapes": [
+          {
+            "clic": "[role=tab]:has-text('Tous')"
+          },
+          {
+            "clic": "[data-cx='achOuvrir|a3']:visible"
+          }
+        ],
+        "axe": true
+      },
+      {
+        "nom": "mois-rapport",
+        "role": "Gérante",
+        "url": "/comptabilite/prestataires",
+        "docs": [],
+        "mesurer": [
+          ".etapes li",
+          ".etapes .cours",
+          ".etapes .arret",
+          ".etapes .detail"
+        ],
+        "largeurs": [
+          1366,
+          1047,
+          390
+        ],
+        "etapes": [
+          {
+            "clic": "[data-cx='prOuvrir|2026-11_q0']:visible"
+          }
+        ],
+        "axe": true
+      },
+      {
+        "nom": "mois-a-corriger",
+        "role": "Gérante",
+        "url": "/comptabilite/prestataires",
+        "docs": [
+          {
+            "path": "prestations/2026-11_q0",
+            "data": {
+              "mois": "2026-11",
+              "prestataire": "q0",
+              "nom": "Fatimé Exemple",
+              "fonction": "Cheffe de projet",
+              "forfait": 420000,
+              "montant": 420000,
+              "projet": "Projet Beta",
+              "bailleur": "b2",
+              "mode": "Virement",
+              "categorie": "632",
+              "statut": "À recevoir",
+              "renvoi": {
+                "motif": "Listes de présence non signées",
+                "par": "00000000-0000-4000-8000-000000000002",
+                "le": "2026-12-25T09:00:00Z"
+              }
+            }
+          }
+        ],
+        "mesurer": [
+          ".etapes li",
+          ".etapes .cours",
+          ".etapes .arret",
+          ".etapes .detail"
+        ],
+        "largeurs": [
+          1366,
+          390
+        ],
+        "cote": "apres",
+        "etapes": [
+          {
+            "clic": "[data-cx='prOuvrir|2026-11_q0']:visible"
+          }
+        ]
+      },
+      {
+        "nom": "mois-a-valider",
+        "role": "Gérante",
+        "url": "/comptabilite/prestataires",
+        "docs": [],
+        "mesurer": [
+          ".etapes li",
+          ".etapes .cours",
+          ".etapes .arret",
+          ".etapes .detail"
+        ],
+        "largeurs": [
+          1366,
+          390
+        ],
+        "cote": "apres",
+        "etapes": [
+          {
+            "clic": "[data-cx='prOuvrir|2026-11_q1']:visible"
+          }
+        ]
+      },
+      {
+        "nom": "mois-a-facturer",
+        "role": "Gérante",
+        "url": "/comptabilite/prestataires",
+        "docs": [],
+        "mesurer": [
+          ".etapes li",
+          ".etapes .cours",
+          ".etapes .arret",
+          ".etapes .detail"
+        ],
+        "largeurs": [
+          1366,
+          390
+        ],
+        "cote": "apres",
+        "etapes": [
+          {
+            "clic": "[data-cx='prOuvrir|2026-11_q2']:visible"
+          }
+        ]
+      },
+      {
+        "nom": "mois-a-payer",
+        "role": "Gérante",
+        "url": "/comptabilite/prestataires",
+        "docs": [],
+        "mesurer": [
+          ".etapes li",
+          ".etapes .cours",
+          ".etapes .arret",
+          ".etapes .detail"
+        ],
+        "largeurs": [
+          1366,
+          1047,
+          390
+        ],
+        "etapes": [
+          {
+            "clic": "[data-cx='prOuvrir|2026-11_q3']:visible"
+          }
+        ],
+        "axe": true
+      },
+      {
+        "nom": "mois-a-signer",
+        "role": "Gérante",
+        "url": "/comptabilite/prestataires",
+        "docs": [
+          {
+            "path": "tresorerie/op25",
+            "data": {
+              "date": "2026-12-25",
+              "sens": "decaissement",
+              "compte": "bq",
+              "montant": 250000,
+              "categorie": "",
+              "libelle": "Halimé Exemple",
+              "statut": "À valider",
+              "saisiPar": "00000000-0000-4000-8000-000000000004",
+              "saisiLe": "2026-12-25T09:00:00Z",
+              "mode": "Virement",
+              "facture": "p_2026-11_q4",
+              "projet": "Projet Beta",
+              "signatures": []
+            }
+          }
+        ],
+        "mesurer": [
+          ".etapes li",
+          ".etapes .cours",
+          ".etapes .arret",
+          ".etapes .detail"
+        ],
+        "largeurs": [
+          1366,
+          390
+        ],
+        "cote": "apres",
+        "etapes": [
+          {
+            "clic": "[data-cx='prOuvrir|2026-11_q4']:visible"
+          }
+        ]
+      },
+      {
+        "nom": "mois-decharge",
+        "role": "Gérante",
+        "url": "/comptabilite/prestataires",
+        "docs": [
+          {
+            "path": "prestations/2026-11_q4",
+            "data": {
+              "mois": "2026-11",
+              "prestataire": "q4",
+              "nom": "Halimé Exemple",
+              "fonction": "Coach",
+              "forfait": 250000,
+              "montant": 250000,
+              "projet": "Projet Beta",
+              "bailleur": "b2",
+              "mode": "Espèces",
+              "categorie": "632",
+              "statut": "Validé",
+              "rapport": {
+                "le": "2026-12-23",
+                "ref": "Classeur 7",
+                "par": "00000000-0000-4000-8000-000000000004"
+              },
+              "pieces": {
+                "Listes de présence": {
+                  "le": "2026-12-23",
+                  "ref": "Classeur 7"
+                }
+              },
+              "validation": {
+                "par": "00000000-0000-4000-8000-000000000002",
+                "le": "2026-12-24T10:00:00Z"
+              }
+            }
+          }
+        ],
+        "mesurer": [
+          ".etapes li",
+          ".etapes .cours",
+          ".etapes .arret",
+          ".etapes .detail"
+        ],
+        "largeurs": [
+          1366,
+          390
+        ],
+        "cote": "apres",
+        "etapes": [
+          {
+            "clic": "[data-cx='prOuvrir|2026-11_q4']:visible"
+          }
+        ]
+      },
+      {
+        "nom": "achats-liste",
+        "role": "Direction",
+        "url": "/comptabilite/achats",
+        "largeurs": [
+          1366,
+          390
+        ]
+      },
+      {
+        "nom": "mois-termine",
+        "role": "Gérante",
+        "url": "/comptabilite/prestataires",
+        "docs": [],
+        "mesurer": [
+          ".etapes li",
+          ".etapes .cours",
+          ".etapes .arret",
+          ".etapes .detail"
+        ],
+        "largeurs": [
+          1366,
+          390
+        ],
+        "cote": "apres",
+        "etapes": [
+          {
+            "clic": "[data-cx='prOuvrir|2026-11_q4']:visible"
+          }
+        ]
+      }
+    ]
   }
 }
