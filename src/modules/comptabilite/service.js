@@ -15,6 +15,7 @@ import { use } from "../../core/store.js";
 import { head, rhOnly } from "../../ui/page-header.js";
 import { tile } from "../../ui/indicator-card.js";
 import { csv } from "./calculs.js";
+import { memeProjet } from "./budget.js";
 import { bailleursDuProjet, projetsDe } from "./regles-achats.js";
 import { categories, planDe } from "./plan-comptes.js";
 
@@ -141,6 +142,73 @@ export function projet(v = "") {
     `<input name="projet" list="cxProjets" value="${esc(v)}" autocomplete="off"><datalist id="cxProjets">${P.map((p) => `<option value="${esc(p)}">`).join("")}</datalist>`,
   );
 }
+/* ---------- Lignes du budget ---------- */
+export const budgets = () => S.compta.cfg.budgets || [];
+/** Choix de la ligne du budget, si un budget est enregistré. La valeur porte le projet et le code. */
+export function champLigne(leProjet, code) {
+  if (!budgets().length) return "";
+  const b = budgets().find((x) => memeProjet(x.projet, leProjet));
+  return choix(
+    "Ligne du budget (facultatif)",
+    "ligne",
+    [
+      ["", "À préciser"],
+      ...budgets().flatMap((x) => x.lignes.map((l) => [`${x.projet}|${l.code}`, `${x.projet} · ${l.code} ${l.lib}`])),
+    ],
+    b && code ? `${b.projet}|${code}` : "",
+  );
+}
+/** Garde le code seul (sans effet s'il l'est déjà) ; un projet laissé vide prend celui de la ligne, avec son bailleur. */
+export function poserLigne(v) {
+  const i = String(v.ligne || "").indexOf("|");
+  if (i < 0) return v;
+  const p = v.ligne.slice(0, i);
+  exiger(!v.projet || memeProjet(v.projet, p), `La ligne choisie est celle du projet « ${p} ».`);
+  v.projet = v.projet || p;
+  v.ligne = v.ligne.slice(i + 1);
+  const [b] = bailleursDuProjet(S.compta.cfg.regles, v.projet);
+  if ("bailleur" in v && !v.bailleur && b) v.bailleur = b.id;
+  return v;
+}
+
+/* ---------- Plusieurs lignes à la fois ---------- */
+/** Case d'une ligne dans un lot ; le total du lot se met à jour (lierLots). */
+export const caseLot = (lot, id, montant = 0, titre = "") =>
+  `<label class="coche"><input type="checkbox" data-lot="${lot}" value="${esc(id)}" data-montant="${montant}"${titre ? ` aria-label="${esc(titre)}"` : ""}> <span>Vu</span></label>`;
+/** Pied d'un lot : total des lignes cochées et bouton. */
+export const piedLot = (lot, libelle, action, valeur = "") =>
+  `<div class="row" style="margin-top:12px">${bouton(libelle, action, valeur)}<span class="small" data-lot-total="${lot}">Cochez les lignes vues.</span><span class="small" data-msg role="status"></span></div>`;
+export const cochesLot = (lot) =>
+  [...document.querySelectorAll(`#main [data-lot="${lot}"]:checked`)].map((e) => e.value);
+export function lierLots() {
+  document.querySelectorAll("#main [data-lot-total]").forEach((t) => {
+    const lot = t.dataset.lotTotal,
+      E = [...document.querySelectorAll(`#main [data-lot="${lot}"]`)],
+      maj = () => {
+        const C = E.filter((e) => e.checked),
+          m = C.reduce((s, e) => s + Number(e.dataset.montant), 0);
+        t.textContent = C.length ? `${C.length} sur ${E.length}${m ? `, ${fcfa(m)}` : ""}` : "Cochez les lignes vues.";
+      };
+    E.forEach((e) => e.addEventListener("change", maj));
+  });
+}
+/** Traite une liste l'une après l'autre ; au premier refus, dit combien sont passées. */
+export async function enSerie(L, faire, nom = (x) => x.nom) {
+  let n = 0;
+  for (const x of L) {
+    try {
+      await faire(x);
+    } catch (e) {
+      throw {
+        code: "regle",
+        message: `${n} sur ${L.length} faits. Arrêt sur ${nom(x)} : ${messageErreur(e, "enregistrement refusé.")}`,
+      };
+    }
+    n++;
+  }
+  return n;
+}
+
 /** Nom d'une personne à partir de son compte. */
 export function nomDe(uid) {
   if (!uid) return "–";

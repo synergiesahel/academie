@@ -6,6 +6,7 @@ import { moisLab } from "../../core/format.js";
 import { S } from "../../core/state.js";
 import { ecritures, parProjet, resultat } from "./calculs.js";
 import { borne, choixPeriode } from "./ecritures.js";
+import { dossierHtml } from "./dossier-bailleur.js";
 import { actions, bouton, esc, fcfa, libelleDe, nu, num, page, table, telecharger, tuile, vide } from "./service.js";
 
 const lignes = (T, total) =>
@@ -24,7 +25,8 @@ export function vResultat() {
       P = parProjet(E, du, au),
       barre = `<div class="toolbar">${choixPeriode()}${bouton("Exporter", "resExport", "", { ghost: true })}</div>`;
     let h = `<div class="tiles">${tuile("Produits", fcfa(R.produits), "", "facturés ou reçus")}${tuile("Charges", fcfa(R.charges), "", "amortissements compris")}${tuile("Résultat", fcfa(R.net), R.net < 0 ? "Rouge" : "Vert", R.produits ? `${Math.round((R.net / R.produits) * 100)} % des produits` : "provisoire")}</div>`;
-    if (!R.produits && !R.charges) return h + barre + vide("Aucun produit ni charge sur cette période.");
+    if (!R.produits && !R.charges)
+      return `${h}${barre}${vide("Aucun produit ni charge sur cette période.")}<h2>Dossier du bailleur</h2>${dossierHtml()}`;
     h += `<h2>Par catégorie</h2>${barre}<h3>Produits</h3>${table(["Catégorie", "Compte", "#Montant", "#Part"], lignes(R.parProduit, R.produits))}<h3>Charges</h3>${table(["Catégorie", "Compte", "#Montant", "#Part"], lignes(R.parCharge, R.charges))}`;
     h += `<h2>Par mois</h2>${barre}${table(
       ["Mois", "#Produits", "#Charges", "#Résultat"],
@@ -44,7 +46,7 @@ export function vResultat() {
     )}`;
     return (
       h +
-      `<p class="small muted">Résultat provisoire, tiré des écritures. L'expert-comptable arrête les comptes de fin d'année.</p>`
+      `<p class="small muted">Résultat provisoire, tiré des écritures. L'expert-comptable arrête les comptes de fin d'année.</p><h2>Dossier du bailleur</h2>${dossierHtml()}`
     );
   });
 }

@@ -195,6 +195,24 @@ Les déclencheurs `academie_circuits` et `academie_historique` (migration `supab
 
 `regles.doubleDes` et `regles.contestation` sont vides au départ : la gérante les fixe dans Comptes. Retour arrière : `supabase/retour_arriere/20261227_circuits_validation.sql`, qui rétablit les fonctions du 26 décembre. Scénarios W01 et suivants du banc (`supabase/tests/scenarios_circuits.sql`).
 
+## Preuves et allègements
+
+Le déclencheur `academie_appuis` (migration `supabase/migrations/20261228090000_preuves_et_allegements.sql`) s'exécute avant les autres. Il ajoute les preuves attendues sur les fonds d'un bailleur et retire des étapes sans effet de contrôle.
+
+| Collection                            | Règle                                                                                                                                                                                                                                                            |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tresorerie`, menues dépenses         | `menue` : un reçu et une signature, en espèces ou mobile money, dans la limite de `regles.menues` et de la fiche du bailleur ; les dépenses de même catégorie du même jour s'additionnent ; ni bien durable, ni honoraires, ni salaire                           |
+| `tresorerie`, comptes d'un projet     | une dépense sans projet reprend celui du compte ; seule la gérante détache un compte de son projet                                                                                                                                                               |
+| `achats` à plusieurs offres           | procès-verbal de comparaison signé et classé avant la commande et avant toute avance                                                                                                                                                                             |
+| `achats`, lien déclaré                | `lien` désigne la personne liée ou le cabinet : cette personne n'autorise pas et ne répond pas aux contestations ; le bailleur est informé par écrit avant la commande ; un lien n'est changé que par une autre personne qui dirige, avec une ligne d'historique |
+| `achats`, contestations               | inscrites, puis répondues une fois par la gérante ou la direction ; sans réponse, pas de commande ; rien ne s'efface                                                                                                                                             |
+| `pieces`, rapprochements              | la base recalcule le solde pointé à la date du relevé (`pointeLe`, et `pointeVersLe` à l'arrivée d'un virement) ; un écart demande une explication                                                                                                               |
+| `compta`                              | un compte rattaché à un projet se rapproche avant la clôture ; un budget par projet, un code par ligne                                                                                                                                                           |
+| `prestations`, `prestataires`, `paie` | un même mois d'honoraires ne passe pas par les deux circuits                                                                                                                                                                                                     |
+| `team`                                | seule la gérante se désigne elle-même manager                                                                                                                                                                                                                    |
+
+Le délai de contestation et le relais des congés se comptent du lundi au vendredi. Le décompte des jours de congé ne change pas. `regles.menues` est vide au départ : la règle reste fermée tant que la gérante n'a rien fixé. Retour arrière : `supabase/retour_arriere/20261228_preuves_et_allegements.sql`. Scénarios X01 et suivants du banc (`supabase/tests/scenarios_appuis.sql`).
+
 ## Notes du manager sur la progression
 
 Un manager qui n'est ni Gérante, ni Direction, ni RH et support note de 1 à 4 les livrables de formation des personnes qu'il encadre. Ces notes sont rangées dans la collection `notes`, un document par personne encadrée et par manager, au chemin `notes/<code de l'encadré>_<code du manager>` (migration `supabase/migrations/20261220010000_notes_manager.sql`). Les administrateurs continuent d'écrire directement dans la progression (`progress`).

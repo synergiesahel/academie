@@ -9,6 +9,7 @@
 import { S } from "../../core/state.js";
 import { docShell, titre } from "../documents/generation.js";
 import { org } from "../talents/service.js";
+import { delaiContestation } from "./circuits.js";
 import { ACCORD, codeAuHasard, exigences, montantEnLettres, offreRetenue, totalLignes } from "./regles-achats.js";
 import { esc, fcfa, fr, libelleDe, nomCompte, nomDe, nu, todayIso } from "./service.js";
 
@@ -66,7 +67,7 @@ export const MODELES = {
       E = exigences(S.compta.cfg.regles, a);
     return (
       kv(ref(a)) +
-      `<table class="pt"><thead><tr><th>N°</th><th>Fournisseur</th><th>Détails</th><th>Prix total</th><th>Observations</th></tr></thead><tbody>${(
+      `<h2>Indépendance</h2><p>Chaque membre de la commission déclare, avant la comparaison, n'avoir aucun intérêt personnel, familial ou financier chez un soumissionnaire, et garder les offres confidentielles. Un membre qui a un lien le déclare ci-dessous et se retire.</p><p>Liens déclarés : <span class="ligne"></span></p><h2>Comparaison</h2><table class="pt"><thead><tr><th>N°</th><th>Fournisseur</th><th>Détails</th><th>Prix total</th><th>Observations</th></tr></thead><tbody>${(
         a.offres || []
       )
         .map(
@@ -81,6 +82,15 @@ export const MODELES = {
         ["Membre de la commission", ""],
         ["Membre de la commission", ""],
       ])
+    );
+  },
+  "Avis aux candidats": (a) => {
+    const o = offreRetenue(a),
+      n = delaiContestation(S.compta.cfg.regles, a);
+    return (
+      kv([...ref(a).slice(0, 3), ["Destinataires", (a.offres || []).map((x) => x.fournisseur).join(", ")]]) +
+      `<p>${esc(org().nom)} a comparé les ${(a.offres || []).length} offres reçues pour cet achat. L'offre retenue est celle de ${o ? `${esc(o.fournisseur)}, pour ${somme(o.montant)}` : "[À compléter : offre retenue]"}.</p><p>Un candidat peut demander par écrit les raisons du rejet de son offre${n ? `, ou contester ce choix dans les ${n} jours ouvrables, du lundi au vendredi, qui suivent l'envoi de cet avis. La commande n'est signée qu'après ce délai et une réponse écrite à chaque contestation` : ""}.</p><p>Le même avis est envoyé le même jour à tous les candidats.</p>` +
+      signatures([["Pour le cabinet", ""]])
     );
   },
   "Bon de commande": (a) => {
@@ -161,6 +171,7 @@ export function documentsDe(a) {
   const L = ["Expression de besoins"],
     apres = ["Autorisée", "Commandée", "Reçue"].includes(a.statut);
   if ((a.offres || []).length > 1) L.push("PV comparatif");
+  if (apres && (a.offres || []).length > 1) L.push("Avis aux candidats");
   if (a.statut === "Commandée" || a.statut === "Reçue") L.push("Bon de commande");
   if (apres) L.push("Autocertification");
   if (a.statut === "Reçue") L.push("PV de réception");

@@ -35,12 +35,15 @@ export const idFacture = (pr) => "p_" + pr.id;
 export const enMission = (p, mois) => p.du.slice(0, 7) <= mois && (!p.au || p.au.slice(0, 7) >= mois);
 
 const plus = (d, n) => new Date(Date.parse(d + "T00:00:00Z") + n * 864e5).toISOString().slice(0, 10);
+/** Décharge signée : pour un paiement en espèces ou par mobile money, ou si le bailleur la demande. L'ordre de virement fait preuve sinon. */
+export const dechargeRequise = (pr, bailleur) =>
+  !["Virement", "Chèque"].includes(pr.mode) || !!(bailleur && bailleur.decharge);
 export const ETAPES = ["Rapport", "Validation", "Facture", "Paiement", "Décharge"];
 /**
- * Étape d'un mois : { cle, rang, texte, pour }. `rang` : nombre d'étapes faites, sur 5 ;
+ * Étape d'un mois : { cle, rang, texte, pour }. `rang` : nombre d'étapes faites, sur 5 ; `decharge` : elle est demandée ;
  * `pour` : date limite de l'étape en cours, ou "".
  */
-export function etape(pr, facture, ops, delais) {
+export function etape(pr, facture, ops, delais, decharge = true) {
   if (pr.statut === "À recevoir") {
     const m = moisPlus(pr.mois, 1),
       jour = m + "-" + String(delais.rapport).padStart(2, "0"),
@@ -58,7 +61,7 @@ export function etape(pr, facture, ops, delais) {
   if (reste(facture, ops, true) > 0)
     return { cle: "payer", rang: 3, texte: "Paiement à saisir", pour: facture.echeance };
   if (reste(facture, ops) > 0) return { cle: "attente", rang: 3, texte: "Paiement à valider", pour: facture.echeance };
-  if (!pr.decharge) return { cle: "decharge", rang: 4, texte: "Décharge à signer", pour: "" };
+  if (decharge && !pr.decharge) return { cle: "decharge", rang: 4, texte: "Décharge à signer", pour: "" };
   return { cle: "fini", rang: 5, texte: "Terminé", pour: "" };
 }
 

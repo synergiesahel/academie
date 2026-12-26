@@ -2,10 +2,13 @@
  * Comptabilité · circuits de validation
  * Fonctions pures : signatures d'un paiement, séparation des étapes d'un achat,
  * achats semblables, honoraires en attente. La base applique les mêmes règles
- * (supabase/migrations/20261227090000_circuits_validation.sql).
+ * (supabase/migrations/20261227090000_circuits_validation.sql et 20261228090000_preuves_et_allegements.sql).
  */
 import { enAttente, somme } from "./calculs.js";
 import { exigences } from "./regles-achats.js";
+
+/** Délai de contestation : du lundi au vendredi. */
+export { joursTravailles as joursOuvrables } from "../../core/format.js";
 
 /** Quand la personne payée dirige, c'est l'autre rôle de direction qui signe. */
 const AUTRE = { Gérante: "Direction", Direction: "Gérante" };
@@ -34,13 +37,6 @@ export const peutSigner = (o, { uid, cid, role, roleDe, seuil, payeeDe = () => n
   !(cid && (payeeDe(o) || {}).cid === cid) &&
   signaturesAttendues(o, roleDe, seuil, payeeDe(o)).includes(role);
 
-/** Jours ouvrables (du lundi au samedi) écoulés après a, jusqu'à b compris. Dates AAAA-MM-JJ. */
-export function joursOuvrables(a, b) {
-  let n = 0;
-  for (let t = Date.parse(a + "T00:00:00Z") + 864e5; t <= Date.parse(b + "T00:00:00Z"); t += 864e5)
-    if (new Date(t).getUTCDay()) n++;
-  return n;
-}
 /**
  * Délai de contestation à respecter avant la commande, en jours ouvrables ; 0 si l'achat n'en demande pas.
  * Une dérogation en dispense quand il manque des offres, pas quand elles sont réunies.
@@ -50,6 +46,8 @@ export function delaiContestation(regles, a) {
     dispense = String(a.derogation || "").trim() && (a.offres || []).length < offres;
   return offres > 0 && !dispense ? Number((regles || {}).contestation) || 0 : 0;
 }
+/** Contestations reçues, sans réponse : la commande attend. */
+export const contestationsOuvertes = (a) => (a.contestations || []).filter((x) => !x.reponse);
 /** Réception : ni la personne qui a autorisé, ni celle qui a commandé. La gérante peut y déroger par écrit. */
 export const aEngage = (a, uid) => a.autorisePar === uid || (a.commande || {}).parUid === uid;
 
