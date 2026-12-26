@@ -20,7 +20,7 @@ export const sansSuivi = (c) => {
   });
 };
 
-const part = (x) => `${nombre(x * 100)} %`;
+const part = (x) => `${nombre(x * 100)}&nbsp;%`;
 function score(c, m, f) {
   const st = S.settings;
   if (m.score == null)

@@ -125,6 +125,6 @@ test("le score affiché est celui du calcul, avec les pondérations des réglage
     const h = tete(c),
       m = metrics(c);
     assert.ok(h.includes(`<p class="v">${m.score}<small> sur 100</small></p>`), c.id);
-    assert.match(h, /l'achèvement pour 40 %, la note des livrables pour 40 % et la ponctualité pour 20 %/);
+    assert.match(h.replaceAll("&nbsp;", " "), /l'achèvement pour 40 %, la note des livrables pour 40 % et la ponctualité pour 20 %/);
   }
 });

@@ -188,6 +188,13 @@ details.mod[data-garder] {
   scroll-margin-top: 56px;
 }
 
+/* Entre le téléphone et le grand écran, la largeur va aux douze mois. */
+@media (max-width: 1180px) {
+  .fiche-tete {
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 28px 32px;
+  }
+}
 @media (max-width: 860px) {
   .fiche-tete {
     grid-template-columns: minmax(0, 1fr);
