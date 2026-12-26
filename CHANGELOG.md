@@ -1,5 +1,14 @@
 # Journal des modifications
 
+## Recrutement : cas de problem solving modifiables en ligne (à paraître)
+
+- La gérante, la direction et RH et support lisent, ajoutent, corrigent et retirent les cas depuis la rubrique Recrutement. Un tableau se colle depuis un tableur.
+- Énoncés et corrigés sont dans la base (collection `cas`), plus dans ce dépôt public. La section Recrutement ne les ouvre pas : une personne qui la reçoit voit les dossiers, pas les corrigés.
+- « Imprimer l'énoncé » donne la page à remettre au candidat, sans le corrigé.
+- Si une autre personne a changé le cas entre-temps, l'enregistrement s'arrête et le dit.
+- Dossier candidat : les cas en service sont classés par grade. Un cas retiré reste lisible dans les dossiers qui le citent.
+- Aucun changement des droits ni de la structure de la base : la règle des collections réservées à l'administration s'applique déjà (`supabase/tests/outils.sql`, L34, E39, E40). Enregistrer les cas avant de publier, sinon la banque s'affiche vide.
+
 ## Fiche : la progression avant les chiffres (à paraître)
 
 - Le score vient en premier et en grand, avec la phrase qui dit ce qu'il compte. Les cinq critères suivent, plus petits. Aucun calcul ne change.

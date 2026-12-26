@@ -268,6 +268,47 @@ function construire() {
   put(`paie/C01_${MOIS}`, { statut: "Envoyé", envoyeLe: jour(-1) });
   put(`paie/C02_${MOIS}`, { statut: "Validé" });
   put(`paie/C03_${MOIS}`, { statut: "Brouillon" });
+  /* Cas de démonstration : les vrais énoncés et corrigés ne figurent jamais dans ce dépôt public. */
+  put("cas/PS1", {
+    titre: "Démonstration : trois ateliers, une seule camionnette",
+    grade: "Associate",
+    comps: ["Résolution de problèmes", "Analyse quantitative"],
+    statut: "En service",
+    enonce:
+      "Exemple de démonstration. Trois ateliers attendent leur matériel et une seule camionnette est libre deux jours.\n\nAtelier | Distance | Caisses\nNord | 40 km | 12\nEst | 90 km | 20\nSud | 25 km | 6\n\n1. Dans quel ordre livrer ?\n2. Que dire à l'atelier livré en dernier ?",
+    corrige:
+      "Le candidat compte les trajets et les caisses avant de proposer un ordre.\n\nIl prévient l'atelier livré en dernier.",
+    infos: "La camionnette porte vingt caisses.",
+    objection: "« L'atelier Est a appelé le premier. »",
+    reperes: {
+      4: "Chiffre, choisit et prévient.",
+      3: "Choisit sans prévenir.",
+      2: "Hésite entre deux ordres.",
+      1: "Ne propose rien.",
+    },
+    maj: jour(-2) + "T09:00:00.000Z",
+    par: "Hawa Démo",
+    parUid: uidDe("C01"),
+  });
+  put("cas/PS2", {
+    titre: "Démonstration : une salle réservée deux fois",
+    grade: "Chef de projet",
+    comps: ["Communication orale"],
+    statut: "En service",
+    enonce: "Exemple de démonstration. Deux équipes ont réservé la même salle à la même heure. Que proposez-vous ?",
+    corrige: "Le candidat écoute les deux équipes puis propose une solution.",
+    maj: jour(-5) + "T09:00:00.000Z",
+    par: "Hawa Démo",
+    parUid: uidDe("C01"),
+  });
+  put("cas/PS3", {
+    titre: "Démonstration : un cas retiré",
+    grade: "",
+    comps: [],
+    statut: "Retiré",
+    enonce: "Exemple de démonstration.",
+    corrige: "",
+  });
   put("demandes/11111111-0000-4000-8000-000000000001", {
     uid: "11111111-0000-4000-8000-000000000001",
     email: "nouvelle.personne@exemple.org",

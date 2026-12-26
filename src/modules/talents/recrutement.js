@@ -14,6 +14,7 @@ import { go, render } from "../../core/router.js";
 import { nouveauCid } from "../../core/personnes.js";
 import { S } from "../../core/state.js";
 import { docShell, produce } from "../documents/generation.js";
+import { bindCas, optionsCas, vBanque } from "./cas.js";
 import { candCurrent, candFeu, candScore, candStages, org } from "./service.js";
 import { pill } from "../../ui/badge.js";
 import { tile } from "../../ui/indicator-card.js";
@@ -51,32 +52,6 @@ const STAGES = {
     d: "Deux références professionnelles au moins, dont un ancien supérieur ; questions identiques pour chaque candidat ; vérification des diplômes.",
   },
 };
-const CASES = [
-  {
-    k: "PS1",
-    t: "Abandons dans un programme d'incubation",
-    enonce:
-      "Cas fictif : un programme d'incubation agricole au Salamat perd une part importante de ses agri-preneurs entre le troisième et le sixième mois. Le bailleur veut comprendre pourquoi et quoi changer avant la prochaine cohorte. Le candidat dispose de 45 minutes.",
-    attendus:
-      "Reformuler la question ; arbre des causes sans recouvrement (profil des bénéficiaires, offre de formation, accès au financement, contexte) ; deux ou trois hypothèses prioritaires ; les données à collecter pour les tester ; une recommandation provisoire et ses risques.",
-  },
-  {
-    k: "PS2",
-    t: "Taille du marché de l'eau en sachet à Am-Timan",
-    enonce:
-      "Cas fictif : un investisseur hésite à ouvrir une unité d'eau en sachet à Am-Timan. Sans donnée fournie, estimer le volume de ventes potentiel par jour et dire ce qu'il faudrait vérifier sur le terrain.",
-    attendus:
-      "Décomposition explicite (population, part des consommateurs, consommation par jour, saisonnalité, part de marché atteignable) ; hypothèses annoncées comme telles ; calcul à voix haute ; fourchette plutôt qu'un chiffre unique ; test de vraisemblance ; liste des vérifications.",
-  },
-  {
-    k: "PS3",
-    t: "Prioriser les provinces d'une enquête à budget limité",
-    enonce:
-      "Cas fictif : le budget d'une enquête nationale est réduit de moitié deux semaines avant le départ. Le client demande quelles provinces garder et comment préserver la qualité des résultats.",
-    attendus:
-      "Clarifier l'objectif de l'enquête et ses indicateurs ; critères de choix (représentativité, coût d'accès, sécurité, besoins du client) ; options comparées ; effet sur la précision ; recommandation et message au client.",
-  },
-];
 const PS_GRID = [
   [
     "4",
@@ -124,7 +99,7 @@ export function vRecrutement() {
     )}</select></label></div><div class="row" style="margin-top:14px"><button type="button" class="btn" id="ncAdd" aria-label="Ajouter le candidat">Ajouter</button><span class="small" id="ncMsg"></span></div></div>`;
   const c = S.cands[S.candSel];
   if (c) h += candDetail(c);
-  h += `<h2>Banque de cas de problem solving</h2><div class="grid2">${CASES.map((k) => `<div class="panel"><h3><span class="tag">${k.k}</span> ${esc(k.t)}</h3><p class="small">${esc(k.enonce)}</p><div class="lbl">Ce que l'on attend</div><p class="small">${esc(k.attendus)}</p></div>`).join("")}</div>
+  h += `${vBanque()}
   <div class="panel" style="margin-top:12px"><div class="lbl">Grille de la séance de problem solving</div><div class="rubric">${PS_GRID.map(([n, t]) => `<div class="r${n}"><b>${n}</b> · ${esc(t)}</div>`).join("")}</div></div>`;
   return h;
 }
@@ -143,7 +118,7 @@ function candDetail(c) {
          `<label class="row" style="gap:4px"><input type="checkbox" data-cst="${k}" ${st.includes(k) ? "checked" : ""}> ${esc(STAGES[k].t)}</label>`,
      )
      .join("")}</dd>
-   <dt>Cas de problem solving</dt><dd><select data-cf="cas"><option value="">–</option>${CASES.map((k) => `<option value="${k.k}" ${c.cas === k.k ? "selected" : ""}>${k.k} · ${esc(k.t)}</option>`).join("")}</select></dd></dl>`;
+   <dt>Cas de problem solving</dt><dd><select data-cf="cas">${optionsCas(c.cas)}</select></dd></dl>`;
   h += `<div class="tw" style="margin-top:10px"><table><thead><tr><th>Étape</th><th>Date</th><th>Évaluateur</th><th>Note</th><th>Résultat</th><th>Observations</th></tr></thead><tbody>${st
     .map((k) => {
       const r = (c.res || {})[k] || {};
@@ -253,6 +228,7 @@ async function hireCand() {
   }
 }
 export function bindRec() {
+  bindCas();
   document.querySelectorAll("[data-cand]").forEach(
     (el) =>
       (el.onclick = () => {

@@ -100,6 +100,8 @@ export const CAPACITES = {
   rh: ADMIN,
   /* Recrutement (ouvert aussi par la section du même nom) */
   recrutement: ADMIN,
+  /* Cas de problem solving et leurs corrigés : lire, ajouter, modifier (la section Recrutement ne les ouvre pas) */
+  cas: ADMIN,
   /* Liste « À traiter » des administrateurs : contrats, fins, paie, recrutement */
   "taches.admin": ADMIN,
   /* Décider d'un renouvellement de contrat */

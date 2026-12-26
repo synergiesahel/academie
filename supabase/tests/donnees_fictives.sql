@@ -49,6 +49,7 @@ insert into academie.docs (path, data) values
   ('verrous/registre', '{"n": 1}'::jsonb),
   ('secure/signature', '{"img": "data:image/png;base64,AAAA"}'::jsonb),
   ('recrut/c1', '{"id": "c1", "nom": "Candidat fictif", "statut": "Entretien"}'::jsonb),
+  ('cas/PS1', '{"code": "PS1", "titre": "Cas de démonstration", "enonce": "Texte fictif.", "corrige": "Corrigé fictif."}'::jsonb),
   ('postes/p1', '{"id": "p1", "titre": "Chargé de suivi-évaluation", "statut": "Ouvert"}'::jsonb),
   ('evaluations/2026-12_C06', '{"id": "2026-12_C06", "cid": "C06", "reviewer": "C05", "cycle": "2026-12", "statut": "Brouillon"}'::jsonb),
   ('unaun/C06', '{"cid": "C06", "reviewer": "C05"}'::jsonb),
