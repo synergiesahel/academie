@@ -122,6 +122,17 @@ test("une modification faite ailleurs pendant la saisie n'est pas écrasée", as
   assert.ok(d.corrige, "les champs non envoyés sont gardés");
 });
 
+test("une liste vide n'est pas une saisie en cours", async () => {
+  const { saisieEnCours } = await import("../src/ui/retour.js"),
+    liste = (options, selectedIndex) => ({ tagName: "SELECT", type: "select-one", options, selectedIndex });
+  const page = (L) => (globalThis.document = { querySelectorAll: () => L });
+  page([liste([], -1), liste([{}, {}], 0)]);
+  assert.equal(saisieEnCours(), false);
+  page([liste([{}, {}], 1)]);
+  assert.equal(saisieEnCours(), true);
+  delete globalThis.document;
+});
+
 test("la section Recrutement n'ouvre pas les cas", async () => {
   const { peut } = await import("../src/core/permissions.js");
   const { CAPACITES, CAPACITES_SECTIONS } = await import("../src/config/roles.js");

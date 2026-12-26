@@ -170,6 +170,7 @@ export const saisieEnCours = (sauf) =>
     if (sauf && sauf.contains(e)) return false;
     if (e.type === "checkbox" || e.type === "radio") return e.checked !== e.defaultChecked;
     if (e.tagName !== "SELECT") return e.value !== e.defaultValue;
+    if (!e.options.length) return false;
     const defaut = [...e.options].findIndex((o) => o.defaultSelected);
     return e.selectedIndex !== Math.max(defaut, 0);
   });
