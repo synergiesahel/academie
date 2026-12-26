@@ -191,7 +191,7 @@
     "entiersAlEcran": 5,
     "premier": {
      "top": 416,
-     "bottom": 555,
+     "bottom": 536,
      "left": 306,
      "right": 446
     }
@@ -201,7 +201,7 @@
     "entiersAlEcran": 1,
     "premier": {
      "top": 416,
-     "bottom": 555,
+     "bottom": 536,
      "left": 865,
      "right": 1005
     }
@@ -216,9 +216,9 @@
     "entiersAlEcran": 1,
     "premier": {
      "top": 476,
-     "bottom": 555,
-     "left": 873,
-     "right": 997
+     "bottom": 536,
+     "left": 870,
+     "right": 1001
     }
    }
   },
@@ -617,7 +617,7 @@
     "entiersAlEcran": 5,
     "premier": {
      "top": 416,
-     "bottom": 612,
+     "bottom": 574,
      "left": 306,
      "right": 446
     }
@@ -627,7 +627,7 @@
     "entiersAlEcran": 1,
     "premier": {
      "top": 416,
-     "bottom": 612,
+     "bottom": 574,
      "left": 725,
      "right": 865
     }
@@ -642,9 +642,9 @@
     "entiersAlEcran": 1,
     "premier": {
      "top": 476,
-     "bottom": 612,
-     "left": 733,
-     "right": 857
+     "bottom": 574,
+     "left": 727,
+     "right": 863
     }
    }
   },
@@ -725,8 +725,8 @@
     "premier": {
      "top": 524,
      "bottom": 603,
-     "left": 922,
-     "right": 1105
+     "left": 916,
+     "right": 1111
     }
    }
   },
@@ -889,8 +889,8 @@
     "premier": {
      "top": 524,
      "bottom": 622,
-     "left": 922,
-     "right": 1105
+     "left": 916,
+     "right": 1111
     }
    }
   },
@@ -1043,7 +1043,7 @@
     "entiersAlEcran": 5,
     "premier": {
      "top": 416,
-     "bottom": 553,
+     "bottom": 534,
      "left": 306,
      "right": 446
     }
@@ -1053,7 +1053,7 @@
     "entiersAlEcran": 1,
     "premier": {
      "top": 416,
-     "bottom": 553,
+     "bottom": 534,
      "left": 446,
      "right": 586
     }
@@ -1068,9 +1068,9 @@
     "entiersAlEcran": 1,
     "premier": {
      "top": 476,
-     "bottom": 553,
-     "left": 454,
-     "right": 578
+     "bottom": 534,
+     "left": 448,
+     "right": 584
     }
    }
   },
@@ -1911,7 +1911,7 @@
     "entiersAlEcran": 4,
     "premier": {
      "top": 275,
-     "bottom": 435,
+     "bottom": 416,
      "left": 306,
      "right": 481
     }
@@ -1921,7 +1921,7 @@
     "entiersAlEcran": 1,
     "premier": {
      "top": 275,
-     "bottom": 435,
+     "bottom": 416,
      "left": 830,
      "right": 1005
     }
@@ -1936,9 +1936,9 @@
     "entiersAlEcran": 1,
     "premier": {
      "top": 334,
-     "bottom": 435,
-     "left": 838,
-     "right": 997
+     "bottom": 416,
+     "left": 852,
+     "right": 983
     }
    }
   },
@@ -2019,8 +2019,8 @@
     "premier": {
      "top": 372,
      "bottom": 454,
-     "left": 1106,
-     "right": 1269
+     "left": 1122,
+     "right": 1253
     }
    }
   },
@@ -2102,7 +2102,7 @@
      "top": 223,
      "bottom": 310,
      "left": 62,
-     "right": 238
+     "right": 203
     }
    }
   },
@@ -2183,8 +2183,8 @@
     "premier": {
      "top": 372,
      "bottom": 454,
-     "left": 1106,
-     "right": 1269
+     "left": 1122,
+     "right": 1253
     }
    }
   },
@@ -2229,7 +2229,7 @@
      "top": 223,
      "bottom": 310,
      "left": 62,
-     "right": 238
+     "right": 203
     }
    }
   },
@@ -2273,8 +2273,8 @@
     "premier": {
      "top": 372,
      "bottom": 454,
-     "left": 609,
-     "right": 772
+     "left": 614,
+     "right": 768
     }
    }
   },
@@ -2319,7 +2319,7 @@
      "top": 135,
      "bottom": 222,
      "left": 62,
-     "right": 238
+     "right": 228
     }
    }
   },
@@ -2453,8 +2453,8 @@
     "premier": {
      "top": 334,
      "bottom": 414,
-     "left": 314,
-     "right": 473
+     "left": 308,
+     "right": 479
     }
    }
   },
