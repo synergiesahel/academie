@@ -148,7 +148,7 @@ function construire() {
                 : {}),
             };
       } else if (echeance.slice(0, 7) === MOIS && (i + e.code.length) % 2 === 0)
-        items[e.code] = { s: "En cours", at: AUJ + "T08:00:00Z" };
+        items[e.code] = { s: "En cours", at: jour(-1) + "T08:00:00Z" };
     }
     put("progress/" + cid, { items });
     /* Présence de la semaine en cours et de la suivante */
