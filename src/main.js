@@ -17,6 +17,7 @@ import "./styles/cartes.css";
 import "./styles/sous-actions.css";
 import "./styles/chemin.css";
 import "./styles/fiche.css";
+import "./styles/etapes.css";
 import "./styles/retour.css";
 import "./styles/nav.css";
 import "./styles/terrain.css";

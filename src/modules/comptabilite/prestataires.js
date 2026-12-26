@@ -7,22 +7,15 @@ import { addDays, moisLab, pluriel as pl } from "../../core/format.js";
 import { peut } from "../../core/permissions.js";
 import { S } from "../../core/state.js";
 import { pill } from "../../ui/badge.js";
+import { echelle } from "../../ui/etapes.js";
 import { lecture, listePieces } from "./achats.js";
 import { honorairesAValider, prestationsAValider } from "./attente.js";
+import { bailleurDe, etapeDe, etatMois, factureDe, regles } from "./avancement.js";
 import { moisPlus, somme } from "./calculs.js";
 import { honoraires, honorairesEnAttente } from "./circuits.js";
 import { editerDecharge, editerEtat, editerFacture } from "./documents-prestation.js";
 import { achatRequis } from "./plan-comptes.js";
-import {
-  ETAPES,
-  dechargeRequise,
-  delaisDe,
-  enMission,
-  etape,
-  idFacture,
-  initialesDe,
-  lireListe,
-} from "./prestations.js";
+import { delaisDe, enMission, idFacture, initialesDe, lireListe } from "./prestations.js";
 import { MODES, modeVaAvec } from "./regles-achats.js";
 import {
   actions,
@@ -64,12 +57,7 @@ import {
   vide,
 } from "./service.js";
 
-const regles = () => S.compta.cfg.regles || {};
 const bailleurs = () => regles().bailleurs || [];
-const bailleurDe = (x) => parId(bailleurs(), x.bailleur);
-const factureDe = (pr) => parId(S.compta.factures, idFacture(pr));
-const etapeDe = (pr) =>
-  etape(pr, factureDe(pr), S.compta.ops, delaisDe(regles(), bailleurDe(pr)), dechargeRequise(pr, bailleurDe(pr)));
 const moisVu = () => S.prMois || moisPlus(todayIso().slice(0, 7), -1);
 const missions = (m) => S.compta.prestataires.filter((p) => enMission(p, m));
 const duMois = (m) =>
@@ -167,7 +155,7 @@ function detail(pr) {
     aJoindre = (bailleurDe(pr) || {}).piecesPrestation || [],
     r = pr.rapport,
     t = todayIso();
-  let h = `<h2>${esc(pr.nom)} : ${moisLab(pr.mois)}</h2><ol class="etapes">${(dechargeRequise(pr, bailleurDe(pr)) ? ETAPES : ETAPES.slice(0, 4)).map((x, i) => `<li${i < e.rang ? ' class="fait"' : ""}>${x}</li>`).join("")}</ol><div class="tiles">${tuile(esc(pr.fonction), fcfa(pr.montant), "", pr.montant < pr.forfait ? `forfait ${fcfa(pr.forfait)}` : "forfait du mois")}${tuile("Projet", esc(pr.projet || "–"), "", esc((bailleurDe(pr) || { nom: "Fonds propres" }).nom))}${tuile("Paiement", esc(pr.mode), "", f ? `facture ${esc(f.numero)}` : "après la facture")}${tuile("Suite", esc(e.texte), "", e.pour ? `avant le ${fr(e.pour)}` : "")}</div>`;
+  let h = `<h2>${esc(pr.nom)} : ${moisLab(pr.mois)}</h2>${echelle("prestations/" + pr.id, etatMois(pr))}<div class="tiles">${tuile(esc(pr.fonction), fcfa(pr.montant), "", pr.montant < pr.forfait ? `forfait ${fcfa(pr.forfait)}` : "forfait du mois")}${tuile("Projet", esc(pr.projet || "–"), "", esc((bailleurDe(pr) || { nom: "Fonds propres" }).nom))}${tuile("Paiement", esc(pr.mode), "", f ? `facture ${esc(f.numero)}` : "après la facture")}</div>`;
   if (pr.renvoi && e.cle === "rapport") h += `<div class="banner">À corriger : ${esc(pr.renvoi.motif)}</div>`;
   if (r)
     h += table(

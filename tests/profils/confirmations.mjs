@@ -7,7 +7,8 @@
  * enregistrement refusé, puis une réponse perdue alors que la base a écrit,
  * puis un second essai qui réussit sans rien créer en double. À chaque fois, le
  * message doit être juste, n'apparaître qu'après la réponse de la base et
- * survivre au nouveau rendu de la page.
+ * survivre au nouveau rendu de la page. Un dossier d'achat, lui, n'avance d'une
+ * étape qu'après cette réponse.
  *
  * Usage (après « npm run build ») :
  *   PLAYWRIGHT_CORE=/chemin/vers/playwright-core CHROMIUM=/chemin/vers/chrome \
@@ -263,6 +264,48 @@ const PAGES = {
       assert.ok(await page.locator(volet).evaluate((d) => d.open), "le mois reste ouvert");
       assert.ok(await page.locator(tr).isVisible());
       assert.equal(await page.locator(`${tr} [data-f="c"]`).inputValue(), "Plan envoyé");
+    },
+  ],
+  /* Étapes d'un dossier (src/ui/etapes.js) : le point n'avance qu'après la réponse de la base, et glisse une fois. */
+  "dossier-achat": [
+    "Gérante",
+    "/comptabilite/achats",
+    async ({ page, base, nom }) => {
+      const E = "#main .etapes",
+        etape = () => page.locator(E).getAttribute("data-cours"),
+        glisse = () => page.evaluate(() => window.__glisse),
+        enVue = () =>
+          page.evaluate(() => {
+            const y = document.querySelector("#main .etapes [aria-current]").getBoundingClientRect().top;
+            return y > 40 && y < innerHeight - 100;
+          });
+      await page.evaluate(() => {
+        window.__glisse = 0;
+        addEventListener("animationstart", (e) => e.animationName === "glisse" && window.__glisse++);
+      });
+      await page.locator('[data-cx="achOuvrir|a3"]').first().click();
+      await page.waitForSelector(E);
+      assert.equal(await etape(), "1");
+      assert.ok(await enVue(), "le dossier s'ouvre sur ses étapes");
+      base.mode = "refus";
+      await page.locator('[data-cx="achAutoriser|a3"]').click();
+      await attendre(page, "#main .err", "refusé");
+      assert.deepEqual([await etape(), await glisse()], ["1", 0], "un refus ne déplace rien");
+      if (SORTIE) await page.screenshot({ path: path.join(SORTIE, `${nom}-refus.png`) });
+      base.mode = "ok";
+      await page.locator('[data-cx="achAutoriser|a3"]').click();
+      await page.waitForTimeout(DELAI / 2);
+      assert.equal(await etape(), "1", "rien ne bouge avant la réponse de la base");
+      await page.waitForFunction((s) => document.querySelector(s).dataset.cours === "2", E);
+      await page.waitForTimeout(700);
+      assert.ok((await glisse()) >= 1, "le point glisse");
+      assert.ok(await enVue(), "l'étape suivante est à l'écran");
+      const fait = await glisse();
+      await page.locator("[role=tab]", { hasText: "En cours" }).click();
+      await page.locator('[data-cx="achOuvrir|a3"]').first().click();
+      await page.waitForTimeout(500);
+      assert.equal(await glisse(), fait, "rouvrir le dossier ne le rejoue pas");
+      if (SORTIE) await page.screenshot({ path: path.join(SORTIE, `${nom}-reussi.png`) });
     },
   ],
   "nouvelle-demande": [
