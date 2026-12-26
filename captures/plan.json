@@ -4745,5 +4745,1999 @@
       }
     ],
     "relecture": 2
+  },
+  "cv1": {
+    "avant": "c7c156f",
+    "apres": "controles/preuves-et-allegement",
+    "scenarios": [
+      {
+        "nom": "signer",
+        "role": "Gérante",
+        "url": "/comptabilite/tresorerie",
+        "docs": [
+          {
+            "path": "compta/main",
+            "data": {
+              "comptes": [
+                {
+                  "id": "bq",
+                  "nom": "Banque fictive",
+                  "num": "521",
+                  "solde": 6500000,
+                  "du": "2026-08-28"
+                },
+                {
+                  "id": "ca",
+                  "nom": "Caisse du bureau",
+                  "num": "571",
+                  "solde": 150000,
+                  "du": "2026-08-28"
+                },
+                {
+                  "id": "mm",
+                  "nom": "Mobile money",
+                  "num": "552",
+                  "solde": 80000,
+                  "du": "2026-08-28"
+                },
+                {
+                  "id": "bt",
+                  "nom": "Compte Projet Beta",
+                  "num": "521",
+                  "solde": 900000,
+                  "du": "2026-10-01",
+                  "projet": "Projet Beta"
+                }
+              ],
+              "plan": [],
+              "seuil": 2000000,
+              "clotureAu": "",
+              "regles": {
+                "paliers": [
+                  {
+                    "jusqua": 40000,
+                    "qui": "comptable"
+                  },
+                  {
+                    "jusqua": 250000,
+                    "qui": "direction"
+                  },
+                  {
+                    "jusqua": null,
+                    "qui": "gerante"
+                  }
+                ],
+                "especesMax": 40000,
+                "offresDes": 250000,
+                "offresNb": 3,
+                "conservation": 10,
+                "contestation": 5,
+                "doubleDes": 900000,
+                "menues": 20000,
+                "pieces": [
+                  "Facture",
+                  "PV de réception"
+                ],
+                "bailleurs": [
+                  {
+                    "id": "b2",
+                    "nom": "Fondation fictive",
+                    "programme": "Projet Beta",
+                    "source": "Manuel fictif, annexe 2",
+                    "verifieLe": "2026-11-16",
+                    "modes": [],
+                    "bareme": [
+                      {
+                        "nature": "",
+                        "des": 200000,
+                        "offres": 3,
+                        "procedure": "Demande de cotations"
+                      }
+                    ],
+                    "especesMax": 30000,
+                    "menues": 10000,
+                    "decharge": false,
+                    "pieces": [
+                      "Fiche projet"
+                    ],
+                    "piecesPrestation": [
+                      "Listes de présence"
+                    ],
+                    "destinataire": "Consortium fictif",
+                    "prefixe": "BETA",
+                    "clauses": ""
+                  }
+                ]
+              },
+              "budgets": [
+                {
+                  "projet": "Projet Beta",
+                  "lignes": [
+                    {
+                      "code": "1.1",
+                      "lib": "Coachs fictifs",
+                      "montant": 3000000
+                    },
+                    {
+                      "code": "1.2",
+                      "lib": "Cheffe de projet",
+                      "montant": 2500000
+                    },
+                    {
+                      "code": "2.1",
+                      "lib": "Transport",
+                      "montant": 600000
+                    },
+                    {
+                      "code": "3.1",
+                      "lib": "Fournitures ; impression",
+                      "montant": 400000
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "path": "tresorerie/b1",
+            "data": {
+              "statut": "Validée",
+              "saisiPar": "u",
+              "saisiLe": "2026-10-12T09:00:00Z",
+              "projet": "Projet Beta",
+              "mode": "Virement",
+              "compte": "bt",
+              "sens": "decaissement",
+              "date": "2026-10-12",
+              "montant": 250000,
+              "categorie": "622",
+              "libelle": "Salle de formation fictive",
+              "ligne": "1.1",
+              "piece": "Classeur 9",
+              "pointeLe": "2026-10-31"
+            }
+          },
+          {
+            "path": "tresorerie/b2",
+            "data": {
+              "statut": "Validée",
+              "saisiPar": "u",
+              "saisiLe": "2026-11-09T09:00:00Z",
+              "projet": "Projet Beta",
+              "mode": "Virement",
+              "compte": "bt",
+              "sens": "decaissement",
+              "date": "2026-11-09",
+              "montant": 85000,
+              "categorie": "624",
+              "libelle": "Location de véhicule fictive",
+              "ligne": "2.1",
+              "piece": "Classeur 9",
+              "pointeLe": "2026-11-30"
+            }
+          },
+          {
+            "path": "tresorerie/b3",
+            "data": {
+              "statut": "Validée",
+              "saisiPar": "u",
+              "saisiLe": "2026-11-18T09:00:00Z",
+              "projet": "Projet Beta",
+              "mode": "Espèces",
+              "compte": "ca",
+              "sens": "decaissement",
+              "date": "2026-11-18",
+              "montant": 9000,
+              "categorie": "6053",
+              "libelle": "Carburant",
+              "menue": true,
+              "piece": "Reçu 41"
+            }
+          },
+          {
+            "path": "tresorerie/b4",
+            "data": {
+              "statut": "Validée",
+              "saisiPar": "u",
+              "saisiLe": "2026-12-08T09:00:00Z",
+              "projet": "Projet Beta",
+              "mode": "Virement",
+              "compte": "bt",
+              "sens": "decaissement",
+              "date": "2026-12-08",
+              "montant": 120000,
+              "categorie": "624",
+              "libelle": "Transport des équipes",
+              "ligne": "2.1",
+              "piece": "Classeur 9"
+            }
+          }
+        ],
+        "etapes": [
+          {
+            "clic": "[role=tab]:has-text(\"À valider\")"
+          }
+        ],
+        "entiere": true,
+        "axe": true,
+        "cote": "apres"
+      },
+      {
+        "nom": "menue",
+        "role": "RH et support",
+        "url": "/comptabilite/tresorerie",
+        "docs": [
+          {
+            "path": "compta/main",
+            "data": {
+              "comptes": [
+                {
+                  "id": "bq",
+                  "nom": "Banque fictive",
+                  "num": "521",
+                  "solde": 6500000,
+                  "du": "2026-08-28"
+                },
+                {
+                  "id": "ca",
+                  "nom": "Caisse du bureau",
+                  "num": "571",
+                  "solde": 150000,
+                  "du": "2026-08-28"
+                },
+                {
+                  "id": "mm",
+                  "nom": "Mobile money",
+                  "num": "552",
+                  "solde": 80000,
+                  "du": "2026-08-28"
+                },
+                {
+                  "id": "bt",
+                  "nom": "Compte Projet Beta",
+                  "num": "521",
+                  "solde": 900000,
+                  "du": "2026-10-01",
+                  "projet": "Projet Beta"
+                }
+              ],
+              "plan": [],
+              "seuil": 2000000,
+              "clotureAu": "",
+              "regles": {
+                "paliers": [
+                  {
+                    "jusqua": 40000,
+                    "qui": "comptable"
+                  },
+                  {
+                    "jusqua": 250000,
+                    "qui": "direction"
+                  },
+                  {
+                    "jusqua": null,
+                    "qui": "gerante"
+                  }
+                ],
+                "especesMax": 40000,
+                "offresDes": 250000,
+                "offresNb": 3,
+                "conservation": 10,
+                "contestation": 5,
+                "doubleDes": 900000,
+                "menues": 20000,
+                "pieces": [
+                  "Facture",
+                  "PV de réception"
+                ],
+                "bailleurs": [
+                  {
+                    "id": "b2",
+                    "nom": "Fondation fictive",
+                    "programme": "Projet Beta",
+                    "source": "Manuel fictif, annexe 2",
+                    "verifieLe": "2026-11-16",
+                    "modes": [],
+                    "bareme": [
+                      {
+                        "nature": "",
+                        "des": 200000,
+                        "offres": 3,
+                        "procedure": "Demande de cotations"
+                      }
+                    ],
+                    "especesMax": 30000,
+                    "menues": 10000,
+                    "decharge": false,
+                    "pieces": [
+                      "Fiche projet"
+                    ],
+                    "piecesPrestation": [
+                      "Listes de présence"
+                    ],
+                    "destinataire": "Consortium fictif",
+                    "prefixe": "BETA",
+                    "clauses": ""
+                  }
+                ]
+              },
+              "budgets": [
+                {
+                  "projet": "Projet Beta",
+                  "lignes": [
+                    {
+                      "code": "1.1",
+                      "lib": "Coachs fictifs",
+                      "montant": 3000000
+                    },
+                    {
+                      "code": "1.2",
+                      "lib": "Cheffe de projet",
+                      "montant": 2500000
+                    },
+                    {
+                      "code": "2.1",
+                      "lib": "Transport",
+                      "montant": 600000
+                    },
+                    {
+                      "code": "3.1",
+                      "lib": "Fournitures ; impression",
+                      "montant": 400000
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "path": "tresorerie/b1",
+            "data": {
+              "statut": "Validée",
+              "saisiPar": "u",
+              "saisiLe": "2026-10-12T09:00:00Z",
+              "projet": "Projet Beta",
+              "mode": "Virement",
+              "compte": "bt",
+              "sens": "decaissement",
+              "date": "2026-10-12",
+              "montant": 250000,
+              "categorie": "622",
+              "libelle": "Salle de formation fictive",
+              "ligne": "1.1",
+              "piece": "Classeur 9",
+              "pointeLe": "2026-10-31"
+            }
+          },
+          {
+            "path": "tresorerie/b2",
+            "data": {
+              "statut": "Validée",
+              "saisiPar": "u",
+              "saisiLe": "2026-11-09T09:00:00Z",
+              "projet": "Projet Beta",
+              "mode": "Virement",
+              "compte": "bt",
+              "sens": "decaissement",
+              "date": "2026-11-09",
+              "montant": 85000,
+              "categorie": "624",
+              "libelle": "Location de véhicule fictive",
+              "ligne": "2.1",
+              "piece": "Classeur 9",
+              "pointeLe": "2026-11-30"
+            }
+          },
+          {
+            "path": "tresorerie/b3",
+            "data": {
+              "statut": "Validée",
+              "saisiPar": "u",
+              "saisiLe": "2026-11-18T09:00:00Z",
+              "projet": "Projet Beta",
+              "mode": "Espèces",
+              "compte": "ca",
+              "sens": "decaissement",
+              "date": "2026-11-18",
+              "montant": 9000,
+              "categorie": "6053",
+              "libelle": "Carburant",
+              "menue": true,
+              "piece": "Reçu 41"
+            }
+          },
+          {
+            "path": "tresorerie/b4",
+            "data": {
+              "statut": "Validée",
+              "saisiPar": "u",
+              "saisiLe": "2026-12-08T09:00:00Z",
+              "projet": "Projet Beta",
+              "mode": "Virement",
+              "compte": "bt",
+              "sens": "decaissement",
+              "date": "2026-12-08",
+              "montant": 120000,
+              "categorie": "624",
+              "libelle": "Transport des équipes",
+              "ligne": "2.1",
+              "piece": "Classeur 9"
+            }
+          }
+        ],
+        "etapes": [
+          {
+            "clic": "[role=tab]:has-text(\"Saisir\")"
+          },
+          {
+            "choisir": [
+              "#main select[name=sens]",
+              "menue"
+            ]
+          }
+        ],
+        "entiere": true,
+        "axe": true,
+        "cote": "apres"
+      },
+      {
+        "nom": "rapprocher",
+        "role": "RH et support",
+        "url": "/comptabilite/tresorerie",
+        "docs": [
+          {
+            "path": "compta/main",
+            "data": {
+              "comptes": [
+                {
+                  "id": "bq",
+                  "nom": "Banque fictive",
+                  "num": "521",
+                  "solde": 6500000,
+                  "du": "2026-08-28"
+                },
+                {
+                  "id": "ca",
+                  "nom": "Caisse du bureau",
+                  "num": "571",
+                  "solde": 150000,
+                  "du": "2026-08-28"
+                },
+                {
+                  "id": "mm",
+                  "nom": "Mobile money",
+                  "num": "552",
+                  "solde": 80000,
+                  "du": "2026-08-28"
+                },
+                {
+                  "id": "bt",
+                  "nom": "Compte Projet Beta",
+                  "num": "521",
+                  "solde": 900000,
+                  "du": "2026-10-01",
+                  "projet": "Projet Beta"
+                }
+              ],
+              "plan": [],
+              "seuil": 2000000,
+              "clotureAu": "",
+              "regles": {
+                "paliers": [
+                  {
+                    "jusqua": 40000,
+                    "qui": "comptable"
+                  },
+                  {
+                    "jusqua": 250000,
+                    "qui": "direction"
+                  },
+                  {
+                    "jusqua": null,
+                    "qui": "gerante"
+                  }
+                ],
+                "especesMax": 40000,
+                "offresDes": 250000,
+                "offresNb": 3,
+                "conservation": 10,
+                "contestation": 5,
+                "doubleDes": 900000,
+                "menues": 20000,
+                "pieces": [
+                  "Facture",
+                  "PV de réception"
+                ],
+                "bailleurs": [
+                  {
+                    "id": "b2",
+                    "nom": "Fondation fictive",
+                    "programme": "Projet Beta",
+                    "source": "Manuel fictif, annexe 2",
+                    "verifieLe": "2026-11-16",
+                    "modes": [],
+                    "bareme": [
+                      {
+                        "nature": "",
+                        "des": 200000,
+                        "offres": 3,
+                        "procedure": "Demande de cotations"
+                      }
+                    ],
+                    "especesMax": 30000,
+                    "menues": 10000,
+                    "decharge": false,
+                    "pieces": [
+                      "Fiche projet"
+                    ],
+                    "piecesPrestation": [
+                      "Listes de présence"
+                    ],
+                    "destinataire": "Consortium fictif",
+                    "prefixe": "BETA",
+                    "clauses": ""
+                  }
+                ]
+              },
+              "budgets": [
+                {
+                  "projet": "Projet Beta",
+                  "lignes": [
+                    {
+                      "code": "1.1",
+                      "lib": "Coachs fictifs",
+                      "montant": 3000000
+                    },
+                    {
+                      "code": "1.2",
+                      "lib": "Cheffe de projet",
+                      "montant": 2500000
+                    },
+                    {
+                      "code": "2.1",
+                      "lib": "Transport",
+                      "montant": 600000
+                    },
+                    {
+                      "code": "3.1",
+                      "lib": "Fournitures ; impression",
+                      "montant": 400000
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "path": "tresorerie/b1",
+            "data": {
+              "statut": "Validée",
+              "saisiPar": "u",
+              "saisiLe": "2026-10-12T09:00:00Z",
+              "projet": "Projet Beta",
+              "mode": "Virement",
+              "compte": "bt",
+              "sens": "decaissement",
+              "date": "2026-10-12",
+              "montant": 250000,
+              "categorie": "622",
+              "libelle": "Salle de formation fictive",
+              "ligne": "1.1",
+              "piece": "Classeur 9",
+              "pointeLe": "2026-10-31"
+            }
+          },
+          {
+            "path": "tresorerie/b2",
+            "data": {
+              "statut": "Validée",
+              "saisiPar": "u",
+              "saisiLe": "2026-11-09T09:00:00Z",
+              "projet": "Projet Beta",
+              "mode": "Virement",
+              "compte": "bt",
+              "sens": "decaissement",
+              "date": "2026-11-09",
+              "montant": 85000,
+              "categorie": "624",
+              "libelle": "Location de véhicule fictive",
+              "ligne": "2.1",
+              "piece": "Classeur 9",
+              "pointeLe": "2026-11-30"
+            }
+          },
+          {
+            "path": "tresorerie/b3",
+            "data": {
+              "statut": "Validée",
+              "saisiPar": "u",
+              "saisiLe": "2026-11-18T09:00:00Z",
+              "projet": "Projet Beta",
+              "mode": "Espèces",
+              "compte": "ca",
+              "sens": "decaissement",
+              "date": "2026-11-18",
+              "montant": 9000,
+              "categorie": "6053",
+              "libelle": "Carburant",
+              "menue": true,
+              "piece": "Reçu 41"
+            }
+          },
+          {
+            "path": "tresorerie/b4",
+            "data": {
+              "statut": "Validée",
+              "saisiPar": "u",
+              "saisiLe": "2026-12-08T09:00:00Z",
+              "projet": "Projet Beta",
+              "mode": "Virement",
+              "compte": "bt",
+              "sens": "decaissement",
+              "date": "2026-12-08",
+              "montant": 120000,
+              "categorie": "624",
+              "libelle": "Transport des équipes",
+              "ligne": "2.1",
+              "piece": "Classeur 9"
+            }
+          }
+        ],
+        "etapes": [
+          {
+            "clic": "[role=tab]:has-text(\"Rapprochement\")"
+          },
+          {
+            "choisir": [
+              "#cxRapF select[name=compte]",
+              "bt"
+            ]
+          },
+          {
+            "ecrire": [
+              "#cxRapF [name=au]",
+              "2026-11-30"
+            ]
+          },
+          {
+            "ecrire": [
+              "#cxRapF [name=releve]",
+              "560000"
+            ]
+          },
+          {
+            "clic": "#cxRapF button"
+          }
+        ],
+        "entiere": true,
+        "axe": true,
+        "cote": "apres"
+      },
+      {
+        "nom": "demander",
+        "role": "RH et support",
+        "url": "/comptabilite/achats",
+        "docs": [
+          {
+            "path": "compta/main",
+            "data": {
+              "comptes": [
+                {
+                  "id": "bq",
+                  "nom": "Banque fictive",
+                  "num": "521",
+                  "solde": 6500000,
+                  "du": "2026-08-28"
+                },
+                {
+                  "id": "ca",
+                  "nom": "Caisse du bureau",
+                  "num": "571",
+                  "solde": 150000,
+                  "du": "2026-08-28"
+                },
+                {
+                  "id": "mm",
+                  "nom": "Mobile money",
+                  "num": "552",
+                  "solde": 80000,
+                  "du": "2026-08-28"
+                },
+                {
+                  "id": "bt",
+                  "nom": "Compte Projet Beta",
+                  "num": "521",
+                  "solde": 900000,
+                  "du": "2026-10-01",
+                  "projet": "Projet Beta"
+                }
+              ],
+              "plan": [],
+              "seuil": 2000000,
+              "clotureAu": "",
+              "regles": {
+                "paliers": [
+                  {
+                    "jusqua": 40000,
+                    "qui": "comptable"
+                  },
+                  {
+                    "jusqua": 250000,
+                    "qui": "direction"
+                  },
+                  {
+                    "jusqua": null,
+                    "qui": "gerante"
+                  }
+                ],
+                "especesMax": 40000,
+                "offresDes": 250000,
+                "offresNb": 3,
+                "conservation": 10,
+                "contestation": 5,
+                "doubleDes": 900000,
+                "menues": 20000,
+                "pieces": [
+                  "Facture",
+                  "PV de réception"
+                ],
+                "bailleurs": [
+                  {
+                    "id": "b2",
+                    "nom": "Fondation fictive",
+                    "programme": "Projet Beta",
+                    "source": "Manuel fictif, annexe 2",
+                    "verifieLe": "2026-11-16",
+                    "modes": [],
+                    "bareme": [
+                      {
+                        "nature": "",
+                        "des": 200000,
+                        "offres": 3,
+                        "procedure": "Demande de cotations"
+                      }
+                    ],
+                    "especesMax": 30000,
+                    "menues": 10000,
+                    "decharge": false,
+                    "pieces": [
+                      "Fiche projet"
+                    ],
+                    "piecesPrestation": [
+                      "Listes de présence"
+                    ],
+                    "destinataire": "Consortium fictif",
+                    "prefixe": "BETA",
+                    "clauses": ""
+                  }
+                ]
+              },
+              "budgets": [
+                {
+                  "projet": "Projet Beta",
+                  "lignes": [
+                    {
+                      "code": "1.1",
+                      "lib": "Coachs fictifs",
+                      "montant": 3000000
+                    },
+                    {
+                      "code": "1.2",
+                      "lib": "Cheffe de projet",
+                      "montant": 2500000
+                    },
+                    {
+                      "code": "2.1",
+                      "lib": "Transport",
+                      "montant": 600000
+                    },
+                    {
+                      "code": "3.1",
+                      "lib": "Fournitures ; impression",
+                      "montant": 400000
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "path": "tresorerie/b1",
+            "data": {
+              "statut": "Validée",
+              "saisiPar": "u",
+              "saisiLe": "2026-10-12T09:00:00Z",
+              "projet": "Projet Beta",
+              "mode": "Virement",
+              "compte": "bt",
+              "sens": "decaissement",
+              "date": "2026-10-12",
+              "montant": 250000,
+              "categorie": "622",
+              "libelle": "Salle de formation fictive",
+              "ligne": "1.1",
+              "piece": "Classeur 9",
+              "pointeLe": "2026-10-31"
+            }
+          },
+          {
+            "path": "tresorerie/b2",
+            "data": {
+              "statut": "Validée",
+              "saisiPar": "u",
+              "saisiLe": "2026-11-09T09:00:00Z",
+              "projet": "Projet Beta",
+              "mode": "Virement",
+              "compte": "bt",
+              "sens": "decaissement",
+              "date": "2026-11-09",
+              "montant": 85000,
+              "categorie": "624",
+              "libelle": "Location de véhicule fictive",
+              "ligne": "2.1",
+              "piece": "Classeur 9",
+              "pointeLe": "2026-11-30"
+            }
+          },
+          {
+            "path": "tresorerie/b3",
+            "data": {
+              "statut": "Validée",
+              "saisiPar": "u",
+              "saisiLe": "2026-11-18T09:00:00Z",
+              "projet": "Projet Beta",
+              "mode": "Espèces",
+              "compte": "ca",
+              "sens": "decaissement",
+              "date": "2026-11-18",
+              "montant": 9000,
+              "categorie": "6053",
+              "libelle": "Carburant",
+              "menue": true,
+              "piece": "Reçu 41"
+            }
+          },
+          {
+            "path": "tresorerie/b4",
+            "data": {
+              "statut": "Validée",
+              "saisiPar": "u",
+              "saisiLe": "2026-12-08T09:00:00Z",
+              "projet": "Projet Beta",
+              "mode": "Virement",
+              "compte": "bt",
+              "sens": "decaissement",
+              "date": "2026-12-08",
+              "montant": 120000,
+              "categorie": "624",
+              "libelle": "Transport des équipes",
+              "ligne": "2.1",
+              "piece": "Classeur 9"
+            }
+          }
+        ],
+        "etapes": [
+          {
+            "clic": "[role=tab]:has-text(\"Demander\")"
+          }
+        ],
+        "entiere": true,
+        "axe": true
+      },
+      {
+        "nom": "dossier-achat",
+        "role": "Gérante",
+        "url": "/comptabilite/achats",
+        "docs": [
+          {
+            "path": "compta/main",
+            "data": {
+              "comptes": [
+                {
+                  "id": "bq",
+                  "nom": "Banque fictive",
+                  "num": "521",
+                  "solde": 6500000,
+                  "du": "2026-08-28"
+                },
+                {
+                  "id": "ca",
+                  "nom": "Caisse du bureau",
+                  "num": "571",
+                  "solde": 150000,
+                  "du": "2026-08-28"
+                },
+                {
+                  "id": "mm",
+                  "nom": "Mobile money",
+                  "num": "552",
+                  "solde": 80000,
+                  "du": "2026-08-28"
+                },
+                {
+                  "id": "bt",
+                  "nom": "Compte Projet Beta",
+                  "num": "521",
+                  "solde": 900000,
+                  "du": "2026-10-01",
+                  "projet": "Projet Beta"
+                }
+              ],
+              "plan": [],
+              "seuil": 2000000,
+              "clotureAu": "",
+              "regles": {
+                "paliers": [
+                  {
+                    "jusqua": 40000,
+                    "qui": "comptable"
+                  },
+                  {
+                    "jusqua": 250000,
+                    "qui": "direction"
+                  },
+                  {
+                    "jusqua": null,
+                    "qui": "gerante"
+                  }
+                ],
+                "especesMax": 40000,
+                "offresDes": 250000,
+                "offresNb": 3,
+                "conservation": 10,
+                "contestation": 5,
+                "doubleDes": 900000,
+                "menues": 20000,
+                "pieces": [
+                  "Facture",
+                  "PV de réception"
+                ],
+                "bailleurs": [
+                  {
+                    "id": "b2",
+                    "nom": "Fondation fictive",
+                    "programme": "Projet Beta",
+                    "source": "Manuel fictif, annexe 2",
+                    "verifieLe": "2026-11-16",
+                    "modes": [],
+                    "bareme": [
+                      {
+                        "nature": "",
+                        "des": 200000,
+                        "offres": 3,
+                        "procedure": "Demande de cotations"
+                      }
+                    ],
+                    "especesMax": 30000,
+                    "menues": 10000,
+                    "decharge": false,
+                    "pieces": [
+                      "Fiche projet"
+                    ],
+                    "piecesPrestation": [
+                      "Listes de présence"
+                    ],
+                    "destinataire": "Consortium fictif",
+                    "prefixe": "BETA",
+                    "clauses": ""
+                  }
+                ]
+              },
+              "budgets": [
+                {
+                  "projet": "Projet Beta",
+                  "lignes": [
+                    {
+                      "code": "1.1",
+                      "lib": "Coachs fictifs",
+                      "montant": 3000000
+                    },
+                    {
+                      "code": "1.2",
+                      "lib": "Cheffe de projet",
+                      "montant": 2500000
+                    },
+                    {
+                      "code": "2.1",
+                      "lib": "Transport",
+                      "montant": 600000
+                    },
+                    {
+                      "code": "3.1",
+                      "lib": "Fournitures ; impression",
+                      "montant": 400000
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "path": "tresorerie/b1",
+            "data": {
+              "statut": "Validée",
+              "saisiPar": "u",
+              "saisiLe": "2026-10-12T09:00:00Z",
+              "projet": "Projet Beta",
+              "mode": "Virement",
+              "compte": "bt",
+              "sens": "decaissement",
+              "date": "2026-10-12",
+              "montant": 250000,
+              "categorie": "622",
+              "libelle": "Salle de formation fictive",
+              "ligne": "1.1",
+              "piece": "Classeur 9",
+              "pointeLe": "2026-10-31"
+            }
+          },
+          {
+            "path": "tresorerie/b2",
+            "data": {
+              "statut": "Validée",
+              "saisiPar": "u",
+              "saisiLe": "2026-11-09T09:00:00Z",
+              "projet": "Projet Beta",
+              "mode": "Virement",
+              "compte": "bt",
+              "sens": "decaissement",
+              "date": "2026-11-09",
+              "montant": 85000,
+              "categorie": "624",
+              "libelle": "Location de véhicule fictive",
+              "ligne": "2.1",
+              "piece": "Classeur 9",
+              "pointeLe": "2026-11-30"
+            }
+          },
+          {
+            "path": "tresorerie/b3",
+            "data": {
+              "statut": "Validée",
+              "saisiPar": "u",
+              "saisiLe": "2026-11-18T09:00:00Z",
+              "projet": "Projet Beta",
+              "mode": "Espèces",
+              "compte": "ca",
+              "sens": "decaissement",
+              "date": "2026-11-18",
+              "montant": 9000,
+              "categorie": "6053",
+              "libelle": "Carburant",
+              "menue": true,
+              "piece": "Reçu 41"
+            }
+          },
+          {
+            "path": "tresorerie/b4",
+            "data": {
+              "statut": "Validée",
+              "saisiPar": "u",
+              "saisiLe": "2026-12-08T09:00:00Z",
+              "projet": "Projet Beta",
+              "mode": "Virement",
+              "compte": "bt",
+              "sens": "decaissement",
+              "date": "2026-12-08",
+              "montant": 120000,
+              "categorie": "624",
+              "libelle": "Transport des équipes",
+              "ligne": "2.1",
+              "piece": "Classeur 9"
+            }
+          },
+          {
+            "path": "achats/a9",
+            "data": {
+              "numero": "ACH-2026-009",
+              "objet": "Tablettes de collecte",
+              "categorie": "2442",
+              "montant": 600000,
+              "statut": "Autorisée",
+              "motif": "Besoin fictif",
+              "demandeur": "Youssouf Démo",
+              "mode": "Virement",
+              "projet": "Projet Beta",
+              "bailleur": "b2",
+              "ligne": "3.1",
+              "lien": "cabinet",
+              "lienDetail": "Fournisseur fictif du même groupe",
+              "lignes": [
+                {
+                  "lib": "Tablette",
+                  "qte": 4,
+                  "pu": 150000
+                }
+              ],
+              "offres": [
+                {
+                  "fournisseur": "Informatique fictive",
+                  "details": "Garantie 12 mois",
+                  "montant": 600000
+                },
+                {
+                  "fournisseur": "Bureautique Démo",
+                  "details": "Garantie 6 mois",
+                  "montant": 640000
+                },
+                {
+                  "fournisseur": "Matériel Exemple",
+                  "details": "",
+                  "montant": 690000
+                }
+              ],
+              "retenue": 0,
+              "autorisePar": "u",
+              "autoriseLe": "2026-12-18T10:00:00Z",
+              "saisiPar": "v",
+              "saisiLe": "2026-12-16T09:00:00Z",
+              "pieces": {
+                "PV comparatif": {
+                  "le": "2026-12-18",
+                  "code": "SS-7K4Q-M2XR-9ABD"
+                },
+                "Avis aux candidats": {
+                  "le": "2026-12-18",
+                  "code": "SS-7K4Q-M2XR-9ABE"
+                }
+              },
+              "contestations": [
+                {
+                  "le": "2026-12-21",
+                  "de": "Bureautique Démo",
+                  "objet": "Demande le détail de la comparaison"
+                }
+              ]
+            }
+          }
+        ],
+        "etapes": [
+          {
+            "clic": "#main [data-cx*='a9'], #main [data-jump*='a9'], #main tr:has-text('ACH-2026-009') button"
+          }
+        ],
+        "entiere": true,
+        "axe": true
+      },
+      {
+        "nom": "prestataires",
+        "role": "Direction",
+        "url": "/comptabilite/prestataires",
+        "docs": [
+          {
+            "path": "compta/main",
+            "data": {
+              "comptes": [
+                {
+                  "id": "bq",
+                  "nom": "Banque fictive",
+                  "num": "521",
+                  "solde": 6500000,
+                  "du": "2026-08-28"
+                },
+                {
+                  "id": "ca",
+                  "nom": "Caisse du bureau",
+                  "num": "571",
+                  "solde": 150000,
+                  "du": "2026-08-28"
+                },
+                {
+                  "id": "mm",
+                  "nom": "Mobile money",
+                  "num": "552",
+                  "solde": 80000,
+                  "du": "2026-08-28"
+                },
+                {
+                  "id": "bt",
+                  "nom": "Compte Projet Beta",
+                  "num": "521",
+                  "solde": 900000,
+                  "du": "2026-10-01",
+                  "projet": "Projet Beta"
+                }
+              ],
+              "plan": [],
+              "seuil": 2000000,
+              "clotureAu": "",
+              "regles": {
+                "paliers": [
+                  {
+                    "jusqua": 40000,
+                    "qui": "comptable"
+                  },
+                  {
+                    "jusqua": 250000,
+                    "qui": "direction"
+                  },
+                  {
+                    "jusqua": null,
+                    "qui": "gerante"
+                  }
+                ],
+                "especesMax": 40000,
+                "offresDes": 250000,
+                "offresNb": 3,
+                "conservation": 10,
+                "contestation": 5,
+                "doubleDes": 900000,
+                "menues": 20000,
+                "pieces": [
+                  "Facture",
+                  "PV de réception"
+                ],
+                "bailleurs": [
+                  {
+                    "id": "b2",
+                    "nom": "Fondation fictive",
+                    "programme": "Projet Beta",
+                    "source": "Manuel fictif, annexe 2",
+                    "verifieLe": "2026-11-16",
+                    "modes": [],
+                    "bareme": [
+                      {
+                        "nature": "",
+                        "des": 200000,
+                        "offres": 3,
+                        "procedure": "Demande de cotations"
+                      }
+                    ],
+                    "especesMax": 30000,
+                    "menues": 10000,
+                    "decharge": false,
+                    "pieces": [
+                      "Fiche projet"
+                    ],
+                    "piecesPrestation": [
+                      "Listes de présence"
+                    ],
+                    "destinataire": "Consortium fictif",
+                    "prefixe": "BETA",
+                    "clauses": ""
+                  }
+                ]
+              },
+              "budgets": [
+                {
+                  "projet": "Projet Beta",
+                  "lignes": [
+                    {
+                      "code": "1.1",
+                      "lib": "Coachs fictifs",
+                      "montant": 3000000
+                    },
+                    {
+                      "code": "1.2",
+                      "lib": "Cheffe de projet",
+                      "montant": 2500000
+                    },
+                    {
+                      "code": "2.1",
+                      "lib": "Transport",
+                      "montant": 600000
+                    },
+                    {
+                      "code": "3.1",
+                      "lib": "Fournitures ; impression",
+                      "montant": 400000
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "path": "tresorerie/b1",
+            "data": {
+              "statut": "Validée",
+              "saisiPar": "u",
+              "saisiLe": "2026-10-12T09:00:00Z",
+              "projet": "Projet Beta",
+              "mode": "Virement",
+              "compte": "bt",
+              "sens": "decaissement",
+              "date": "2026-10-12",
+              "montant": 250000,
+              "categorie": "622",
+              "libelle": "Salle de formation fictive",
+              "ligne": "1.1",
+              "piece": "Classeur 9",
+              "pointeLe": "2026-10-31"
+            }
+          },
+          {
+            "path": "tresorerie/b2",
+            "data": {
+              "statut": "Validée",
+              "saisiPar": "u",
+              "saisiLe": "2026-11-09T09:00:00Z",
+              "projet": "Projet Beta",
+              "mode": "Virement",
+              "compte": "bt",
+              "sens": "decaissement",
+              "date": "2026-11-09",
+              "montant": 85000,
+              "categorie": "624",
+              "libelle": "Location de véhicule fictive",
+              "ligne": "2.1",
+              "piece": "Classeur 9",
+              "pointeLe": "2026-11-30"
+            }
+          },
+          {
+            "path": "tresorerie/b3",
+            "data": {
+              "statut": "Validée",
+              "saisiPar": "u",
+              "saisiLe": "2026-11-18T09:00:00Z",
+              "projet": "Projet Beta",
+              "mode": "Espèces",
+              "compte": "ca",
+              "sens": "decaissement",
+              "date": "2026-11-18",
+              "montant": 9000,
+              "categorie": "6053",
+              "libelle": "Carburant",
+              "menue": true,
+              "piece": "Reçu 41"
+            }
+          },
+          {
+            "path": "tresorerie/b4",
+            "data": {
+              "statut": "Validée",
+              "saisiPar": "u",
+              "saisiLe": "2026-12-08T09:00:00Z",
+              "projet": "Projet Beta",
+              "mode": "Virement",
+              "compte": "bt",
+              "sens": "decaissement",
+              "date": "2026-12-08",
+              "montant": 120000,
+              "categorie": "624",
+              "libelle": "Transport des équipes",
+              "ligne": "2.1",
+              "piece": "Classeur 9"
+            }
+          }
+        ],
+        "etapes": [],
+        "entiere": true,
+        "axe": true
+      },
+      {
+        "nom": "budgets",
+        "role": "Gérante",
+        "url": "/comptabilite/comptes",
+        "docs": [
+          {
+            "path": "compta/main",
+            "data": {
+              "comptes": [
+                {
+                  "id": "bq",
+                  "nom": "Banque fictive",
+                  "num": "521",
+                  "solde": 6500000,
+                  "du": "2026-08-28"
+                },
+                {
+                  "id": "ca",
+                  "nom": "Caisse du bureau",
+                  "num": "571",
+                  "solde": 150000,
+                  "du": "2026-08-28"
+                },
+                {
+                  "id": "mm",
+                  "nom": "Mobile money",
+                  "num": "552",
+                  "solde": 80000,
+                  "du": "2026-08-28"
+                },
+                {
+                  "id": "bt",
+                  "nom": "Compte Projet Beta",
+                  "num": "521",
+                  "solde": 900000,
+                  "du": "2026-10-01",
+                  "projet": "Projet Beta"
+                }
+              ],
+              "plan": [],
+              "seuil": 2000000,
+              "clotureAu": "",
+              "regles": {
+                "paliers": [
+                  {
+                    "jusqua": 40000,
+                    "qui": "comptable"
+                  },
+                  {
+                    "jusqua": 250000,
+                    "qui": "direction"
+                  },
+                  {
+                    "jusqua": null,
+                    "qui": "gerante"
+                  }
+                ],
+                "especesMax": 40000,
+                "offresDes": 250000,
+                "offresNb": 3,
+                "conservation": 10,
+                "contestation": 5,
+                "doubleDes": 900000,
+                "menues": 20000,
+                "pieces": [
+                  "Facture",
+                  "PV de réception"
+                ],
+                "bailleurs": [
+                  {
+                    "id": "b2",
+                    "nom": "Fondation fictive",
+                    "programme": "Projet Beta",
+                    "source": "Manuel fictif, annexe 2",
+                    "verifieLe": "2026-11-16",
+                    "modes": [],
+                    "bareme": [
+                      {
+                        "nature": "",
+                        "des": 200000,
+                        "offres": 3,
+                        "procedure": "Demande de cotations"
+                      }
+                    ],
+                    "especesMax": 30000,
+                    "menues": 10000,
+                    "decharge": false,
+                    "pieces": [
+                      "Fiche projet"
+                    ],
+                    "piecesPrestation": [
+                      "Listes de présence"
+                    ],
+                    "destinataire": "Consortium fictif",
+                    "prefixe": "BETA",
+                    "clauses": ""
+                  }
+                ]
+              },
+              "budgets": [
+                {
+                  "projet": "Projet Beta",
+                  "lignes": [
+                    {
+                      "code": "1.1",
+                      "lib": "Coachs fictifs",
+                      "montant": 3000000
+                    },
+                    {
+                      "code": "1.2",
+                      "lib": "Cheffe de projet",
+                      "montant": 2500000
+                    },
+                    {
+                      "code": "2.1",
+                      "lib": "Transport",
+                      "montant": 600000
+                    },
+                    {
+                      "code": "3.1",
+                      "lib": "Fournitures ; impression",
+                      "montant": 400000
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "path": "tresorerie/b1",
+            "data": {
+              "statut": "Validée",
+              "saisiPar": "u",
+              "saisiLe": "2026-10-12T09:00:00Z",
+              "projet": "Projet Beta",
+              "mode": "Virement",
+              "compte": "bt",
+              "sens": "decaissement",
+              "date": "2026-10-12",
+              "montant": 250000,
+              "categorie": "622",
+              "libelle": "Salle de formation fictive",
+              "ligne": "1.1",
+              "piece": "Classeur 9",
+              "pointeLe": "2026-10-31"
+            }
+          },
+          {
+            "path": "tresorerie/b2",
+            "data": {
+              "statut": "Validée",
+              "saisiPar": "u",
+              "saisiLe": "2026-11-09T09:00:00Z",
+              "projet": "Projet Beta",
+              "mode": "Virement",
+              "compte": "bt",
+              "sens": "decaissement",
+              "date": "2026-11-09",
+              "montant": 85000,
+              "categorie": "624",
+              "libelle": "Location de véhicule fictive",
+              "ligne": "2.1",
+              "piece": "Classeur 9",
+              "pointeLe": "2026-11-30"
+            }
+          },
+          {
+            "path": "tresorerie/b3",
+            "data": {
+              "statut": "Validée",
+              "saisiPar": "u",
+              "saisiLe": "2026-11-18T09:00:00Z",
+              "projet": "Projet Beta",
+              "mode": "Espèces",
+              "compte": "ca",
+              "sens": "decaissement",
+              "date": "2026-11-18",
+              "montant": 9000,
+              "categorie": "6053",
+              "libelle": "Carburant",
+              "menue": true,
+              "piece": "Reçu 41"
+            }
+          },
+          {
+            "path": "tresorerie/b4",
+            "data": {
+              "statut": "Validée",
+              "saisiPar": "u",
+              "saisiLe": "2026-12-08T09:00:00Z",
+              "projet": "Projet Beta",
+              "mode": "Virement",
+              "compte": "bt",
+              "sens": "decaissement",
+              "date": "2026-12-08",
+              "montant": 120000,
+              "categorie": "624",
+              "libelle": "Transport des équipes",
+              "ligne": "2.1",
+              "piece": "Classeur 9"
+            }
+          }
+        ],
+        "etapes": [
+          {
+            "clic": "[role=tab]:has-text(\"Budgets\")"
+          }
+        ],
+        "entiere": true,
+        "axe": true,
+        "cote": "apres"
+      },
+      {
+        "nom": "dossier-bailleur",
+        "role": "Gérante",
+        "url": "/comptabilite/resultat",
+        "docs": [
+          {
+            "path": "compta/main",
+            "data": {
+              "comptes": [
+                {
+                  "id": "bq",
+                  "nom": "Banque fictive",
+                  "num": "521",
+                  "solde": 6500000,
+                  "du": "2026-08-28"
+                },
+                {
+                  "id": "ca",
+                  "nom": "Caisse du bureau",
+                  "num": "571",
+                  "solde": 150000,
+                  "du": "2026-08-28"
+                },
+                {
+                  "id": "mm",
+                  "nom": "Mobile money",
+                  "num": "552",
+                  "solde": 80000,
+                  "du": "2026-08-28"
+                },
+                {
+                  "id": "bt",
+                  "nom": "Compte Projet Beta",
+                  "num": "521",
+                  "solde": 900000,
+                  "du": "2026-10-01",
+                  "projet": "Projet Beta"
+                }
+              ],
+              "plan": [],
+              "seuil": 2000000,
+              "clotureAu": "",
+              "regles": {
+                "paliers": [
+                  {
+                    "jusqua": 40000,
+                    "qui": "comptable"
+                  },
+                  {
+                    "jusqua": 250000,
+                    "qui": "direction"
+                  },
+                  {
+                    "jusqua": null,
+                    "qui": "gerante"
+                  }
+                ],
+                "especesMax": 40000,
+                "offresDes": 250000,
+                "offresNb": 3,
+                "conservation": 10,
+                "contestation": 5,
+                "doubleDes": 900000,
+                "menues": 20000,
+                "pieces": [
+                  "Facture",
+                  "PV de réception"
+                ],
+                "bailleurs": [
+                  {
+                    "id": "b2",
+                    "nom": "Fondation fictive",
+                    "programme": "Projet Beta",
+                    "source": "Manuel fictif, annexe 2",
+                    "verifieLe": "2026-11-16",
+                    "modes": [],
+                    "bareme": [
+                      {
+                        "nature": "",
+                        "des": 200000,
+                        "offres": 3,
+                        "procedure": "Demande de cotations"
+                      }
+                    ],
+                    "especesMax": 30000,
+                    "menues": 10000,
+                    "decharge": false,
+                    "pieces": [
+                      "Fiche projet"
+                    ],
+                    "piecesPrestation": [
+                      "Listes de présence"
+                    ],
+                    "destinataire": "Consortium fictif",
+                    "prefixe": "BETA",
+                    "clauses": ""
+                  }
+                ]
+              },
+              "budgets": [
+                {
+                  "projet": "Projet Beta",
+                  "lignes": [
+                    {
+                      "code": "1.1",
+                      "lib": "Coachs fictifs",
+                      "montant": 3000000
+                    },
+                    {
+                      "code": "1.2",
+                      "lib": "Cheffe de projet",
+                      "montant": 2500000
+                    },
+                    {
+                      "code": "2.1",
+                      "lib": "Transport",
+                      "montant": 600000
+                    },
+                    {
+                      "code": "3.1",
+                      "lib": "Fournitures ; impression",
+                      "montant": 400000
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "path": "tresorerie/b1",
+            "data": {
+              "statut": "Validée",
+              "saisiPar": "u",
+              "saisiLe": "2026-10-12T09:00:00Z",
+              "projet": "Projet Beta",
+              "mode": "Virement",
+              "compte": "bt",
+              "sens": "decaissement",
+              "date": "2026-10-12",
+              "montant": 250000,
+              "categorie": "622",
+              "libelle": "Salle de formation fictive",
+              "ligne": "1.1",
+              "piece": "Classeur 9",
+              "pointeLe": "2026-10-31"
+            }
+          },
+          {
+            "path": "tresorerie/b2",
+            "data": {
+              "statut": "Validée",
+              "saisiPar": "u",
+              "saisiLe": "2026-11-09T09:00:00Z",
+              "projet": "Projet Beta",
+              "mode": "Virement",
+              "compte": "bt",
+              "sens": "decaissement",
+              "date": "2026-11-09",
+              "montant": 85000,
+              "categorie": "624",
+              "libelle": "Location de véhicule fictive",
+              "ligne": "2.1",
+              "piece": "Classeur 9",
+              "pointeLe": "2026-11-30"
+            }
+          },
+          {
+            "path": "tresorerie/b3",
+            "data": {
+              "statut": "Validée",
+              "saisiPar": "u",
+              "saisiLe": "2026-11-18T09:00:00Z",
+              "projet": "Projet Beta",
+              "mode": "Espèces",
+              "compte": "ca",
+              "sens": "decaissement",
+              "date": "2026-11-18",
+              "montant": 9000,
+              "categorie": "6053",
+              "libelle": "Carburant",
+              "menue": true,
+              "piece": "Reçu 41"
+            }
+          },
+          {
+            "path": "tresorerie/b4",
+            "data": {
+              "statut": "Validée",
+              "saisiPar": "u",
+              "saisiLe": "2026-12-08T09:00:00Z",
+              "projet": "Projet Beta",
+              "mode": "Virement",
+              "compte": "bt",
+              "sens": "decaissement",
+              "date": "2026-12-08",
+              "montant": 120000,
+              "categorie": "624",
+              "libelle": "Transport des équipes",
+              "ligne": "2.1",
+              "piece": "Classeur 9"
+            }
+          }
+        ],
+        "etapes": [
+          {
+            "clic": "[role=tab]:has-text(\"Dossier du bailleur\")"
+          }
+        ],
+        "entiere": true,
+        "axe": true,
+        "cote": "apres"
+      },
+      {
+        "nom": "conges",
+        "role": "Direction",
+        "url": "/conges",
+        "docs": [
+          {
+            "path": "compta/main",
+            "data": {
+              "comptes": [
+                {
+                  "id": "bq",
+                  "nom": "Banque fictive",
+                  "num": "521",
+                  "solde": 6500000,
+                  "du": "2026-08-28"
+                },
+                {
+                  "id": "ca",
+                  "nom": "Caisse du bureau",
+                  "num": "571",
+                  "solde": 150000,
+                  "du": "2026-08-28"
+                },
+                {
+                  "id": "mm",
+                  "nom": "Mobile money",
+                  "num": "552",
+                  "solde": 80000,
+                  "du": "2026-08-28"
+                },
+                {
+                  "id": "bt",
+                  "nom": "Compte Projet Beta",
+                  "num": "521",
+                  "solde": 900000,
+                  "du": "2026-10-01",
+                  "projet": "Projet Beta"
+                }
+              ],
+              "plan": [],
+              "seuil": 2000000,
+              "clotureAu": "",
+              "regles": {
+                "paliers": [
+                  {
+                    "jusqua": 40000,
+                    "qui": "comptable"
+                  },
+                  {
+                    "jusqua": 250000,
+                    "qui": "direction"
+                  },
+                  {
+                    "jusqua": null,
+                    "qui": "gerante"
+                  }
+                ],
+                "especesMax": 40000,
+                "offresDes": 250000,
+                "offresNb": 3,
+                "conservation": 10,
+                "contestation": 5,
+                "doubleDes": 900000,
+                "menues": 20000,
+                "pieces": [
+                  "Facture",
+                  "PV de réception"
+                ],
+                "bailleurs": [
+                  {
+                    "id": "b2",
+                    "nom": "Fondation fictive",
+                    "programme": "Projet Beta",
+                    "source": "Manuel fictif, annexe 2",
+                    "verifieLe": "2026-11-16",
+                    "modes": [],
+                    "bareme": [
+                      {
+                        "nature": "",
+                        "des": 200000,
+                        "offres": 3,
+                        "procedure": "Demande de cotations"
+                      }
+                    ],
+                    "especesMax": 30000,
+                    "menues": 10000,
+                    "decharge": false,
+                    "pieces": [
+                      "Fiche projet"
+                    ],
+                    "piecesPrestation": [
+                      "Listes de présence"
+                    ],
+                    "destinataire": "Consortium fictif",
+                    "prefixe": "BETA",
+                    "clauses": ""
+                  }
+                ]
+              },
+              "budgets": [
+                {
+                  "projet": "Projet Beta",
+                  "lignes": [
+                    {
+                      "code": "1.1",
+                      "lib": "Coachs fictifs",
+                      "montant": 3000000
+                    },
+                    {
+                      "code": "1.2",
+                      "lib": "Cheffe de projet",
+                      "montant": 2500000
+                    },
+                    {
+                      "code": "2.1",
+                      "lib": "Transport",
+                      "montant": 600000
+                    },
+                    {
+                      "code": "3.1",
+                      "lib": "Fournitures ; impression",
+                      "montant": 400000
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "path": "tresorerie/b1",
+            "data": {
+              "statut": "Validée",
+              "saisiPar": "u",
+              "saisiLe": "2026-10-12T09:00:00Z",
+              "projet": "Projet Beta",
+              "mode": "Virement",
+              "compte": "bt",
+              "sens": "decaissement",
+              "date": "2026-10-12",
+              "montant": 250000,
+              "categorie": "622",
+              "libelle": "Salle de formation fictive",
+              "ligne": "1.1",
+              "piece": "Classeur 9",
+              "pointeLe": "2026-10-31"
+            }
+          },
+          {
+            "path": "tresorerie/b2",
+            "data": {
+              "statut": "Validée",
+              "saisiPar": "u",
+              "saisiLe": "2026-11-09T09:00:00Z",
+              "projet": "Projet Beta",
+              "mode": "Virement",
+              "compte": "bt",
+              "sens": "decaissement",
+              "date": "2026-11-09",
+              "montant": 85000,
+              "categorie": "624",
+              "libelle": "Location de véhicule fictive",
+              "ligne": "2.1",
+              "piece": "Classeur 9",
+              "pointeLe": "2026-11-30"
+            }
+          },
+          {
+            "path": "tresorerie/b3",
+            "data": {
+              "statut": "Validée",
+              "saisiPar": "u",
+              "saisiLe": "2026-11-18T09:00:00Z",
+              "projet": "Projet Beta",
+              "mode": "Espèces",
+              "compte": "ca",
+              "sens": "decaissement",
+              "date": "2026-11-18",
+              "montant": 9000,
+              "categorie": "6053",
+              "libelle": "Carburant",
+              "menue": true,
+              "piece": "Reçu 41"
+            }
+          },
+          {
+            "path": "tresorerie/b4",
+            "data": {
+              "statut": "Validée",
+              "saisiPar": "u",
+              "saisiLe": "2026-12-08T09:00:00Z",
+              "projet": "Projet Beta",
+              "mode": "Virement",
+              "compte": "bt",
+              "sens": "decaissement",
+              "date": "2026-12-08",
+              "montant": 120000,
+              "categorie": "624",
+              "libelle": "Transport des équipes",
+              "ligne": "2.1",
+              "piece": "Classeur 9"
+            }
+          }
+        ],
+        "etapes": [],
+        "entiere": true,
+        "axe": false,
+        "cote": "apres"
+      }
+    ]
   }
 }
