@@ -153,7 +153,7 @@ test("l'échelle écrit la limite, son dépassement, et rien quand la donnée ma
     /<span>La gérante<\/span><span>depuis le 02\/12\/2026<\/span>/,
   );
   assert.match(h({ pour: "2000-01-31" }), /class="tard">Échéance passée le 31\/01\/2000/);
-  assert.match(h({ pour: "2999-01-31" }), /<span>À faire avant le 31\/01\/2999/);
+  assert.match(h({ pour: "2999-01-31" }), /<span>avant le 31\/01\/2999/);
   assert.match(h({ texte: "<b>" }), /&lt;b&gt;/);
   assert.match(h({ cours: 3, texte: "Reste" }), /data-cours="2"/);
 });

@@ -20,7 +20,7 @@
   justify-items: center;
   align-content: start;
   gap: 3px;
-  padding: 0 8px;
+  padding: 0 2px;
   text-align: center;
 }
 .etapes li:not(:last-child)::before {

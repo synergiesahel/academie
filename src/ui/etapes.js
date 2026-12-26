@@ -22,9 +22,7 @@ function detail({ texte, qui, depuis, pour }, t = todayIso()) {
     texte && `<b>${esc(texte)}</b>`,
     ...L.map((x) => `<span>${x}</span>`),
     pour &&
-      (pour < t
-        ? `<span class="tard">Échéance passée le ${fr(pour)}</span>`
-        : `<span>À faire avant le ${fr(pour)}</span>`),
+      (pour < t ? `<span class="tard">Échéance passée le ${fr(pour)}</span>` : `<span>avant le ${fr(pour)}</span>`),
   ]
     .filter(Boolean)
     .join("");
