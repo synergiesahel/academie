@@ -34,8 +34,8 @@ import { S } from "../../core/state.js";
 import { allMetrics, applies, feu, theme } from "./service.js";
 import { effEnd, leaveStatus, managerOf, rhs } from "../quotidien/service.js";
 import { endFeu } from "../talents/service.js";
+import { bindAnnee, sansSuivi, teteFiche } from "./progression.js";
 import { pill } from "../../ui/badge.js";
-import { tile } from "../../ui/indicator-card.js";
 import { head } from "../../ui/page-header.js";
 import { dire, suivre } from "../../ui/retour.js";
 
@@ -125,7 +125,9 @@ export function vFiche() {
   let h =
     head(esc(c.nom), "", tv ? sel : sc.length > 1 ? selS : "") +
     `<p class="meta">${esc(c.grade)} · ${esc(c.bureau || "bureau non renseigné")}${c.pole ? " · " + esc(c.pole) : ""} · manager direct : ${esc(managerOf(c.id) ? managerOf(c.id).nom : "Direction")}${tv ? ` · rang ${me.rank ?? "–"} sur ${rows.filter((r) => r.rank).length}` : ""}</p>`;
-  h += `<div class="tiles">${tile("Score", n0(m.score), me.feu, "sur 100")}${tile("Achèvement", pct(m.ach), feu(m.ach, "ach"), `${m.doneDue} sur ${m.due} échus`)}${tile("Ponctualité", pct(m.ponc), feu(m.ponc, "pon"), `${m.ontime} sur ${m.done} terminés`)}${tile("Note moyenne", n1(m.note), feu(m.note, "note"), "sur 4")}${tile("Retards", String(m.late), feu(m.late, "ret", true), "éléments")}${tile("Heures réalisées", n1(m.hours), "", `sur ${nombre(PLAN.filter((e) => applies(e, c.grade) && typeof e.h === "number").reduce((a, e) => a + e.h, 0))} prévues`)}</div>`;
+  h += teteFiche(c, m, me.feu);
+  /* Sans suivi, un zéro se lirait comme un résultat. */
+  const vide = sansSuivi(c);
   if (S.live && peut("equipe.ecrire")) {
     const k = S.rh[c.id] || {},
       y = todayIso().slice(0, 4),
@@ -160,7 +162,7 @@ export function vFiche() {
    ]
      .map(
        ([l, k, f, t, low]) =>
-         `<tr><td>${l}</td><td class="num">${f(m[k])}</td><td class="num">${f(G(k))}</td><td class="num">${f(A(k))}</td><td>${pill(feu(m[k], t, low))}</td></tr>`,
+         `<tr><td>${l}</td><td class="num">${f(vide && k !== "late" ? null : m[k])}</td><td class="num">${f(G(k))}</td><td class="num">${f(A(k))}</td><td>${pill(vide && k !== "late" ? "" : feu(m[k], t, low))}</td></tr>`,
      )
      .join("")}
   </tbody></table></div></div><div><h2>Diagnostic</h2><div class="panel"><dl class="diag">${diagnostic(c, m, G("score"))
@@ -270,7 +272,8 @@ export function bindConsultant() {
       render();
     };
 }
-/** Enregistrement d'une ligne de progression. */
+/** Enregistrement d'une ligne de progression, et mois ouvert depuis l'année en points. */
 export function bindProgression() {
+  bindAnnee();
   document.querySelectorAll("[data-save]").forEach((b) => (b.onclick = () => saveRow(b.dataset.save)));
 }
