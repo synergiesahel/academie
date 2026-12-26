@@ -45,8 +45,9 @@ export function stations(piste, c) {
   const mois = c ? metrics(c).months : null,
     t = todayIso(),
     s = sit();
+  /* Avant le départ, aucun mois n'est en cours. */
   let courant = 0;
-  for (let m = 12; m >= 1; m--) if (ech(m) >= t) courant = m;
+  if (t >= S.settings.start) for (let m = 12; m >= 1; m--) if (ech(m) >= t) courant = m;
   return Array.from({ length: 12 }, (_, i) => {
     const m = i + 1,
       { a, d } = mois ? mois[i] : { a: 0, d: 0 },
@@ -59,7 +60,7 @@ export function stations(piste, c) {
       m,
       etat,
       retard,
-      passe: m < courant || !courant,
+      passe: ech(m) < t,
       nom,
       court: COURTS[nom] || nom,
       libelle: monthLabel(m),

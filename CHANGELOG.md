@@ -9,6 +9,13 @@
 - Dossier candidat : les cas en service sont classés par grade. Un cas retiré reste lisible dans les dossiers qui le citent.
 - Aucun changement des droits ni de la structure de la base : la règle des collections réservées à l'administration s'applique déjà (`supabase/tests/outils.sql`, L34, E39, E40). Enregistrer les cas avant de publier, sinon la banque s'affiche vide.
 
+## Fiche : la progression avant les chiffres (à paraître)
+
+- Le score vient en premier et en grand, avec la phrase qui dit ce qu'il compte. Les cinq critères suivent, plus petits. Aucun calcul ne change.
+- L'année en points : un point par élément du parcours de la personne, plein s'il est terminé. Un mois ouvre ses lignes dans l'onglet Formation.
+- Avant la première échéance du parcours, la fiche donne la date du premier score. Une fiche sans donnée le dit au lieu d'afficher un zéro.
+- Parcours : avant la date de départ, aucun mois n'est montré comme « mois en cours ».
+
 ## Confirmations après un geste (à paraître)
 
 - Accueil, Congés, Actions, Présence et fiche : un enregistrement réussi donne son heure (« Enregistré à 14 h 32 »), après la réponse de la base. Le message reste affiché quand la page se réaffiche.
