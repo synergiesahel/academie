@@ -4545,7 +4545,7 @@
     ]
   },
   "e2": {
-    "avant": "c7c156f",
+    "avant": "3c22233",
     "apres": "design/e2-confirmations",
     "scenarios": [
       {
@@ -4744,7 +4744,7 @@
         "refus": true
       }
     ],
-    "relecture": 2
+    "relecture": 3
   },
   "cv1": {
     "avant": "c7c156f",
