@@ -61,12 +61,12 @@ const bloc = (t, texte) => (texte ? `<h4>${t}</h4>${texteCas(texte)}` : "");
 
 function lecture(k) {
   const reperes = NOTES.filter((n) => (k.reperes || {})[n]);
-  return `<div class="panel" id="casBox"><h3>${esc(k.code)} · ${esc(k.titre)}</h3>
+  return `<div class="panel" id="casBox" style="scroll-margin-top:72px"><h3>${esc(k.code)} · ${esc(k.titre)}</h3>
   <p class="small muted">${[k.grade || "Tous grades", ...(k.comps || [])].map(esc).join(" · ")}</p>
   ${texteCas(k.enonce)}
   <details data-garder="cas-${esc(k.code)}"><summary>Corrigé, réservé à l'évaluateur</summary>${bloc("Attendus", k.corrige)}${bloc("À donner si le candidat le demande", k.infos)}${bloc("Objection à soulever", k.objection)}${
     reperes.length
-      ? `<h4>Repères de notation</h4><div class="rubric">${reperes.map((n) => `<div class="r${n}"><b>${n}</b> · ${esc(k.reperes[n])}</div>`).join("")}</div>`
+      ? `<h4>Repères de notation</h4><div class="rubric">${reperes.map((n) => `<div class="r${n}"><b>${n}</b> ${esc(k.reperes[n])}</div>`).join("")}</div>`
       : ""
   }</details>
   <div class="row" style="margin-top:14px"><button type="button" class="btn" id="casModifier">Modifier</button><button type="button" class="btn ghost" id="casEnonce" title="Imprimer la page à remettre au candidat, sans le corrigé">Imprimer l'énoncé</button><button type="button" class="btn ghost" data-cas="">Fermer</button><span class="small" id="casMsg"></span></div>
@@ -76,7 +76,7 @@ function lecture(k) {
 function formulaire(k) {
   const zone = (champ, lib, lignes, valeur = k[champ]) =>
     `<label class="large">${lib} <textarea data-kf="${champ}" rows="${lignes}">${esc(valeur || "")}</textarea></label>`;
-  return `<div class="panel" id="casBox" data-base="${esc(k.maj || "")}"><h3>${k.code ? `Modifier ${esc(k.code)}` : "Nouveau cas"}</h3>
+  return `<div class="panel" id="casBox" style="scroll-margin-top:72px" data-base="${esc(k.maj || "")}"><h3>${k.code ? `Modifier ${esc(k.code)}` : "Nouveau cas"}</h3>
   <div class="champs"><label class="large">Titre <input data-kf="titre" value="${esc(k.titre || "")}"></label>
   <label>Grade visé <select data-kf="grade"><option value="">Tous grades</option>${GRADES.map((g) => `<option ${k.grade === g ? "selected" : ""}>${g}</option>`).join("")}</select></label>
   <label>Statut <select data-kf="statut">${["En service", "Retiré"].map((s) => `<option ${(k.statut || "En service") === s ? "selected" : ""}>${s}</option>`).join("")}</select></label></div>
