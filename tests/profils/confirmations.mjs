@@ -273,7 +273,12 @@ const PAGES = {
     async ({ page, base, nom }) => {
       const E = "#main .etapes",
         etape = () => page.locator(E).getAttribute("data-cours"),
-        glisse = () => page.evaluate(() => window.__glisse);
+        glisse = () => page.evaluate(() => window.__glisse),
+        enVue = () =>
+          page.evaluate(() => {
+            const y = document.querySelector("#main .etapes [aria-current]").getBoundingClientRect().top;
+            return y > 40 && y < innerHeight - 100;
+          });
       await page.evaluate(() => {
         window.__glisse = 0;
         addEventListener("animationstart", (e) => e.animationName === "glisse" && window.__glisse++);
@@ -281,6 +286,7 @@ const PAGES = {
       await page.locator('[data-cx="achOuvrir|a3"]').first().click();
       await page.waitForSelector(E);
       assert.equal(await etape(), "1");
+      assert.ok(await enVue(), "le dossier s'ouvre sur ses étapes");
       base.mode = "refus";
       await page.locator('[data-cx="achAutoriser|a3"]').click();
       await attendre(page, "#main .err", "refusé");
@@ -293,6 +299,7 @@ const PAGES = {
       await page.waitForFunction((s) => document.querySelector(s).dataset.cours === "2", E);
       await page.waitForTimeout(700);
       assert.ok((await glisse()) >= 1, "le point glisse");
+      assert.ok(await enVue(), "l'étape suivante est à l'écran");
       const fait = await glisse();
       await page.locator("[role=tab]", { hasText: "En cours" }).click();
       await page.locator('[data-cx="achOuvrir|a3"]').first().click();

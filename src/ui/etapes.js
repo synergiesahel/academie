@@ -16,11 +16,11 @@ const majuscule = (t) => t[0].toUpperCase() + t.slice(1);
 
 /** Détail de l'étape en cours. `pour` : date limite, en rouge une fois passée. */
 function detail({ texte, qui, depuis, pour }, t = todayIso()) {
-  const d = depuis ? `depuis le ${fr(depuis.slice(0, 10))}` : "",
-    acteur = [qui, d].filter(Boolean).join(", ");
+  const L = [qui, depuis && `depuis le ${fr(depuis.slice(0, 10))}`].filter(Boolean).map(esc);
+  if (L.length) L[0] = majuscule(L[0]);
   return [
     texte && `<b>${esc(texte)}</b>`,
-    acteur && `<span>${esc(majuscule(acteur))}</span>`,
+    ...L.map((x) => `<span>${x}</span>`),
     pour &&
       (pour < t
         ? `<span class="tard">Échéance passée le ${fr(pour)}</span>`
@@ -64,6 +64,9 @@ function glisser() {
       g = glissement(ol.dataset.dossier, cours, performance.now()),
       R = ol.querySelectorAll(".rond");
     if (!g || !R[g.de]) return;
+    /* Le bouton est plus bas dans le dossier : l'étape franchie revient à l'écran. */
+    const y = R[cours].getBoundingClientRect().top;
+    if (y < 64 || y > innerHeight - 120) ol.scrollIntoView({ block: "start" });
     const a = R[g.de].getBoundingClientRect(),
       b = R[cours].getBoundingClientRect();
     ol.style.setProperty("--dx", `${Math.round(a.left - b.left)}px`);

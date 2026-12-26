@@ -12,6 +12,7 @@
   margin: 4px 0 28px;
   padding: 0;
   list-style: none;
+  scroll-margin-top: 72px;
 }
 .etapes li {
   position: relative;
@@ -146,4 +147,8 @@
   .etapes.avance .cours .rond {
     animation: none;
   }
+}
+/* La règle d'achat suit les cartes du dossier sans les toucher. */
+.subsec > .tiles + .banner {
+  margin-top: 14px;
 }

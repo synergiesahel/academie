@@ -146,6 +146,8 @@ export function sectionize() {
   const key = S.view + (vueMoi(S.view) ? ":moi" : ""),
     T = (S.tabs = S.tabs || {});
   let sel = T[key];
+  const avant = sel,
+    ouverture = S.subJump;
   if (S.subJump) {
     const d = secs.map((s, i) => i).filter((i) => i > 0 && (/:|·/.test(secs[i].title) || /^Fiche/.test(secs[i].title)));
     sel = d.length ? d[d.length - 1] : secs.length - 1;
@@ -203,4 +205,10 @@ export function sectionize() {
   bar.querySelectorAll("[role=tab]").forEach((b) => (b.onclick = () => aller(Number(b.dataset.sub))));
   main.querySelectorAll("[data-pas]").forEach((b) => (b.onclick = () => aller(sel + Number(b.dataset.pas))));
   apply();
+  /* Un dossier ouvert depuis le bas d'une liste se lit depuis son début, sous la barre qui reste en haut. */
+  if (ouverture && avant !== sel) {
+    const y =
+      main.querySelector(`section.subsec[data-sub="${sel}"]`).getBoundingClientRect().top - bar.offsetHeight - 16;
+    if (y < 0) window.scrollBy(0, y);
+  }
 }

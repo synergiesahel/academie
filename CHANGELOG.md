@@ -6,6 +6,7 @@
 - Sous l'étape en cours : ce qui reste à faire, la fonction qui doit agir et depuis quand. Une donnée absente n'est pas écrite.
 - Quand la base a confirmé une étape, le point glisse vers la suivante. Un achat refusé s'arrête à l'autorisation, avec le mot écrit.
 - La colonne « Suite » des achats distingue deux cas de plus : « Demande à compléter » quand une règle bloque l'autorisation, « Paiement à signer » quand il est saisi.
+- Sur téléphone, un dossier ouvert depuis une liste s'affiche depuis son début.
 - Aucun changement des circuits, des seuils ni des droits.
 
 ## Recrutement : cas de problem solving modifiables en ligne (à paraître)
