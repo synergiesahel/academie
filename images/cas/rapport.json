@@ -22,9 +22,14 @@
     "premier": null
    },
    "[data-cas]": {
-    "nombre": 0,
-    "entiersAlEcran": 0,
-    "premier": null
+    "nombre": 3,
+    "entiersAlEcran": 3,
+    "premier": {
+     "top": 497,
+     "bottom": 531,
+     "left": 932,
+     "right": 995
+    }
    }
   },
   "erreurs": []
@@ -82,9 +87,14 @@
     "premier": null
    },
    "[data-cas]": {
-    "nombre": 0,
-    "entiersAlEcran": 0,
-    "premier": null
+    "nombre": 3,
+    "entiersAlEcran": 3,
+    "premier": {
+     "top": 502,
+     "bottom": 536,
+     "left": 1231,
+     "right": 1294
+    }
    }
   },
   "erreurs": []
@@ -124,9 +134,7 @@
   "role": "Direction",
   "adresse": "/talents/recrutement",
   "debordementPage": 0,
-  "tableauxQuiDefilent": [
-   "tw 596/342"
-  ],
+  "tableauxQuiDefilent": [],
   "vus": {
    ".saved": {
     "nombre": 0,
@@ -144,9 +152,14 @@
     "premier": null
    },
    "[data-cas]": {
-    "nombre": 0,
-    "entiersAlEcran": 0,
-    "premier": null
+    "nombre": 3,
+    "entiersAlEcran": 1,
+    "premier": {
+     "top": 783,
+     "bottom": 817,
+     "left": 40,
+     "right": 103
+    }
    }
   },
   "erreurs": []
@@ -156,9 +169,7 @@
   "role": "Direction",
   "adresse": "/talents/recrutement",
   "debordementPage": 0,
-  "tableauxQuiDefilent": [
-   "tw 596/342"
-  ],
+  "tableauxQuiDefilent": [],
   "vus": {
    ".saved": {
     "nombre": 0,
@@ -186,76 +197,76 @@
  {
   "nom": "cas-enregistre-1047-apres.png",
   "role": "Direction",
-  "echec": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('[data-cas=\\'PS1\\']').first()\n    - locator resolved to <button type=\"button\" data-cas=\"PS1\" class=\"btn ghost\" aria-label=\"Ouvrir PS1\">Ouvrir</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    58 × waiting for element to be visible, enabl"
+  "echec": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#casModifier').first()\n"
  },
  {
   "nom": "cas-enregistre-1366-apres.png",
   "role": "Direction",
-  "echec": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('[data-cas=\\'PS1\\']').first()\n    - locator resolved to <button type=\"button\" data-cas=\"PS1\" class=\"btn ghost\" aria-label=\"Ouvrir PS1\">Ouvrir</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    58 × waiting for element to be visible, enabl"
+  "echec": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#casModifier').first()\n"
  },
  {
   "nom": "cas-enregistre-390-apres.png",
   "role": "Direction",
-  "echec": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('[data-cas=\\'PS1\\']').first()\n    - locator resolved to <button type=\"button\" data-cas=\"PS1\" class=\"btn ghost\" aria-label=\"Ouvrir PS1\">Ouvrir</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    58 × waiting for element to be visible, enabl"
+  "echec": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#casModifier').first()\n"
  },
  {
   "nom": "cas-modifier-1047-apres.png",
   "role": "Direction",
-  "echec": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('[data-cas=\\'PS1\\']').first()\n    - locator resolved to <button type=\"button\" data-cas=\"PS1\" class=\"btn ghost\" aria-label=\"Ouvrir PS1\">Ouvrir</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    58 × waiting for element to be visible, enabl"
+  "echec": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#casModifier').first()\n"
  },
  {
   "nom": "cas-modifier-1366-apres.png",
   "role": "Direction",
-  "echec": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('[data-cas=\\'PS1\\']').first()\n    - locator resolved to <button type=\"button\" data-cas=\"PS1\" class=\"btn ghost\" aria-label=\"Ouvrir PS1\">Ouvrir</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    58 × waiting for element to be visible, enabl"
+  "echec": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#casModifier').first()\n"
  },
  {
   "nom": "cas-modifier-390-apres.png",
   "role": "Direction",
-  "echec": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('[data-cas=\\'PS1\\']').first()\n    - locator resolved to <button type=\"button\" data-cas=\"PS1\" class=\"btn ghost\" aria-label=\"Ouvrir PS1\">Ouvrir</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    58 × waiting for element to be visible, enabl"
+  "echec": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#casModifier').first()\n"
  },
  {
   "nom": "cas-nouveau-1047-apres.png",
   "role": "RH et support",
-  "echec": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#casNouveau').first()\n    - locator resolved to <button type=\"button\" id=\"casNouveau\" class=\"btn ghost\">Nouveau cas</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    58 × waiting for element to be visible, enabled and stable\n       - el"
+  "echec": "TimeoutError: locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('[data-kf=\\'titre\\']').first()\n"
  },
  {
   "nom": "cas-nouveau-1366-apres.png",
   "role": "RH et support",
-  "echec": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#casNouveau').first()\n    - locator resolved to <button type=\"button\" id=\"casNouveau\" class=\"btn ghost\">Nouveau cas</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    58 × waiting for element to be visible, enabled and stable\n       - el"
+  "echec": "TimeoutError: locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('[data-kf=\\'titre\\']').first()\n"
  },
  {
   "nom": "cas-nouveau-390-apres.png",
   "role": "RH et support",
-  "echec": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#casNouveau').first()\n    - locator resolved to <button type=\"button\" id=\"casNouveau\" class=\"btn ghost\">Nouveau cas</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    58 × waiting for element to be visible, enabled and stable\n       - el"
+  "echec": "TimeoutError: locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('[data-kf=\\'titre\\']').first()\n"
  },
  {
   "nom": "cas-ouvert-1047-apres.png",
   "role": "Gérante",
-  "echec": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('[data-cas=\\'PS1\\']').first()\n    - locator resolved to <button type=\"button\" data-cas=\"PS1\" class=\"btn ghost\" aria-label=\"Ouvrir PS1\">Ouvrir</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    58 × waiting for element to be visible, enabl"
+  "echec": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#casBox summary').first()\n"
  },
  {
   "nom": "cas-ouvert-1366-apres.png",
   "role": "Gérante",
-  "echec": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('[data-cas=\\'PS1\\']').first()\n    - locator resolved to <button type=\"button\" data-cas=\"PS1\" class=\"btn ghost\" aria-label=\"Ouvrir PS1\">Ouvrir</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    58 × waiting for element to be visible, enabl"
+  "echec": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#casBox summary').first()\n"
  },
  {
   "nom": "cas-ouvert-390-apres.png",
   "role": "Gérante",
-  "echec": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('[data-cas=\\'PS1\\']').first()\n    - locator resolved to <button type=\"button\" data-cas=\"PS1\" class=\"btn ghost\" aria-label=\"Ouvrir PS1\">Ouvrir</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    58 × waiting for element to be visible, enabl"
+  "echec": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#casBox summary').first()\n"
  },
  {
   "nom": "cas-refuse-1047-apres.png",
   "role": "Direction",
-  "echec": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('[data-cas=\\'PS1\\']').first()\n    - locator resolved to <button type=\"button\" data-cas=\"PS1\" class=\"btn ghost\" aria-label=\"Ouvrir PS1\">Ouvrir</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    58 × waiting for element to be visible, enabl"
+  "echec": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#casModifier').first()\n"
  },
  {
   "nom": "cas-refuse-1366-apres.png",
   "role": "Direction",
-  "echec": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('[data-cas=\\'PS1\\']').first()\n    - locator resolved to <button type=\"button\" data-cas=\"PS1\" class=\"btn ghost\" aria-label=\"Ouvrir PS1\">Ouvrir</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    58 × waiting for element to be visible, enabl"
+  "echec": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#casModifier').first()\n"
  },
  {
   "nom": "cas-refuse-390-apres.png",
   "role": "Direction",
-  "echec": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('[data-cas=\\'PS1\\']').first()\n    - locator resolved to <button type=\"button\" data-cas=\"PS1\" class=\"btn ghost\" aria-label=\"Ouvrir PS1\">Ouvrir</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    58 × waiting for element to be visible, enabl"
+  "echec": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#casModifier').first()\n"
  }
 ]
