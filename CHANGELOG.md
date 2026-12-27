@@ -1,5 +1,14 @@
 # Journal des modifications
 
+## Documents : recommandation, modification avant signature, charte du site (à paraître)
+
+- Nouveau document : « Lettre de recommandation ». L'appréciation est obligatoire ; la numérotation et la signature suivent le circuit des autres documents.
+- « Modifier » ouvre le texte d'un document sur place, avant sa numérotation puis jusqu'à sa signature. Le titre, la référence et le bloc signature restent fixes. Un document signé ne se modifie plus.
+- La gérante peut aussi corriger depuis la rubrique Signature. Si le texte a changé depuis l'ouverture, la signature est refusée et le document est à relire.
+- Bulletins de paie et états d'honoraires : leurs montants se corrigent dans la paie, pas dans le texte.
+- Tous les documents édités suivent la charte de www.synergiesahel.org : Plus Jakarta Sans, grand titre aligné à gauche, encre brune, filets clairs, un point orange. Les documents déjà signés gardent leur présentation.
+- Aucun changement de la base ni des droits.
+
 ## Dossiers : où en est l'achat, où en est le paiement (à paraître)
 
 - Achats et Prestataires : les étapes d'un dossier se lisent sur un chemin en pointillés, avec la date de chaque étape franchie. Il remplace les traits de couleur.

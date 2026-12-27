@@ -10,7 +10,7 @@
  */
 
 /* Adresse d'une police du modèle dans un document, quelle que soit l'origine où il a été produit (recette, production). */
-const POLICE = /url\((["']?)[^"')]*\/polices\/(source-serif-4-[a-z-]+\.woff2)\1\)/g;
+const POLICE = /url\((["']?)[^"')]*\/polices\/((?:source-serif-4|plus-jakarta-sans)-[a-z-]+\.woff2)\1\)/g;
 
 /** Noms des fichiers de police cités par un document (sans doublon). */
 export function policesCitees(html) {
