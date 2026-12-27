@@ -80,14 +80,7 @@
   "role": "Gérante",
   "adresse": "/actions",
   "debordementPage": 0,
-  "tableauxQuiDefilent": [
-   "tw cartes 725/699",
-   "tw cartes 704/699",
-   "tw cartes 722/699",
-   "tw cartes 713/699",
-   "tw cartes 723/699",
-   "tw cartes 722/699"
-  ],
+  "tableauxQuiDefilent": [],
   "vus": {},
   "sansIntitule": [],
   "erreurs": []
@@ -475,7 +468,9 @@
   "role": "Gérante",
   "adresse": "/projets",
   "debordementPage": 0,
-  "tableauxQuiDefilent": [],
+  "tableauxQuiDefilent": [
+   "tw cartes croisee 907/699"
+  ],
   "vus": {},
   "sansIntitule": [],
   "erreurs": []
