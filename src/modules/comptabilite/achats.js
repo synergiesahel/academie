@@ -10,8 +10,20 @@ import { addDays, pluriel } from "../../core/format.js";
 import { myNom } from "../../core/permissions.js";
 import { S } from "../../core/state.js";
 import { pill } from "../../ui/badge.js";
+import { echelle } from "../../ui/etapes.js";
 import { ecranTactile, imprimer } from "../documents/export.js";
 import { achatsAAutoriser, profil, roleDe } from "./attente.js";
+import {
+  AVANCEMENT,
+  avantCommande,
+  biensInscrits,
+  estBien,
+  etatAchat,
+  facturesDe,
+  paye,
+  regles,
+  suite,
+} from "./avancement.js";
 import { reste, somme } from "./calculs.js";
 import { aEngage, contestationsOuvertes, delaiContestation, joursOuvrables, semblables } from "./circuits.js";
 import { MODELES, affichage, documentsDe, editer } from "./documents-achat.js";
@@ -72,36 +84,7 @@ import {
 } from "./service.js";
 
 const FEU = { Demande: "Orange", Autorisée: "Orange", Commandée: "Orange", Reçue: "Vert", Refusée: "Rouge" };
-const regles = () => S.compta.cfg.regles || {};
 const bailleurs = () => regles().bailleurs || [];
-const facturesDe = (a) => S.compta.factures.filter((f) => f.achat === a.id);
-const biensInscrits = (a) => S.compta.biens.filter((b) => b.achat === a.id);
-const paye = (a) => {
-  const F = facturesDe(a);
-  return F.length > 0 && !F.some((f) => reste(f, S.compta.ops)) && somme(F, (f) => f.ht + f.tva) >= a.montant;
-};
-const estBien = (a) => /^2/.test(a.categorie);
-/** Étapes qui restent avant la commande, de la plus longue à la plus courte. Même règle que la base. */
-function avantCommande(a) {
-  const E = exigences(regles(), a);
-  return [
-    E.accordManque && "Obtenir l'accord du bailleur",
-    E.informationManque && "Informer le bailleur du lien déclaré",
-    E.pvManque && "Faire signer et classer le PV comparatif",
-    contestationsOuvertes(a).length && "Répondre à la contestation",
-  ].filter(Boolean);
-}
-/** Ce qui reste à faire sur un dossier, en une ligne. */
-function suite(a) {
-  if (a.statut === "Demande") return `Autorisation par ${quiAutorise(exigences(regles(), a), a, roleDe)}`;
-  if (a.statut === "Refusée") return "Refusé : " + (a.motifRefus || "");
-  if (a.statut === "Autorisée") return avantCommande(a)[0] || "Passer la commande";
-  if (a.statut === "Commandée")
-    return `Réception${a.commande.livraison ? " avant le " + fr(a.commande.livraison) : ""}`;
-  if (!facturesDe(a).length) return "Enregistrer la facture";
-  if (estBien(a) && !biensInscrits(a).length) return "Inscrire les biens";
-  return paye(a) ? "Terminé" : "Payer la facture";
-}
 
 /* ---------- Demande ---------- */
 const NB_LIGNES = 5;
@@ -280,7 +263,6 @@ function receptionner(a, t, P) {
     return `<h3>Réceptionner</h3><p class="small muted">Vous avez autorisé ou commandé cet achat : une autre personne contrôle la livraison.</p>`;
   return `<h3>Réceptionner</h3>${form("cxRec", [date("Reçu le", "date", t), texte("Bon de livraison n°", "bl"), texte("Observations", "observations", "", { large: true }), ...(engage ? [texte("Dérogation : pourquoi vous réceptionnez vous-même", "derogation", "", { large: true })] : []), coche("Quantités, qualité et conformité à la commande vérifiées", "conforme", false)], bouton("Réceptionner", "achRecevoir", a.id))}<p class="small muted">La personne qui réceptionne ne prépare pas le paiement.</p>`;
 }
-const ETAPES = ["Demande", "Autorisée", "Commandée", "Reçue"];
 function dossier(a) {
   if (S.achEdit === a.id && a.statut === "Demande") return `<h2>Modifier : ${esc(a.numero)}</h2>${demande(a)}`;
   const E = exigences(regles(), a),
@@ -289,15 +271,11 @@ function dossier(a) {
     B = biensInscrits(a),
     P = profil(),
     t = todayIso(),
-    k = ETAPES.indexOf(a.statut);
-  let h = `<h2>Achat : ${esc(a.numero)}</h2><ol class="etapes">${[...ETAPES, "Payée"]
-    .map((e, i) => {
-      const fait = i < 4 ? i <= k : paye(a);
-      return `<li${fait ? ' class="fait"' : ""}>${e}</li>`;
-    })
-    .join(
-      "",
-    )}</ol><div class="tiles">${tuile(esc(a.objet), fcfa(a.montant), "", esc(libelleDe(a.categorie)))}${tuile("Bailleur", esc(E.bailleur ? E.bailleur.nom : "Fonds propres"), "", esc(a.projet || "sans projet"))}${tuile("Paiement", esc(a.mode), "", a.avance ? "avance prévue" : "après réception")}${tuile("Suite", esc(suite(a)), FEU[a.statut], a.lien ? `lien déclaré : ${esc([a.lien === CABINET ? "cabinet" : (S.team.find((m) => m.id === a.lien) || {}).nom, a.lienDetail].filter(Boolean).join(", "))}` : a.autorisePar ? `autorisé par ${esc(nomDe(a.autorisePar))}` : `préparé par ${esc(nomDe(a.saisiPar))}`)}</div>`;
+    k = AVANCEMENT.indexOf(a.statut);
+  const lienDeclare = a.lien
+    ? `lien déclaré : ${esc([a.lien === CABINET ? "cabinet" : (S.team.find((m) => m.id === a.lien) || {}).nom, a.lienDetail].filter(Boolean).join(", "))}`
+    : "";
+  let h = `<h2>Achat : ${esc(a.numero)}</h2>${echelle("achats/" + a.id, etatAchat(a))}<div class="tiles">${tuile(esc(a.objet), fcfa(a.montant), "", esc(libelleDe(a.categorie)))}${tuile("Bailleur", esc(E.bailleur ? E.bailleur.nom : "Fonds propres"), "", esc(a.projet || "sans projet"))}${tuile("Paiement", esc(a.mode), "", a.avance ? "avance prévue" : "après réception")}${tuile(a.autorisePar ? "Autorisé par" : "Préparé par", esc(nomDe(a.autorisePar || a.saisiPar)), "", lienDeclare)}</div>`;
   if (a.statut === "Demande") {
     h += regleHtml(a) + alerteSemblables(a);
     const peut = peutAutoriser(E, a, P);
