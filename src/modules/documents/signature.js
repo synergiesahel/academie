@@ -28,7 +28,8 @@ import { sb } from "../../core/supabase.js";
 import { tile } from "../../ui/indicator-card.js";
 import { head, rhOnly } from "../../ui/page-header.js";
 import { org } from "../talents/service.js";
-import { REGT } from "./generation.js";
+import { REGT, corriger, modifier } from "./generation.js";
+import { retouchable, retoucher } from "./retouche.js";
 
 /* L'image est réduite à 600 pixels de large, le fond clair devient transparent. */
 const LARGEUR = 600,
@@ -46,7 +47,7 @@ function apercu(e) {
   return `<div class="panel" id="sigPanel"><h3 style="margin-top:0">${esc(lib(e))} · ${esc(e.nom || "")} · ${esc(e.ref)}</h3>
   <p class="small">Aperçu du document tel qu'il sera édité après votre validation${v && v.delegation ? ", avec la mention « Pour la gérante et par délégation »" : ""}${v && v.image ? ", avec l'image de la signature" : ", sans image de signature"}.</p>
   <iframe id="sigFrame" title="Aperçu du document validé" sandbox="allow-same-origin" style="width:100%;height:560px;border:1px solid var(--line);border-radius:8px;background:#fff"></iframe>
-  <div class="row" style="margin-top:10px"><button type="button" class="btn" id="sigOk">Valider et signer</button><button type="button" class="btn ghost" id="sigNo">Renvoyer</button><button type="button" class="btn ghost" id="sigClose">Fermer</button><span class="small" id="sigMsg" role="status"></span></div>
+  <div class="row" style="margin-top:10px"><button type="button" class="btn" id="sigOk">Valider et signer</button>${peut("signer") && retouchable(e.type) ? '<button type="button" class="btn ghost" id="sigEdit">Modifier</button>' : ""}<button type="button" class="btn ghost" id="sigNo">Renvoyer</button><button type="button" class="btn ghost" id="sigClose">Fermer</button><span class="small" id="sigMsg" role="status"></span></div>
   <div id="sigMotifBloc" hidden style="margin-top:8px"><label class="lbl" for="sigMotif">Motif du renvoi</label><textarea id="sigMotif" rows="2" style="width:100%" maxlength="500"></textarea><button type="button" class="btn ghost" id="sigNoOk" style="margin-top:6px" title="Confirmer le renvoi">Renvoyer</button></div></div>`;
 }
 function blocImage() {
@@ -256,6 +257,23 @@ export function bindSignature() {
       S.sigSel = null;
       render();
     };
+    /* La gérante corrige elle-même le texte ; l'image de la signature n'entre pas dans le document modifié. */
+    const ed = $("#sigEdit");
+    if (ed)
+      ed.onclick = () =>
+        modifier(
+          $("#sigPanel"),
+          { title: lib(sel), html: sel.html },
+          {
+            libelle: "Enregistrer",
+            aide: "Vous relirez le document corrigé avant de le signer.",
+            fermer: render,
+            garder: async (R) => {
+              await corriger(sel.ref, sel, retoucher(sel.html, R));
+              render();
+            },
+          },
+        );
     $("#sigNo").onclick = () => {
       $("#sigMotifBloc").hidden = false;
       $("#sigMotif").focus();
@@ -301,7 +319,10 @@ export function bindSignature() {
       } catch (e) {
         b.disabled = false;
         m.className = "err";
-        m.textContent = "Validation refusée par la base : réservée à la gérante et à la personne déléguée en cours.";
+        m.textContent =
+          ((S.edites || {})[id] || {}).html !== sel.html
+            ? "Ce document a été modifié depuis son ouverture : fermez-le, puis relisez-le avant de signer."
+            : "Validation refusée par la base : réservée à la gérante et à la personne déléguée en cours.";
       }
     };
   }

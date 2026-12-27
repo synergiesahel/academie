@@ -8,7 +8,7 @@ import { departementDe } from "../../core/cabinet.js";
 import { esc, sit, todayIso } from "../../core/format.js";
 import { render } from "../../core/router.js";
 import { S } from "../../core/state.js";
-import { genAttest, produce, showDoc } from "./generation.js";
+import { genAttest, genRecommandation, produce, showDoc } from "./generation.js";
 import { metrics } from "../performance/service.js";
 import { saveOrg } from "../talents/rh.js";
 import { orgForm } from "../talents/service.js";
@@ -29,6 +29,7 @@ const ATYPES = [
   ["travail", "Attestation de travail"],
   ["certificat", "Certificat de travail"],
   ["formation", "Attestation de formation (Académie)"],
+  ["recommandation", "Lettre de recommandation"],
 ];
 function attDefaults(cid, type) {
   const c = S.team.find((t) => t.id === cid);
@@ -61,7 +62,7 @@ export function vAttest() {
     f = (id, v, type = "text", extra = "") => `<input id="${id}" type="${type}" value="${esc(v ?? "")}" ${extra}>`;
   let h = head(
     "Documents",
-    "Contrats de consultant, avenants, lettres, attestations et certificats, au format officiel du cabinet. Chaque document produit est numéroté et inscrit au registre de la personne concernée.",
+    "Contrats de consultant, avenants, lettres, attestations, certificats et recommandations, au format officiel du cabinet. Chaque document produit est numéroté et inscrit au registre de la personne concernée.",
     `<a class="btn ghost" href="${pathOf("registre")}" data-go="registre">Registre</a>`,
   );
   if (KTYPES.some((x) => x[0] === a.type)) {
@@ -73,18 +74,20 @@ export function vAttest() {
      <div class="row"><button type="button" class="btn" id="aGenK" ${ok ? "" : "disabled"}>Produire</button><span class="small" id="aMsg"></span></div></div>`;
     return h + orgForm() + `<div id="docOut"></div>`;
   }
+  const reco = a.type === "recommandation";
   h += `<div class="panel"><dl class="diag">
    <dt>Document</dt><dd><select id="aType">${ATYPES.map(([v, l]) => `<option value="${v}" ${a.type === v ? "selected" : ""}>${l}</option>`).join("")}</select></dd>
-   <dt>Reprendre un consultant</dt><dd><select id="aCid"><option value="">saisie libre (stagiaire, ancien collaborateur)</option>${S.team.map((t) => `<option value="${esc(t.id)}" ${a.cid === t.id ? "selected" : ""}>${esc(t.id)} · ${esc(t.nom)}</option>`).join("")}</select> <span class="small muted">remplit les champs à partir de l'équipe et du contrat</span></dd>
+   <dt>Reprendre un consultant</dt><dd><select id="aCid"><option value="">saisie libre (stagiaire, partenaire, ancien collaborateur)</option>${S.team.map((t) => `<option value="${esc(t.id)}" ${a.cid === t.id ? "selected" : ""}>${esc(t.id)} · ${esc(t.nom)}</option>`).join("")}</select> <span class="small muted">remplit les champs à partir de l'équipe et du contrat</span></dd>
    <dt>Civilité</dt><dd><select id="aCiv">${["M.", "Mme"].map((x) => `<option ${a.civ === x ? "selected" : ""}>${x}</option>`).join("")}</select></dd>
    <dt>Nom complet</dt><dd>${f("aNom", a.nom, "text", 'style="width:100%"')}</dd>
    <dt>Fonction ou intitulé</dt><dd>${f("aFonc", a.fonction, "text", 'style="width:100%" placeholder="ex. Chargé d\'appui projets"')}</dd>
-   <dt>Département ou bureau</dt><dd>${f("aDept", a.dept, "text", 'style="width:100%" placeholder="ex. Gestion de projets"')}</dd>
-   <dt>Du</dt><dd>${f("aStart", a.start, "date")} au ${f("aEnd", a.end, "date")} <span class="small muted">${a.type === "travail" ? "fin facultative" : ""}</span></dd>
-   <dt>Durée (stage)</dt><dd>${f("aDur", a.duree, "text", 'placeholder="calculée si vide"')}</dd>
+   ${reco ? `<dt>Dans le cadre</dt><dd>${f("aCadre", a.cadre, "text", 'style="width:100%" placeholder="ex. du projet Hub Jeune"')}</dd>` : `<dt>Département ou bureau</dt><dd>${f("aDept", a.dept, "text", 'style="width:100%" placeholder="ex. Gestion de projets"')}</dd>`}
+   <dt>Du</dt><dd>${f("aStart", a.start, "date")} au ${f("aEnd", a.end, "date")} <span class="small muted">${a.type === "travail" || reco ? "fin facultative" : ""}</span></dd>
+   ${reco ? "" : `<dt>Durée (stage)</dt><dd>${f("aDur", a.duree, "text", 'placeholder="calculée si vide"')}</dd>`}
    ${a.type === "travail" ? `<dt>Type de contrat</dt><dd>${f("aCtr", a.contrat, "text", 'style="width:100%"')}</dd>` : ""}
    ${a.type === "formation" ? `<dt>Parcours</dt><dd>${f("aPar", a.parcours, "text")}</dd><dt>Bilan</dt><dd><textarea id="aBil">${esc(a.bilan || "")}</textarea><div class="small muted">calculé à partir du suivi de formation, modifiable</div></dd>` : ""}
-   <dt>Appréciation</dt><dd><textarea id="aApp" placeholder="Facultatif. Phrase complète, par exemple : Durant cette période, M. X a fait preuve de…">${esc(a.appreciation || "")}</textarea></dd>
+   ${reco ? `<dt>Motif</dt><dd>${f("aMotif", a.motif, "text", 'style="width:100%" placeholder="Recommandé pour… ex. le poste de chargé de programme"')}</dd><dt>Destinataire</dt><dd><textarea id="aDest" rows="2" placeholder="Facultatif. Nom, fonction, organisation">${esc(a.destinataire || "")}</textarea></dd><dt>Formule d'appel</dt><dd>${f("aAppel", a.appel, "text", 'style="width:100%" placeholder="Madame, Monsieur"')}</dd>` : ""}
+   <dt>Appréciation</dt><dd><textarea id="aApp" ${reco ? 'rows="6"' : ""} placeholder="${reco ? "Obligatoire. Les faits que vous avez constatés vous-même et la manière de travailler de la personne. Une ligne par paragraphe." : "Facultatif. Phrase complète, par exemple : Durant cette période, M. X a fait preuve de…"}">${esc(a.appreciation || "")}</textarea></dd>
    <dt>Date de délivrance</dt><dd>${f("aDate", S.attDate || todayIso(), "date")}</dd>
    <dt>Signature</dt><dd><span class="small">Une fois numéroté, le document attend la validation de la gérante, ou de la personne à qui elle a délégué sa signature. La signature n'apparaît qu'après cette validation, et le document ne se télécharge qu'ensuite.</span></dd></dl>
    <div class="row"><button type="button" class="btn" id="aGen">Produire</button><span class="small" id="aMsg"></span></div></div>`;
@@ -109,6 +112,13 @@ function readAtt() {
     duree: g("aDur"),
     appreciation: g("aApp"),
   };
+  for (const [k, id] of [
+    ["cadre", "aCadre"],
+    ["motif", "aMotif"],
+    ["destinataire", "aDest"],
+    ["appel", "aAppel"],
+  ])
+    if ($("#" + id)) a[k] = g(id);
   if ($("#aCtr")) a.contrat = g("aCtr");
   if ($("#aPar")) a.parcours = g("aPar");
   if ($("#aBil")) a.bilan = g("aBil");
@@ -148,7 +158,7 @@ export function bindAtt() {
         m.textContent = "Indiquez le nom.";
         return;
       }
-      if (!a.start || (a.type !== "travail" && !a.end)) {
+      if (!a.start || (!["travail", "recommandation"].includes(a.type) && !a.end)) {
         m.className = "err";
         m.textContent = "Indiquez les dates.";
         return;
@@ -156,6 +166,11 @@ export function bindAtt() {
       if (a.end && a.end < a.start) {
         m.className = "err";
         m.textContent = "La fin précède le début.";
+        return;
+      }
+      if (a.type === "recommandation" && !a.appreciation) {
+        m.className = "err";
+        m.textContent = "Écrivez l'appréciation : les faits que vous avez constatés.";
         return;
       }
       m.className = "small";
@@ -167,9 +182,9 @@ export function bindAtt() {
           civ: a.civ,
           nom: a.nom,
           date: S.attDate,
-          objet: a.cid ? "" : "Saisie libre",
+          objet: (a.type === "recommandation" && a.motif) || (a.cid ? "" : "Saisie libre"),
         },
-        () => genAttest(a),
+        () => (a.type === "recommandation" ? genRecommandation(a) : genAttest(a)),
       );
     };
   const os = $("#oSave");

@@ -6,7 +6,8 @@
 import { JLAB } from "../../config/constants.js";
 import { $ } from "../../core/dom.js";
 import { champsManquants, cssTexte, departementDe, manque } from "../../core/cabinet.js";
-import { texteAttestation } from "./textes.js";
+import { ouvrirRetouche, retoucher, retouchable } from "./retouche.js";
+import { texteAttestation, texteRecommandation } from "./textes.js";
 import { documentAutonome, ecranTactile, imprimer, nomFichier } from "./export.js";
 import { addDays, dateDoc, esc, fcfa, pluriel, todayIso } from "../../core/format.js";
 import { logAct } from "../../core/journal.js";
@@ -58,37 +59,36 @@ function riHtml() {
   return h;
 }
 /*
- * Typographie des documents édités : une seule famille, Source Serif 4 (Adobe,
- * licence SIL Open Font License), fichiers d'Adobe au format CFF (les versions
- * TrueType espacent mal les petites tailles à l'impression), servie par
- * l'Académie elle-même depuis
- * public/polices sous des noms fixes. Les documents déjà validés gardent
- * l'adresse de leurs polices, avec l'origine où ils ont été produits (un
- * document produit en recette pointe vers la recette) : ne pas renommer ces
- * fichiers. Sans réseau, le navigateur prend Georgia ; Word choisit sa propre
- * police de remplacement.
- * Encre presque noire pour le texte, gris pour les mentions secondaires, filets
- * gris clair, et un seul accent : le filet doré sous le titre, de l'or du logo.
+ * Charte des documents édités : celle de www.synergiesahel.org. Une seule famille,
+ * Plus Jakarta Sans (licence SIL Open Font License), encre brune pour le texte, gris
+ * chaud pour les mentions, filets très clairs, et un seul accent : le point orange.
+ * Les polices sont servies depuis public/polices sous des noms fixes. Les documents
+ * déjà validés gardent l'adresse de leurs polices (Source Serif 4 jusqu'en décembre
+ * 2026), avec l'origine où ils ont été produits : ne renommer ni retirer aucun fichier.
  */
-const ENCRE = "#1d1f23",
-  GRIS = "#5f636a",
-  FILET = "#cfcdc6",
-  OR = "#b08408",
-  SERIF = `"Source Serif 4",Georgia,"Times New Roman",serif`;
+const ENCRE = "#1e1916",
+  GRIS = "#6a615b",
+  FILET = "#e2dad4",
+  CREME = "#f6eee8",
+  ORANGE = "#b5541f",
+  POLICE = `"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif`;
 /* Adresse absolue des polices : le fichier téléchargé, ouvert hors de l'Académie, les charge aussi. */
 const POLICES = (() => {
   const base = (import.meta.env && import.meta.env.BASE_URL) || "/";
   return typeof location === "undefined" ? base + "polices/" : new URL(base + "polices/", location.origin).href;
 })();
+/* Lettres du latin étendu (noms propres) dans un second fichier, chargé seulement s'il sert. */
+const ETENDU =
+  "U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF";
 const FACES = [
-  ["regular", 400, "normal"],
-  ["italique", 400, "italic"],
-  ["demi-gras", 600, "normal"],
-  ["demi-gras-italique", 600, "italic"],
+  ["romain-ext", "normal", ETENDU],
+  ["romain", "normal", ""],
+  ["italique-ext", "italic", ETENDU],
+  ["italique", "italic", ""],
 ]
   .map(
-    ([f, w, st]) =>
-      `@font-face{font-family:"Source Serif 4";font-style:${st};font-weight:${w};font-display:swap;src:url("${POLICES}source-serif-4-${f}.woff2") format("woff2")}`,
+    ([f, st, plage]) =>
+      `@font-face{font-family:"Plus Jakarta Sans";font-style:${st};font-weight:200 800;font-display:swap;src:url("${POLICES}plus-jakarta-sans-${f}.woff2") format("woff2")${plage ? `;unicode-range:${plage}` : ""}}`,
   )
   .join("\n");
 /* Valeur saisie de l'identité, ou vide si elle manque : l'en-tête et le pied de page n'affichent jamais de marque « À compléter ». */
@@ -96,9 +96,9 @@ const saisi = (v) => (v && !champsManquants(v).length ? String(v).trim() : "");
 /* Documents de plusieurs pages (contrats et avenants) : à l'impression, numéro de page dans la marge du bas, à côté de l'adresse. */
 const plusieursPages = (body) => /class="pb"|<h2>Article /.test(body);
 /**
- * Page A4 des documents édités. Marges de 2,5 cm, petit logo en haut à gauche
- * avec les coordonnées du cabinet, référence, corps du document, adresse en pied
- * de page. À l'écran, le document se lit comme une feuille A4 posée sur un fond
+ * Page A4 des documents édités. Marges de 2,5 cm, petit logo en haut à gauche et
+ * coordonnées à droite, référence, grand titre aligné à gauche, corps du document,
+ * adresse en pied de page. À l'écran, le document se lit comme une feuille A4 posée sur un fond
  * neutre, l'adresse en bas de la feuille. À l'impression (Chrome, Edge), l'adresse
  * s'imprime dans la marge du bas de chaque page, sans prendre de place au texte.
  * Les classes du corps (.who, .fait, .signer, table.pt, .kv, .note…) sont
@@ -114,51 +114,51 @@ export function docShell(title, body, land = false) {
   return `\x3c!doctype html>\x3chtml lang="fr">\x3chead><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><style>
 ${FACES}
 @page{size:A4 ${land ? "landscape" : "portrait"};margin:25mm}
-${pied.length || long ? `@page{${pied.length ? `@bottom-${long ? "left" : "center"}{content:"${cssTexte(pied.join("  ·  "))}";font:7.5pt/1.5 ${SERIF};color:${GRIS};vertical-align:middle}` : ""}${long ? `@bottom-right{content:counter(page) " / " counter(pages);font:7.5pt/1.5 ${SERIF};font-variant-numeric:lining-nums tabular-nums;color:${GRIS};vertical-align:middle}` : ""}}` : ""}
+${pied.length || long ? `@page{${pied.length ? `@bottom-left{content:"${cssTexte(pied.join("  ·  "))}";font:7pt/1.5 ${POLICE};color:${GRIS};vertical-align:middle}` : ""}${long ? `@bottom-right{content:counter(page) " / " counter(pages);font:7pt/1.5 ${POLICE};font-variant-numeric:tabular-nums;color:${GRIS};vertical-align:middle}` : ""}}` : ""}
 *{box-sizing:border-box}
 html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-body{font-family:${SERIF};font-size:11pt;line-height:1.55;color:${ENCRE};margin:0;font-kerning:normal;font-variant-ligatures:common-ligatures;font-variant-numeric:lining-nums proportional-nums;text-rendering:optimizeLegibility}
-@media screen{body{background:#f1f1ef;padding:24px 0}.page{width:${W}mm;max-width:100%;min-height:${H}mm;margin:0 auto;padding:25mm;background:#fff;border:1px solid #e2e2de;display:flex;flex-direction:column}.corps{flex:1 0 auto}}
-p{margin:0 0 3.2mm;text-align:justify;hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:7 3 3;orphans:3;widows:3}
+body{font-family:${POLICE};font-size:10pt;line-height:1.65;color:${ENCRE};margin:0;font-kerning:normal;text-rendering:optimizeLegibility}
+@media screen{body{background:${CREME};padding:24px 0}.page{width:${W}mm;max-width:100%;min-height:${H}mm;margin:0 auto;padding:25mm;background:#fff;display:flex;flex-direction:column}.corps{flex:1 0 auto}}
+p{margin:0 0 3.6mm;text-align:left;orphans:3;widows:3}
 b,strong{font-weight:600}
-.tete{display:flex;justify-content:space-between;align-items:flex-start;gap:12mm;margin:0 0 14mm}
-.tete img{display:block;height:13mm;width:auto}
-.coord{font-size:8pt;line-height:1.6;color:${GRIS};text-align:right;padding-top:1mm}
-.ref{font-size:8.5pt;color:${GRIS};margin:0 0 8mm;text-align:left;font-variant-numeric:lining-nums tabular-nums;letter-spacing:.02em}
-.pied{font-size:7.5pt;line-height:1.5;color:${GRIS};text-align:center;margin-top:12mm}
-h1{font-size:15pt;line-height:1.3;font-weight:600;font-variant-caps:all-small-caps;letter-spacing:.16em;padding-left:.16em;color:${ENCRE};text-align:center;margin:0 0 10mm;break-after:avoid}
-h1::after{content:"";display:block;width:14mm;margin:4.5mm auto 0;border-top:.6pt solid ${OR}}
-h2{font-size:11pt;line-height:1.4;font-weight:600;color:${ENCRE};margin:6mm 0 1.5mm;break-after:avoid}
-h2.titre-ri{font-size:10.5pt;font-variant-caps:all-small-caps;letter-spacing:.1em;margin:8mm 0 2mm}
-h3{font-size:11pt;line-height:1.4;font-weight:600;font-style:italic;color:${ENCRE};margin:4mm 0 1mm;break-after:avoid}
-ul,ol{margin:0 0 3.2mm;padding-left:6mm}li{margin:0 0 1mm}
+.tete{display:flex;justify-content:space-between;align-items:flex-start;gap:12mm;margin:0 0 16mm}
+.tete img{display:block;height:14mm;width:auto}
+.coord{font-size:7.5pt;line-height:1.7;color:${GRIS};text-align:right}
+.ref{font-size:8pt;color:${GRIS};margin:0 0 3mm;font-variant-numeric:tabular-nums}
+.pied{font-size:7pt;line-height:1.5;color:${GRIS};margin-top:12mm}
+h1{font-size:23pt;line-height:1.12;font-weight:700;letter-spacing:-.035em;word-spacing:.05em;color:${ENCRE};margin:0 0 10mm;text-wrap:balance;break-after:avoid}
+h1::after{content:"";display:inline-block;width:.17em;height:.17em;margin-left:.1em;border-radius:50%;background:${ORANGE}}
+h2{font-size:11pt;line-height:1.4;font-weight:700;letter-spacing:-.01em;color:${ENCRE};margin:7mm 0 1.6mm;break-after:avoid}
+h2.titre-ri{font-size:13pt;letter-spacing:-.02em;margin:10mm 0 2mm}
+h3{font-size:10pt;line-height:1.4;font-weight:600;color:${ENCRE};margin:4.5mm 0 1mm;break-after:avoid}
+ul,ol{margin:0 0 3.6mm;padding-left:5mm}li{margin:0 0 1.2mm}li::marker{color:${GRIS}}
 sup{font-size:.62em;line-height:0;vertical-align:.55em}
-.c,p.c{text-align:center}.nom{hyphens:manual;-webkit-hyphens:manual}.n{font-weight:inherit;color:inherit}
-.who{text-align:center;margin:7mm 0 6mm}.who b{display:block;font-size:13.5pt;line-height:1.35;font-weight:600;letter-spacing:.01em;color:${ENCRE}}.who i{display:block;font-size:10.5pt;line-height:1.45;color:${GRIS};margin-top:1mm}
-.visa{display:flex;justify-content:flex-end;align-items:flex-end;gap:7mm;margin:9mm 0 0;break-inside:avoid}
-.cachet{flex:0 0 27mm;height:27mm;border:.6pt dashed #c2c0b8;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8pt;font-variant-caps:all-small-caps;letter-spacing:.14em;color:#9e9c95}
-.visa-sig{flex:0 0 70mm}
-.fait{text-align:left;margin:0 0 3mm;text-indent:0}
-.signer{display:flex;flex-direction:column;justify-content:flex-end;min-height:30mm;font-size:10pt;line-height:1.45;color:${GRIS}}
-.signer b{display:block;font-size:11pt;font-weight:600;color:${ENCRE}}
+.c,p.c{text-align:left;color:${GRIS}}.nom{white-space:normal}.n{font-weight:inherit;color:inherit}
+.who{margin:7mm 0 6mm}.who b{display:block;font-size:14pt;line-height:1.3;font-weight:700;letter-spacing:-.02em;color:${ENCRE}}.who i{display:block;font-style:normal;font-size:9.5pt;line-height:1.45;color:${GRIS};margin-top:1mm}
+.visa{display:flex;justify-content:space-between;align-items:flex-end;gap:10mm;margin:12mm 0 0;break-inside:avoid}
+.cachet{order:2;flex:0 0 29mm;height:29mm;border:.5pt solid ${FILET};border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:7.5pt;color:#8a807a}
+.visa-sig{flex:0 1 90mm}
+.fait{margin:0 0 3mm}
+.signer{display:flex;flex-direction:column;justify-content:flex-end;min-height:30mm;font-size:9pt;line-height:1.5;color:${GRIS}}
+.signer b{display:block;font-size:10.5pt;font-weight:600;color:${ENCRE}}
 .signer img.sg{display:block;height:19mm;width:auto;max-width:100%;object-fit:contain;object-position:left bottom;margin:0 0 1.5mm}
 .signer .pd{margin-bottom:1.5mm}
-img.sg{display:block;height:80px;margin:6px 0}.pd{display:block;font-style:italic;color:${GRIS};margin-bottom:4px}
-.signatures{break-inside:avoid}table.sig{width:100%;margin-top:6mm;border-collapse:collapse;break-inside:avoid}table.sig td{width:50%;vertical-align:top;padding-right:6mm;line-height:1.45}table.sig .zone,table.sig td>span:not([class]){display:flex;flex-direction:column;justify-content:flex-end;height:22mm}table.sig .pd{margin:1mm 0 0}table.sig img.sg{height:17mm;width:auto;max-width:100%;object-fit:contain;object-position:left bottom;margin:1mm 0 0}
-.sl{display:block;width:80%;border-top:.6pt solid ${FILET};margin:1mm 0 1.5mm}
-.droite{text-align:right}.sous-titre{text-align:center;margin:-6mm 0 8mm;color:${GRIS}}
-.small,.mention{font-size:9pt;line-height:1.5;color:${GRIS}}
-.nb{white-space:nowrap}.ligne{display:inline-block;min-width:38mm;border-bottom:.6pt solid ${FILET};height:1em;vertical-align:baseline}
-.lettre-sig{width:70mm;margin:8mm 0 6mm auto;line-height:1.45;break-inside:avoid}.lettre-sig img.sg{height:19mm;width:auto;max-width:100%;margin:0 0 1.5mm}.lettre-sig img.sg+br{display:none}
-p:has(.ligne){text-align:left}
+img.sg{display:block;height:80px;margin:6px 0}.pd{display:block;color:${GRIS};margin-bottom:4px}
+.signatures{break-inside:avoid;margin-top:9mm}table.sig{width:100%;margin-top:5mm;border-collapse:collapse;break-inside:avoid}table.sig td{width:50%;vertical-align:top;padding-right:8mm;font-size:9pt;line-height:1.5;color:${GRIS}}table.sig b{font-size:10pt;color:${ENCRE}}table.sig .zone,table.sig td>span:not([class]){display:flex;flex-direction:column;justify-content:flex-end;height:22mm}table.sig .pd{margin:1mm 0 0}table.sig img.sg{height:17mm;width:auto;max-width:100%;object-fit:contain;object-position:left bottom;margin:1mm 0 0}
+.sl{display:block;width:85%;border-top:.5pt solid ${GRIS};margin:1mm 0 1.5mm}
+.droite{text-align:left;color:${GRIS}}.sous-titre{margin:-7mm 0 9mm;color:${GRIS}}
+.small,.mention{font-size:8.5pt;line-height:1.55;color:${GRIS}}
+.nb{white-space:nowrap}.ligne{display:inline-block;min-width:38mm;border-bottom:.5pt solid ${GRIS};height:1em;vertical-align:baseline}
+.lettre-sig{margin:9mm 0 6mm;padding-top:20mm;line-height:1.5;font-weight:600;break-inside:avoid}.lettre-sig:has(img){padding-top:0}.lettre-sig .pd{font-weight:400;margin:0}.lettre-sig img.sg{height:19mm;width:auto;max-width:100%;margin:0 0 1.5mm}.lettre-sig img.sg+br,.lettre-sig .pd+br{display:none}
+.objet{font-weight:600;margin:9mm 0 7mm}
 .accord{margin-top:10mm}
-table.pt{width:100%;border-collapse:collapse;margin:8px 0;font-size:10pt;font-variant-numeric:lining-nums tabular-nums}table.pt th,table.pt td{border:.6pt solid ${FILET};padding:4px 5px;text-align:left;vertical-align:top}table.pt th{background:#f5f4f1;color:${GRIS};font-size:9pt;font-weight:600;font-variant-caps:all-small-caps;letter-spacing:.06em}table.pt .r{text-align:right;white-space:nowrap}table.pt tr.tot td{font-weight:600;background:#f5f4f1}
-.net{border:.8pt solid ${ENCRE};padding:8px 14px;margin:12px 0;display:flex;justify-content:space-between;font-size:12pt;color:${ENCRE};font-weight:600;font-variant-numeric:lining-nums tabular-nums}.net span:first-child{font-variant-caps:all-small-caps;letter-spacing:.1em}
-.kv{width:100%;border-collapse:collapse;font-size:10pt;margin:6px 0 10px;font-variant-numeric:lining-nums tabular-nums}.kv td{padding:2px 6px;vertical-align:top}.kv td.k{color:${GRIS};font-size:9pt;font-variant-caps:all-small-caps;letter-spacing:.06em;width:22%}
-.note{font-size:9pt;line-height:1.5;color:${GRIS};border:.6pt solid ${FILET};padding:6px 10px;text-align:left;hyphens:manual}
-${land ? ".corps,.tete{width:100%;max-width:170mm;margin-inline:auto}.tete{margin-bottom:7mm}.tete img{height:11mm}.ref{margin-bottom:3mm}h1{margin-bottom:5mm}.who{margin:10px 0 8px}p{margin:0 0 2.6mm}.visa{margin-top:6mm}" : ""}
+table.pt{width:100%;border-collapse:collapse;margin:3mm 0 5mm;font-size:9pt;line-height:1.5;font-variant-numeric:tabular-nums}table.pt th,table.pt td{border:0;border-bottom:.5pt solid ${FILET};padding:2mm 3mm 2mm 0;text-align:left;vertical-align:top}table.pt th:last-child,table.pt td:last-child{padding-right:0}table.pt th{color:${GRIS};font-size:8pt;font-weight:500;border-bottom-color:${ENCRE}}table.pt .r{text-align:right;white-space:nowrap}table.pt tr.tot td{font-weight:600}
+.net{border-bottom:.8pt solid ${ENCRE};padding:3mm 0;margin:4mm 0 6mm;display:flex;justify-content:space-between;align-items:baseline;font-size:10pt;font-weight:600;font-variant-numeric:tabular-nums}.net span:last-child{font-size:16pt;font-weight:700;letter-spacing:-.03em}
+.kv{width:100%;border-collapse:collapse;font-size:9pt;line-height:1.55;margin:2mm 0 5mm;font-variant-numeric:tabular-nums}.kv td{padding:1.2mm 4mm 1.2mm 0;vertical-align:top}.kv td.k{color:${GRIS};width:20%}
+.note{font-size:8pt;line-height:1.55;color:${GRIS};margin:0 0 7mm}
+${land ? ".tete{margin-bottom:12mm}.corps>p:not(.ref){font-size:11.5pt;line-height:1.7;max-width:205mm}h1{font-size:30pt;margin-bottom:9mm}.visa{margin-top:9mm}" : ""}
 .fait{break-after:avoid}.fait,.signer,.visa{break-inside:avoid}
-@media screen and (max-width:640px){body{padding:0;background:#fff}.page{padding:10mm 7mm;border:0;min-height:0}.tete{margin-bottom:9mm}.corps{overflow-x:auto}p{text-align:left}.visa{gap:4mm}.cachet{flex-basis:22mm;height:22mm}.visa-sig{flex:0 1 60mm}}
+@media screen and (max-width:640px){body{padding:0;background:#fff}.page{padding:10mm 7mm;min-height:0}.tete{margin-bottom:10mm}.corps{overflow-x:auto}.visa{gap:4mm}.cachet{flex-basis:22mm;height:22mm}.visa-sig{flex:0 1 60mm}}
 @media print{.pied{display:none}.pb{page-break-before:always}}
 </style>\x3c/head>\x3cbody><div class="page">
 <header class="tete"><img src="${LOGO}" alt="Synergie Sahel">${coord.length ? `<div class="coord">${coord.map(esc).join("<br>")}</div>` : ""}</header>
@@ -167,7 +167,7 @@ ${pied.length ? `<footer class="pied">${pied.map(esc).join(" &nbsp;·&nbsp; ")}<
 }
 export const titre = (t) => `<h1>${esc(t)}</h1>`;
 /**
- * Lieu, date et visa : place du cachet à gauche, bloc signature à droite (nom et fonction de la
+ * Lieu, date et visa : bloc signature à gauche, place du cachet à droite (nom et fonction de la
  * signataire ; l'image de sa signature s'y ajoute à la validation, core/signature.js).
  */
 export function signBlock(o, date = todayIso()) {
@@ -185,6 +185,15 @@ export function genAttest(a) {
     body,
     hint: "",
   };
+}
+/* Lettre de recommandation (A4 portrait, présentation d'une lettre) */
+export function genRecommandation(a) {
+  const o = org(),
+    { objet, destinataire, paragraphes } = texteRecommandation(a, o.nom),
+    ref = S.docRef,
+    body = `<p class="droite">${esc(o.ville)}, le ${dateDoc(S.attDate || todayIso())}</p>${destinataire ? `<p>${destinataire}</p>` : ""}<p class="objet">${objet}</p>${paragraphes.map((p) => `<p>${p}</p>`).join("")}<div class="lettre-sig">${blocSignature(o, "lettre")}</div>`,
+    title = `Lettre de recommandation – ${a.nom || ""}${ref ? " – " + ref.replace(/\//g, "-") : ""}`;
+  return { title, html: docShell(title, body), body, hint: "" };
 }
 /* Champ d'une fiche : sa valeur, ou une marque « À compléter » qui bloque la production du document. */
 const blank = (v, lib) => (v != null && String(v).trim() !== "" ? esc(v) : manque(lib));
@@ -255,6 +264,7 @@ export const REGT = {
   stage: "Attestation de stage",
   travail: "Attestation de travail",
   formation: "Attestation de formation",
+  recommandation: "Lettre de recommandation",
   offre: "Lettre d'offre",
   bulletin: "Bulletin de paie",
   honoraires: "État d'honoraires",
@@ -373,6 +383,77 @@ async function soumettre(ref, d, meta) {
     statut: "attente",
   });
 }
+const corpsDe = (html) => (String(html).match(/<div class="corps">([\s\S]*)<\/div>/) || ["", ""])[1];
+/**
+ * Enregistre le texte corrigé d'un document qui attend sa signature (ou renvoyé : il est alors soumis
+ * de nouveau). E : le document tel qu'il a été ouvert. Si quelqu'un l'a changé ou signé depuis, rien
+ * n'est écrit ; la base refuse de son côté toute modification d'un document signé.
+ */
+export async function corriger(ref, E, html) {
+  const actuel = edite(ref);
+  if (!actuel || actuel.html !== E.html || actuel.statut === "valide") throw { code: "change" };
+  await S.db.doc("edites/" + idEdite(ref)).set({
+    ref,
+    type: E.type,
+    cid: E.cid || "",
+    nom: E.nom || "",
+    titre: E.titre || "",
+    html,
+    statut: "attente",
+  });
+  logAct("registre", `${ref} · texte modifié avant signature`, E.cid);
+}
+/**
+ * Remplace l'aperçu par le document modifiable. options : libelle du bouton, aide, fermer(), garder(retouches).
+ * Tant qu'une saisie n'est pas gardée, une donnée reçue ne recharge pas la rubrique (S.dirty).
+ */
+export function modifier(zone, d, { libelle, aide, fermer, garder }) {
+  zone.innerHTML = `<h2>${esc(d.title)}</h2><div class="banner info"><span>Cliquez dans un passage pour le corriger. Une ligne vide crée un paragraphe ; un passage vidé disparaît. ${esc(aide)}</span></div><div class="row" style="margin-bottom:10px"><button type="button" class="btn" id="rOk">${esc(libelle)}</button><button type="button" class="btn ghost" id="rNon">Annuler</button><span class="small" id="rMsg" role="status"></span></div><iframe id="rCadre" title="Document à modifier" sandbox="allow-same-origin" style="width:100%;max-width:1100px;height:640px;border:1px solid var(--line);background:#fff"></iframe>`;
+  const cadre = $("#rCadre"),
+    m = $("#rMsg"),
+    ok = $("#rOk");
+  let relever = () => [];
+  S.docOuvert = null;
+  S.dirty = true;
+  const ajuster = () => (cadre.style.height = cadre.contentDocument.body.offsetHeight + 4 + "px");
+  cadre.onload = () => {
+    ajuster();
+    relever = ouvrirRetouche(cadre, ajuster);
+  };
+  cadre.srcdoc = d.html;
+  $("#rNon").onclick = () => {
+    if (relever().length && !confirm("Abandonner vos corrections ?")) return;
+    S.dirty = false;
+    fermer();
+  };
+  ok.onclick = async () => {
+    const R = relever();
+    if (!R.length) {
+      m.className = "small";
+      m.textContent = "Aucune correction à enregistrer.";
+      return;
+    }
+    const manquent = champsManquants(retoucher(d.html, R));
+    if (manquent.length) {
+      m.className = "err";
+      m.textContent = `À compléter dans le texte : ${manquent.join(", ")}.`;
+      return;
+    }
+    ok.disabled = true;
+    try {
+      await garder(R);
+      S.dirty = false;
+    } catch (e) {
+      ok.disabled = false;
+      m.className = "err";
+      m.textContent =
+        e && e.code === "change"
+          ? "Ce document a été modifié ou signé entre-temps : copiez vos corrections, puis rouvrez-le."
+          : messageErreur(e, "Modification refusée : réservée à l'administration.");
+    }
+  };
+  zone.scrollIntoView();
+}
 const quand = (iso) => (iso ? dateDoc(String(iso).slice(0, 10)) : "");
 /** Phrase sur l'état d'un document numéroté. */
 function etatDocument(ref, E) {
@@ -400,6 +481,8 @@ export function showDocObj(d, job, ref, sansDefiler) {
     valide = !!(E && E.statut === "valide"),
     vu = E ? { ...d, html: E.html, title: E.titre || d.title } : d;
   S.lastDoc = vu;
+  const type = (E && E.type) || (job && job.meta.type) || "",
+    modifiable = !valide && !!(draft || E) && peut("rh") && retouchable(type);
   let barre;
   if (draft)
     barre = `${holes(d) ? `<div class="banner">Document incomplet : ${pluriel(holes(d), "champ")} « [À compléter] ». Complétez l'identité de l'employeur et la fiche concernée avant de numéroter.</div>` : ""}<button type="button" class="btn" id="dReg" ${holes(d) ? "disabled" : ""} title="Numéroter et soumettre à la validation">Numéroter</button>`;
@@ -410,6 +493,7 @@ export function showDocObj(d, job, ref, sansDefiler) {
   else if (E && E.statut === "attente" && peut("documents.valider"))
     barre = `<a class="btn" href="${pathOf("signature")}" data-go="signature">Valider</a>`;
   else barre = "";
+  if (modifiable) barre += `<button type="button" class="btn ghost" id="dEdit">Modifier</button>`;
   const info = draft
     ? `Aperçu non numéroté. Vérifiez le contenu, puis numérotez : le document reçoit sa référence, s'inscrit au registre de ${esc(job.meta.nom || "la personne")} et attend la validation de la gérante, ou de la personne à qui elle a délégué sa signature.`
     : ref
@@ -423,6 +507,30 @@ export function showDocObj(d, job, ref, sansDefiler) {
       fr_.style.height = fr_.contentDocument.documentElement.scrollHeight + 20 + "px";
     } catch (e) {}
   };
+  if (modifiable)
+    $("#dEdit").onclick = () =>
+      modifier(out, vu, {
+        libelle: E && E.statut === "renvoye" ? "Soumettre" : "Enregistrer",
+        aide: ref
+          ? "Le document garde son numéro et reste en attente de signature."
+          : "Le document n'est pas encore numéroté : vos corrections sont gardées à la numérotation.",
+        fermer: () => showDocObj(d, job, ref, true),
+        garder: async (retouches) => {
+          const nd = { ...vu, html: retoucher(vu.html, retouches) };
+          nd.body = corpsDe(nd.html);
+          if (!ref) {
+            const produire = job.build;
+            const build = () => {
+              const x = produire(),
+                html = retoucher(x.html, retouches);
+              return { ...x, html, body: corpsDe(html) };
+            };
+            return showDocObj(nd, { ...job, build }, null, true);
+          }
+          await corriger(ref, E, nd.html);
+          showDocObj(nd, job && { ...job, build: () => nd }, ref, true);
+        },
+      });
   const echec = (m, e) => {
     m.className = "err";
     m.textContent =

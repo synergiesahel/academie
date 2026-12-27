@@ -3,7 +3,8 @@
  * Une phrase par document : le cabinet atteste, le nom de la personne, ce
  * qu'elle a fait, son poste (une seule fois), la période et sa durée en mois.
  * Le nom et la fonction de la signataire figurent dans le bloc signature, pas
- * dans le texte. Module sans état (tests/textes.test.js).
+ * dans le texte. La lettre de recommandation est écrite à part, en fin de fichier.
+ * Module sans état (tests/textes.test.js).
  */
 import { dureeEnMois, manque } from "../../core/cabinet.js";
 import { dateDoc, esc } from "../../core/format.js";
@@ -70,4 +71,38 @@ export function texteAttestation(a, cabinet) {
   if (a.appreciation) paragraphes.push(esc(a.appreciation));
   paragraphes.push(fin);
   return { titre, paragraphes };
+}
+
+/**
+ * Lettre de recommandation : objet, destinataire et paragraphes.
+ * a : civ, nom, fonction, start, end, cadre (« du projet Hub Jeune »), motif (« le Grand Prix… »),
+ * destinataire, appel (« Mesdames et Messieurs les membres du jury »), appreciation.
+ * L'appréciation est obligatoire : elle porte les faits constatés, que l'Académie ne peut pas écrire.
+ */
+export function texteRecommandation(a, cabinet) {
+  const cab = esc(cabinet),
+    nom = a.nom ? `<b class="nom">${esc(`${a.civ} ${a.nom}`)}</b>` : manque("nom de la personne"),
+    f = String(a.fonction || "").trim(),
+    motif = String(a.motif || "").trim(),
+    appel = esc(
+      String(a.appel || "")
+        .trim()
+        .replace(/,$/, "") || "Madame, Monsieur",
+    ),
+    quand = a.end ? periode(a.start, a.end, "date de début") : `depuis le&nbsp;${dateDoc(a.start, "date de début")}`,
+    faits = String(a.appreciation || "")
+      .split(/\n+/)
+      .map((x) => x.trim())
+      .filter(Boolean);
+  return {
+    objet: `Objet : recommandation de ${nom}${motif ? ` pour ${esc(motif)}` : ""}`,
+    destinataire: esc(String(a.destinataire || "").trim()).replace(/\n/g, "<br>"),
+    paragraphes: [
+      `${appel},`,
+      `${nom} ${a.end ? "a travaillé" : "travaille"} avec ${cab}${f ? ` en qualité ${de(f)}${esc(f)}` : ""}${a.cadre ? `, dans le cadre ${esc(String(a.cadre).trim())}` : ""}, ${quand}.`,
+      ...(faits.length ? faits.map(esc) : [manque("faits constatés (appréciation)")]),
+      `Nous recommandons sa candidature${motif ? ` pour ${esc(motif)}` : ""} et restons à votre disposition pour tout complément.`,
+      `Veuillez agréer, ${appel}, l'expression de nos salutations distinguées.`,
+    ],
+  };
 }

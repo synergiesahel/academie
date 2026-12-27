@@ -1,13 +1,13 @@
 # Journal des modifications
 
-## Projets : chaque action dans son projet (à paraître)
+## Documents : recommandation, modification avant signature, charte du site (à paraître)
 
-- Nouvelle rubrique « Projets », pour tous. Quatre sous-pages : par projet, par consultant, vue croisée (consultants en lignes, projets en colonnes) et nouveau projet. Un clic sur un projet montre qui fait quoi, un clic sur un consultant montre ses projets.
-- Un projet a un nom, un partenaire ou client, un responsable, une échéance et un état, ouvert ou clos. Seuls le nom et le responsable sont demandés.
-- Créent un projet : Gérante, Direction, Responsable de bureau, Senior Associate, et les grades Senior Associate, Chef de projet et Responsable de programme. Le modifient et le closent : son responsable, la personne qui l'a créé et la direction générale.
-- Actions : le projet se choisit dans « Nouvelle action » et sur chaque ligne, avec un filtre par projet. Dès qu'un projet est ouvert, une nouvelle action en demande un. Les anciennes actions sans projet restent lisibles et modifiables, et se rattachent depuis « Sans projet ».
-- Le responsable d'un projet lit toutes les actions du projet, même celles des personnes qu'il n'encadre pas. Les autres droits de lecture ne changent pas.
-- Mise en service, dans cet ordre : la migration `supabase/migrations/20261229090000_projets.sql`, puis le site, puis les projets et le rattachement des actions. Retour arrière : `supabase/retour_arriere/20261229_projets.sql`.
+- Nouveau document : « Lettre de recommandation ». L'appréciation est obligatoire ; la numérotation et la signature suivent le circuit des autres documents.
+- « Modifier » ouvre le texte d'un document sur place, avant sa numérotation puis jusqu'à sa signature. Le titre, la référence et le bloc signature restent fixes. Un document signé ne se modifie plus.
+- La gérante peut aussi corriger depuis la rubrique Signature. Si le texte a changé depuis l'ouverture, la signature est refusée et le document est à relire.
+- Bulletins de paie et états d'honoraires : leurs montants se corrigent dans la paie, pas dans le texte.
+- Tous les documents édités suivent la charte de www.synergiesahel.org : Plus Jakarta Sans, grand titre aligné à gauche, encre brune, filets clairs, un point orange. Les documents déjà signés gardent leur présentation.
+- Aucun changement de la base ni des droits.
 
 ## Dossiers : où en est l'achat, où en est le paiement (à paraître)
 
@@ -17,6 +17,15 @@
 - La colonne « Suite » des achats distingue deux cas de plus : « Demande à compléter » quand une règle bloque l'autorisation, « Paiement à signer » quand il est saisi.
 - Sur téléphone, un dossier ouvert depuis une liste s'affiche depuis son début.
 - Aucun changement des circuits, des seuils ni des droits.
+
+## Projets : chaque action dans son projet (à paraître)
+
+- Nouvelle rubrique « Projets », pour tous. Quatre sous-pages : par projet, par consultant, vue croisée (consultants en lignes, projets en colonnes) et nouveau projet. Un clic sur un projet montre qui fait quoi, un clic sur un consultant montre ses projets.
+- Un projet a un nom, un partenaire ou client, un responsable, une échéance et un état, ouvert ou clos. Seuls le nom et le responsable sont demandés.
+- Créent un projet : Gérante, Direction, Responsable de bureau, Senior Associate, et les grades Senior Associate, Chef de projet et Responsable de programme. Le modifient et le closent : son responsable, la personne qui l'a créé et la direction générale.
+- Actions : le projet se choisit dans « Nouvelle action » et sur chaque ligne, avec un filtre par projet. Dès qu'un projet est ouvert, une nouvelle action en demande un. Les anciennes actions sans projet restent lisibles et modifiables, et se rattachent depuis « Sans projet ».
+- Le responsable d'un projet lit toutes les actions du projet, même celles des personnes qu'il n'encadre pas. Les autres droits de lecture ne changent pas.
+- Mise en service, dans cet ordre : la migration `supabase/migrations/20261229090000_projets.sql`, puis le site, puis les projets et le rattachement des actions. Retour arrière : `supabase/retour_arriere/20261229_projets.sql`.
 
 ## Contrats : le type se choisit (à paraître)
 

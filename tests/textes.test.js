@@ -5,7 +5,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { champsManquants, dureeEnMois, enLettres } from "../src/core/cabinet.js";
-import { texteAttestation } from "../src/modules/documents/textes.js";
+import { texteAttestation, texteRecommandation } from "../src/modules/documents/textes.js";
 
 const texte = (a) =>
   texteAttestation(a, "Synergie Sahel")
@@ -155,4 +155,29 @@ test("élisions, intitulé de stage, sigle de contrat, période d'un jour", () =
     end: "2026-01-05",
   });
   assert.match(t5, /Synergie Sahel, le 5 janvier 2026, soit un jour,/);
+});
+
+test("recommandation : faits saisis, période ouverte ou close, appréciation obligatoire", () => {
+  const base = { civ: "M.", nom: "Démo Fictif", fonction: "Associate", start: "2026-01-01" };
+  const net = (r) =>
+    [r.objet, ...r.paragraphes]
+      .join(" ")
+      .replace(/<[^>]+>/g, "")
+      .replace(/&nbsp;/g, " ");
+  const t = net(
+    texteRecommandation(
+      { ...base, end: "2026-06-30", cadre: "du projet Fictif", motif: "le Prix Démo", appreciation: "Un.\nDeux." },
+      "Synergie Sahel",
+    ),
+  );
+  assert.match(t, /^Objet : recommandation de M\. Démo Fictif pour le Prix Démo Madame, Monsieur,/);
+  assert.match(
+    t,
+    /a travaillé avec Synergie Sahel en qualité d'Associate, dans le cadre du projet Fictif, du 1er janvier au 30 juin 2026\. Un\. Deux\. Nous/,
+  );
+  assert.match(
+    net(texteRecommandation({ ...base, appreciation: "Un." }, "SS")),
+    /travaille avec SS .* depuis le 1er janvier 2026/,
+  );
+  assert.deepEqual(champsManquants(net(texteRecommandation(base, "SS"))), ["faits constatés (appréciation)"]);
 });
