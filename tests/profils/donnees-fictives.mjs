@@ -167,6 +167,8 @@ function construire() {
       "Envoyer la note au partenaire",
     ];
     const statuts = ["Terminé", "En cours", "À faire", "Bloqué"];
+    /* Une action sur quatre n'a pas encore de projet, comme avant leur création. */
+    const projets = ["alpha", "beta", "interne", ""];
     titres.slice(0, 2 + (i % 3)).forEach((t, k) =>
       put(`actions/a${cid}${k}`, {
         id: `a${cid}${k}`,
@@ -179,6 +181,7 @@ function construire() {
         liens: [],
         note: "",
         createdAt: SEM + "T08:00:00Z",
+        ...(projets[(2 * i + k) % 4] ? { projet: projets[(2 * i + k) % 4] } : {}),
       }),
     );
     /* Évaluation du cycle de décembre */
@@ -198,6 +201,23 @@ function construire() {
     });
   });
   put("annuaire/main", { map, at: AUJ + "T00:00:00Z" });
+  /* Projets : un responsable senior, un responsable associate, un projet interne, un projet clos */
+  const projet = (id, nom, partenaire, responsable, echeance, statut = "Ouvert") =>
+    put("projets/" + id, {
+      nom,
+      partenaire,
+      responsable,
+      responsableNom: PERSONNES.find((x) => x[0] === responsable)[1],
+      echeance,
+      statut,
+      par: "Hawa Démo",
+      parUid: uidDe("C01"),
+      createdAt: jour(-30) + "T09:00:00Z",
+    });
+  projet("alpha", "Projet Alpha", "Bailleur fictif", "C05", jour(45));
+  projet("beta", "Projet Beta", "Fondation fictive", "C06", jour(80));
+  projet("interne", "Fonctionnement interne", "", "C01", "");
+  projet("gamma", "Projet Gamma", "Client fictif A", "C10", jour(-20), "Clos");
   /* Congés : une demande en attente par niveau d'encadrement, plus des décisions */
   const conges = [
     ["l1", "C06", "Congé annuel", jour(9), jour(13), null],
@@ -674,6 +694,7 @@ function lecteur(D, uid, email) {
     switch (col) {
       case "annuaire":
       case "settings":
+      case "projets":
         return true;
       case "acces":
         return dirigeant || v.uid === uid || (!v.uid && v.email === email);

@@ -24,6 +24,8 @@ import {
 import { render } from "../../core/router.js";
 import { S } from "../../core/state.js";
 import { coachName, feu } from "../performance/service.js";
+import { nomProjet, optionsProjet, projetsOuverts } from "./projets-service.js";
+import { SANS } from "./regroupement.js";
 import { actionEnRetard, report } from "./retards.js";
 import { bureauOf, mesPropositions } from "./service.js";
 import { aEnregistrer, avancement, creer, DECLINEE, pourReport, PROPOSEE, sousActions } from "./sous-actions.js";
@@ -81,6 +83,11 @@ function blocSous(a, ro, manager) {
       : `<details ${S.saOuvert === a.id ? "open" : ""}><summary>${propose ? "Proposer sous-action" : "Ajouter sous-action"}</summary><div class="row"><input data-stitre maxlength="200" aria-label="Sous-action"><button type="button" class="btn ghost" data-sadd>${propose ? "Proposer" : "Ajouter"}</button></div></details>`
   }<span data-smsg></span></div>`;
 }
+/** Projet d'une action : à lire, ou à choisir puis enregistrer avec la ligne. Une action rattachée ne redevient pas « sans projet ». */
+const projetDeLigne = (a, ro) =>
+  ro
+    ? `<div class="small muted">Projet : ${a.projet ? esc(nomProjet(a.projet)) : "à choisir"}</div>`
+    : `<label class="projet-ligne small">Projet <select data-aproj>${a.projet ? "" : `<option value="">À choisir</option>`}${optionsProjet(a.projet)}</select></label>`;
 export function vActions() {
   if (!S.aweek) S.aweek = monday(todayIso());
   const RO0 = !S.live || S.canWrite === false,
@@ -90,6 +97,9 @@ export function vActions() {
     tva = !moi && teamView("actions"),
     fb = tva ? S.afB || "" : "",
     fs = S.afS || "",
+    avecProjets = S.projets.length > 0,
+    fp = avecProjets ? S.afP || "" : "",
+    duProjet = (a) => !fp || (fp === SANS ? !a.projet : a.projet === fp),
     sc = moi ? [meCid()] : scopeIds(),
     fc = tva ? S.afC || "" : sc.includes(S.afC) ? S.afC : sc.length > 1 ? "" : meCid() || "";
   const late = (a) => actionEnRetard(a, t),
@@ -99,12 +109,13 @@ export function vActions() {
     /* Les retards viennent de toutes les semaines, avec les filtres de personne et de bureau. */
     visibles = S.actions.filter((a) => (tva || sc.includes(a.cid)) && late(a)),
     retards = visibles
-      .filter((a) => (!fb || bureauOf(a.cid) === fb) && (!fc || a.cid === fc))
+      .filter((a) => (!fb || bureauOf(a.cid) === fb) && (!fc || a.cid === fc) && duProjet(a))
       .sort((x, y) => limite(x).localeCompare(limite(y))),
     courante = S.aweek === monday(t);
   if (fb) A = A.filter((a) => bureauOf(a.cid) === fb);
   if (fs) A = A.filter((a) => a.statut === fs);
   if (fc) A = A.filter((a) => a.cid === fc);
+  A = A.filter(duProjet);
   let h = head(
     "Actions de la semaine",
     `Semaine du ${fr(S.aweek)} au ${fr(addDays(S.aweek, 4))}. Chaque consultant inscrit ses actions, met à jour le statut et joint les liens vers les documents de travail.`,
@@ -131,6 +142,7 @@ export function vActions() {
       .filter((c) => (!moi && peut("equipe.ecrire")) || c.id === meCid())
       .map((c) => `<option value="${esc(c.id)}" ${c.id === (fc || meCid()) ? "selected" : ""}>${esc(c.nom)}</option>`)
       .join("")}</select></label>
+    ${projetsOuverts().length ? `<label>Projet <select id="naPr"><option value="">Choisir</option>${optionsProjet(fp && fp !== SANS ? fp : S.naP)}</select></label>` : ""}
     <label>Priorité <select id="naP"><option>Normale</option><option>Haute</option><option>Basse</option></select></label>
     <label>Échéance <input type="date" id="naE" value="${esc(addDays(S.aweek, 4))}"></label>
     <label class="large">Action, avec le résultat attendu <input id="naT"></label></div>
@@ -145,12 +157,12 @@ export function vActions() {
     .map((c) => `<option value="${esc(c.id)}" ${fc === c.id ? "selected" : ""}>${esc(c.nom)}</option>`)
     .join(
       "",
-    )}</select><select id="afS" aria-label="Statut"><option value="">Tous les statuts</option>${ASTAT.map((s) => `<option ${fs === s ? "selected" : ""}>${s}</option>`).join("")}</select></div>`;
+    )}</select><select id="afS" aria-label="Statut"><option value="">Tous les statuts</option>${ASTAT.map((s) => `<option ${fs === s ? "selected" : ""}>${s}</option>`).join("")}</select>${avecProjets ? `<select id="afP" aria-label="Projet"><option value="">Tous les projets</option>${optionsProjet(fp)}<option value="${SANS}" ${fp === SANS ? "selected" : ""}>Sans projet</option></select>` : ""}</div>`;
   const tableau = (L, dansRetards) =>
     `<div class="tw cartes"><table><thead><tr><th>Action</th><th>Responsable</th><th>Échéance</th><th>Statut</th><th></th></tr></thead><tbody>${L.map(
       (a) => {
         const ro = RO0 || !canEditFor(a.cid);
-        return `<tr data-act="${esc(a.id)}"><td class="entier" style="min-width:200px"><b>${esc(a.titre)}</b>${a.priorite === "Haute" ? ' <span class="pill Rouge">priorité haute</span>' : ""}${late(a) ? ' <span class="pill Rouge">en retard</span>' : ""}${dansRetards ? `<div class="small muted">Semaine du ${fr(a.week)}</div>` : ""}${a.note ? `<div class="small muted">${esc(a.note)}</div>` : ""}${blocSous(a, ro, !RO0 && parNotes(a))}${mailBlock(a)}
+        return `<tr data-act="${esc(a.id)}"><td class="entier" style="min-width:200px"><b>${esc(a.titre)}</b>${a.priorite === "Haute" ? ' <span class="pill Rouge">priorité haute</span>' : ""}${late(a) ? ' <span class="pill Rouge">en retard</span>' : ""}${dansRetards ? `<div class="small muted">Semaine du ${fr(a.week)}</div>` : ""}${avecProjets ? projetDeLigne(a, ro) : ""}${a.note ? `<div class="small muted">${esc(a.note)}</div>` : ""}${blocSous(a, ro, !RO0 && parNotes(a))}${mailBlock(a)}
         ${(a.liens || []).map((l, i) => `<div class="small"><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label || "Document")}</a>${ro ? "" : ` <button type="button" class="btn ghost" style="padding:0 6px" data-adel="${i}" title="Retirer ce lien" aria-label="Retirer ce lien">×</button>`}</div>`).join("")}
         ${ro ? "" : `<details class="small" style="margin-top:6px"><summary>Ajouter lien</summary><div class="row" style="gap:4px;margin-top:6px"><input data-al aria-label="Libellé du lien" placeholder="libellé" style="width:90px"><input data-au aria-label="Adresse du lien" placeholder="https://…" style="width:150px"><button type="button" class="btn ghost" style="padding:1px 8px" data-aaddl>Joindre</button></div></details>`}</td>
       <td class="small" style="white-space:nowrap" data-label="Responsable">${esc(coachName(a.cid))}</td><td data-label="Échéance">${fr(a.echeance)}</td>
@@ -164,7 +176,7 @@ export function vActions() {
     A = A.filter((a) => !late(a));
   }
   if (!A.length)
-    h += `<div class="panel empty">Aucune ${courante && retards.length ? "autre " : ""}action pour cette semaine${fb || fs || fc ? " avec ces filtres" : ""}.${ro ? "" : " Ajoutez-en une dans « Nouvelle action »."}</div>`;
+    h += `<div class="panel empty">Aucune ${courante && retards.length ? "autre " : ""}action pour cette semaine${fb || fs || fc || fp ? " avec ces filtres" : ""}.${ro ? "" : " Ajoutez-en une dans « Nouvelle action »."}</div>`;
   else if (courante && retards.length) h += `<p class="lbl">Cette semaine</p>`;
   for (const b of [...BUREAUX, "Non rattaché"]) {
     const B = A.filter((a) => bureauOf(a.cid) === b).sort((x, y) => (x.echeance || "").localeCompare(y.echeance || ""));
@@ -178,7 +190,7 @@ export function vActions() {
 }
 const ligneDe = (id) => `tr[data-act="${CSS.escape(id)}"]`;
 /** Écrit une action là où la personne a le droit de l'écrire. */
-async function ecrireAction(a) {
+export async function ecrireAction(a) {
   if (!canEditFor(a.cid)) throw { code: "permission_denied" };
   const { _self, ...x } = aEnregistrer(a),
     u = _self || uidOf(a.cid),
@@ -312,6 +324,10 @@ function bindSous() {
     };
   });
 }
+const choisirProjet = (x, tr) => {
+  const s = tr.querySelector("[data-aproj]");
+  if (s && s.value) x.projet = s.value;
+};
 export function bindActs() {
   bindSous();
   document.querySelectorAll("[data-awk]").forEach(
@@ -335,6 +351,7 @@ export function bindActs() {
     ["afB", "afB"],
     ["afS", "afS"],
     ["afC", "afC"],
+    ["afP", "afP"],
   ].forEach(([id, k]) => {
     const el = $("#" + id);
     if (el)
@@ -349,11 +366,14 @@ export function bindActs() {
       const t = $("#naT").value.trim(),
         u = $("#naU1").value.trim(),
         to = $("#naM").value.trim();
+      const projet = $("#naPr") ? $("#naPr").value : "";
+      if ($("#naPr") && !projet) return dire("#naMsg", "Choisissez le projet.");
       if (!t) return dire("#naMsg", "Décrivez l'action.");
       if (u && !okUrl(u)) return dire("#naMsg", "Le lien doit commencer par https://");
       if (to && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)) return dire("#naMsg", "Adresse de courriel invalide.");
       const saisie = {
         cid: $("#naC").value,
+        ...(projet ? { projet } : {}),
         week: S.aweek,
         titre: t,
         priorite: $("#naP").value,
@@ -376,6 +396,8 @@ export function bindActs() {
         essai: "#naMsg",
         eclairer: ligneDe(a.id),
         fait: "Action ajoutée",
+        /* Les actions d'un même projet se saisissent souvent à la suite : il reste choisi. */
+        apres: () => (S.naP = projet),
       });
     };
   document.querySelectorAll("tr[data-act]").forEach((tr) => {
@@ -386,6 +408,7 @@ export function bindActs() {
         const x = a();
         x.statut = tr.querySelector("[data-ast]").value;
         x.note = tr.querySelector("[data-anote]").value.trim();
+        choisirProjet(x, tr);
         enregistrer(x);
       };
     const st = tr.querySelector("[data-ast]");
@@ -411,6 +434,10 @@ export function bindActs() {
     if (nx)
       nx.onclick = () => {
         const x = a();
+        choisirProjet(x, tr);
+        /* La copie est une nouvelle action : elle part avec son projet. */
+        if (!x.projet && projetsOuverts().length)
+          return dire(`${ligneDe(x.id)} [data-amsg]`, "Choisissez d'abord le projet.");
         const { week, echeance } = report(x);
         const essai = "report " + x.id;
         const copy = memeEssai(essai, { x, week }, () => ({

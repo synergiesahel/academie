@@ -51,6 +51,8 @@ export function dansParcours(e, grade) {
   if (e.sauf && e.sauf.includes(grade)) return false;
   return e.p === grade || e.p === baseDe(grade) || !!(e.aussi && e.aussi.includes(grade));
 }
+/** Grades qui ouvrent un projet, quel que soit le rôle (même liste dans academie_prive.cree_projet). */
+export const GRADES_PROJET = ["Senior Associate", "Chef de projet", "Responsable de programme"];
 /* ---------- Ressources humaines ---------- */
 export const JOURS = ["lun", "mar", "mer", "jeu", "ven"],
   JLAB = { lun: "Lundi", mar: "Mardi", mer: "Mercredi", jeu: "Jeudi", ven: "Vendredi" };

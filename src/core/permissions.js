@@ -4,6 +4,7 @@
  * page d'accueil, personnes encadrées, droit d'écrire pour une personne.
  * Toutes les règles viennent de config/roles.js : aucune vue ne teste un rôle.
  */
+import { GRADES_PROJET } from "../config/constants.js";
 import {
   CAPACITES_SECTIONS,
   ROLE_PAR_DEFAUT_ADMIN,
@@ -51,10 +52,12 @@ export function teamView(k) {
   const r = ROLE_VIEWS[roleNow()];
   return r === "*" || (r || []).includes(k) || mySections().includes(k);
 }
-/** La personne connectée détient-elle la capacité (par son rôle ou une section) ? */
+const monGrade = () => (S.team.find((x) => x.id === meCid()) || {}).grade;
+/** La personne connectée détient-elle la capacité (par son rôle, son grade ou une section) ? */
 export function peut(cap) {
   if (roleA(roleNow(), cap)) return true;
   if (cap === "documents.valider" && maDelegation()) return true;
+  if (cap === "projets.creer" && GRADES_PROJET.includes(monGrade())) return true;
   return mySections().some((s) => (CAPACITES_SECTIONS[s] || []).includes(cap));
 }
 export function viewAllowed(k) {

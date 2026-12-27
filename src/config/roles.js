@@ -37,6 +37,7 @@ export const ROLES = [
 ];
 export const ROLE_LVL = Object.fromEntries(ROLES.map((r) => [r[0], r[1]]));
 const BASE_VIEWS = [
+  "projets",
   "presence",
   "conges",
   "evaluation",
@@ -96,6 +97,10 @@ const ADMIN = ["Gérante", "Direction", "RH et support"],
 export const CAPACITES = {
   /* Saisir pour toute l'équipe : actions, présence, congés, fiches, évaluations, équipe, paramètres */
   "equipe.ecrire": ADMIN,
+  /* Créer un projet ; certains grades l'ouvrent aussi (GRADES_PROJET, ajouté par peut(), core/permissions.js) */
+  "projets.creer": ["Gérante", "Direction", "Responsable de bureau", "Senior Associate"],
+  /* Modifier ou clore tous les projets, pas seulement les siens */
+  "projets.tenir": DIRIGEANTS,
   /* Contrats, fins de contrat, renouvellements, documents, registre, paie, validations */
   rh: ADMIN,
   /* Recrutement (ouvert aussi par la section du même nom) */

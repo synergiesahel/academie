@@ -1,0 +1,91 @@
+/* ---------- Projets : avancement, qui fait quoi, vue croisée, projet d'une action ---------- */
+.avance {
+  display: inline-block;
+  min-width: 130px;
+  padding-bottom: 6px;
+  background:
+    linear-gradient(var(--orange), var(--orange)) 0 100% / var(--part) 4px no-repeat,
+    linear-gradient(var(--sable), var(--sable)) 0 100% / 100% 4px no-repeat;
+}
+h3.qui {
+  margin: 24px 0 10px;
+}
+h3.qui .small {
+  margin-left: 6px;
+  font-weight: 500;
+}
+.croisee th.num {
+  white-space: normal;
+  vertical-align: bottom;
+}
+.croisee .tard {
+  display: block;
+  font-size: 12px;
+  color: var(--alerte);
+}
+.projet-ligne {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  color: var(--acier);
+}
+.projet-ligne select {
+  /* La largeur vient de la ligne, pas du nom de projet le plus long. */
+  flex: 1 1 0;
+  width: 0;
+  min-width: 90px;
+  max-width: 260px;
+  padding: 3px 6px;
+  font-size: 12.5px;
+}
+@media (min-width: 701px) {
+  /* Vue croisée : colonnes égales, les longs mots des noms de projet se coupent en fin de syllabe. Le tableau ne défile qu'au-delà de la largeur utile. */
+  .croisee table {
+    table-layout: fixed;
+    min-width: calc(142px + var(--projets) * 68px);
+  }
+  .croisee th {
+    font-size: 12px;
+  }
+  .croisee :is(th, td) {
+    padding-inline: 4px;
+    overflow-wrap: anywhere;
+  }
+  .croisee :is(th, td):first-child {
+    width: 14%;
+    min-width: 96px;
+    position: sticky;
+    left: 0;
+    background: var(--bg);
+  }
+  .croisee :is(th, td):last-child {
+    width: 48px;
+  }
+  /* Un tableau par personne ou par projet : mêmes colonnes d'un tableau à l'autre, titres de colonne une seule fois. */
+  .groupe table {
+    table-layout: fixed;
+  }
+  .groupe .c-date {
+    width: 104px;
+  }
+  .groupe .c-etat {
+    width: 170px;
+  }
+  .groupe .c-projet {
+    width: 200px;
+  }
+  .groupe :has(.c-projet) .c-etat {
+    width: 116px;
+  }
+  .groupe td select {
+    width: 100%;
+  }
+  .groupe ~ .groupe thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}

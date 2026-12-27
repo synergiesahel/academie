@@ -13,6 +13,7 @@ export const VIEWS = [
     [
       ["tableau", "Tableau de bord"],
       ["actions", "Actions"],
+      ["projets", "Projets"],
       ["livraison", "Livraison"],
       ["feux", "Feux tricolores"],
       ["qualite", "Contrôle qualité"],
@@ -91,6 +92,7 @@ export const VIEWS = [
 export const PERSO = [
   ["fiche", "Ma fiche"],
   ["actions", "Mes actions"],
+  ["projets", "Projets"],
   ["conges", "Mes congés"],
   ["presence", "Ma présence"],
   ["evaluation", "Mon évaluation"],
@@ -108,7 +110,7 @@ const MODULES = [
   { id: "accueil", vues: "accueil", charger: () => import("../modules/accueil/index.js") },
   {
     id: "quotidien",
-    vues: "tableau actions presence conges",
+    vues: "tableau actions projets presence conges",
     charger: () => import("../modules/quotidien/index.js"),
   },
   {
@@ -156,6 +158,7 @@ export const CHEMINS = {
   accueil: "accueil",
   tableau: "tableau-de-bord",
   actions: "actions",
+  projets: "projets",
   presence: "presence",
   conges: "conges",
   livraison: "performance/livraison",
@@ -229,6 +232,7 @@ export function groupOf(v) {
  * Champ de l'état S lu par chaque rubrique. */
 export const SELECTION = {
   fiche: "sel",
+  projets: "projSel",
   contrats: "csel",
   renouvellement: "rnPers",
   livraison: "lsel",

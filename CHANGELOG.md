@@ -1,5 +1,14 @@
 # Journal des modifications
 
+## Projets : chaque action dans son projet (à paraître)
+
+- Nouvelle rubrique « Projets », pour tous. Quatre sous-pages : par projet, par consultant, vue croisée (consultants en lignes, projets en colonnes) et nouveau projet. Un clic sur un projet montre qui fait quoi, un clic sur un consultant montre ses projets.
+- Un projet a un nom, un partenaire ou client, un responsable, une échéance et un état, ouvert ou clos. Seuls le nom et le responsable sont demandés.
+- Créent un projet : Gérante, Direction, Responsable de bureau, Senior Associate, et les grades Senior Associate, Chef de projet et Responsable de programme. Le modifient et le closent : son responsable, la personne qui l'a créé et la direction générale.
+- Actions : le projet se choisit dans « Nouvelle action » et sur chaque ligne, avec un filtre par projet. Dès qu'un projet est ouvert, une nouvelle action en demande un. Les anciennes actions sans projet restent lisibles et modifiables, et se rattachent depuis « Sans projet ».
+- Le responsable d'un projet lit toutes les actions du projet, même celles des personnes qu'il n'encadre pas. Les autres droits de lecture ne changent pas.
+- Mise en service, dans cet ordre : la migration `supabase/migrations/20261229090000_projets.sql`, puis le site, puis les projets et le rattachement des actions. Retour arrière : `supabase/retour_arriere/20261229_projets.sql`.
+
 ## Contrats : le type se choisit (à paraître)
 
 - Une fiche contractuelle vide s'ouvre sur « choisir », et l'enregistrement demande le type. Elle proposait d'office un contrat de prestation de services, ce qui changeait le document de paie.
