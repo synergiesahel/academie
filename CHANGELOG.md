@@ -4,6 +4,18 @@
 
 - Une fiche contractuelle vide s'ouvre sur « choisir », et l'enregistrement demande le type. Elle proposait d'office un contrat de prestation de services, ce qui changeait le document de paie.
 
+## Contrats et avenants : la soumission à la validation (à paraître)
+
+- Un contrat ou un avenant numéroté entre de nouveau dans la file de validation. La base refusait son bloc signature, dont la mise en page avait changé dans l'interface seulement.
+- Par délégation, le bloc suit le texte que la base recompose. Aucun changement de la base ni des droits.
+- Un test compare désormais les blocs de l'interface aux règles écrites dans la migration.
+
+## Contrats et avenants : modèles suspendus (à paraître)
+
+- « Produire » n'édite plus de contrat ni d'avenant : un message renvoie au modèle validé par la direction. Les fiches contractuelles, les échéances, les renouvellements et la paie ne changent pas.
+- Lettres de fin de contrat, certificats et attestations restent disponibles.
+- Pour rétablir les modèles : vider `MODELES_SUSPENDUS` dans `src/modules/documents/generation.js`.
+
 ## Recrutement : cas de problem solving modifiables en ligne (à paraître)
 
 - La gérante, la direction et RH et support lisent, ajoutent, corrigent et retirent les cas depuis la rubrique Recrutement. Un tableau se colle depuis un tableur.

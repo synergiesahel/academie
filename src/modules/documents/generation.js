@@ -144,7 +144,7 @@ sup{font-size:.62em;line-height:0;vertical-align:.55em}
 .signer img.sg{display:block;height:19mm;width:auto;max-width:100%;object-fit:contain;object-position:left bottom;margin:0 0 1.5mm}
 .signer .pd{margin-bottom:1.5mm}
 img.sg{display:block;height:80px;margin:6px 0}.pd{display:block;font-style:italic;color:${GRIS};margin-bottom:4px}
-.signatures{break-inside:avoid}table.sig{width:100%;margin-top:6mm;border-collapse:collapse;break-inside:avoid}table.sig td{width:50%;vertical-align:top;padding-right:6mm;line-height:1.45}table.sig .zone{display:flex;flex-direction:column;justify-content:flex-end;height:22mm}table.sig .zone .pd{margin:1mm 0 0}table.sig img.sg{height:17mm;width:auto;max-width:100%;object-fit:contain;object-position:left bottom;margin:1mm 0 0}
+.signatures{break-inside:avoid}table.sig{width:100%;margin-top:6mm;border-collapse:collapse;break-inside:avoid}table.sig td{width:50%;vertical-align:top;padding-right:6mm;line-height:1.45}table.sig .zone,table.sig td>span:not([class]){display:flex;flex-direction:column;justify-content:flex-end;height:22mm}table.sig .pd{margin:1mm 0 0}table.sig img.sg{height:17mm;width:auto;max-width:100%;object-fit:contain;object-position:left bottom;margin:1mm 0 0}
 .sl{display:block;width:80%;border-top:.6pt solid ${FILET};margin:1mm 0 1.5mm}
 .droite{text-align:right}.sous-titre{text-align:center;margin:-6mm 0 8mm;color:${GRIS}}
 .small,.mention{font-size:9pt;line-height:1.5;color:${GRIS}}
@@ -339,7 +339,21 @@ function fiche(kind, cid) {
     derniere = (k.historique || []).at(-1);
   return kind === "avenant" && k.decision !== "Renouveler" && derniere ? { ...k, ...derniere, end: derniere.fin } : k;
 }
+/** Modèles suspendus : l'Académie ne les produit plus tant que leur nouvelle version n'est pas validée. Vider la liste les rétablit. */
+export const MODELES_SUSPENDUS = ["contrat", "avenant"];
+/** Message affiché à la place d'un modèle suspendu. */
+export const messageSuspendu = (kind) =>
+  `<h2>${esc(REGT[kind])}</h2><div class="banner info" role="status"><span>Ce modèle est en cours de mise à jour : l'Académie ne le produit pas pour l'instant. Demandez le modèle validé à la direction, puis enregistrez la fiche contractuelle ici comme d'habitude.</span></div>`;
 export function showDoc(kind, cid) {
+  if (MODELES_SUSPENDUS.includes(kind)) {
+    const out = $("#docOut");
+    if (!out) return;
+    S.lastDoc = null;
+    S.docOuvert = null;
+    out.innerHTML = messageSuspendu(kind);
+    out.scrollIntoView();
+    return;
+  }
   const c = S.team.find((t) => t.id === cid) || {};
   produce({ type: kind, cid, nom: c.nom, civ: c.civ }, () => genDoc(kind, cid));
 }
