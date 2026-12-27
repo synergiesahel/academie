@@ -135,6 +135,11 @@ async function saveContract() {
     clauses: g("kClause"),
     riRemis: g("kRI"),
   };
+  if (!k.type) {
+    m.className = "err";
+    m.textContent = "Choisissez le type de contrat.";
+    return;
+  }
   if (!k.start) {
     m.className = "err";
     m.textContent = "Date de début requise.";

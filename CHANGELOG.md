@@ -1,5 +1,9 @@
 # Journal des modifications
 
+## Contrats : le type se choisit (à paraître)
+
+- Une fiche contractuelle vide s'ouvre sur « choisir », et l'enregistrement demande le type. Elle proposait d'office un contrat de prestation de services, ce qui changeait le document de paie.
+
 ## Contrats et avenants : la soumission à la validation (à paraître)
 
 - Un contrat ou un avenant numéroté entre de nouveau dans la file de validation. La base refusait son bloc signature, dont la mise en page avait changé dans l'interface seulement.
