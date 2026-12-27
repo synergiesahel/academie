@@ -6875,7 +6875,256 @@
         "nom": "par-projet",
         "role": "Gérante",
         "url": "/projets",
-        "docs": [],
+        "docs": [
+          {
+            "path": "projets/delta",
+            "data": {
+              "nom": "Étude des filières maraîchères de la capitale",
+              "partenaire": "Coopération fictive",
+              "responsable": "C10",
+              "responsableNom": "Personne Démo",
+              "echeance": "",
+              "statut": "Ouvert",
+              "par": "Hawa Démo",
+              "parUid": "",
+              "createdAt": "2026-12-01T09:00:00Z"
+            }
+          },
+          {
+            "path": "projets/epsilon",
+            "data": {
+              "nom": "Appui aux jeunes entrepreneurs, cohorte 2",
+              "partenaire": "Fonds fictif",
+              "responsable": "C03",
+              "responsableNom": "Personne Démo",
+              "echeance": "",
+              "statut": "Ouvert",
+              "par": "Hawa Démo",
+              "parUid": "",
+              "createdAt": "2026-12-01T09:00:00Z"
+            }
+          },
+          {
+            "path": "projets/zeta",
+            "data": {
+              "nom": "Évaluation finale du programme régional",
+              "partenaire": "Agence fictive",
+              "responsable": "C02",
+              "responsableNom": "Personne Démo",
+              "echeance": "",
+              "statut": "Ouvert",
+              "par": "Hawa Démo",
+              "parUid": "",
+              "createdAt": "2026-12-01T09:00:00Z"
+            }
+          },
+          {
+            "path": "projets/eta",
+            "data": {
+              "nom": "Série animée, saisons 1 et 2",
+              "partenaire": "Programme fictif",
+              "responsable": "C09",
+              "responsableNom": "Personne Démo",
+              "echeance": "",
+              "statut": "Ouvert",
+              "par": "Hawa Démo",
+              "parUid": "",
+              "createdAt": "2026-12-01T09:00:00Z"
+            }
+          },
+          {
+            "path": "actions/z1",
+            "data": {
+              "id": "z1",
+              "cid": "C01",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "En cours",
+              "echeance": "2026-12-25",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "delta"
+            }
+          },
+          {
+            "path": "actions/z2",
+            "data": {
+              "id": "z2",
+              "cid": "C02",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "En cours",
+              "echeance": "2026-12-26",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "epsilon"
+            }
+          },
+          {
+            "path": "actions/z3",
+            "data": {
+              "id": "z3",
+              "cid": "C03",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "Bloqué",
+              "echeance": "2026-12-27",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "zeta"
+            }
+          },
+          {
+            "path": "actions/z4",
+            "data": {
+              "id": "z4",
+              "cid": "C04",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "En cours",
+              "echeance": "2026-12-28",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "eta"
+            }
+          },
+          {
+            "path": "actions/z5",
+            "data": {
+              "id": "z5",
+              "cid": "C05",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "En cours",
+              "echeance": "2026-12-29",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "delta"
+            }
+          },
+          {
+            "path": "actions/z6",
+            "data": {
+              "id": "z6",
+              "cid": "C06",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "Bloqué",
+              "echeance": "2026-12-24",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "epsilon"
+            }
+          },
+          {
+            "path": "actions/z7",
+            "data": {
+              "id": "z7",
+              "cid": "C07",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "En cours",
+              "echeance": "2026-12-25",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "zeta"
+            }
+          },
+          {
+            "path": "actions/z8",
+            "data": {
+              "id": "z8",
+              "cid": "C08",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "En cours",
+              "echeance": "2026-12-26",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "eta"
+            }
+          },
+          {
+            "path": "actions/z9",
+            "data": {
+              "id": "z9",
+              "cid": "C09",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "Bloqué",
+              "echeance": "2026-12-27",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "delta"
+            }
+          },
+          {
+            "path": "actions/z10",
+            "data": {
+              "id": "z10",
+              "cid": "C10",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "En cours",
+              "echeance": "2026-12-28",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "epsilon"
+            }
+          },
+          {
+            "path": "actions/z11",
+            "data": {
+              "id": "z11",
+              "cid": "C11",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "En cours",
+              "echeance": "2026-12-29",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "zeta"
+            }
+          },
+          {
+            "path": "actions/z12",
+            "data": {
+              "id": "z12",
+              "cid": "C12",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "Bloqué",
+              "echeance": "2026-12-24",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "eta"
+            }
+          }
+        ],
         "largeurs": [
           1366,
           1047,
@@ -6889,7 +7138,256 @@
         "nom": "par-consultant",
         "role": "Gérante",
         "url": "/projets",
-        "docs": [],
+        "docs": [
+          {
+            "path": "projets/delta",
+            "data": {
+              "nom": "Étude des filières maraîchères de la capitale",
+              "partenaire": "Coopération fictive",
+              "responsable": "C10",
+              "responsableNom": "Personne Démo",
+              "echeance": "",
+              "statut": "Ouvert",
+              "par": "Hawa Démo",
+              "parUid": "",
+              "createdAt": "2026-12-01T09:00:00Z"
+            }
+          },
+          {
+            "path": "projets/epsilon",
+            "data": {
+              "nom": "Appui aux jeunes entrepreneurs, cohorte 2",
+              "partenaire": "Fonds fictif",
+              "responsable": "C03",
+              "responsableNom": "Personne Démo",
+              "echeance": "",
+              "statut": "Ouvert",
+              "par": "Hawa Démo",
+              "parUid": "",
+              "createdAt": "2026-12-01T09:00:00Z"
+            }
+          },
+          {
+            "path": "projets/zeta",
+            "data": {
+              "nom": "Évaluation finale du programme régional",
+              "partenaire": "Agence fictive",
+              "responsable": "C02",
+              "responsableNom": "Personne Démo",
+              "echeance": "",
+              "statut": "Ouvert",
+              "par": "Hawa Démo",
+              "parUid": "",
+              "createdAt": "2026-12-01T09:00:00Z"
+            }
+          },
+          {
+            "path": "projets/eta",
+            "data": {
+              "nom": "Série animée, saisons 1 et 2",
+              "partenaire": "Programme fictif",
+              "responsable": "C09",
+              "responsableNom": "Personne Démo",
+              "echeance": "",
+              "statut": "Ouvert",
+              "par": "Hawa Démo",
+              "parUid": "",
+              "createdAt": "2026-12-01T09:00:00Z"
+            }
+          },
+          {
+            "path": "actions/z1",
+            "data": {
+              "id": "z1",
+              "cid": "C01",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "En cours",
+              "echeance": "2026-12-25",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "delta"
+            }
+          },
+          {
+            "path": "actions/z2",
+            "data": {
+              "id": "z2",
+              "cid": "C02",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "En cours",
+              "echeance": "2026-12-26",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "epsilon"
+            }
+          },
+          {
+            "path": "actions/z3",
+            "data": {
+              "id": "z3",
+              "cid": "C03",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "Bloqué",
+              "echeance": "2026-12-27",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "zeta"
+            }
+          },
+          {
+            "path": "actions/z4",
+            "data": {
+              "id": "z4",
+              "cid": "C04",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "En cours",
+              "echeance": "2026-12-28",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "eta"
+            }
+          },
+          {
+            "path": "actions/z5",
+            "data": {
+              "id": "z5",
+              "cid": "C05",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "En cours",
+              "echeance": "2026-12-29",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "delta"
+            }
+          },
+          {
+            "path": "actions/z6",
+            "data": {
+              "id": "z6",
+              "cid": "C06",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "Bloqué",
+              "echeance": "2026-12-24",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "epsilon"
+            }
+          },
+          {
+            "path": "actions/z7",
+            "data": {
+              "id": "z7",
+              "cid": "C07",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "En cours",
+              "echeance": "2026-12-25",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "zeta"
+            }
+          },
+          {
+            "path": "actions/z8",
+            "data": {
+              "id": "z8",
+              "cid": "C08",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "En cours",
+              "echeance": "2026-12-26",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "eta"
+            }
+          },
+          {
+            "path": "actions/z9",
+            "data": {
+              "id": "z9",
+              "cid": "C09",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "Bloqué",
+              "echeance": "2026-12-27",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "delta"
+            }
+          },
+          {
+            "path": "actions/z10",
+            "data": {
+              "id": "z10",
+              "cid": "C10",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "En cours",
+              "echeance": "2026-12-28",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "epsilon"
+            }
+          },
+          {
+            "path": "actions/z11",
+            "data": {
+              "id": "z11",
+              "cid": "C11",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "En cours",
+              "echeance": "2026-12-29",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "zeta"
+            }
+          },
+          {
+            "path": "actions/z12",
+            "data": {
+              "id": "z12",
+              "cid": "C12",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "Bloqué",
+              "echeance": "2026-12-24",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "eta"
+            }
+          }
+        ],
         "largeurs": [
           1366,
           1047,
@@ -6908,7 +7406,256 @@
         "nom": "vue-croisee",
         "role": "Gérante",
         "url": "/projets",
-        "docs": [],
+        "docs": [
+          {
+            "path": "projets/delta",
+            "data": {
+              "nom": "Étude des filières maraîchères de la capitale",
+              "partenaire": "Coopération fictive",
+              "responsable": "C10",
+              "responsableNom": "Personne Démo",
+              "echeance": "",
+              "statut": "Ouvert",
+              "par": "Hawa Démo",
+              "parUid": "",
+              "createdAt": "2026-12-01T09:00:00Z"
+            }
+          },
+          {
+            "path": "projets/epsilon",
+            "data": {
+              "nom": "Appui aux jeunes entrepreneurs, cohorte 2",
+              "partenaire": "Fonds fictif",
+              "responsable": "C03",
+              "responsableNom": "Personne Démo",
+              "echeance": "",
+              "statut": "Ouvert",
+              "par": "Hawa Démo",
+              "parUid": "",
+              "createdAt": "2026-12-01T09:00:00Z"
+            }
+          },
+          {
+            "path": "projets/zeta",
+            "data": {
+              "nom": "Évaluation finale du programme régional",
+              "partenaire": "Agence fictive",
+              "responsable": "C02",
+              "responsableNom": "Personne Démo",
+              "echeance": "",
+              "statut": "Ouvert",
+              "par": "Hawa Démo",
+              "parUid": "",
+              "createdAt": "2026-12-01T09:00:00Z"
+            }
+          },
+          {
+            "path": "projets/eta",
+            "data": {
+              "nom": "Série animée, saisons 1 et 2",
+              "partenaire": "Programme fictif",
+              "responsable": "C09",
+              "responsableNom": "Personne Démo",
+              "echeance": "",
+              "statut": "Ouvert",
+              "par": "Hawa Démo",
+              "parUid": "",
+              "createdAt": "2026-12-01T09:00:00Z"
+            }
+          },
+          {
+            "path": "actions/z1",
+            "data": {
+              "id": "z1",
+              "cid": "C01",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "En cours",
+              "echeance": "2026-12-25",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "delta"
+            }
+          },
+          {
+            "path": "actions/z2",
+            "data": {
+              "id": "z2",
+              "cid": "C02",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "En cours",
+              "echeance": "2026-12-26",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "epsilon"
+            }
+          },
+          {
+            "path": "actions/z3",
+            "data": {
+              "id": "z3",
+              "cid": "C03",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "Bloqué",
+              "echeance": "2026-12-27",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "zeta"
+            }
+          },
+          {
+            "path": "actions/z4",
+            "data": {
+              "id": "z4",
+              "cid": "C04",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "En cours",
+              "echeance": "2026-12-28",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "eta"
+            }
+          },
+          {
+            "path": "actions/z5",
+            "data": {
+              "id": "z5",
+              "cid": "C05",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "En cours",
+              "echeance": "2026-12-29",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "delta"
+            }
+          },
+          {
+            "path": "actions/z6",
+            "data": {
+              "id": "z6",
+              "cid": "C06",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "Bloqué",
+              "echeance": "2026-12-24",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "epsilon"
+            }
+          },
+          {
+            "path": "actions/z7",
+            "data": {
+              "id": "z7",
+              "cid": "C07",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "En cours",
+              "echeance": "2026-12-25",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "zeta"
+            }
+          },
+          {
+            "path": "actions/z8",
+            "data": {
+              "id": "z8",
+              "cid": "C08",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "En cours",
+              "echeance": "2026-12-26",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "eta"
+            }
+          },
+          {
+            "path": "actions/z9",
+            "data": {
+              "id": "z9",
+              "cid": "C09",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "Bloqué",
+              "echeance": "2026-12-27",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "delta"
+            }
+          },
+          {
+            "path": "actions/z10",
+            "data": {
+              "id": "z10",
+              "cid": "C10",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "En cours",
+              "echeance": "2026-12-28",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "epsilon"
+            }
+          },
+          {
+            "path": "actions/z11",
+            "data": {
+              "id": "z11",
+              "cid": "C11",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "En cours",
+              "echeance": "2026-12-29",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "zeta"
+            }
+          },
+          {
+            "path": "actions/z12",
+            "data": {
+              "id": "z12",
+              "cid": "C12",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "Bloqué",
+              "echeance": "2026-12-24",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "eta"
+            }
+          }
+        ],
         "largeurs": [
           1366,
           1047,
@@ -6960,7 +7707,256 @@
         "nom": "un-consultant",
         "role": "Gérante",
         "url": "/projets?de=C05",
-        "docs": [],
+        "docs": [
+          {
+            "path": "projets/delta",
+            "data": {
+              "nom": "Étude des filières maraîchères de la capitale",
+              "partenaire": "Coopération fictive",
+              "responsable": "C10",
+              "responsableNom": "Personne Démo",
+              "echeance": "",
+              "statut": "Ouvert",
+              "par": "Hawa Démo",
+              "parUid": "",
+              "createdAt": "2026-12-01T09:00:00Z"
+            }
+          },
+          {
+            "path": "projets/epsilon",
+            "data": {
+              "nom": "Appui aux jeunes entrepreneurs, cohorte 2",
+              "partenaire": "Fonds fictif",
+              "responsable": "C03",
+              "responsableNom": "Personne Démo",
+              "echeance": "",
+              "statut": "Ouvert",
+              "par": "Hawa Démo",
+              "parUid": "",
+              "createdAt": "2026-12-01T09:00:00Z"
+            }
+          },
+          {
+            "path": "projets/zeta",
+            "data": {
+              "nom": "Évaluation finale du programme régional",
+              "partenaire": "Agence fictive",
+              "responsable": "C02",
+              "responsableNom": "Personne Démo",
+              "echeance": "",
+              "statut": "Ouvert",
+              "par": "Hawa Démo",
+              "parUid": "",
+              "createdAt": "2026-12-01T09:00:00Z"
+            }
+          },
+          {
+            "path": "projets/eta",
+            "data": {
+              "nom": "Série animée, saisons 1 et 2",
+              "partenaire": "Programme fictif",
+              "responsable": "C09",
+              "responsableNom": "Personne Démo",
+              "echeance": "",
+              "statut": "Ouvert",
+              "par": "Hawa Démo",
+              "parUid": "",
+              "createdAt": "2026-12-01T09:00:00Z"
+            }
+          },
+          {
+            "path": "actions/z1",
+            "data": {
+              "id": "z1",
+              "cid": "C01",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "En cours",
+              "echeance": "2026-12-25",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "delta"
+            }
+          },
+          {
+            "path": "actions/z2",
+            "data": {
+              "id": "z2",
+              "cid": "C02",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "En cours",
+              "echeance": "2026-12-26",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "epsilon"
+            }
+          },
+          {
+            "path": "actions/z3",
+            "data": {
+              "id": "z3",
+              "cid": "C03",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "Bloqué",
+              "echeance": "2026-12-27",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "zeta"
+            }
+          },
+          {
+            "path": "actions/z4",
+            "data": {
+              "id": "z4",
+              "cid": "C04",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "En cours",
+              "echeance": "2026-12-28",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "eta"
+            }
+          },
+          {
+            "path": "actions/z5",
+            "data": {
+              "id": "z5",
+              "cid": "C05",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "En cours",
+              "echeance": "2026-12-29",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "delta"
+            }
+          },
+          {
+            "path": "actions/z6",
+            "data": {
+              "id": "z6",
+              "cid": "C06",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "Bloqué",
+              "echeance": "2026-12-24",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "epsilon"
+            }
+          },
+          {
+            "path": "actions/z7",
+            "data": {
+              "id": "z7",
+              "cid": "C07",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "En cours",
+              "echeance": "2026-12-25",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "zeta"
+            }
+          },
+          {
+            "path": "actions/z8",
+            "data": {
+              "id": "z8",
+              "cid": "C08",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "En cours",
+              "echeance": "2026-12-26",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "eta"
+            }
+          },
+          {
+            "path": "actions/z9",
+            "data": {
+              "id": "z9",
+              "cid": "C09",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "Bloqué",
+              "echeance": "2026-12-27",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "delta"
+            }
+          },
+          {
+            "path": "actions/z10",
+            "data": {
+              "id": "z10",
+              "cid": "C10",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "En cours",
+              "echeance": "2026-12-28",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "epsilon"
+            }
+          },
+          {
+            "path": "actions/z11",
+            "data": {
+              "id": "z11",
+              "cid": "C11",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "En cours",
+              "echeance": "2026-12-29",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "zeta"
+            }
+          },
+          {
+            "path": "actions/z12",
+            "data": {
+              "id": "z12",
+              "cid": "C12",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "Bloqué",
+              "echeance": "2026-12-24",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "eta"
+            }
+          }
+        ],
         "largeurs": [
           1366,
           1047,
@@ -7067,7 +8063,256 @@
         "nom": "actions-liste",
         "role": "Gérante",
         "url": "/actions",
-        "docs": [],
+        "docs": [
+          {
+            "path": "projets/delta",
+            "data": {
+              "nom": "Étude des filières maraîchères de la capitale",
+              "partenaire": "Coopération fictive",
+              "responsable": "C10",
+              "responsableNom": "Personne Démo",
+              "echeance": "",
+              "statut": "Ouvert",
+              "par": "Hawa Démo",
+              "parUid": "",
+              "createdAt": "2026-12-01T09:00:00Z"
+            }
+          },
+          {
+            "path": "projets/epsilon",
+            "data": {
+              "nom": "Appui aux jeunes entrepreneurs, cohorte 2",
+              "partenaire": "Fonds fictif",
+              "responsable": "C03",
+              "responsableNom": "Personne Démo",
+              "echeance": "",
+              "statut": "Ouvert",
+              "par": "Hawa Démo",
+              "parUid": "",
+              "createdAt": "2026-12-01T09:00:00Z"
+            }
+          },
+          {
+            "path": "projets/zeta",
+            "data": {
+              "nom": "Évaluation finale du programme régional",
+              "partenaire": "Agence fictive",
+              "responsable": "C02",
+              "responsableNom": "Personne Démo",
+              "echeance": "",
+              "statut": "Ouvert",
+              "par": "Hawa Démo",
+              "parUid": "",
+              "createdAt": "2026-12-01T09:00:00Z"
+            }
+          },
+          {
+            "path": "projets/eta",
+            "data": {
+              "nom": "Série animée, saisons 1 et 2",
+              "partenaire": "Programme fictif",
+              "responsable": "C09",
+              "responsableNom": "Personne Démo",
+              "echeance": "",
+              "statut": "Ouvert",
+              "par": "Hawa Démo",
+              "parUid": "",
+              "createdAt": "2026-12-01T09:00:00Z"
+            }
+          },
+          {
+            "path": "actions/z1",
+            "data": {
+              "id": "z1",
+              "cid": "C01",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "En cours",
+              "echeance": "2026-12-25",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "delta"
+            }
+          },
+          {
+            "path": "actions/z2",
+            "data": {
+              "id": "z2",
+              "cid": "C02",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "En cours",
+              "echeance": "2026-12-26",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "epsilon"
+            }
+          },
+          {
+            "path": "actions/z3",
+            "data": {
+              "id": "z3",
+              "cid": "C03",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "Bloqué",
+              "echeance": "2026-12-27",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "zeta"
+            }
+          },
+          {
+            "path": "actions/z4",
+            "data": {
+              "id": "z4",
+              "cid": "C04",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "En cours",
+              "echeance": "2026-12-28",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "eta"
+            }
+          },
+          {
+            "path": "actions/z5",
+            "data": {
+              "id": "z5",
+              "cid": "C05",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "En cours",
+              "echeance": "2026-12-29",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "delta"
+            }
+          },
+          {
+            "path": "actions/z6",
+            "data": {
+              "id": "z6",
+              "cid": "C06",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "Bloqué",
+              "echeance": "2026-12-24",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "epsilon"
+            }
+          },
+          {
+            "path": "actions/z7",
+            "data": {
+              "id": "z7",
+              "cid": "C07",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "En cours",
+              "echeance": "2026-12-25",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "zeta"
+            }
+          },
+          {
+            "path": "actions/z8",
+            "data": {
+              "id": "z8",
+              "cid": "C08",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "En cours",
+              "echeance": "2026-12-26",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "eta"
+            }
+          },
+          {
+            "path": "actions/z9",
+            "data": {
+              "id": "z9",
+              "cid": "C09",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "Bloqué",
+              "echeance": "2026-12-27",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "delta"
+            }
+          },
+          {
+            "path": "actions/z10",
+            "data": {
+              "id": "z10",
+              "cid": "C10",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "En cours",
+              "echeance": "2026-12-28",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "epsilon"
+            }
+          },
+          {
+            "path": "actions/z11",
+            "data": {
+              "id": "z11",
+              "cid": "C11",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "En cours",
+              "echeance": "2026-12-29",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "zeta"
+            }
+          },
+          {
+            "path": "actions/z12",
+            "data": {
+              "id": "z12",
+              "cid": "C12",
+              "week": "2026-12-21",
+              "titre": "Rassembler les documents reçus",
+              "statut": "Bloqué",
+              "echeance": "2026-12-24",
+              "priorite": "Normale",
+              "liens": [],
+              "note": "",
+              "createdAt": "2026-12-21T08:00:00Z",
+              "projet": "eta"
+            }
+          }
+        ],
         "largeurs": [
           1366,
           1047,
