@@ -1,5 +1,11 @@
 # Journal des modifications
 
+## Contrats et avenants : la soumission à la validation (à paraître)
+
+- Un contrat ou un avenant numéroté entre de nouveau dans la file de validation. La base refusait son bloc signature, dont la mise en page avait changé dans l'interface seulement.
+- Par délégation, le bloc suit le texte que la base recompose. Aucun changement de la base ni des droits.
+- Un test compare désormais les blocs de l'interface aux règles écrites dans la migration.
+
 ## Recrutement : cas de problem solving modifiables en ligne (à paraître)
 
 - La gérante, la direction et RH et support lisent, ajoutent, corrigent et retirent les cas depuis la rubrique Recrutement. Un tableau se colle depuis un tableur.

@@ -6,6 +6,7 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { todayIso } from "../src/core/format.js";
 import {
   aUnBloc,
@@ -87,4 +88,47 @@ test("documents en attente, du plus ancien au plus récent", () => {
     documentsEnAttente().map((e) => e.ref),
     ["SS/RH/2026/001", "SS/RH/2026/002"],
   );
+});
+
+/* Règle de academie_prive.controler_blocs, relue dans la migration : hors image permise, un bloc soumis ou
+   validé par la gérante ne contient que ces balises. */
+const sql = readFileSync(
+  new URL("../supabase/migrations/20261220160000_signature_validation.sql", import.meta.url),
+  "utf8",
+);
+
+test("la base accepte chaque bloc soumis, puis validé par la gérante", () => {
+  const permises = new RegExp(sql.match(/regexp_replace\(t, '(<\/\?\(b\|[^']+)'/)[1], "g");
+  for (const style of ["attestation", "contrat", "lettre"])
+    for (const v of [null, { delegation: false, image: IMG }, { delegation: false, image: null }]) {
+      const bloc = blocSignature(o, style, v)
+        .replace(/<!--.*?-->/g, "")
+        .replace(`<img class="sg" src="${IMG}" alt="Signature">`, "")
+        .replace(permises, "");
+      assert.doesNotMatch(bloc, /<|data:/, `${style}, ${v ? "validé" : "soumis"}`);
+    }
+});
+
+test("par délégation, le bloc est celui que la base recompose", () => {
+  const corps = sql.slice(sql.indexOf("academie_prive.bloc_delegation(p_style text"));
+  const attendu = (style, image) => {
+    const branche = style === "attestation" ? "else" : `when '${style}' then`,
+      debut = corps.indexOf(branche) + branche.length,
+      texte = corps.slice(debut, corps.slice(debut).search(/\n {4}(when|else)|\n {2}end/) + debut);
+    return texte
+      .replace(/coalesce\('(.*?)' \|\| p_img \|\| '(.*?)', '(.*?)'\)/, (_, a, b, vide) =>
+        image ? `'${a}${image}${b}'` : `'${vide}'`,
+      )
+      .replace("academie_prive.echapper(p_nom)", "'Déléguée'")
+      .replace("academie_prive.echapper(p_fonction)", "'Directrice'")
+      .match(/'([^']*)'/g)
+      .map((x) => x.slice(1, -1))
+      .join("");
+  };
+  for (const style of ["attestation", "contrat", "lettre"])
+    for (const image of [null, IMG])
+      assert.equal(
+        blocSignature(o, style, { delegation: true, nom: "Déléguée", fonction: "Directrice", image }),
+        `<!--sig:${style}-->${attendu(style, image)}<!--/sig-->`,
+      );
 });
