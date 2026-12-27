@@ -56,6 +56,7 @@ async function ouvrir(base, depot, sc, largeur) {
   await ctx.route(SB + "/**", (r) => {
     const u = new URL(r.request().url()), m = r.request().method();
     if (u.pathname.endsWith("/rpc/rattacher")) return json(r, sc.role);
+    if (u.pathname.endsWith("/rpc/actions_de_mes_projets")) return json(r, sc.rpc || []);
     if (!u.pathname.endsWith("/rest/v1/docs")) return json(r, {});
     const vise = (u.searchParams.get("path") || "").replace(/^eq\./, "");
     if (m === "GET") {

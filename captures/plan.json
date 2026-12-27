@@ -6866,5 +6866,334 @@
       }
     ],
     "essai": 3
+  },
+  "projets": {
+    "avant": "69a7a13",
+    "apres": "projets/actions-rattachees",
+    "scenarios": [
+      {
+        "nom": "par-projet",
+        "role": "Gérante",
+        "url": "/projets",
+        "docs": [],
+        "largeurs": [
+          1366,
+          1047,
+          390
+        ],
+        "axe": true,
+        "cote": "apres",
+        "entiere": true
+      },
+      {
+        "nom": "par-consultant",
+        "role": "Gérante",
+        "url": "/projets",
+        "docs": [],
+        "largeurs": [
+          1366,
+          1047,
+          390
+        ],
+        "axe": true,
+        "etapes": [
+          {
+            "clic": "#main .subtabs >> text=Par consultant"
+          }
+        ],
+        "cote": "apres",
+        "entiere": true
+      },
+      {
+        "nom": "vue-croisee",
+        "role": "Gérante",
+        "url": "/projets",
+        "docs": [],
+        "largeurs": [
+          1366,
+          1047,
+          390
+        ],
+        "axe": true,
+        "etapes": [
+          {
+            "clic": "#main .subtabs >> text=Vue croisée"
+          }
+        ],
+        "cote": "apres",
+        "entiere": true
+      },
+      {
+        "nom": "nouveau-projet",
+        "role": "Gérante",
+        "url": "/projets",
+        "docs": [],
+        "largeurs": [
+          1366,
+          1047,
+          390
+        ],
+        "axe": true,
+        "etapes": [
+          {
+            "clic": "#main .subtabs >> text=Nouveau projet"
+          }
+        ],
+        "cote": "apres",
+        "entiere": true
+      },
+      {
+        "nom": "un-projet",
+        "role": "Gérante",
+        "url": "/projets?de=alpha",
+        "docs": [],
+        "largeurs": [
+          1366,
+          1047,
+          390
+        ],
+        "axe": true,
+        "cote": "apres",
+        "entiere": true
+      },
+      {
+        "nom": "un-consultant",
+        "role": "Gérante",
+        "url": "/projets?de=C05",
+        "docs": [],
+        "largeurs": [
+          1366,
+          1047,
+          390
+        ],
+        "axe": true,
+        "cote": "apres",
+        "entiere": true
+      },
+      {
+        "nom": "sans-projet",
+        "role": "Gérante",
+        "url": "/projets?de=sans",
+        "docs": [],
+        "largeurs": [
+          1366,
+          1047,
+          390
+        ],
+        "axe": true,
+        "cote": "apres",
+        "entiere": true
+      },
+      {
+        "nom": "responsable-associate",
+        "role": "Associate",
+        "url": "/projets?de=beta",
+        "docs": [],
+        "largeurs": [
+          1366,
+          1047,
+          390
+        ],
+        "axe": true,
+        "cote": "apres",
+        "rpc": [
+          {
+            "id": "aC09x",
+            "cid": "C09",
+            "nom": "Kaltouma Démo",
+            "projet": "beta",
+            "week": "2026-12-21",
+            "titre": "Envoyer la note au partenaire",
+            "statut": "En cours",
+            "echeance": "2026-12-24",
+            "priorite": "Normale",
+            "note": ""
+          },
+          {
+            "id": "aC11x",
+            "cid": "C11",
+            "nom": "Achta Démo",
+            "projet": "beta",
+            "week": "2026-12-21",
+            "titre": "Relire le rapport de mission",
+            "statut": "Terminé",
+            "echeance": "2026-12-23",
+            "priorite": "Normale",
+            "note": ""
+          }
+        ],
+        "entiere": true
+      },
+      {
+        "nom": "associate-par-projet",
+        "role": "Associate",
+        "url": "/projets",
+        "docs": [],
+        "largeurs": [
+          1366,
+          390
+        ],
+        "axe": true,
+        "cote": "apres",
+        "rpc": [
+          {
+            "id": "aC09x",
+            "cid": "C09",
+            "nom": "Kaltouma Démo",
+            "projet": "beta",
+            "week": "2026-12-21",
+            "titre": "Envoyer la note au partenaire",
+            "statut": "En cours",
+            "echeance": "2026-12-24",
+            "priorite": "Normale",
+            "note": ""
+          },
+          {
+            "id": "aC11x",
+            "cid": "C11",
+            "nom": "Achta Démo",
+            "projet": "beta",
+            "week": "2026-12-21",
+            "titre": "Relire le rapport de mission",
+            "statut": "Terminé",
+            "echeance": "2026-12-23",
+            "priorite": "Normale",
+            "note": ""
+          }
+        ],
+        "entiere": true
+      },
+      {
+        "nom": "actions-liste",
+        "role": "Gérante",
+        "url": "/actions",
+        "docs": [],
+        "largeurs": [
+          1366,
+          1047,
+          390
+        ],
+        "axe": true,
+        "entiere": true
+      },
+      {
+        "nom": "actions-nouvelle",
+        "role": "Gérante",
+        "url": "/actions",
+        "docs": [],
+        "largeurs": [
+          1366,
+          1047,
+          390
+        ],
+        "axe": true,
+        "etapes": [
+          {
+            "clic": "#main .subtabs >> text=Nouvelle action"
+          }
+        ],
+        "entiere": true
+      },
+      {
+        "nom": "actions-associate",
+        "role": "Associate",
+        "url": "/actions",
+        "docs": [],
+        "largeurs": [
+          1366,
+          390
+        ],
+        "axe": true,
+        "entiere": true
+      },
+      {
+        "nom": "aide",
+        "role": "Gérante",
+        "url": "/references/mode-d-emploi",
+        "docs": [],
+        "largeurs": [
+          1366,
+          390
+        ],
+        "axe": true,
+        "cote": "apres",
+        "entiere": true
+      },
+      {
+        "nom": "projet-cree",
+        "role": "Gérante",
+        "url": "/projets",
+        "docs": [],
+        "largeurs": [
+          1366,
+          390
+        ],
+        "cote": "apres",
+        "etapes": [
+          {
+            "clic": "#main .subtabs >> text=Nouveau projet"
+          },
+          {
+            "ecrire": [
+              "#pjN",
+              "Projet Delta"
+            ]
+          },
+          {
+            "choisir": [
+              "#pjR",
+              "C06"
+            ]
+          },
+          {
+            "clic": "#pjOk"
+          }
+        ]
+      },
+      {
+        "nom": "action-sans-projet-refusee",
+        "role": "Associate",
+        "url": "/actions",
+        "docs": [],
+        "largeurs": [
+          1366,
+          390
+        ],
+        "cote": "apres",
+        "etapes": [
+          {
+            "clic": "#main .subtabs >> text=Nouvelle action"
+          },
+          {
+            "ecrire": [
+              "#naT",
+              "Préparer la note"
+            ]
+          },
+          {
+            "clic": "#naAdd"
+          }
+        ]
+      },
+      {
+        "nom": "action-rattachee",
+        "role": "Gérante",
+        "url": "/projets?de=sans",
+        "docs": [],
+        "largeurs": [
+          1366,
+          390
+        ],
+        "cote": "apres",
+        "etapes": [
+          {
+            "choisir": [
+              "[data-prat]",
+              "alpha"
+            ]
+          }
+        ]
+      }
+    ]
   }
 }
