@@ -76,9 +76,14 @@ export function contenuSignature(o, v, style) {
     nom = deleg ? v.nom : o.representant,
     fonction = deleg ? v.fonction : o.qualite,
     mention = deleg ? `<span class="pd">${MENTION}</span>` : "";
-  if (style === "contrat")
-    /* Zone de signature de hauteur fixe, la même que celle de l'autre partie : les deux lignes de signature s'alignent. */
-    return `Pour le Cabinet<br><i>« Lu et approuvé »</i><span class="zone">${mention}${img}</span><span class="sl"></span><b>${esc(nom)}</b><br>${esc(fonction)}`;
+  if (style === "contrat") {
+    /* Par délégation, la base compare le bloc au caractère près (academie_prive.bloc_delegation). */
+    if (deleg)
+      return `Pour le Cabinet<br><br><i>« Lu et approuvé »</i><br>${mention}<br>${img || "<br><br>"}<span class="sl"></span><b>${esc(nom)}</b><br>${esc(fonction)}`;
+    /* Zone de signature de hauteur fixe, la même que celle de l'autre partie : les deux lignes de signature
+       s'alignent. Sans classe : la base n'admet que « pd » et « sl » dans un bloc (docShell met la zone en page). */
+    return `Pour le Cabinet<br><i>« Lu et approuvé »</i><span>${img}</span><span class="sl"></span><b>${esc(nom)}</b><br>${esc(fonction)}`;
+  }
   if (style === "lettre")
     return `${mention ? `${mention}<br>` : ""}${img ? `${img}<br>` : ""}${esc(nom)}<br>${esc(fonction)}${deleg ? "" : `, ${esc(o.nom)}`}`;
   /* Attestations, certificats et bulletins : la raison sociale figure déjà dans le texte et le cachet. */
