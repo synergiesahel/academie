@@ -1,0 +1,503 @@
+[
+ {
+  "nom": "action-rattachee-1366-apres.png",
+  "role": "Gérante",
+  "adresse": "/projets?de=sans",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "action-rattachee-390-apres.png",
+  "role": "Gérante",
+  "adresse": "/projets?de=sans",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "action-sans-projet-refusee-1366-apres.png",
+  "role": "Associate",
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "action-sans-projet-refusee-390-apres.png",
+  "role": "Associate",
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "actions-associate-1366-apres.png",
+  "role": "Associate",
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "actions-associate-1366-avant.png",
+  "role": "Associate",
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "actions-associate-390-apres.png",
+  "role": "Associate",
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "actions-associate-390-avant.png",
+  "role": "Associate",
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "actions-liste-1047-apres.png",
+  "role": "Gérante",
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [
+   "tw cartes 725/699",
+   "tw cartes 704/699",
+   "tw cartes 722/699",
+   "tw cartes 713/699",
+   "tw cartes 723/699",
+   "tw cartes 722/699"
+  ],
+  "vus": {},
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "actions-liste-1047-avant.png",
+  "role": "Gérante",
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "actions-liste-1366-apres.png",
+  "role": "Gérante",
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "actions-liste-1366-avant.png",
+  "role": "Gérante",
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "actions-liste-390-apres.png",
+  "role": "Gérante",
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "actions-liste-390-avant.png",
+  "role": "Gérante",
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "actions-nouvelle-1047-apres.png",
+  "role": "Gérante",
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "actions-nouvelle-1047-avant.png",
+  "role": "Gérante",
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "actions-nouvelle-1366-apres.png",
+  "role": "Gérante",
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "actions-nouvelle-1366-avant.png",
+  "role": "Gérante",
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "actions-nouvelle-390-apres.png",
+  "role": "Gérante",
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "actions-nouvelle-390-avant.png",
+  "role": "Gérante",
+  "adresse": "/actions",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "aide-1366-apres.png",
+  "role": "Gérante",
+  "adresse": "/references/mode-d-emploi",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "aide-390-apres.png",
+  "role": "Gérante",
+  "adresse": "/references/mode-d-emploi",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "associate-par-projet-1366-apres.png",
+  "role": "Associate",
+  "adresse": "/projets",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "associate-par-projet-390-apres.png",
+  "role": "Associate",
+  "adresse": "/projets",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "nouveau-projet-1047-apres.png",
+  "role": "Gérante",
+  "adresse": "/projets",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "nouveau-projet-1366-apres.png",
+  "role": "Gérante",
+  "adresse": "/projets",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "nouveau-projet-390-apres.png",
+  "role": "Gérante",
+  "adresse": "/projets",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "par-consultant-1047-apres.png",
+  "role": "Gérante",
+  "adresse": "/projets",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "par-consultant-1366-apres.png",
+  "role": "Gérante",
+  "adresse": "/projets",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "par-consultant-390-apres.png",
+  "role": "Gérante",
+  "adresse": "/projets",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "par-projet-1047-apres.png",
+  "role": "Gérante",
+  "adresse": "/projets",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "par-projet-1366-apres.png",
+  "role": "Gérante",
+  "adresse": "/projets",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "par-projet-390-apres.png",
+  "role": "Gérante",
+  "adresse": "/projets",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "projet-cree-1366-apres.png",
+  "role": "Gérante",
+  "adresse": "/projets",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "projet-cree-390-apres.png",
+  "role": "Gérante",
+  "adresse": "/projets",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "erreurs": []
+ },
+ {
+  "nom": "responsable-associate-1047-apres.png",
+  "role": "Associate",
+  "adresse": "/projets?de=beta",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "responsable-associate-1366-apres.png",
+  "role": "Associate",
+  "adresse": "/projets?de=beta",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "responsable-associate-390-apres.png",
+  "role": "Associate",
+  "adresse": "/projets?de=beta",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "sans-projet-1047-apres.png",
+  "role": "Gérante",
+  "adresse": "/projets?de=sans",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "sans-projet-1366-apres.png",
+  "role": "Gérante",
+  "adresse": "/projets?de=sans",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "sans-projet-390-apres.png",
+  "role": "Gérante",
+  "adresse": "/projets?de=sans",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "un-consultant-1047-apres.png",
+  "role": "Gérante",
+  "adresse": "/projets?de=C05",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "un-consultant-1366-apres.png",
+  "role": "Gérante",
+  "adresse": "/projets?de=C05",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "un-consultant-390-apres.png",
+  "role": "Gérante",
+  "adresse": "/projets?de=C05",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "un-projet-1047-apres.png",
+  "role": "Gérante",
+  "adresse": "/projets?de=alpha",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "un-projet-1366-apres.png",
+  "role": "Gérante",
+  "adresse": "/projets?de=alpha",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "un-projet-390-apres.png",
+  "role": "Gérante",
+  "adresse": "/projets?de=alpha",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "vue-croisee-1047-apres.png",
+  "role": "Gérante",
+  "adresse": "/projets",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "vue-croisee-1366-apres.png",
+  "role": "Gérante",
+  "adresse": "/projets",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "sansIntitule": [],
+  "erreurs": []
+ },
+ {
+  "nom": "vue-croisee-390-apres.png",
+  "role": "Gérante",
+  "adresse": "/projets",
+  "debordementPage": 0,
+  "tableauxQuiDefilent": [],
+  "vus": {},
+  "sansIntitule": [],
+  "erreurs": []
+ }
+]
