@@ -339,7 +339,21 @@ function fiche(kind, cid) {
     derniere = (k.historique || []).at(-1);
   return kind === "avenant" && k.decision !== "Renouveler" && derniere ? { ...k, ...derniere, end: derniere.fin } : k;
 }
+/** Modèles suspendus : l'Académie ne les produit plus tant que leur nouvelle version n'est pas validée. Vider la liste les rétablit. */
+export const MODELES_SUSPENDUS = ["contrat", "avenant"];
+/** Message affiché à la place d'un modèle suspendu. */
+export const messageSuspendu = (kind) =>
+  `<h2>${esc(REGT[kind])}</h2><div class="banner info" role="status"><span>Ce modèle est en cours de mise à jour : l'Académie ne le produit pas pour l'instant. Demandez le modèle validé à la direction, puis enregistrez la fiche contractuelle ici comme d'habitude.</span></div>`;
 export function showDoc(kind, cid) {
+  if (MODELES_SUSPENDUS.includes(kind)) {
+    const out = $("#docOut");
+    if (!out) return;
+    S.lastDoc = null;
+    S.docOuvert = null;
+    out.innerHTML = messageSuspendu(kind);
+    out.scrollIntoView();
+    return;
+  }
   const c = S.team.find((t) => t.id === cid) || {};
   produce({ type: kind, cid, nom: c.nom, civ: c.civ }, () => genDoc(kind, cid));
 }
