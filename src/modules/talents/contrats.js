@@ -54,7 +54,7 @@ export function vContrats() {
     fige = (v) => (decide || (!mien && !v) ? "" : "disabled"),
     paie = decide ? "" : "disabled";
   h += `<h2>Fiche contractuelle : ${esc(c.nom)}</h2>${decide ? "" : `<div class="banner info">${mien ? "Votre propre contrat se lit ici ; la gérante ou la direction le modifie." : "Vous préparez la fiche. La rémunération, les livrables payables et tout changement de type ou de dates reviennent à la gérante ou à la direction."}</div>`}<div class="panel"><dl class="diag">
-   <dt>Type de contrat</dt><dd><select id="kType" ${fige(k.type)}>${CTYPES.map((t) => `<option value="${t}" ${k.type === t ? "selected" : ""}>${ctLabel(t)}</option>`).join("")}</select></dd>
+   <dt>Type de contrat</dt><dd><select id="kType" ${fige(k.type)}>${k.type ? "" : '<option value="">choisir</option>'}${CTYPES.map((t) => `<option value="${t}" ${k.type === t ? "selected" : ""}>${ctLabel(t)}</option>`).join("")}</select></dd>
    <dt>Intitulé du poste</dt><dd>${f("kPoste", k.poste || c.grade)}</dd>
    <dt>Début</dt><dd>${f("kStart", k.start, "date", fige(k.start))}</dd><dt>Fin</dt><dd>${f("kEnd", k.end, "date", fige(k.end || k.type))} <span class="small muted">vide pour un CDI</span></dd>
    <dt>Période d'essai (jours)</dt><dd>${f("kEssai", k.essai, "number", 'min="0"')}</dd>

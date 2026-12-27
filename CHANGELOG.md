@@ -1,5 +1,9 @@
 # Journal des modifications
 
+## Contrats : le type se choisit (à paraître)
+
+- Une fiche contractuelle vide s'ouvre sur « choisir », et l'enregistrement demande le type. Elle proposait d'office un contrat de prestation de services, ce qui changeait le document de paie.
+
 ## Recrutement : cas de problem solving modifiables en ligne (à paraître)
 
 - La gérante, la direction et RH et support lisent, ajoutent, corrigent et retirent les cas depuis la rubrique Recrutement. Un tableau se colle depuis un tableur.
