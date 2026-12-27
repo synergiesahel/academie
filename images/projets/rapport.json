@@ -468,9 +468,7 @@
   "role": "Gérante",
   "adresse": "/projets",
   "debordementPage": 0,
-  "tableauxQuiDefilent": [
-   "tw cartes croisee 907/699"
-  ],
+  "tableauxQuiDefilent": [],
   "vus": {},
   "sansIntitule": [],
   "erreurs": []
