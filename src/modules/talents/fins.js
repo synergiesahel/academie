@@ -19,7 +19,7 @@ const CHECK = [
   "Fiche de capitalisation remise",
   "Matériel restitué",
   "Accès aux outils et comptes fermés",
-  "Documents et données du cabinet restitués",
+  "Documents et données de Synergie Sahel restitués",
   "Solde de tout compte établi",
   "Certificat de travail remis",
 ];

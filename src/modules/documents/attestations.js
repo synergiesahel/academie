@@ -62,7 +62,7 @@ export function vAttest() {
     f = (id, v, type = "text", extra = "") => `<input id="${id}" type="${type}" value="${esc(v ?? "")}" ${extra}>`;
   let h = head(
     "Documents",
-    "Contrats de consultant, avenants, lettres, attestations, certificats et recommandations, au format officiel du cabinet. Chaque document produit est numéroté et inscrit au registre de la personne concernée.",
+    "Contrats de consultant, avenants, lettres, attestations, certificats et recommandations, au format officiel de Synergie Sahel. Chaque document produit est numéroté et inscrit au registre de la personne concernée.",
     `<a class="btn ghost" href="${pathOf("registre")}" data-go="registre">Registre</a>`,
   );
   if (KTYPES.some((x) => x[0] === a.type)) {

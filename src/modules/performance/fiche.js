@@ -152,7 +152,7 @@ export function vFiche() {
      <tr><td>Documents numérotés</td><td>${docs}</td><td style="text-align:right"><button type="button" class="btn ghost" data-jump="registre||" aria-label="Ouvrir le registre">Ouvrir</button></td></tr>
     ${ligneEval(c.id)}</tbody></table></div>`;
   }
-  h += `<h2 data-onglet="Performance">Performance</h2><div class="grid2"><div><h2>Indicateurs comparés</h2><div class="tw"><table><thead><tr><th>Indicateur</th><th class="num">Consultant</th><th class="num">Grade</th><th class="num">Cabinet</th><th>Feu</th></tr></thead><tbody>
+  h += `<h2 data-onglet="Performance">Performance</h2><div class="grid2"><div><h2>Indicateurs comparés</h2><div class="tw"><table><thead><tr><th>Indicateur</th><th class="num">Consultant</th><th class="num">Grade</th><th class="num">Synergie Sahel</th><th>Feu</th></tr></thead><tbody>
    ${[
      ["Achèvement", "ach", pct, "ach", false],
      ["Ponctualité", "ponc", pct, "pon", false],

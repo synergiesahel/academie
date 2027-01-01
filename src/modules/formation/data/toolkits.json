@@ -4,9 +4,9 @@
   "track": "Associate",
   "mois": 1,
   "h": 8,
-  "t": "Le métier de consultant et les standards du cabinet",
-  "obj": "Comprendre le cycle d'une mission et appliquer dès le premier jour les règles de qualité, de confidentialité et de protection du cabinet.",
-  "cont": "Cycle d'une mission : cadrage, collecte, analyse, synthèse, restitution, capitalisation. L'associate possède une partie de l'analyse de bout en bout et rend compte chaque jour. Règles non négociables : aucun chiffre sans source, aucune donnée personnelle hors des outils du cabinet, consentement éclairé en enquête, signalement de tout soupçon d'exploitation ou d'abus sexuels. Le consultant distingue toujours ce qu'il sait de ce qu'il suppose.",
+  "t": "Le métier de consultant et les standards de Synergie Sahel",
+  "obj": "Comprendre le cycle d'une mission et appliquer dès le premier jour les règles de qualité, de confidentialité et de protection de Synergie Sahel.",
+  "cont": "Cycle d'une mission : cadrage, collecte, analyse, synthèse, restitution, capitalisation. L'associate possède une partie de l'analyse de bout en bout et rend compte chaque jour. Règles non négociables : aucun chiffre sans source, aucune donnée personnelle hors des outils de Synergie Sahel, consentement éclairé en enquête, signalement de tout soupçon d'exploitation ou d'abus sexuels. Le consultant distingue toujours ce qu'il sait de ce qu'il suppose.",
   "outils": "T35 Charte d'équipe ; T20 Registre RAID (lecture)",
   "exo": "Relire le dossier d'une mission en cours et repérer les risques de protection et de confidentialité à chaque étape.",
   "liv": "Engagement signé et fiche de risques EAS de la mission étudiée.",
@@ -15,10 +15,10 @@
   "n2": "Liste incomplète, mesures génériques sans responsable.",
   "n1": "Risques majeurs oubliés (mineurs, signalement) ou procédure de signalement inconnue.",
   "err": "Risques génériques recopiés d'un modèle ; confusion entre confidentialité et anonymisation des données.",
-  "ref": "Code de conduite du cabinet ; cours PSEA UNICEF et UN Partner Portal.",
+  "ref": "Code de conduite de Synergie Sahel ; cours PSEA UNICEF et UN Partner Portal.",
   "form": "Commun : N° 1, 2, 3, 6, 11",
   "cas": "Cas fictif : une enquête ménages au Ouaddaï prévoit des entretiens avec des adolescentes dans un camp. Repérer les risques d'exploitation, d'abus et de rupture de confidentialité à chaque étape (recrutement des enquêteurs, consentement, entretien, stockage, restitution) et proposer les mesures.",
-  "der": "8h30 Retour sur les formations en ligne du mois et quiz ; 9h00 Apport : Cycle d'une mission et règles de protection ; 10h15 Démonstration commentée sur un exemple du cabinet ; 11h00 Cas pratique de l'atelier en binômes ; 13h00 Pause ; 14h00 Application à une mission réelle (exercice) ; 16h00 Revue croisée et feedback des pairs ; 16h45 Engagements, livrable et échéance",
+  "der": "8h30 Retour sur les formations en ligne du mois et quiz ; 9h00 Apport : Cycle d'une mission et règles de protection ; 10h15 Démonstration commentée sur un exemple de Synergie Sahel ; 11h00 Cas pratique de l'atelier en binômes ; 13h00 Pause ; 14h00 Application à une mission réelle (exercice) ; 16h00 Revue croisée et feedback des pairs ; 16h45 Engagements, livrable et échéance",
   "qs": "1. Que faites-vous si un enquêteur vous rapporte un soupçon d'abus par un collègue ? 2. Quelle différence entre confidentialité et anonymisation ? 3. Qui donne le consentement pour un enquêté mineur ?"
  },
  "A02": {
@@ -40,7 +40,7 @@
   "ref": "Anthropic Academy, AI Fluency: Framework & Foundations.",
   "form": "Commun : N° 15, 16, 20",
   "cas": "Cas fictif : un client demande une revue de 40 rapports en trois jours. Concevoir la consigne, faire produire une synthèse par l'IA, puis retrouver les erreurs que le formateur a glissées dans les sources (chiffre modifié, citation inventée, date fausse).",
-  "der": "8h30 Retour sur les formations en ligne du mois et quiz ; 9h00 Apport : Consigne structurée et vérification des sorties de l'IA ; 10h15 Démonstration commentée sur un exemple du cabinet ; 11h00 Cas pratique de l'atelier en binômes ; 13h00 Pause ; 14h00 Application à une mission réelle (exercice) ; 16h00 Revue croisée et feedback des pairs ; 16h45 Engagements, livrable et échéance",
+  "der": "8h30 Retour sur les formations en ligne du mois et quiz ; 9h00 Apport : Consigne structurée et vérification des sorties de l'IA ; 10h15 Démonstration commentée sur un exemple de Synergie Sahel ; 11h00 Cas pratique de l'atelier en binômes ; 13h00 Pause ; 14h00 Application à une mission réelle (exercice) ; 16h00 Revue croisée et feedback des pairs ; 16h45 Engagements, livrable et échéance",
   "qs": "1. Quelles données ne doivent jamais être saisies dans un outil d'IA public ? 2. Comment vérifier une citation proposée par l'IA ? 3. Quels sont les cinq éléments d'une consigne structurée ?"
  },
  "A03": {
@@ -62,7 +62,7 @@
   "ref": "Conn et McLean, Bulletproof Problem Solving, 2018 (étape 1) ; Rasiel, The McKinsey Way, 1999.",
   "form": "N° 28",
   "cas": "Cas fictif : des TDR demandent « d'étudier la filière arachide au Mandoul ». Reformuler en question clé, critères de succès et périmètre, puis conduire la validation avec le client, rôle tenu par un senior associate qui change d'avis en cours d'échange.",
-  "der": "8h30 Retour sur les formations en ligne du mois et quiz ; 9h00 Apport : Fiche de définition du problème ; 10h15 Démonstration commentée sur un exemple du cabinet ; 11h00 Cas pratique de l'atelier en binômes ; 13h00 Pause ; 14h00 Application à une mission réelle (exercice) ; 16h00 Revue croisée et feedback des pairs ; 16h45 Engagements, livrable et échéance",
+  "der": "8h30 Retour sur les formations en ligne du mois et quiz ; 9h00 Apport : Fiche de définition du problème ; 10h15 Démonstration commentée sur un exemple de Synergie Sahel ; 11h00 Cas pratique de l'atelier en binômes ; 13h00 Pause ; 14h00 Application à une mission réelle (exercice) ; 16h00 Revue croisée et feedback des pairs ; 16h45 Engagements, livrable et échéance",
   "qs": "1. Pourquoi une question clé doit-elle porter sur une décision ? 2. Qui fixe les critères de succès ? 3. Que faire quand deux commanditaires ont des attentes différentes ?"
  },
  "A04": {
@@ -84,7 +84,7 @@
   "ref": "Minto, The Pyramid Principle, 1987 ; Conn et McLean, 2018 (étapes 2 et 3).",
   "form": "N° 29",
   "cas": "Cas fictif : « pourquoi 4 agri-preneurs incubés sur 10 n'accèdent-ils pas au crédit ? » (proportion inventée pour l'exercice). Construire l'arbre de questions, le transformer en arbre d'hypothèses, puis élaguer avec la matrice impact et effort.",
-  "der": "8h30 Retour sur les formations en ligne du mois et quiz ; 9h00 Apport : Arbres MECE, hypothèses et priorisation ; 10h15 Démonstration commentée sur un exemple du cabinet ; 11h00 Cas pratique de l'atelier en binômes ; 13h00 Pause ; 14h00 Application à une mission réelle (exercice) ; 16h00 Revue croisée et feedback des pairs ; 16h45 Engagements, livrable et échéance",
+  "der": "8h30 Retour sur les formations en ligne du mois et quiz ; 9h00 Apport : Arbres MECE, hypothèses et priorisation ; 10h15 Démonstration commentée sur un exemple de Synergie Sahel ; 11h00 Cas pratique de l'atelier en binômes ; 13h00 Pause ; 14h00 Application à une mission réelle (exercice) ; 16h00 Revue croisée et feedback des pairs ; 16h45 Engagements, livrable et échéance",
   "qs": "1. Donnez un exemple de découpage qui n'est pas MECE et corrigez-le. 2. Qu'est-ce qui rend une hypothèse réfutable ? 3. Pourquoi écrire une réponse dès le premier jour ?"
  },
  "A05": {
@@ -106,7 +106,7 @@
   "ref": "Conn et McLean, 2018 (étape 4) ; Rasiel, 1999.",
   "form": "N° 43, 46",
   "cas": "Cas fictif : à partir de l'arbre du module A04, bâtir le plan de travail, puis conduire deux entretiens simulés (un responsable d'institution de microfinance, un producteur) joués par les formateurs, et rédiger les synthèses le jour même.",
-  "der": "8h30 Retour sur les formations en ligne du mois et quiz ; 9h00 Apport : Plan de travail par hypothèse et entretiens ; 10h15 Démonstration commentée sur un exemple du cabinet ; 11h00 Cas pratique de l'atelier en binômes ; 13h00 Pause ; 14h00 Application à une mission réelle (exercice) ; 16h00 Revue croisée et feedback des pairs ; 16h45 Engagements, livrable et échéance",
+  "der": "8h30 Retour sur les formations en ligne du mois et quiz ; 9h00 Apport : Plan de travail par hypothèse et entretiens ; 10h15 Démonstration commentée sur un exemple de Synergie Sahel ; 11h00 Cas pratique de l'atelier en binômes ; 13h00 Pause ; 14h00 Application à une mission réelle (exercice) ; 16h00 Revue croisée et feedback des pairs ; 16h45 Engagements, livrable et échéance",
   "qs": "1. Pourquoi dessiner le produit final avant l'analyse ? 2. Comment obtenir un chiffre d'un interlocuteur réticent ? 3. Quelles sont les trois parties d'une synthèse d'entretien ?"
  },
  "A06": {
@@ -116,7 +116,7 @@
   "h": 8,
   "t": "Analyse quantitative et modélisation",
   "obj": "Produire des chiffres fiables, traçables et vérifiés, dans un modèle qu'un autre consultant peut reprendre.",
-  "cont": "Règle des 80/20 : isoler le petit nombre de causes qui explique l'essentiel de l'effet. Analyses de base : décomposition, segmentation, comparaison à une référence, tendance, écart à la cible. Estimation par ordre de grandeur avant tout calcul, puis vérification de vraisemblance du résultat. Standards Excel du cabinet : hypothèses dans des cellules jaunes et sourcées, aucune valeur en dur dans les formules, une ligne de contrôle par tableau, un onglet des sources. Toute donnée est relue par un pair avant usage.",
+  "cont": "Règle des 80/20 : isoler le petit nombre de causes qui explique l'essentiel de l'effet. Analyses de base : décomposition, segmentation, comparaison à une référence, tendance, écart à la cible. Estimation par ordre de grandeur avant tout calcul, puis vérification de vraisemblance du résultat. Standards Excel de Synergie Sahel : hypothèses dans des cellules jaunes et sourcées, aucune valeur en dur dans les formules, une ligne de contrôle par tableau, un onglet des sources. Toute donnée est relue par un pair avant usage.",
   "outils": "T09 Analyse 80/20 ; T10 Estimation par ordres de grandeur ; T11 Vérification de vraisemblance ; T22 Analyse de sensibilité (initiation)",
   "exo": "Construire un modèle paramétré sur une question réelle (coût par bénéficiaire, taille d'un marché) et le faire relire.",
   "liv": "Modèle Excel paramétré avec onglet des sources et contrôles.",
@@ -125,10 +125,10 @@
   "n2": "Valeurs en dur, contrôles absents.",
   "n1": "Résultat faux non détecté ou modèle illisible pour un tiers.",
   "err": "Formules contenant des constantes ; unités mélangées ; résultat jamais confronté à un ordre de grandeur.",
-  "ref": "Rasiel, 1999 (règle des 80/20) ; standards internes du cabinet.",
+  "ref": "Rasiel, 1999 (règle des 80/20) ; standards internes de Synergie Sahel.",
   "form": "N° 57",
   "cas": "Cas fictif : jeu de 300 bénéficiaires simulés. Estimer d'abord le coût par bénéficiaire par ordre de grandeur, puis le calculer dans un modèle paramétré ; trouver les trois erreurs cachées dans le fichier (unité, doublon, constante en dur).",
-  "der": "8h30 Retour sur les formations en ligne du mois et quiz ; 9h00 Apport : Analyses de base, ordres de grandeur et standards Excel ; 10h15 Démonstration commentée sur un exemple du cabinet ; 11h00 Cas pratique de l'atelier en binômes ; 13h00 Pause ; 14h00 Application à une mission réelle (exercice) ; 16h00 Revue croisée et feedback des pairs ; 16h45 Engagements, livrable et échéance",
+  "der": "8h30 Retour sur les formations en ligne du mois et quiz ; 9h00 Apport : Analyses de base, ordres de grandeur et standards Excel ; 10h15 Démonstration commentée sur un exemple de Synergie Sahel ; 11h00 Cas pratique de l'atelier en binômes ; 13h00 Pause ; 14h00 Application à une mission réelle (exercice) ; 16h00 Revue croisée et feedback des pairs ; 16h45 Engagements, livrable et échéance",
   "qs": "1. Comment repérer qu'un résultat est invraisemblable ? 2. Pourquoi interdire les constantes dans les formules ? 3. Qu'apporte une analyse 80/20 au client ?"
  },
  "A07": {
@@ -150,7 +150,7 @@
   "ref": "KoboToolbox Academy ; NRC, responsabilité des données.",
   "form": "N° 64, 10",
   "cas": "Cas fictif : convertir un questionnaire papier de deux pages sur l'accès à l'eau en XLSForm, le tester, puis analyser un jeu simulé où un enquêteur invente des réponses (durées d'entretien anormales, réponses identiques).",
-  "der": "8h30 Retour sur les formations en ligne du mois et quiz ; 9h00 Apport : Du plan d'analyse au formulaire et au contrôle qualité ; 10h15 Démonstration commentée sur un exemple du cabinet ; 11h00 Cas pratique de l'atelier en binômes ; 13h00 Pause ; 14h00 Application à une mission réelle (exercice) ; 16h00 Revue croisée et feedback des pairs ; 16h45 Engagements, livrable et échéance",
+  "der": "8h30 Retour sur les formations en ligne du mois et quiz ; 9h00 Apport : Du plan d'analyse au formulaire et au contrôle qualité ; 10h15 Démonstration commentée sur un exemple de Synergie Sahel ; 11h00 Cas pratique de l'atelier en binômes ; 13h00 Pause ; 14h00 Application à une mission réelle (exercice) ; 16h00 Revue croisée et feedback des pairs ; 16h45 Engagements, livrable et échéance",
   "qs": "1. Quels indicateurs suivre chaque jour pendant la collecte ? 2. Quelle part de contre-enquêtes prévoir et pourquoi ? 3. Comment pseudonymiser une base avant analyse ?"
  },
  "A08": {
@@ -172,7 +172,7 @@
   "ref": "Minto, 1987 ; Rasiel, 1999.",
   "form": "N° 30, 32",
   "cas": "Cas fictif : vingt diapositives d'analyses brutes sur l'emploi des jeunes. Écrire la réponse en une phrase, construire la pyramide, puis la maquette fantôme de dix pages ; test de lecture des seuls titres par un pair.",
-  "der": "8h30 Retour sur les formations en ligne du mois et quiz ; 9h00 Apport : Pyramide, SCQA et maquette fantôme ; 10h15 Démonstration commentée sur un exemple du cabinet ; 11h00 Cas pratique de l'atelier en binômes ; 13h00 Pause ; 14h00 Application à une mission réelle (exercice) ; 16h00 Revue croisée et feedback des pairs ; 16h45 Engagements, livrable et échéance",
+  "der": "8h30 Retour sur les formations en ligne du mois et quiz ; 9h00 Apport : Pyramide, SCQA et maquette fantôme ; 10h15 Démonstration commentée sur un exemple de Synergie Sahel ; 11h00 Cas pratique de l'atelier en binômes ; 13h00 Pause ; 14h00 Application à une mission réelle (exercice) ; 16h00 Revue croisée et feedback des pairs ; 16h45 Engagements, livrable et échéance",
   "qs": "1. Quelle est la différence entre un résumé et une synthèse ? 2. Que place-t-on dans la complication d'un SCQA ? 3. Pourquoi écrire la maquette avant la fin des analyses ?"
  },
  "A09": {
@@ -184,7 +184,7 @@
   "obj": "Produire des diapositives qu'un décideur comprend en trente secondes.",
   "cont": "Un titre-message par page : une phrase complète qui énonce la conclusion, en deux lignes au plus. Une idée par page. Le graphique découle de la comparaison à montrer : composantes, classement, évolution, distribution, corrélation. Sources, unités et périodes en bas de page. Mise en forme : alignements, hiérarchie typographique, couleur réservée au message. Relecture : chiffres contre le modèle, cohérence entre pages, langue.",
   "outils": "T14 Titre-message ; T15 Choix du graphique ; T26 Revue qualité en trois passes",
-  "exo": "Refaire dix diapositives d'un rapport du cabinet, puis les faire relire par un senior associate.",
+  "exo": "Refaire dix diapositives d'un rapport de Synergie Sahel, puis les faire relire par un senior associate.",
   "liv": "Dix diapositives avant et après, avec la grille de relecture.",
   "n4": "Chaque titre est une conclusion vérifiable ; graphique adapté à la comparaison ; aucune erreur de chiffre ni de source.",
   "n3": "Diapositives claires ; un graphique perfectible.",
@@ -194,7 +194,7 @@
   "ref": "Zelazny, Say It With Charts, 1985 ; Minto, 1987.",
   "form": "N° 33, 31",
   "cas": "Cas fictif : cinq diapositives fautives (titres-thèmes, secteurs à dix parts, chiffres sans source, deux idées par page). Les refaire en temps limité, puis vote des pairs sur la clarté.",
-  "der": "8h30 Retour sur les formations en ligne du mois et quiz ; 9h00 Apport : Titre-message, choix du graphique et relecture ; 10h15 Démonstration commentée sur un exemple du cabinet ; 11h00 Cas pratique de l'atelier en binômes ; 13h00 Pause ; 14h00 Application à une mission réelle (exercice) ; 16h00 Revue croisée et feedback des pairs ; 16h45 Engagements, livrable et échéance",
+  "der": "8h30 Retour sur les formations en ligne du mois et quiz ; 9h00 Apport : Titre-message, choix du graphique et relecture ; 10h15 Démonstration commentée sur un exemple de Synergie Sahel ; 11h00 Cas pratique de l'atelier en binômes ; 13h00 Pause ; 14h00 Application à une mission réelle (exercice) ; 16h00 Revue croisée et feedback des pairs ; 16h45 Engagements, livrable et échéance",
   "qs": "1. Quel graphique pour montrer un classement ? 2. Que doit contenir le bas de page d'une diapositive chiffrée ? 3. Comment vérifier qu'un titre est bien un message ?"
  },
  "A10": {
@@ -228,7 +228,7 @@
   "obj": "Concevoir une intervention à partir des besoins réels des usagers et en expliciter la logique de résultats.",
   "cont": "Entretiens d'empathie et observation sur le terrain, synthèse en besoins et points de blocage. Idéation, prototypes simples testés auprès des usagers. Théorie du changement : chemin causal de l'activité à l'impact, hypothèse explicite à chaque maillon, risques. Cadre logique et indicateurs mesurables avec leurs sources de vérification. Le lien avec le suivi-évaluation se fait dès la conception.",
   "outils": "T16 Théorie du changement ; T17 Cadre logique ; guide de terrain IDEO.org (catalogue N° 37)",
-  "exo": "Mener trois entretiens d'usagers sur un projet du cabinet (Hub Jeune, accompagnement d'entrepreneurs) et en tirer une théorie du changement.",
+  "exo": "Mener trois entretiens d'usagers sur un projet de Synergie Sahel (Hub Jeune, accompagnement d'entrepreneurs) et en tirer une théorie du changement.",
   "liv": "Trois synthèses d'entretien, un prototype, la théorie du changement et son cadre logique.",
   "n4": "Chaque maillon porte une hypothèse testable et un indicateur ; le prototype a été testé.",
   "n3": "Théorie du changement cohérente ; un indicateur peu mesurable.",
@@ -238,7 +238,7 @@
   "ref": "IDEO.org, The Field Guide to Human-Centered Design ; MOOC AFD Campus.",
   "form": "N° 36",
   "cas": "Cas fictif : un programme de formation de femmes maraîchères à Am-Timan connaît un fort taux d'abandon. Entretiens d'empathie en jeu de rôle, redéfinition du besoin, prototype d'une nouvelle formule, puis théorie du changement et cadre logique.",
-  "der": "8h30 Retour sur les formations en ligne du mois et quiz ; 9h00 Apport : Empathie, prototype et théorie du changement ; 10h15 Démonstration commentée sur un exemple du cabinet ; 11h00 Cas pratique de l'atelier en binômes ; 13h00 Pause ; 14h00 Application à une mission réelle (exercice) ; 16h00 Revue croisée et feedback des pairs ; 16h45 Engagements, livrable et échéance",
+  "der": "8h30 Retour sur les formations en ligne du mois et quiz ; 9h00 Apport : Empathie, prototype et théorie du changement ; 10h15 Démonstration commentée sur un exemple de Synergie Sahel ; 11h00 Cas pratique de l'atelier en binômes ; 13h00 Pause ; 14h00 Application à une mission réelle (exercice) ; 16h00 Revue croisée et feedback des pairs ; 16h45 Engagements, livrable et échéance",
   "qs": "1. Quelle différence entre une activité et un résultat ? 2. Comment tester un prototype à faible coût ? 3. Où placer les hypothèses dans une théorie du changement ?"
  },
  "A12": {
@@ -249,7 +249,7 @@
   "t": "Offre technique et soutenance",
   "obj": "Contribuer à une offre gagnante et défendre un dossier complet devant la direction.",
   "cont": "Lecture des TDR : attentes explicites et implicites, critères d'évaluation et leur pondération. Compréhension du mandat reformulée dans les mots du client. Méthodologie qui répond question par question, plan de travail, répartition des jours, budget paramétré par unité. Conformité : pièces administratives, sauvegardes environnementales et sociales, éthique. Soutenance : le consultant présente un dossier de l'année (problème, analyses, recommandations, leçons).",
-  "outils": "T07 Plan de travail ; T05 Matrice de priorisation ; gabarit d'offre du cabinet",
+  "outils": "T07 Plan de travail ; T05 Matrice de priorisation ; gabarit d'offre de Synergie Sahel",
   "exo": "Rédiger la section méthodologique et le budget d'un appel d'offres ouvert.",
   "liv": "Section méthodologique, budget paramétré et soutenance devant la direction.",
   "n4": "Chaque critère d'évaluation des TDR trouve sa réponse ; le budget est cohérent avec le plan de travail.",
@@ -257,7 +257,7 @@
   "n2": "Méthodologie générique ; incohérences de jours.",
   "n1": "Critères majeurs non traités ou pièces manquantes.",
   "err": "Méthodologie générique recopiée ; jours-personnes sans rapport avec le plan de travail.",
-  "ref": "MOOC AFD Campus, Connaître et convaincre les financeurs ; standards d'offre du cabinet.",
+  "ref": "MOOC AFD Campus, Connaître et convaincre les financeurs ; standards d'offre de Synergie Sahel.",
   "form": "N° 44, 48",
   "cas": "Cas fictif : appel d'offres d'évaluation à mi-parcours. Analyser la grille de notation des TDR, construire la méthodologie et le budget, puis les défendre devant un jury interne qui note avec la grille du bailleur.",
   "der": "8h30 Retour sur les formations en ligne et quiz ; 9h00 Apport : Lecture des TDR, méthodologie et budget ; 10h15 Cas pratique de l'atelier en binômes ; 12h30 Pause ; 13h30 Application à une mission réelle ; 15h00 Revue croisée, engagements et livrable",
@@ -270,7 +270,7 @@
   "h": 8,
   "t": "Prendre en charge une priorité de livraison",
   "obj": "Dès le premier mois, porter un résultat réel, chiffré et daté, et monter l'équipe qui va le livrer.",
-  "cont": "La délivrologie part d'un constat simple : les stratégies échouent moins par manque d'idées que par manque de suivi. Le senior associate reçoit une priorité réelle (un résultat attendu d'une mission en cours ou une priorité interne du cabinet) et en devient responsable devant la direction. Il la formule en une phrase : quel résultat, pour qui, combien, pour quand. Il identifie le responsable unique côté client, l'indicateur principal et les données déjà disponibles. Il monte l'équipe de livraison avec une charte courte et des rythmes fixés dès la première semaine. Il est aussi le référent protection de la mission : code de conduite diffusé, canal de signalement connu de tous.",
+  "cont": "La délivrologie part d'un constat simple : les stratégies échouent moins par manque d'idées que par manque de suivi. Le senior associate reçoit une priorité réelle (un résultat attendu d'une mission en cours ou une priorité interne de Synergie Sahel) et en devient responsable devant la direction. Il la formule en une phrase : quel résultat, pour qui, combien, pour quand. Il identifie le responsable unique côté client, l'indicateur principal et les données déjà disponibles. Il monte l'équipe de livraison avec une charte courte et des rythmes fixés dès la première semaine. Il est aussi le référent protection de la mission : code de conduite diffusé, canal de signalement connu de tous.",
   "outils": "T38 Fiche priorité de livraison ; T35 Charte d'équipe ; T18 Matrice pouvoir/intérêt",
   "exo": "Sur votre priorité de livraison : remplir la fiche priorité avec le responsable côté client, puis lancer l'équipe et sa charte avant la fin du mois.",
   "liv": "Fiche priorité validée par écrit par le client ou la direction ; charte de l'équipe de livraison ; procédure de signalement de la mission.",
@@ -455,7 +455,7 @@
   "n2": "Délégation floue.",
   "n1": "Pas de routine de terrain.",
   "err": "Déléguer sans dire jusqu'où ; recevoir les données en fin de mission ; passer son temps sur ce qui marche déjà.",
-  "ref": "Pratiques d'encadrement d'enquêtes de terrain du cabinet ; OpenClassrooms, Gérez votre temps efficacement.",
+  "ref": "Pratiques d'encadrement d'enquêtes de terrain de Synergie Sahel ; OpenClassrooms, Gérez votre temps efficacement.",
   "form": "N° 40",
   "cas": "Exercice d'entraînement : briefing du matin pour une équipe de 12 enquêteurs, avec une consigne de sécurité nouvelle. Puis, sur votre priorité : matrice de délégation et routine quotidienne.",
   "der": "8h30 Point de livraison : trajectoires en 5 minutes ; 9h00 Apport court : Délégation, routine quotidienne et sécurité sur le terrain ; 9h30 Application à sa propre priorité ; 11h30 Engagements de livraison",
@@ -489,12 +489,12 @@
   "mois": 11,
   "h": 8,
   "t": "Apprendre et rendre la livraison durable",
-  "obj": "Tirer les leçons de la priorité et laisser au client des routines qu'il tient sans le cabinet.",
-  "cont": "La revue après action compare le prévu et le réalisé, cherche les raisons de l'écart sans chercher de coupable et en tire ce qu'il faut refaire et changer. La délivrologie vise une culture de livraison qui dure : le client doit pouvoir tenir seul ses routines, sa trajectoire et ses revues. Le senior associate prépare ce transfert : outils simplifiés, responsables formés, calendrier des revues adopté par le client. Le dispositif de suivi-évaluation du client intègre la trajectoire et ses indicateurs avancés. La fiche de capitalisation verse au cabinet ce qui pourra resservir.",
+  "obj": "Tirer les leçons de la priorité et laisser au client des routines qu'il tient sans Synergie Sahel.",
+  "cont": "La revue après action compare le prévu et le réalisé, cherche les raisons de l'écart sans chercher de coupable et en tire ce qu'il faut refaire et changer. La délivrologie vise une culture de livraison qui dure : le client doit pouvoir tenir seul ses routines, sa trajectoire et ses revues. Le senior associate prépare ce transfert : outils simplifiés, responsables formés, calendrier des revues adopté par le client. Le dispositif de suivi-évaluation du client intègre la trajectoire et ses indicateurs avancés. La fiche de capitalisation verse à la base de Synergie Sahel ce qui pourra resservir.",
   "outils": "T31 Revue après action ; T34 Rétrospective ; T37 Fiche de capitalisation",
   "exo": "Sur votre priorité de livraison : animer la revue après action et produire le plan de transfert des routines au client.",
   "liv": "Compte rendu de revue après action, plan de transfert des routines et fiche de capitalisation.",
-  "n4": "Leçons précises et actionnables ; le client a désigné qui tient chaque routine ; la fiche est versée à la base du cabinet.",
+  "n4": "Leçons précises et actionnables ; le client a désigné qui tient chaque routine ; la fiche est versée à la base de Synergie Sahel.",
   "n3": "Leçons utiles ; transfert prévu sans responsables désignés.",
   "n2": "Leçons générales, sans action.",
   "n1": "Aucune revue ni transfert.",

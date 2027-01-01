@@ -45,7 +45,7 @@ const STAGES = {
   },
   dir: {
     t: "Entretien final avec la direction",
-    d: "Adéquation au cabinet, projet professionnel, conditions de l'offre.",
+    d: "Adéquation à Synergie Sahel, projet professionnel, conditions de l'offre.",
   },
   ref: {
     t: "Vérification des références",
