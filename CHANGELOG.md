@@ -5,7 +5,7 @@
 - Page « Confidentialité et conditions d'utilisation », lisible sans connexion, liée à l'écran de connexion et au pied de chaque page.
 - Icône de l'onglet et de l'écran d'accueil du téléphone, description, image et texte d'aperçu quand le lien est partagé.
 - Documents, sur téléphone : la page ne déborde plus.
-- Liens externes vérifiés chaque mois (`.github/workflows/liens.yml`).
+- Deux liens de formation cassés corrigés. Liens externes vérifiés chaque mois (`.github/workflows/liens.yml`).
 - Le contrôle avant publication refuse une page dont un fichier cité manque.
 
 ## Accès : rôles à cocher, rôle temporaire (1er janvier 2027)

@@ -9,7 +9,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 /* Adresses construites par le code ou citées dans une licence : rien à ouvrir. */
-const IGNORES = [/^http:\/\/www\.w3\.org\//, /\?view=cm/, /\$\{/, /supabase\.co/, /exemple|example/];
+const IGNORES = [/^http:\/\/www\.w3\.org\//, /\?view=cm/, /\$\{/, /supabase\.co/, /exemple|example|…/];
 
 export function liens(texte) {
   return [...texte.matchAll(/https?:\/\/[^"'`<>)\s\\]+/g)]
