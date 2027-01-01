@@ -27,6 +27,7 @@ import { poserRubriques, renderNav } from "../ui/nav.js";
 import { intituler } from "../ui/intitules.js";
 import { pageIntrouvable } from "../ui/page-header.js";
 import { annoncerArrivee, marquerArrivee } from "../ui/mouvement.js";
+import { lienRegles } from "../ui/liens-regles.js";
 import { staleChip } from "../ui/stale-chip.js";
 import { paginate } from "../ui/table.js";
 import { sectionize } from "../ui/tabs.js";
@@ -154,7 +155,7 @@ export function render() {
   m.innerHTML =
     bandeau +
     html +
-    `<footer class="foot-sig"><span>Académie  ·  Synergie Sahel</span><b>SYNERGIE SAHEL</b><span>Données au ${fr(sit())}</span></footer>`;
+    `<footer class="foot-sig"><span>Académie  ·  Synergie Sahel</span><b>SYNERGIE SAHEL</b><span>${lienRegles()}</span><span>Données au ${fr(sit())}</span></footer>`;
   if (roleNow()) marquerArrivee(m);
   if (roleNow() && !S.introuvable) suivreAdresse();
   /* Les longs tableaux sont repliés avant toute mesure de la page : sinon le navigateur met en page

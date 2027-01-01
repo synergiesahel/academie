@@ -2,6 +2,7 @@
  * Contrôle du dossier dist avant toute publication (production ou recette).
  * Vérifie que la page construite contient ce qu'il faut et rien de plus :
  *  - index.html et 404.html identiques (adresses de rubrique ouvertes directement) ;
+ *  - icône, image de partage et page de confidentialité présentes ;
  *  - chemins des fichiers conformes à la base attendue (« / » ou « /academie-recette/ ») ;
  *  - adresse Supabase identique à celle du fichier .env du mode ;
  *  - CNAME présent en production seulement (en recette, il réclamerait le domaine
@@ -49,7 +50,10 @@ const refs = [...index.matchAll(/(?:src|href)="([^"]+)"/g)]
   .map((m) => m[1])
   .filter((u) => !/^(https?:|data:|#)/.test(u));
 if (!refs.length) ko("index.html ne charge aucun fichier");
-for (const u of refs) if (!u.startsWith(base + "assets/") && u !== base) ko(`chemin hors de ${base}assets/ : ${u}`);
+for (const u of refs)
+  if (u !== base && !(u.startsWith(base) && fichiers.includes(u.slice(base.length))))
+    ko(`fichier absent ou hors de ${base} : ${u}`);
+for (const f of ["favicon.ico", "partage.jpg", "confidentialite.html"]) if (!fichiers.includes(f)) ko(`${f} absent`);
 
 const cname = fichiers.includes("CNAME") ? readFileSync(join(dist, "CNAME"), "utf8").trim() : null;
 if (recette && cname !== null) ko("CNAME présent dans la recette");

@@ -1,0 +1,24 @@
+# Liens externes (formations, outils) : contrôle le 2 de chaque mois, à la main, ou quand le contrôle change.
+# Un lien cassé met ce flux en échec ; il ne bloque ni les modifications ni la publication.
+name: Liens
+
+on:
+  schedule:
+    - cron: "17 4 2 * *"
+  workflow_dispatch:
+  push:
+    paths: [scripts/verifier-liens.mjs, .github/workflows/liens.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  liens:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/verifier-liens.mjs

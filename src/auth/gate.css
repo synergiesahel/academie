@@ -183,3 +183,10 @@
   cursor: pointer;
   text-decoration: underline;
 }
+#ssaGate .regles {
+  margin: 20px 0 0;
+  font-size: 13px;
+}
+#ssaGate .regles a {
+  color: inherit;
+}
