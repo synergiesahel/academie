@@ -44,6 +44,16 @@ export const S = {
   candSel: null,
   actions: [],
   aweek: null,
+  /** Projets (collection projets), projet ou personne ouvert dans la rubrique Projets, filtres et formulaire. */
+  projets: [],
+  projSel: "",
+  projTout: false,
+  projEdit: false,
+  /** Actions des projets dont la personne est responsable, lues par la base : null tant qu'elles ne le sont pas. */
+  projLu: null,
+  /** Projet choisi dans la liste des actions (« sans » : sans projet) et dans « Nouvelle action ». */
+  afP: "",
+  naP: "",
   /** Action dont l'ajout de sous-action est ouvert, et élément à reprendre après l'enregistrement. */
   saOuvert: "",
   saFocus: "",

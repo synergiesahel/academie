@@ -109,6 +109,13 @@ export function init() {
       },
       () => {},
     );
+    db.collection("projets").onSnapshot(
+      (s) => {
+        S.projets = s.docs.map((d) => ({ ...d.data(), id: d.id }));
+        rerender();
+      },
+      () => {},
+    );
     db.collection("notes").onSnapshot(
       (s) => {
         const p = {};

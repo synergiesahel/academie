@@ -73,6 +73,7 @@ export function lireAdresse() {
   if (!k || S.moi) return;
   if (de) S[k] = de;
   else if (v === "renouvellement") S.rnPers = null;
+  else if (v === "projets") S.projSel = "";
   if (v === "paie") S.pdraft = null;
   if (!de && S.tabs) delete S.tabs[v];
   S.subJump = !!de && v !== "fiche";

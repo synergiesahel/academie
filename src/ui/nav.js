@@ -111,6 +111,7 @@ function ouvrir(it) {
   document.body.classList.remove("menu-ouvert");
   /* Par le menu, la rubrique s'ouvre sur toute la liste, pas sur la dernière personne choisie. */
   if (it.k === "renouvellement") S.rnPers = null;
+  if (it.k === "projets") S.projSel = "";
   if (!it.perso) {
     /* « Équipe » montre une autre fiche que la sienne, qui est dans « Mon espace ». */
     const autre = it.k === "fiche" && S.sel === me && me ? S.team.find((t) => t.id !== me) : null;

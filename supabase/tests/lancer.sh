@@ -21,6 +21,10 @@ Q -f "$ICI/donnees_fictives.sql" -f "$ICI/personas.sql" -f "$ICI/outils.sql"
 Q -v phase=avant -f "$ICI/test_droits.sql"
 
 for f in "$RACINE"/supabase/migrations/*.sql; do
+  # Relevé des fonctions avant les projets, pour contrôler leur retour arrière.
+  case "$(basename "$f")" in 20270102090000_*)
+    Q -c "create table tests.defs_projets as select p.proname, md5(pg_get_functiondef(p.oid)) h from pg_proc p where p.pronamespace in ('academie_prive'::regnamespace, 'academie'::regnamespace)";;
+  esac
   # Relevé des fonctions avant les rôles temporaires, pour contrôler leur retour arrière.
   case "$(basename "$f")" in 20270101090000_*)
     Q -c "create table tests.defs_roles as select p.proname, md5(pg_get_functiondef(p.oid)) h from pg_proc p where p.pronamespace = 'academie_prive'::regnamespace";;
@@ -50,7 +54,12 @@ Q -f "$ICI/scenarios_bailleurs.sql"
 Q -f "$ICI/scenarios_circuits.sql"
 Q -f "$ICI/scenarios_appuis.sql"
 Q -f "$ICI/scenarios_roles.sql"
+Q -f "$ICI/scenarios_projets.sql"
 Q -f "$ICI/verification.sql"
+
+# Retour arrière des projets : fonctions identiques à celles d'avant.
+Q -1 -f "$RACINE/supabase/retour_arriere/20270102_projets.sql"
+Q -f "$ICI/retour_projets.sql"
 
 # Retour arrière des rôles temporaires : fonctions identiques à celles d'avant.
 Q -1 -f "$RACINE/supabase/retour_arriere/20270101_roles_temporaires.sql"

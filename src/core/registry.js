@@ -46,6 +46,7 @@ export const ORDRE_LIAISONS = {
   rh: 140,
   recrutement: 150,
   actions: 160,
+  projets: 165,
   attestations: 170,
   registre: 180,
   signature: 185,
