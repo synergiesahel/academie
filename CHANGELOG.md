@@ -1,6 +1,6 @@
 # Journal des modifications
 
-## Contrôle de lancement en 20 points (à paraître)
+## Contrôle de lancement en 20 points (1er janvier 2027)
 
 - Page « Confidentialité et conditions d'utilisation », lisible sans connexion, liée à l'écran de connexion et au pied de chaque page.
 - Icône de l'onglet et de l'écran d'accueil du téléphone, description, image et texte d'aperçu quand le lien est partagé.
