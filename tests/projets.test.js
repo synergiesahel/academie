@@ -129,7 +129,7 @@ test("qui crée un projet : quatre rôles, trois grades, et la même liste dans 
     assert.equal(peut("projets.creer"), true, g);
   }
   moi.grade = avant;
-  const sql = lire("supabase/migrations/20261229090000_projets.sql"),
+  const sql = lire("supabase/migrations/20270102090000_projets.sql"),
     regle = sql.slice(
       sql.indexOf("function academie_prive.cree_projet"),
       sql.indexOf("function academie_prive.tient_projet"),

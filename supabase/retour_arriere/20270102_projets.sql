@@ -1,4 +1,4 @@
--- Retour arrière de 20261229090000_projets.sql : contrôle, droits et lecture par projet retirés.
+-- Retour arrière de 20270102090000_projets.sql : contrôle, droits et lecture par projet retirés.
 -- Les projets et le champ « projet » des actions restent en place ; la liste n'est plus lue ni modifiée que par l'administration.
 drop trigger if exists academie_projets on academie.docs;
 drop function if exists academie.actions_de_mes_projets();

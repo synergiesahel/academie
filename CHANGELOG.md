@@ -1,5 +1,14 @@
 # Journal des modifications
 
+## Accès : rôles à cocher, rôle temporaire (à paraître)
+
+- Accès, onglet « Rôles de l'équipe » : une ligne par personne, le rôle et les sections se cochent, puis un seul enregistrement après un rappel des changements.
+- Nouvelle section « Accès et rôles » : la personne qui la reçoit gère les rôles comme la gérante, sans devenir gérante.
+- Nouvelle rubrique « Mon rôle » : chacun demande un rôle plus élevé ou des sections en plus, pour une mission et des dates, 90 jours au plus. Une personne qui gère les accès accorde, ajuste ou refuse. Le rôle habituel revient seul après la date de fin.
+- Personne ne change son propre accès ni ne répond à sa propre demande. Chaque changement est au journal des accès.
+- Un bandeau propose de recharger la page quand le rôle d'une personne change pendant qu'elle travaille.
+- Base : migration `20270101090000_roles_temporaires.sql`, retour arrière `20270101_roles_temporaires.sql`. À appliquer avant la publication de l'interface.
+
 ## Documents : recommandation, modification avant signature, charte du site (à paraître)
 
 - Nouveau document : « Lettre de recommandation ». L'appréciation est obligatoire ; la numérotation et la signature suivent le circuit des autres documents.
@@ -25,7 +34,7 @@
 - Créent un projet : Gérante, Direction, Responsable de bureau, Senior Associate, et les grades Senior Associate, Chef de projet et Responsable de programme. Le modifient et le closent : son responsable, la personne qui l'a créé et la direction générale.
 - Actions : le projet se choisit dans « Nouvelle action » et sur chaque ligne, avec un filtre par projet. Dès qu'un projet est ouvert, une nouvelle action en demande un. Les anciennes actions sans projet restent lisibles et modifiables, et se rattachent depuis « Sans projet ».
 - Le responsable d'un projet lit toutes les actions du projet, même celles des personnes qu'il n'encadre pas. Les autres droits de lecture ne changent pas.
-- Mise en service, dans cet ordre : la migration `supabase/migrations/20261229090000_projets.sql`, puis le site, puis les projets et le rattachement des actions. Retour arrière : `supabase/retour_arriere/20261229_projets.sql`.
+- Mise en service, dans cet ordre : la migration `supabase/migrations/20270102090000_projets.sql`, puis le site, puis les projets et le rattachement des actions. Retour arrière : `supabase/retour_arriere/20270102_projets.sql`.
 
 ## Contrats : le type se choisit (à paraître)
 

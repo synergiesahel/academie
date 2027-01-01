@@ -1,4 +1,4 @@
--- Vérifie que supabase/retour_arriere/20261229_projets.sql rétablit exactement les fonctions telles qu'elles
+-- Vérifie que supabase/retour_arriere/20270102_projets.sql rétablit exactement les fonctions telles qu'elles
 -- étaient avant la migration des projets (relevé tests.defs_projets).
 do $$
 declare n int; l text;

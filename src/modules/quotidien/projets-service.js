@@ -3,7 +3,7 @@
  * Projets ouverts, qui les tient, choix du projet d'une action, et actions que
  * la personne connectée peut voir. Le responsable d'un projet lit toutes les
  * actions de ce projet par academie.actions_de_mes_projets()
- * (supabase/migrations/20261229090000_projets.sql) : le reste de ses droits ne
+ * (supabase/migrations/20270102090000_projets.sql) : le reste de ses droits ne
  * change pas.
  */
 import { esc } from "../../core/format.js";

@@ -9,7 +9,7 @@
 --   lecture   le responsable d'un projet lit toutes les actions de ce projet : academie.actions_de_mes_projets(), sans les
 --             courriels préparés. Les droits de lecture des collections actions et suivi ne changent pas.
 --   équipe    le grade ouvre un droit : personne, sauf la gérante, ne crée ni ne supprime sa propre fiche.
--- Voir docs/DROITS.md. Retour arrière : supabase/retour_arriere/20261229_projets.sql.
+-- Voir docs/DROITS.md. Retour arrière : supabase/retour_arriere/20270102_projets.sql.
 
 -- ---------- Droits ----------
 create or replace function academie_prive.cree_projet()

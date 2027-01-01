@@ -806,3 +806,22 @@ textarea:focus-visible {
 #etatConnexion[data-etat="retablie"] {
   background: var(--ok);
 }
+#accesChange {
+  position: fixed;
+  z-index: 61;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  box-sizing: border-box;
+  padding: 10px 16px;
+  background: var(--marine);
+  color: #fff;
+  font-size: 14px;
+  border-radius: var(--rayon);
+}

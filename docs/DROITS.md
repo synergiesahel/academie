@@ -27,17 +27,18 @@ Les vues par défaut reprennent la liste `ROLE_VIEWS` de l'interface actuelle.
 
 ## Sections supplémentaires
 
-La gérante peut attribuer sept sections à une personne, en plus de son rôle. Chaque section ouvre la lecture des données de toute l'équipe pour la rubrique concernée.
+La gérante, ou une personne qui gère les accès, peut attribuer huit sections à une personne, en plus de son rôle. Chaque section ouvre la lecture des données de toute l'équipe pour la rubrique concernée.
 
-| Section                | Code           | Données ouvertes                                                                                                                                           |
-| ---------------------- | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Recrutement            | `recrutement`  | candidatures et postes (`recrut`, `postes`), en lecture et en écriture                                                                                     |
-| Tableau de bord        | `tableau`      | fiches équipe, actions, priorités de livraison, progression, suivis personnels                                                                             |
-| Actions de l'équipe    | `actions`      | fiches équipe, actions, suivis personnels                                                                                                                  |
-| Fiches de l'équipe     | `fiche`        | fiches équipe, progression, suivis personnels                                                                                                              |
-| Feux tricolores        | `feux`         | fiches équipe, progression, suivis personnels                                                                                                              |
-| Priorités de livraison | `livraison`    | fiches équipe, priorités de livraison, suivis personnels                                                                                                   |
-| Comptabilité           | `comptabilite` | comptes, trésorerie, factures, prévisions, écritures, achats, documents d'achat, prestataires, immobilisations ; saisie, sans validation des décaissements |
+| Section                | Code           | Données ouvertes                                                                                                                                                                                    |
+| ---------------------- | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Recrutement            | `recrutement`  | candidatures et postes (`recrut`, `postes`), en lecture et en écriture                                                                                                                              |
+| Tableau de bord        | `tableau`      | fiches équipe, actions, priorités de livraison, progression, suivis personnels                                                                                                                      |
+| Actions de l'équipe    | `actions`      | fiches équipe, actions, suivis personnels                                                                                                                                                           |
+| Fiches de l'équipe     | `fiche`        | fiches équipe, progression, suivis personnels                                                                                                                                                       |
+| Feux tricolores        | `feux`         | fiches équipe, progression, suivis personnels                                                                                                                                                       |
+| Priorités de livraison | `livraison`    | fiches équipe, priorités de livraison, suivis personnels                                                                                                                                            |
+| Comptabilité           | `comptabilite` | comptes, trésorerie, factures, prévisions, écritures, achats, documents d'achat, prestataires, immobilisations ; saisie, sans validation des décaissements                                          |
+| Accès et rôles         | `acces`        | fiches d'accès et demandes de connexion ; inscrire, changer un rôle ou une section, désactiver un accès, répondre aux demandes de rôle temporaire. Ni journal, ni image de signature, ni sauvegarde |
 
 La section Comptabilité est la seule voie d'accès de RH et support à la comptabilité. Une comptable qui traite aussi la paie et les contrats reçoit donc le rôle RH et support et cette section.
 
@@ -68,7 +69,8 @@ Droits : aucun, lecture, écriture, validation. « Soi » signifie les données 
 | Documents, registre, paie                                       | écriture                                        | écriture                                                     | écriture                                           | aucun                           | aucun                           | aucun                                          |
 | Signature : valider les documents                               | validation                                      | aucun                                                        | aucun                                              | aucun                           | aucun                           | aucun                                          |
 | Signature : image et délégation                                 | écriture                                        | lecture des délégations                                      | aucun                                              | aucun                           | aucun                           | aucun                                          |
-| Accès et rôles                                                  | écriture                                        | lecture                                                      | aucun                                              | aucun                           | aucun                           | aucun                                          |
+| Accès et rôles                                                  | écriture                                        | lecture, écriture avec la section                            | aucun, écriture avec la section                    | comme RH et support             | comme RH et support             | comme RH et support                            |
+| Mon rôle : demander un rôle temporaire                          | sans objet                                      | soi                                                          | soi                                                | soi                             | soi                             | soi                                            |
 | Validations                                                     | lecture                                         | lecture                                                      | lecture                                            | soi                             | soi                             | soi                                            |
 | Journal des actions et journal des accès                        | lecture                                         | aucun                                                        | aucun                                              | aucun                           | aucun                           | aucun                                          |
 | Équipe                                                          | écriture                                        | écriture                                                     | écriture                                           | lecture                         | lecture                         | lecture soi, manager et encadrés               |
@@ -87,9 +89,10 @@ C'est la traduction exacte de `academie_prive.lire_doc`, `ecrire_doc` et `suppri
 
 | Collection                                                                       | Contenu                                                      | Lecture                                                                                         | Création et modification                                                                                        | Suppression                                      |
 | -------------------------------------------------------------------------------- | ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
-| `acces`                                                                          | fiches d'accès : rôle, sections, état                        | dirigeants ; chacun sa fiche                                                                    | gérante                                                                                                         | gérante                                          |
+| `acces`                                                                          | fiches d'accès : rôle, sections, état                        | dirigeants, section `acces` ; chacun sa fiche                                                   | gérante, section `acces` ; pas sa propre fiche                                                                  | gérante                                          |
 | `annuaire`                                                                       | correspondance compte, consultant, rôle                      | toute personne qui a un rôle                                                                    | gérante, et la base elle-même                                                                                   | gérante                                          |
 | `demandes`                                                                       | demandes de connexion                                        | dirigeants ; chacun la sienne                                                                   | chacun la sienne                                                                                                | gérante                                          |
+| `demandesroles`                                                                  | demandes de rôle temporaire                                  | gérante, section `acces` ; chacun les siennes                                                   | chacun la sienne ; décision par la gérante ou la section `acces`                                                | personne                                         |
 | `settings`                                                                       | paramètres, identité de l'employeur                          | toute personne qui a un rôle                                                                    | admin                                                                                                           | admin                                            |
 | `team`                                                                           | fiches équipe, adresses, manager                             | soi, son manager, ses encadrés, admin, sections tableau, actions, fiche, feux, livraison        | admin                                                                                                           | admin                                            |
 | `actions`                                                                        | actions partagées                                            | soi, encadrant, dirigeants, sections actions et tableau                                         | admin                                                                                                           | admin                                            |
@@ -221,9 +224,9 @@ Le délai de contestation et le relais des congés se comptent du lundi au vendr
 
 ## Projets
 
-Migration `supabase/migrations/20261229090000_projets.sql`. Chaque action porte le code de son projet (`projet`), dans `actions` comme dans l'espace personnel (`suivi`).
+Migration `supabase/migrations/20270102090000_projets.sql`. Chaque action porte le code de son projet (`projet`), dans `actions` comme dans l'espace personnel (`suivi`).
 
-- Créent un projet : les rôles Gérante, Direction, Responsable de bureau et Senior Associate, et toute personne dont la fiche équipe porte le grade Senior Associate, Chef de projet ou Responsable de programme (`academie_prive.cree_projet`).
+- Créent un projet : les rôles Gérante, Direction, Responsable de bureau et Senior Associate, et toute personne dont la fiche équipe porte le grade Senior Associate, Chef de projet ou Responsable de programme (`academie_prive.cree_projet`). Un rôle temporaire de senior associate ou plus élevé l'ouvre pendant la mission seulement.
 - Modifient, closent et rouvrent un projet : son responsable, la personne qui l'a créé, la gérante et la direction (`academie_prive.tient_projet`). La base inscrit elle-même l'auteur, la date et le nom du responsable ; le responsable doit figurer dans l'équipe et deux projets ne portent pas le même nom.
 - Un projet qui a des actions se clôt, il ne se supprime pas.
 - Dès qu'un projet est ouvert, une nouvelle action sans projet est refusée. Une action créée avant reste modifiable sans projet. Une action rattachée peut changer de projet, pas redevenir sans projet.
@@ -245,7 +248,19 @@ La migration reprend les notes déjà rangées dans le suivi d'un manager, pour 
 
 ## Inscriptions, rôles et journal des accès
 
-Seule la gérante inscrit une personne, change un rôle ou une section, désactive ou supprime un accès : la collection `acces` n'accepte aucune écriture d'un autre compte, y compris de la Direction sur sa propre fiche. Un déclencheur refuse toute modification qui laisserait la base sans gérante active.
+La gérante et les personnes qui ont la section `acces` inscrivent une personne, changent un rôle ou une section et désactivent un accès (migration `20270101090000`). Elles peuvent donner tous les rôles, celui de la gérante compris : cette section se donne à peu de personnes. Seule la gérante supprime une fiche, change son adresse ou le compte relié. Personne ne change son propre accès : une autre personne qui gère les accès s'en charge, sauf si la gérante est seule à les gérer. Un déclencheur refuse toute modification qui laisserait la base sans gérante active.
+
+### Rôle temporaire
+
+Chacun, sauf la gérante, demande pour une mission un rôle plus élevé ou des sections en plus, avec une date de début et une date de fin (90 jours au plus), dans la rubrique « Mon rôle ». La demande est un document `demandesroles/<id>` : « En attente », puis « Accordée », « Refusée » (avec un motif), « Annulée » par la personne ou « Terminée » avant la date.
+
+- Une personne qui gère les accès répond, et peut ajuster le rôle, les sections et les dates. Jamais pour sa propre demande.
+- Le rôle Gérante et la section `acces` ne se demandent pas. Pour signer des documents, la gérante délègue sa signature.
+- Une demande accordée inscrit `temporaire` dans la fiche d'accès, sans toucher au rôle habituel. `academie_prive.acces_du_jour` compare les dates au jour même à chaque contrôle : le rôle habituel revient le lendemain de la date de fin, sans tâche programmée.
+- Un rôle temporaire ne rabaisse pas une personne promue entre-temps. Une seule mission à la fois.
+- L'interface applique la même règle (`src/core/role-du-jour.js`) et propose de recharger la page quand le rôle change.
+
+### Journal des accès
 
 La table `academie.journal_acces` garde une ligne par événement, avec le compte qui agit, son adresse, la date, la fiche concernée et les valeurs avant et après :
 
@@ -256,11 +271,12 @@ La table `academie.journal_acces` garde une ligne par événement, avec le compt
 | `rattachement`                                                                                      | première connexion d'une personne inscrite, qui relie la fiche au compte |
 | `inscription`, `suppression`                                                                        | création ou suppression d'une fiche d'accès                              |
 | `changement_role`, `changement_sections`, `changement_cid`, `changement_email`, `changement_compte` | modification d'une fiche d'accès                                         |
+| `role_temporaire`, `fin_role_temporaire`                                                            | rôle temporaire accordé, ou terminé avant sa date                        |
 | `desactivation`, `reactivation`                                                                     | changement de l'état d'une fiche                                         |
 
 Seule la gérante lit ce journal. Aucun compte ne peut y écrire, le modifier ou l'effacer par l'API : les lignes viennent des déclencheurs et de `rattacher()`.
 
-L'annuaire `annuaire/main` est recalculé par la base à chaque changement d'une fiche d'accès, avec le rôle, l'état et les sections de chaque compte relié. Il reste cohérent même si l'interface n'appelle pas `syncAnnu`.
+L'annuaire `annuaire/main` est recalculé par la base à chaque changement d'une fiche d'accès, avec le rôle, l'état et les sections de chaque compte relié. L'interface ne l'écrit plus.
 
 ## Sécurité de la connexion
 
@@ -280,7 +296,7 @@ L'interface n'est pas modifiée par cette étape (T3). Elle continue de lire tou
 
 `supabase/tests/lancer.sh` crée un Postgres jetable qui reproduit les rôles et les fonctions `auth.uid()` et `auth.jwt()` de Supabase, charge le schéma relevé en production le 19 décembre 2026 avec des données fictives, puis exécute la matrice avant et après les migrations, des scénarios de journalisation, et le retour arrière. Le script s'arrête en erreur au moindre écart avec les droits attendus, écrits dans `supabase/tests/outils.sql`.
 
-Les scénarios J01 à J47 (`supabase/tests/scenarios_projets.sql`) contrôlent les projets, le rattachement des actions et leur lecture par le responsable ; `supabase/tests/retour_projets.sql` vérifie que le retour arrière rend les mêmes fonctions qu'avant.
+Les scénarios J01 à J49 (`supabase/tests/scenarios_projets.sql`) contrôlent les projets, le rattachement des actions et leur lecture par le responsable ; `supabase/tests/retour_projets.sql` vérifie que le retour arrière rend les mêmes fonctions qu'avant.
 
 Les cibles L21, L30 à L33, E12 et E24 à E38 et les scénarios P01 à P27 contrôlent la signature (données de `supabase/tests/donnees_signature.sql`), et `tests/signature.test.js` les blocs signature et la délégation côté interface. Les cibles L25 à L29 et E21 à E23 et les scénarios S18 à S23 contrôlent les notes du manager ; `tests/notes-manager.test.js` vérifie, pour chacun des huit rôles, les documents `notes` lus et la note retenue dans la progression. Les cibles L34, E39 et E40 contrôlent les cas de problem solving, réservés à l'administration même quand la section Recrutement est attribuée. Les personas couvrent les huit rôles, un Associate qui a la section Recrutement, un Associate qui a les sections Fiches et Priorités de livraison et ne s'est jamais connecté, un compte désactivé et un compte du C-VIT sans fiche d'accès.
 
@@ -292,4 +308,4 @@ Les cibles L21, L30 à L33, E12 et E24 à E38 et les scénarios P01 à P27 contr
 psql "$URL_BASE" -v ON_ERROR_STOP=1 -1 -f supabase/retour_arriere/20261219_droits.sql
 ```
 
-`supabase/retour_arriere/20261229_projets.sql` retire les règles sur les projets. Les projets et le code porté par chaque action restent dans la base. À exécuter après avoir remis en ligne la version précédente du site.
+`supabase/retour_arriere/20270102_projets.sql` retire les règles sur les projets. Les projets et le code porté par chaque action restent dans la base. À exécuter après avoir remis en ligne la version précédente du site.

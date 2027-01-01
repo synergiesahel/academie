@@ -6,6 +6,7 @@
 import { PERMS } from "../../config/constants.js";
 import { addDays, daysTo, joursTravailles, moisLab, todayIso } from "../../core/format.js";
 import { meCid, peut, uidOf } from "../../core/permissions.js";
+import { demandesRoleADecider } from "../../core/role-du-jour.js";
 import { S } from "../../core/state.js";
 import { payables } from "../documents/service.js";
 import { qc } from "../performance/service.js";
@@ -100,7 +101,20 @@ export function todo() {
       .slice(0, 3)
       .join(", "),
   );
-  if (peut("acces.gerer")) add("Demandes d'accès en attente", connexionsARelier().length, "acces");
+  if (peut("acces.gerer")) {
+    add("Demandes d'accès en attente", connexionsARelier().length, "acces");
+    const R = demandesRoleADecider();
+    add(
+      "Demandes de rôle temporaire à décider",
+      R.length,
+      "acces",
+      "",
+      "",
+      R.map((d) => d.nom)
+        .slice(0, 3)
+        .join(", "),
+    );
+  }
   const q = qc().filter((x) => x.n > 0);
   add(
     "Anomalies au contrôle qualité",

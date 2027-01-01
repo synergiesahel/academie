@@ -83,6 +83,7 @@ export const SECTIONS_DELEG = [
   ["feux", "Feux tricolores"],
   ["livraison", "Priorités de livraison"],
   ["comptabilite", "Comptabilité"],
+  ["acces", "Accès et rôles"],
 ];
 
 /* ---------- Droits d'affichage (capacités) ---------- */
@@ -119,7 +120,8 @@ export const CAPACITES = {
   "compta.seul": GERANTE,
   /* Lire la page Accès et rôles */
   "acces.lire": DIRIGEANTS,
-  /* Inscrire, changer un rôle ou une section, désactiver un accès */
+  /* Inscrire, changer un rôle ou une section, désactiver un accès, répondre aux demandes de rôle temporaire
+     (ouvert aussi par la section Accès et rôles ; personne ne change son propre accès) */
   "acces.gerer": GERANTE,
   /* Importer l'image de sa signature, déléguer sa signature, valider sa propre préparation de paie */
   signer: GERANTE,
@@ -137,7 +139,11 @@ export const CAPACITES = {
 };
 
 /** Capacités ouvertes par une section supplémentaire (en plus des rubriques du même nom). */
-export const CAPACITES_SECTIONS = { recrutement: ["recrutement"], comptabilite: ["compta"] };
+export const CAPACITES_SECTIONS = {
+  recrutement: ["recrutement"],
+  comptabilite: ["compta"],
+  acces: ["acces.lire", "acces.gerer"],
+};
 const VUES_COMPTA = [
   "tresorerie",
   "achats",
@@ -180,6 +186,9 @@ export const VUES_CAPACITE = {
  * la section Comptabilité ouvre ses huit rubriques.
  */
 export const VUES_CAPACITE_SEULE = ["signature", ...VUES_COMPTA];
+
+/** Rubriques ouvertes à tous, sauf à qui détient la capacité : la gérante n'a pas de rôle plus élevé à demander. */
+export const VUES_SAUF = { monrole: "signer" };
 
 /** Rôle supposé d'un compte administrateur dont la fiche d'accès n'est pas lisible. */
 export const ROLE_PAR_DEFAUT_ADMIN = "Direction";
@@ -240,7 +249,7 @@ export const COMPTEURS = {
   accueil: { compte: "aFaire", capacite: null },
   conges: { compte: "congesADecider", capacite: null },
   actions: { compte: "mesActionsEnRetard", capacite: null },
-  acces: { compte: "connexionsARelier", capacite: "acces.gerer" },
+  acces: { compte: "accesATraiter", capacite: "acces.gerer" },
   paie: { compte: "paieDue", capacite: "rh" },
   signature: { compte: "documentsAValider", capacite: "documents.valider" },
   tresorerie: { compte: "decaissementsAValider", capacite: "compta.valider" },

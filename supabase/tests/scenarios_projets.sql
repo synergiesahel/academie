@@ -1,4 +1,4 @@
--- Scénarios des projets (migration 20261229090000). Données fictives. tests.sc, tests.maj, tests.ins : scénarios précédents.
+-- Scénarios des projets (migration 20270102090000). Données fictives. tests.sc, tests.maj, tests.ins : scénarios précédents.
 -- C05 a le rôle Senior Associate, C09 et C11 le rôle Associate ; C11 reçoit ici le grade Chef de projet.
 do $do$
 declare p text := '{"nom":"%s","partenaire":"Partenaire fictif","responsable":"%s","echeance":"","statut":"Ouvert"}';
@@ -63,4 +63,11 @@ begin
   perform tests.sc('J44', 'Projet sans action : supprimé par qui le tient', 'ok', 'gerante', $q$delete from academie.docs where path = 'projets/p4' returning 'ok'$q$);
   perform tests.sc('J45', 'Projet clos par son responsable', 'ok', 'assoc_recrut', tests.maj('projets/p1', '{"statut":"Clos"}'));
   perform tests.sc('J46', 'Action d''un projet clos : statut modifié', 'ok', 'associate', format(s, '"n1":{"titre":"N","week":"2026-12-14","statut":"Terminé","projet":"p1"}'));
+  -- Rôle temporaire (migration 20270101090000) : il ouvre la création pendant la mission, pas après
+  update academie.docs set data = data || jsonb_build_object('temporaire', jsonb_build_object('role', 'Senior Associate', 'sections', '[]'::jsonb,
+    'debut', academie_prive.aujourdhui()::text, 'fin', (academie_prive.aujourdhui() + 5)::text)) where path = 'acces/associate';
+  perform tests.sc('J48', 'Projet créé pendant un rôle temporaire de senior associate', 'ok', 'associate', tests.ins('projets/p8', format(p, 'Projet de mission', 'C06')));
+  update academie.docs set data = jsonb_set(jsonb_set(data, '{temporaire,debut}', '"2026-12-01"'), '{temporaire,fin}', '"2026-12-02"') where path = 'acces/associate';
+  perform tests.sc('J49', 'Projet créé après la fin du rôle temporaire', non, 'associate', tests.ins('projets/p9', format(p, 'Refusé', 'C06')));
+  update academie.docs set data = data - 'temporaire' where path = 'acces/associate';
 end $do$;

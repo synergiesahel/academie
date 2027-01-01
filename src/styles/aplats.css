@@ -441,3 +441,97 @@ table.saisie input:not([type="radio"], [type="checkbox"]) {
     flex: 1;
   }
 }
+/* ---------- Rôles de l'équipe : une ligne par personne, une case par rôle et par section ---------- */
+.grille-roles {
+  max-height: 70vh;
+  overflow: auto;
+}
+.grille-roles table {
+  width: max-content;
+  min-width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.grille-roles thead {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #fff;
+}
+.grille-roles thead :is(th, td) {
+  background: #fff;
+  text-align: center;
+  vertical-align: bottom;
+  font-size: 12.5px;
+  line-height: 1.25;
+  white-space: normal;
+}
+.grille-roles thead tr:last-child th {
+  width: 88px;
+  min-width: 72px;
+}
+.grille-roles :is(tbody th, thead td) {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  min-width: 190px;
+  max-width: 230px;
+  background: #fff;
+  border-bottom: 1px solid var(--trait);
+  text-align: left;
+  font-size: 14px;
+  white-space: normal;
+}
+.grille-roles tbody th {
+  vertical-align: middle;
+}
+.grille-roles thead tr:first-child th {
+  text-align: left;
+}
+.grille-roles tbody th small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 12px;
+}
+.grille-roles .case {
+  padding: 0;
+  text-align: center;
+}
+.grille-roles .case label {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  cursor: pointer;
+}
+.grille-roles .case input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--orange);
+}
+.grille-roles .case:has(:checked) {
+  background: var(--teinte);
+}
+/* Première section : trait qui la sépare des rôles */
+.grille-roles .case:nth-child(10),
+.grille-roles thead tr:last-child th:nth-child(9),
+.grille-roles thead tr:first-child th:last-child {
+  border-left: 1px solid var(--trait-fort);
+}
+.recap-roles ul {
+  margin: 14px 0 0;
+  padding-left: 18px;
+}
+.a-decider details {
+  margin-top: 8px;
+}
+.a-decider details .champs {
+  margin-top: 12px;
+}
+@media (max-width: 700px) {
+  .grille-roles :is(tbody th, thead td) {
+    min-width: 128px;
+    max-width: 128px;
+  }
+}
