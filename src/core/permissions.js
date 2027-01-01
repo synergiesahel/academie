@@ -11,6 +11,7 @@ import {
   VUES_CAPACITE,
   VUES_CAPACITE_SEULE,
   VUES_PERSONNELLES,
+  VUES_SAUF,
   roleA,
 } from "../config/roles.js";
 import { maDelegation } from "./signature.js";
@@ -59,6 +60,7 @@ export function peut(cap) {
 }
 export function viewAllowed(k) {
   if (k === "accueil") return !!roleNow() || !!meCid();
+  if (VUES_SAUF[k]) return !!roleNow() && !peut(VUES_SAUF[k]);
   if (VUES_CAPACITE_SEULE.includes(k)) return peut(VUES_CAPACITE[k]);
   if (VUES_CAPACITE[k]) return peut(VUES_CAPACITE[k]) && teamView(k);
   if (VUES_PERSONNELLES.includes(k) && meCid()) return true;

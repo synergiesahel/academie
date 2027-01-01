@@ -11,10 +11,23 @@ import { announce, remerge } from "./data.js";
 import { todayIso } from "./format.js";
 import { viderLot } from "./lots.js";
 import { meCid, peut } from "./permissions.js";
+import { accesDuJour } from "./role-du-jour.js";
 import { lireAdresse, render, rerender } from "./router.js";
 import { setSigImg } from "./signature.js";
 import { S } from "./state.js";
 import { D, use } from "./store.js";
+import { annoncerAcces } from "../ui/etat-connexion.js";
+
+/* Rôle et sections lus à l'ouverture. S'ils changent ensuite, ou si une mission commence ou finit, les données
+   déjà lues ne correspondent plus : la personne est invitée à recharger la page. */
+let accesOuvert = null;
+function suivreAcces() {
+  const a = S.uid && S.annu[S.uid];
+  if (!a) return;
+  const ici = JSON.stringify([a.role, [...a.sections].sort(), a.actif !== false]);
+  if (accesOuvert === null) accesOuvert = ici;
+  else if (ici !== accesOuvert) annoncerAcces();
+}
 
 export function init() {
   lireAdresse();
@@ -31,6 +44,7 @@ export function init() {
       S.uid = (me && me.id) || "";
       S.myEmail = (me && me.email) || "";
       S.me = S.uid ? S.annu[S.uid] || null : null;
+      suivreAcces();
       if (!peut("equipe.ecrire") && meCid() && !(S.view === "fiche" && S.sel)) S.sel = meCid();
     } catch (e) {}
     remerge();
@@ -133,9 +147,11 @@ export function init() {
     );
     db.doc("annuaire/main").onSnapshot(
       (s) => {
-        S.annu = s.exists ? s.data().map || {} : {};
+        const M = s.exists ? s.data().map || {} : {};
+        S.annu = Object.fromEntries(Object.entries(M).map(([u, a]) => [u, accesDuJour(a)]));
         S.annuLu = true;
         S.me = S.uid ? S.annu[S.uid] || null : null;
+        suivreAcces();
         rm();
         announce();
       },
@@ -155,6 +171,13 @@ export function init() {
         const p = {};
         s.docs.forEach((d) => (p[d.id] = d.data()));
         S.demandes = p;
+        rerender();
+      },
+      () => {},
+    );
+    db.collection("demandesroles").onSnapshot(
+      (s) => {
+        S.demandesRoles = Object.fromEntries(s.docs.map((d) => [d.id, d.data()]));
         rerender();
       },
       () => {},

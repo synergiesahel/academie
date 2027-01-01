@@ -1,5 +1,14 @@
 # Journal des modifications
 
+## Accès : rôles à cocher, rôle temporaire (à paraître)
+
+- Accès, onglet « Rôles de l'équipe » : une ligne par personne, le rôle et les sections se cochent, puis un seul enregistrement après un rappel des changements.
+- Nouvelle section « Accès et rôles » : la personne qui la reçoit gère les rôles comme la gérante, sans devenir gérante.
+- Nouvelle rubrique « Mon rôle » : chacun demande un rôle plus élevé ou des sections en plus, pour une mission et des dates, 90 jours au plus. Une personne qui gère les accès accorde, ajuste ou refuse. Le rôle habituel revient seul après la date de fin.
+- Personne ne change son propre accès ni ne répond à sa propre demande. Chaque changement est au journal des accès.
+- Un bandeau propose de recharger la page quand le rôle d'une personne change pendant qu'elle travaille.
+- Base : migration `20270101090000_roles_temporaires.sql`, retour arrière `20270101_roles_temporaires.sql`. À appliquer avant la publication de l'interface.
+
 ## Documents : recommandation, modification avant signature, charte du site (à paraître)
 
 - Nouveau document : « Lettre de recommandation ». L'appréciation est obligatoire ; la numérotation et la signature suivent le circuit des autres documents.

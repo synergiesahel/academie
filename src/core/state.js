@@ -85,6 +85,8 @@ export const S = {
   facSel: null,
   immoSel: null,
   demandes: {},
+  /** Demandes de rôle temporaire : toutes pour qui gère les accès, les siennes sinon. */
+  demandesRoles: {},
   me: null,
   uid: null,
   isOwner: false,

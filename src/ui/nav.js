@@ -5,11 +5,12 @@
  * affichés viennent de config/roles.js ; un espace sans rubrique disparaît.
  */
 import { PERSO, VIEWS, VUES_MOI, pathOf } from "../config/navigation.js";
-import { COMPTEURS, VUES_PERSONNELLES } from "../config/roles.js";
+import { COMPTEURS, VUES_PERSONNELLES, VUES_SAUF } from "../config/roles.js";
 import { $ } from "../core/dom.js";
 import { meCid, myReports, peut, teamView, viewAllowed, vueMoi } from "../core/permissions.js";
 import { go } from "../core/router.js";
 import { documentsAValider } from "../core/signature.js";
+import { demandesRoleADecider } from "../core/role-du-jour.js";
 import { S } from "../core/state.js";
 import {
   achatsAAutoriser,
@@ -27,7 +28,7 @@ import { congesADecider, connexionsARelier, mesActionsEnRetard } from "../module
 const COMPTES = {
   congesADecider: () => congesADecider().length,
   mesActionsEnRetard: () => mesActionsEnRetard().length,
-  connexionsARelier: () => connexionsARelier().length,
+  accesATraiter: () => connexionsARelier().length + demandesRoleADecider().length,
   paieDue: () => paieDue(),
   decaissementsAValider: () => decaissementsAValider().length,
   achatsAAutoriser: () => achatsAAutoriser().length,
@@ -47,7 +48,9 @@ export function persoItems() {
   const me = meCid();
   if (!me) return [];
   const lead = teamView("tableau");
-  const P = PERSO.filter(([k]) => VUES_PERSONNELLES.includes(k) || ((!lead || VUES_MOI.includes(k)) && viewAllowed(k)));
+  const P = PERSO.filter(
+    ([k]) => VUES_PERSONNELLES.includes(k) || ((!lead || VUES_MOI.includes(k) || k in VUES_SAUF) && viewAllowed(k)),
+  );
   if (!lead && myReports().length) P.splice(2, 0, ["equipe-moi", "Mon équipe"]);
   return P;
 }
@@ -69,13 +72,13 @@ export function espaces() {
   const me = meCid(),
     lead = teamView("tableau"),
     P = persoItems(),
-    place = new Set(lead ? [] : P.map((p) => p[0]));
+    place = new Set(P.map((p) => p[0]).filter((k) => !lead || k in VUES_SAUF));
   const actif = (k) =>
     k === "fiche"
       ? S.view === "fiche" && S.sel === me
       : k === "equipe-moi"
         ? S.view === "fiche" && S.sel !== me
-        : lead
+        : lead && !(k in VUES_SAUF)
           ? vueMoi(k)
           : S.view === k;
   const L = [];

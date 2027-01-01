@@ -76,6 +76,7 @@ export const VIEWS = [
       ["parametres", "Paramètres"],
       ["validations", "Validations"],
       ["journal", "Journal"],
+      ["monrole", "Mon rôle"],
     ],
   ],
   [
@@ -95,6 +96,7 @@ export const PERSO = [
   ["presence", "Ma présence"],
   ["evaluation", "Mon évaluation"],
   ["livraison", "Ma livraison"],
+  ["monrole", "Mon rôle"],
 ];
 /* ---------- Adresses lisibles et chargement différé ---------- */
 
@@ -141,7 +143,7 @@ const MODULES = [
   },
   {
     id: "administration",
-    vues: "acces validations journal equipe parametres",
+    vues: "acces validations journal equipe parametres monrole",
     charger: () => import("../modules/administration/index.js"),
   },
   {
@@ -189,6 +191,7 @@ export const CHEMINS = {
   journal: "administration/journal",
   equipe: "administration/equipe",
   parametres: "administration/parametres",
+  monrole: "mon-role",
   reglement: "references/reglement-interieur",
   procedures: "references/procedures",
   fichesPoste: "references/fiches-de-poste",
