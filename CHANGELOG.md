@@ -1,6 +1,14 @@
 # Journal des modifications
 
-## Accès : rôles à cocher, rôle temporaire (à paraître)
+## Contrôle de lancement en 20 points (à paraître)
+
+- Page « Confidentialité et conditions d'utilisation », lisible sans connexion, liée à l'écran de connexion et au pied de chaque page.
+- Icône de l'onglet et de l'écran d'accueil du téléphone, description, image et texte d'aperçu quand le lien est partagé.
+- Documents, sur téléphone : la page ne déborde plus.
+- Liens externes vérifiés chaque mois (`.github/workflows/liens.yml`).
+- Le contrôle avant publication refuse une page dont un fichier cité manque.
+
+## Accès : rôles à cocher, rôle temporaire (1er janvier 2027)
 
 - Accès, onglet « Rôles de l'équipe » : une ligne par personne, le rôle et les sections se cochent, puis un seul enregistrement après un rappel des changements.
 - Nouvelle section « Accès et rôles » : la personne qui la reçoit gère les rôles comme la gérante, sans devenir gérante.

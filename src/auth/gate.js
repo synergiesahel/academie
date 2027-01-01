@@ -4,6 +4,7 @@
  * panne du service. Le choix et la réinitialisation d'un mot de passe sont dans mots-de-passe.js.
  */
 import logo from "../assets/logo.webp";
+import { lienRegles } from "../ui/liens-regles.js";
 import { esc } from "../core/format.js";
 import { sb } from "../core/supabase.js";
 import { photoConnexion } from "../ui/photos.js";
@@ -91,7 +92,7 @@ export function showGate(step, note, email) {
     premiere
       ? ""
       : `<p class="aide">Mot de passe oublié : demandez-en un provisoire à la gérante ou à la direction.</p>`
-  }<div class="msg ${note && note.err ? "err" : ""}" id="gMsg" role="status">${esc((note && note.t) || "")}</div></form>`;
+  }<div class="msg ${note && note.err ? "err" : ""}" id="gMsg" role="status">${esc((note && note.t) || "")}</div><p class="regles">${lienRegles()}</p></form>`;
   const m = g.querySelector("#gMsg"),
     i = g.querySelector("#gMail"),
     p = g.querySelector("#gPass"),

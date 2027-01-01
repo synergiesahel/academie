@@ -4,6 +4,7 @@
  * - assets/ : le nom contient l'empreinte du contenu, donc la copie du disque suffit ;
  * - page : toujours demandée au réseau ; la copie sert si rien n'arrive en 1,5 s,
  *   et n'existe que si tous les fichiers de sa version sont sur le disque ;
+ * - pages simples (confidentialite.html) : laissées au navigateur ;
  * - base de données et connexion : jamais interceptées, aucune donnée n'est gardée.
  * Les fichiers de la version précédente restent, pour les pages encore ouvertes.
  */
@@ -72,5 +73,5 @@ self.addEventListener("fetch", (e) => {
   const u = new URL(e.request.url);
   if (e.request.method !== "GET" || u.origin !== self.location.origin) return;
   if (u.pathname.startsWith(BASE + "assets/")) e.respondWith(fichier(e.request));
-  else if (e.request.mode === "navigate") e.respondWith(page(e.request));
+  else if (e.request.mode === "navigate" && !u.pathname.endsWith(".html")) e.respondWith(page(e.request));
 });
