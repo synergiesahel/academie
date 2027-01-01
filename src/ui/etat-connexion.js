@@ -22,6 +22,22 @@ export function etatConnexion(etat) {
   else if (document.getElementById("etatConnexion")) bandeau(etat, "Connexion rétablie, données à jour.", 4000);
 }
 
+/** Le rôle de la personne a changé pendant qu'elle travaille : le bandeau reste jusqu'au rechargement. */
+export function annoncerAcces() {
+  if (typeof document === "undefined" || document.getElementById("accesChange")) return;
+  const e = document.createElement("div"),
+    b = document.createElement("button");
+  e.id = "accesChange";
+  e.setAttribute("role", "status");
+  e.textContent = "Votre rôle a changé. Enregistrez votre saisie, puis rechargez la page. ";
+  b.type = "button";
+  b.className = "btn";
+  b.textContent = "Recharger";
+  b.onclick = () => location.reload();
+  e.append(b);
+  document.body.append(e);
+}
+
 export function annoncerConflit(texte) {
   if (typeof document !== "undefined") bandeau("conflit", texte, 12000);
 }

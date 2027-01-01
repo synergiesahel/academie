@@ -1,9 +1,10 @@
 /**
  * Administration · accès et rôles
- * Annuaire en lecture (rôle et sections en badges), panneau latéral de
- * modification ouvert par personne (gérante seule), demandes de connexion,
- * signature et cachet, sauvegarde (export).
- * Écrit dans acces, annuaire et journal.
+ * Rôles de l'équipe à cocher (roles-equipe.js), demandes de rôle temporaire
+ * (role-temporaire.js), annuaire avec un panneau latéral de modification,
+ * demandes de connexion, signature, sauvegarde (export). Les gestes sont
+ * réservés à la gérante et aux personnes qui ont la section Accès et rôles.
+ * Écrit dans acces et journal ; la base recalcule l'annuaire.
  */
 import { pathOf } from "../../config/navigation.js";
 import { ROLES, ROLE_LVL, SECTIONS_DELEG } from "../../config/roles.js";
@@ -13,12 +14,16 @@ import { logAct } from "../../core/journal.js";
 import { render } from "../../core/router.js";
 import { SIGIMG } from "../../core/signature.js";
 import { peut } from "../../core/permissions.js";
+import { demandesRoleADecider, temporaireDe } from "../../core/role-du-jour.js";
 import { S } from "../../core/state.js";
 import { use } from "../../core/store.js";
 import { tile } from "../../ui/indicator-card.js";
 import { head, rhOnly } from "../../ui/page-header.js";
 import { messageErreur } from "../../core/errors.js";
 import { ouvrirReinitialisation } from "../../auth/mots-de-passe.js";
+import { emplacementPage } from "../../ui/retour.js";
+import { demandesDeRole } from "./role-temporaire.js";
+import { libelleDroits, modifiable, rolesEquipe } from "./roles-equipe.js";
 
 const SECTION_LIB = Object.fromEntries(SECTIONS_DELEG);
 const badge = (t) => `<span class="pill">${esc(t)}</span>`;
@@ -37,6 +42,12 @@ function statutDe(a) {
       ? '<span class="pill Vert">actif</span>'
       : '<span class="pill Orange">en attente</span>';
 }
+const temporaire = (a) => {
+  const t = temporaireDe(a);
+  return t
+    ? `<br><span class="small muted">${esc(libelleDroits(t.role, t.sections))} du ${fr(t.debut)} au ${fr(t.fin)}</span>`
+    : "";
+};
 /** Panneau latéral de modification d'une fiche d'accès : les listes ne sont construites qu'une fois. */
 function panneau(a) {
   return `<aside class="panneau-lateral" id="accPanel" data-accpanel="${esc(a.id)}" role="dialog" aria-modal="false" aria-labelledby="accPanTitre" tabindex="-1">
@@ -61,24 +72,28 @@ export function vAcces() {
     const d = a.uid && S.sv[a.uid];
     return d && d.vu ? fr(d.vu) : "";
   };
-  const own = peut("acces.gerer");
+  const own = peut("acces.gerer"),
+    R = own ? demandesRoleADecider() : [];
   if (!own || !S.acces[S.accEdit]) S.accEdit = null;
   let h = head(
     "Accès et rôles",
     "Personnes autorisées à utiliser l'Académie et rôle de chacune. Le rôle fixe les pages visibles et ce que la personne peut modifier.",
   );
+  h += emplacementPage();
   if (!own)
-    h += `<div class="banner">Lecture seule : seule la gérante inscrit une personne, change un rôle ou désactive un accès.</div>`;
+    h += `<div class="banner">Lecture seule : la gérante et les personnes qui ont la section « Accès et rôles » inscrivent une personne, changent un rôle ou désactivent un accès.</div>`;
 
   h += `<div class="tiles">${tile("Personnes inscrites", String(A.length), "", "dans l'annuaire")}${tile("Accès actifs", String(A.filter((a) => a.uid && a.actif !== false).length), "", "compte relié")}${tile("En attente de première connexion", String(A.filter((a) => !a.uid && a.actif !== false).length), "", "inscrits, jamais venus")}${tile("Demandes à traiter", String(D.length), "", D.length ? `${D.length > 1 ? "connexions" : "connexion"} à relier à une inscription` : "aucune connexion en attente de rattachement")}</div>`;
+  if (own)
+    h += `<h2>Rôles de l'équipe</h2>${rolesEquipe()}<h2>Demandes de rôle${R.length ? ` (${R.length})` : ""}</h2>${demandesDeRole()}`;
   h += `<h2>Annuaire</h2><div class="tw"><table><thead><tr><th>Courriel</th><th>Nom</th><th>Consultant</th><th>Rôle</th><th>Sections supplémentaires</th><th>Statut</th><th>Dernière visite</th>${own ? "<th></th>" : ""}</tr></thead><tbody>${
     A.map(
       (
         a,
       ) => `<tr data-accrow="${esc(a.id)}" ${S.accEdit === a.id ? 'aria-current="true"' : ""}><td class="small">${esc(a.email)}</td><td>${esc(a.nom || "")}</td>
-    <td class="small">${consultantDe(a)}</td><td>${badge(a.role || "sans rôle")}</td>
+    <td class="small">${consultantDe(a)}</td><td>${badge(a.role || "sans rôle")}${temporaire(a)}</td>
     <td>${(a.sections || []).length ? (a.sections || []).map((k) => badge(SECTION_LIB[k] || k)).join(" ") : '<span class="small muted">aucune</span>'}</td><td>${statutDe(a)}</td><td class="small">${last(a)}</td>
-    ${own ? `<td><button type="button" class="btn ghost" data-accedit="${esc(a.id)}" aria-controls="accPanel">Modifier</button></td>` : ""}</tr>`,
+    ${own ? `<td><button type="button" class="btn ghost" data-accedit="${esc(a.id)}" aria-controls="accPanel" ${modifiable(a) ? "" : 'disabled title="Une autre personne qui gère les accès change le vôtre"'}>Modifier</button></td>` : ""}</tr>`,
     ).join("") || `<tr><td colspan="${own ? 8 : 7}" class="muted">Aucune personne inscrite.</td></tr>`
   }</tbody></table></div>`;
   if (own && S.accEdit) h += panneau(S.acces[S.accEdit]);
@@ -119,25 +134,11 @@ export function vAcces() {
         .join(", ") || "aucun",
     )}</dd></dl>
     <p class="small muted" style="margin-bottom:0">Désactiver une personne coupe immédiatement la prise en compte de ses saisies dans le site ; retirez-la aussi du partage pour lui fermer la lecture.</p></div>`;
-  h += `<h2>Rôles</h2><div class="tw"><table><thead><tr><th>Rôle</th><th>Niveau de partage</th><th>Ce que le rôle permet</th></tr></thead><tbody>${ROLES.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td class="small">${r[2]}</td></tr>`).join("")}</tbody></table></div>`;
-  h += `<h2>Signature</h2><div class="panel small">${own ? `${SIGIMG ? "L'image de votre signature est enregistrée dans l'espace protégé de la base." : "Aucune image de signature enregistrée."} L'import de l'image, la délégation de signature et la validation des documents sont dans la rubrique <a href="${pathOf("signature")}" data-go="signature">Signature</a>.` : "Les documents numérotés attendent la validation de la gérante, ou de la personne à qui elle a délégué sa signature."}</div>`;
-  if (own)
+  h += `<h2>Ce que chaque rôle permet</h2><div class="tw"><table><thead><tr><th>Rôle</th><th>Niveau de partage</th><th>Ce que le rôle permet</th></tr></thead><tbody>${ROLES.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td class="small">${r[2]}</td></tr>`).join("")}</tbody></table></div>`;
+  h += `<h2>Signature</h2><div class="panel small">${peut("signer") ? `${SIGIMG ? "L'image de votre signature est enregistrée dans l'espace protégé de la base." : "Aucune image de signature enregistrée."} L'import de l'image, la délégation de signature et la validation des documents sont dans la rubrique <a href="${pathOf("signature")}" data-go="signature">Signature</a>.` : "Les documents numérotés attendent la validation de la gérante, ou de la personne à qui elle a délégué sa signature."}</div>`;
+  if (peut("signer"))
     h += `<h2>Sauvegarde</h2><div class="panel"><p class="small" style="margin-top:0">Télécharge toute la base dans un fichier. À faire chaque mois, et avant tout changement de compte propriétaire. Le fichier contient des salaires et des données de santé : rangez-le dans un dossier protégé.</p><div class="row"><button type="button" class="btn" id="expBtn" title="Télécharger toute la base">Exporter</button><span class="small" id="expMsg"></span></div></div>`;
   return h;
-}
-async function syncAnnu() {
-  const map = {};
-  for (const a of Object.values(S.acces))
-    if (a.uid)
-      map[a.uid] = {
-        cid: a.cid || "",
-        role: a.role,
-        actif: a.actif !== false,
-        sections: Array.isArray(a.sections) ? a.sections : [],
-      };
-  await S.db
-    .doc("annuaire/main")
-    .set({ map, at: nowIso() }, { sansVersion: true }); /* la base le recalcule aussi à chaque accès modifié */
 }
 export function bindAcces() {
   const mb = $("#accMdp");
@@ -223,7 +224,6 @@ export function bindAcces() {
       try {
         await S.db.doc("acces/" + x.id).set(x);
         S.acces[x.id] = x;
-        await syncAnnu();
         logAct("acces", `Rôle ${x.email} : ${x.role}${x.sections.length ? " + " + x.sections.join(", ") : ""}`, x.cid);
         m.className = "saved";
         m.textContent = "Enregistré";
@@ -239,7 +239,6 @@ export function bindAcces() {
       try {
         await S.db.doc("acces/" + x.id).set(x);
         S.acces[x.id] = x;
-        await syncAnnu();
         logAct("acces", `${x.actif ? "Réactivation" : "Désactivation"} ${x.email}`, x.cid);
         render();
       } catch (e) {
@@ -267,7 +266,6 @@ export function bindAcces() {
       try {
         await S.db.doc("acces/" + id).set(x);
         S.acces[id] = x;
-        await syncAnnu();
         logAct("acces", `Compte relié à ${x.email}`, x.cid);
         m.className = "saved";
         m.textContent = "Accès activé";
@@ -299,6 +297,7 @@ const EXPORT_COLS = [
   "annuaire",
   "acces",
   "demandes",
+  "demandesroles",
   "journal",
   "validations",
   "evaluations",
