@@ -113,13 +113,13 @@ function fiche(b) {
   ].join("")}</div>${seuils(b)}<h4>Paiement et pièces</h4><div class="champs">${[
     argent("Espèces, au plus", "especesMax", b.especesMax),
     argent("Menues dépenses, au plus (vide : non admises)", "menues", b.menues),
-    nb("Conservation (années)", "conservation", b.conservation, 30, "celle du cabinet"),
+    nb("Conservation (années)", "conservation", b.conservation, 30, "celle de Synergie Sahel"),
     cases("Modes de paiement acceptés (aucun coché : tous)", "mode", MODES, b.modes),
-    cases("Pièces exigées en plus de celles du cabinet", "piece", PIECES, b.pieces),
+    cases("Pièces exigées en plus de celles de Synergie Sahel", "piece", PIECES, b.pieces),
     texte("Autres pièces, séparées par des virgules", "autres", libres(b.pieces).join(", "), { large: true }),
   ].join("")}</div><h4>Prestataires payés au mois</h4><div class="champs">${[
     coche("Décharge signée demandée, même pour un virement", "decharge", b.decharge),
-    texte("Factures adressées à", "destinataire", b.destinataire, { plus: 'placeholder="Le cabinet"' }),
+    texte("Factures adressées à", "destinataire", b.destinataire, { plus: 'placeholder="Synergie Sahel"' }),
     texte("Préfixe des factures", "prefixe", b.prefixe, { plus: 'placeholder="SS-FAC" maxlength="12"' }),
     nb("Rapport, au plus tard le", "jRapport", D.rapport, 28, d.rapport),
     nb("Validation (jours)", "jValidation", D.validation, 60, d.validation),
@@ -220,7 +220,7 @@ function attente() {
 
 export function bailleurs() {
   const b = S.baiCopie || parId(liste(), S.baiSel) || {};
-  return `<p class="sub">Chaque bailleur a sa fiche de règles. La règle la plus exigeante, du cabinet ou du bailleur, s'applique à chaque achat. Un projet cité dans une fiche suit d'office ses règles. Un changement de seuil est proposé ici et s'applique quand la gérante le valide.</p>${attente()}${tableau()}${essai()}${fiche(b)}`;
+  return `<p class="sub">Chaque bailleur a sa fiche de règles. La règle la plus exigeante, de Synergie Sahel ou du bailleur, s'applique à chaque achat. Un projet cité dans une fiche suit d'office ses règles. Un changement de seuil est proposé ici et s'applique quand la gérante le valide.</p>${attente()}${tableau()}${essai()}${fiche(b)}`;
 }
 export function lierBailleurs() {
   const r = document.getElementById("cxBail");

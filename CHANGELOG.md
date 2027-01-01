@@ -1,5 +1,11 @@
 # Journal des modifications
 
+## Synergie Sahel, think tank (1er janvier 2027)
+
+- Écran de connexion, aperçu de partage et page Confidentialité : Synergie Sahel est présentée comme un think tank sahélien basé au Tchad.
+- Rubriques, aide, fiches de poste et parcours de formation : « Synergie Sahel » ou « le think tank » remplace « le cabinet » et « l'organisation ».
+- Sans changement : contrats, avenants, lettres, attestations, pièces d'achat et signatures, où « le Cabinet » désigne l'employeur ou l'acheteur, et la base de données.
+
 ## Contrôle de lancement en 20 points (1er janvier 2027)
 
 - Page « Confidentialité et conditions d'utilisation », lisible sans connexion, liée à l'écran de connexion et au pied de chaque page.

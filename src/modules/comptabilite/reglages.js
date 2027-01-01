@@ -48,7 +48,7 @@ function regles() {
   if (!peut("compta.seul"))
     return r.paliers
       ? table(
-          ["Règle du cabinet", "Valeur"],
+          ["Règle de Synergie Sahel", "Valeur"],
           [
             ["Autorisé par la comptabilité, jusqu'à", ou(max("comptable"), fcfa)],
             ["Autorisé par la direction, jusqu'à", ou(max("direction"), fcfa)],

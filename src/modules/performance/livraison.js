@@ -102,7 +102,7 @@ export function vLivraison() {
     RO0 = !S.live || S.canWrite === false;
   let h = head(
     "Priorités de livraison",
-    "Dès le premier mois, chaque membre de l'équipe de direction (Gérante, Direction, responsables de bureau) et chaque personne d'un grade senior (Senior Associate, Chef de projet, Responsable de programme) porte une priorité réelle : un résultat chiffré et daté d'une mission en cours ou une priorité du cabinet. Chacun saisit la trajectoire prévue, le réalisé de chaque mois et son jugement sur la probabilité de livraison. Les ateliers du parcours s'appliquent à cette priorité.",
+    "Dès le premier mois, chaque membre de l'équipe de direction (Gérante, Direction, responsables de bureau) et chaque personne d'un grade senior (Senior Associate, Chef de projet, Responsable de programme) porte une priorité réelle : un résultat chiffré et daté d'une mission en cours ou une priorité de Synergie Sahel. Chacun saisit la trajectoire prévue, le réalisé de chaque mois et son jugement sur la probabilité de livraison. Les ateliers du parcours s'appliquent à cette priorité.",
   );
   const st = porteurs.map(({ t, fonction }) => ({ t, fonction, L: S.livr[t.id], s: livState(S.livr[t.id]) }));
   const on = st.filter((x) => x.s && x.s.on === true).length,

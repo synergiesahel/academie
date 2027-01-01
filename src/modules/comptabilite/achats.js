@@ -159,7 +159,7 @@ function demande(a = {}) {
   )}</div><div data-exigences aria-live="polite"></div><div class="row" style="margin-top:16px">${bouton("Enregistrer", "achEnregistrer", a.id || "")}${a.id ? bouton("Abandonner", "achEdition", "", { ghost: true }) : ""}<span class="small" data-msg role="status"></span></div></div>`;
 }
 /** Personne liée au fournisseur, ou le cabinet lui-même. */
-const liens = () => [["", "Aucun"], [CABINET, "Le cabinet"], ...S.team.map((m) => [m.id, m.nom])];
+const liens = () => [["", "Aucun"], [CABINET, "Synergie Sahel"], ...S.team.map((m) => [m.id, m.nom])];
 /** Saisie du formulaire de demande, dans la forme enregistrée. */
 function lireDemande() {
   const r = $("#cxAch"),
@@ -273,7 +273,7 @@ function dossier(a) {
     t = todayIso(),
     k = AVANCEMENT.indexOf(a.statut);
   const lienDeclare = a.lien
-    ? `lien déclaré : ${esc([a.lien === CABINET ? "cabinet" : (S.team.find((m) => m.id === a.lien) || {}).nom, a.lienDetail].filter(Boolean).join(", "))}`
+    ? `lien déclaré : ${esc([a.lien === CABINET ? "Synergie Sahel" : (S.team.find((m) => m.id === a.lien) || {}).nom, a.lienDetail].filter(Boolean).join(", "))}`
     : "";
   let h = `<h2>Achat : ${esc(a.numero)}</h2>${echelle("achats/" + a.id, etatAchat(a))}<div class="tiles">${tuile(esc(a.objet), fcfa(a.montant), "", esc(libelleDe(a.categorie)))}${tuile("Bailleur", esc(E.bailleur ? E.bailleur.nom : "Fonds propres"), "", esc(a.projet || "sans projet"))}${tuile("Paiement", esc(a.mode), "", a.avance ? "avance prévue" : "après réception")}${tuile(a.autorisePar ? "Autorisé par" : "Préparé par", esc(nomDe(a.autorisePar || a.saisiPar)), "", lienDeclare)}</div>`;
   if (a.statut === "Demande") {

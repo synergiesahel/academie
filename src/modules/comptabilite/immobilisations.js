@@ -69,7 +69,7 @@ function ajouter() {
       ],
       bouton("Ajouter", "bienAjouter"),
     ) +
-    `<p class="small muted">Réservé aux biens déjà au cabinet : ils entrent dans les comptes à la date de reprise, avec l'amortissement déjà couru. Un nouveau bien s'inscrit depuis son dossier d'achat, qui garde la commande, la facture et le paiement.</p>`
+    `<p class="small muted">Réservé aux biens que Synergie Sahel possède déjà : ils entrent dans les comptes à la date de reprise, avec l'amortissement déjà couru. Un nouveau bien s'inscrit depuis son dossier d'achat, qui garde la commande, la facture et le paiement.</p>`
   );
 }
 function plan(b) {

@@ -83,7 +83,7 @@ export function showGate(step, note, email) {
   g.innerHTML = `<form class="box" novalidate><img class="gate-logo" src="${logo}" alt="Synergie Sahel" width="118"><h1>${premiere ? "Première connexion" : "Académie"}</h1><p>${
     premiere
       ? "Saisissez le mot de passe donné par la direction, pas le vôtre. Vous choisirez le vôtre à l'écran suivant."
-      : "Espace réservé au personnel du cabinet."
+      : "Espace réservé au personnel du think tank Synergie Sahel."
   }</p><label for="gMail">Adresse électronique</label><input id="gMail" type="email" autocomplete="username" value="${esc(email || "")}">${
     premiere
       ? `<label for="gPass">Mot de passe donné par la direction</label><input id="gPass" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">`

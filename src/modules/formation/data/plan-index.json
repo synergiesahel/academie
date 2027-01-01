@@ -796,7 +796,7 @@
  "mods": {
   "A01": {
    "code": "A01",
-   "t": "Le métier de consultant et les standards du cabinet",
+   "t": "Le métier de consultant et les standards de Synergie Sahel",
    "track": "Associate",
    "outils": "T35 Charte d'équipe ; T20 Registre RAID (lecture)"
   },
@@ -864,7 +864,7 @@
    "code": "A12",
    "t": "Offre technique et soutenance",
    "track": "Associate",
-   "outils": "T07 Plan de travail ; T05 Matrice de priorisation ; gabarit d'offre du cabinet"
+   "outils": "T07 Plan de travail ; T05 Matrice de priorisation ; gabarit d'offre de Synergie Sahel"
   },
   "S01": {
    "code": "S01",
