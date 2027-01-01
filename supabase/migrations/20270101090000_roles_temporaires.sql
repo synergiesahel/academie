@@ -299,7 +299,8 @@ alter table academie.journal_acces drop constraint if exists journal_acces_evene
 alter table academie.journal_acces add constraint journal_acces_evenement_check check (evenement in (
   'connexion', 'connexion_refusee', 'inscription', 'suppression', 'rattachement', 'changement_compte',
   'changement_role', 'changement_sections', 'changement_cid', 'changement_email',
-  'desactivation', 'reactivation', 'reinitialisation_mdp', 'role_temporaire', 'fin_role_temporaire'));
+  'desactivation', 'reactivation', 'reinitialisation_mdp', 'premiere_connexion',
+  'role_temporaire', 'fin_role_temporaire'));
 
 create or replace function academie_prive.extrait_acces(d jsonb)
 returns jsonb language sql immutable set search_path = '' as $$
