@@ -57,6 +57,9 @@ export const S = {
   /** Action dont l'ajout de sous-action est ouvert, et élément à reprendre après l'enregistrement. */
   saOuvert: "",
   saFocus: "",
+  /** Contrat d'entreprise en cours de saisie, et liste des contrôles avant signature dépliée. */
+  contratEntreprise: {},
+  controlesOuverts: false,
   registre: [],
   /** Documents numérotés (collection edites) et délégations de signature (collection delegation). */
   edites: {},

@@ -567,6 +567,19 @@ textarea:focus-visible {
   color: var(--gold-ink);
   font-variant-numeric: tabular-nums;
 }
+.controles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.controles li {
+  padding: 8px 0;
+}
+.controles label {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
 .diag {
   display: grid;
   grid-template-columns: 150px 1fr;

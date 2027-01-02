@@ -119,7 +119,7 @@ test("annonces : dix changements d'une collection ne donnent qu'une relecture", 
 
 test("rubriques : celles qui lisent un lot le déclarent", () => {
   for (const v of ["registre", "signature", "attestations", "paie", "contrats", "recrutement"])
-    assert.deepEqual(groupOf(v).lot, ["edites"], v);
+    assert.deepEqual(groupOf(v).lot, ["edites", "modeles"], v);
   assert.ok(groupOf("achats").lot.includes("pieces"));
   assert.equal(groupOf("accueil").lot, undefined);
 });

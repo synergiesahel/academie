@@ -11,7 +11,7 @@ import { logAct } from "../../core/journal.js";
 import { meCid, myNom, myRole, peut } from "../../core/permissions.js";
 import { render } from "../../core/router.js";
 import { S } from "../../core/state.js";
-import { ctShort, enAttenteDeDecision } from "./service.js";
+import { ctShort, enAttenteDeDecision, enHonoraires } from "./service.js";
 import { seuleADiriger } from "../quotidien/service.js";
 import { pill } from "../../ui/badge.js";
 import { tile } from "../../ui/indicator-card.js";
@@ -40,7 +40,7 @@ function rnOptions(sel) {
       .join("")}</optgroup>`;
   return (
     g("CDD", (v) => v.startsWith("cdd")) +
-    g("Contrat de prestation de services", (v) => v.startsWith("cons")) +
+    g("Contrat de consultant", (v) => v.startsWith("cons")) +
     g("CDI", (v) => v === "cdi")
   );
 }
@@ -52,18 +52,18 @@ function rnPlan(k, opt) {
     forme: cons ? "Prestation" : "CDD",
     mois: n,
     fin: addMonths(k.end, n),
-    type: cons ? "Contrat de prestation de services" : "Contrat à durée déterminée",
+    type: cons ? "Contrat de consultant" : "Contrat à durée déterminée",
   };
 }
 function rnDefault(k) {
-  return k && k.type === "Contrat de prestation de services" ? "cons6" : "cdd6";
+  return k && enHonoraires(k.type) ? "cons6" : "cdd6";
 }
 function rnLabel(k) {
   if (k.decision !== "Renouveler") return "";
   return k.renewForme === "CDI"
     ? "CDI"
     : k.renewForme === "Prestation" || k.renewForme === "Consultant"
-      ? `Prestation ${k.renewMois || 6} mois`
+      ? `Consultant ${k.renewMois || 6} mois`
       : `CDD ${k.renewMois || 6} mois`;
 }
 export function vRenouv() {

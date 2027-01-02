@@ -13,7 +13,22 @@
 import { ROLE_SIGNATAIRE } from "../config/roles.js";
 
 /** Valeurs connues du cabinet, utilisées quand l'identité enregistrée ne les donne pas. */
-export const CABINET = { nom: "Synergie Sahel", ville: "N'Djamena" };
+export const CABINET = { nom: "Synergie Sahel", ville: "N'Djamena", qualiteContrat: "Présidente" };
+
+/** Identité propre aux contrats : mentions de l'association et versions des textes remis. */
+export const CHAMPS_CONTRATS = [
+  ["autorisation", "Autorisation (numéro, autorité, date)"],
+  ["nif", "NIF de l'association"],
+  ["cnps", "N° CNPS de l'association"],
+  ["qualiteContrat", "Qualité du signataire dans les contrats"],
+  ["decision", "Décision du Bureau exécutif (AAAA-MM-JJ)"],
+  ["donnees", "Fonction à contacter pour les données personnelles"],
+  ["vRI", "Règlement intérieur : version et date"],
+  ["vCode", "Code de bonne conduite : version et date"],
+  ["vPseas", "Protocole de sauvegarde : version et date"],
+  ["vPahs", "Politique anti-harcèlement : version et date"],
+  ["vNote", "Note sur la Cellule de sauvegarde : version et date"],
+];
 
 /** Libellés des champs, tels qu'ils apparaissent dans le message de blocage. */
 export const LIBELLES_ORG = {
@@ -69,6 +84,8 @@ export function identiteCabinet(enregistree, contexte) {
   r.email = v("email");
   r.tel = v("tel");
   r.siege = v("siege");
+  r.contrats = Object.fromEntries(CHAMPS_CONTRATS.map(([k]) => [k, v(k)]));
+  r.qualiteContrat = r.contrats.qualiteContrat || CABINET.qualiteContrat;
   return r;
 }
 

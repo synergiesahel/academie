@@ -1,5 +1,18 @@
 # Journal des modifications
 
+## Contrats : nouveaux modèles (2 janvier 2027)
+
+- Contrats et avenants sont de nouveau produits : CDD, CDI, consultant, prestation par une entreprise, avenant de renouvellement du CDD. Chaque contrat porte ses annexes : fiche de poste ou termes de référence, textes remis, avenant vierge, état des jours ou procès-verbal de réception.
+- Une information qui manque est demandée dans un formulaire, puis gardée dans la fiche contractuelle. Ce que la fiche ou l'identité de l'employeur dit déjà n'est pas redemandé.
+- Le contrat n'est pas produit si une règle n'est pas tenue : durée et nombre de renouvellements du CDD, période d'essai, visa de l'ONAPE, avenant demandé après le terme, consultant payé au mois, échéancier différent du prix.
+- Liste « Contrôles avant signature » sous l'aperçu : chaque point coché garde la date et le nom. Elle ne s'imprime pas et ne bloque pas la numérotation.
+- Un renouvellement qui change le type de contrat donne un nouveau contrat, pas un avenant.
+- Nouveau type « Contrat de consultant ». Documents, « Contrat de prestation (entreprise) » : sans fiche d'équipe.
+- Identité de l'employeur : autorisation, NIF, CNPS, qualité du signataire, décision du Bureau et version des textes remis.
+- Le règlement intérieur n'est plus joint en entier : l'annexe 2 cite sa version, remise contre signature.
+- Le texte des modèles est dans la base, pas dans ce dépôt. Sans lui, l'Académie affiche un message et ne produit aucun contrat.
+- Base : migration `20270102150000_modeles_contrats.sql`, retour arrière `20270102_modeles_contrats.sql`.
+
 ## Confidentialité : l'association est responsable des données (2 janvier 2027)
 
 - Page « Confidentialité et conditions d'utilisation » : le responsable des données est l'association Synergie Sahel, représentée par sa présidente. La page disait « le cabinet », représenté par sa gérante.

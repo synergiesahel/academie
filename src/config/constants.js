@@ -73,7 +73,7 @@ export const ORGF = [
   ["ville", "Ville de signature"],
   ["email", "Courriel (pied de page)"],
   ["tel", "Téléphone (pied de page)"],
-  ["siege", "Siège social (pied de page)"],
+  ["siege", "Siège social (contrats et pied de page)"],
 ];
 export const ROUTES = {
   "Processus normal": ["cv", "test", "rh", "ps", "tech", "dir", "ref"],

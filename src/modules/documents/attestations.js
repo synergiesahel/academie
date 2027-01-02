@@ -8,6 +8,7 @@ import { departementDe } from "../../core/cabinet.js";
 import { esc, sit, todayIso } from "../../core/format.js";
 import { render } from "../../core/router.js";
 import { S } from "../../core/state.js";
+import { showContrat } from "./contrat-ecran.js";
 import { genAttest, genRecommandation, produce, showDoc } from "./generation.js";
 import { metrics } from "../performance/service.js";
 import { saveOrg } from "../talents/rh.js";
@@ -17,12 +18,13 @@ import { peut } from "../../core/permissions.js";
 
 /* ---------- Attestations ---------- */
 const KTYPES = [
-  ["contrat", "Contrat de consultant"],
+  ["contrat", "Contrat"],
   ["avenant", "Avenant de renouvellement"],
   ["notification", "Lettre de fin de contrat"],
 ];
 const ATYPES = [
-  ["contrat", "Contrat de consultant"],
+  ["contrat", "Contrat"],
+  ["entreprise", "Contrat de prestation (entreprise)"],
   ["avenant", "Avenant de renouvellement"],
   ["notification", "Lettre de fin de contrat"],
   ["stage", "Attestation de stage"],
@@ -62,15 +64,22 @@ export function vAttest() {
     f = (id, v, type = "text", extra = "") => `<input id="${id}" type="${type}" value="${esc(v ?? "")}" ${extra}>`;
   let h = head(
     "Documents",
-    "Contrats de consultant, avenants, lettres, attestations, certificats et recommandations, au format officiel de Synergie Sahel. Chaque document produit est numéroté et inscrit au registre de la personne concernée.",
+    "Contrats, avenants, lettres, attestations, certificats et recommandations, au format officiel de Synergie Sahel. Chaque document produit est numéroté et inscrit au registre de la personne concernée.",
     `<a class="btn ghost" href="${pathOf("registre")}" data-go="registre">Registre</a>`,
   );
+  if (a.type === "entreprise")
+    return (
+      h +
+      `<div class="panel"><dl class="diag"><dt>Document</dt><dd><select id="aType">${ATYPES.map(([v, l]) => `<option value="${v}" ${a.type === v ? "selected" : ""}>${l}</option>`).join("")}</select></dd></dl><p class="small muted">Pour une entreprise ou un entreprenant déclaré. Une personne sans entreprise reçoit un contrat de consultant.</p><div class="row"><button type="button" class="btn" id="aGenE">Produire</button></div></div>` +
+      orgForm() +
+      `<div id="docOut"></div>`
+    );
   if (KTYPES.some((x) => x[0] === a.type)) {
     const ok = a.cid && S.rh[a.cid];
     h += `<div class="panel"><dl class="diag"><dt>Document</dt><dd><select id="aType">${ATYPES.map(([v, l]) => `<option value="${v}" ${a.type === v ? "selected" : ""}>${l}</option>`).join("")}</select></dd>
      <dt>Consultant</dt><dd><select id="aCid"><option value="">choisir</option>${S.team.map((t) => `<option value="${esc(t.id)}" ${a.cid === t.id ? "selected" : ""}>${esc(t.id)} · ${esc(t.nom)}${S.rh[t.id] ? "" : " (fiche contractuelle manquante)"}</option>`).join("")}</select></dd></dl>
      ${a.cid && !ok ? `<p class="err">La fiche contractuelle de ce consultant n'est pas remplie : complétez-la dans <a href="${pathOf("contrats")}" data-go="contrats">Contrats</a>.</p>` : ""}
-     ${ok ? `<p class="small muted">Le document reprend la fiche contractuelle${a.type === "contrat" ? " : type, poste, dates, régime, mode de paiement (mensuel ou par livrable), préavis, clauses, et le règlement intérieur en annexe" : ""}. Pour modifier ces données, passez par <a href="${pathOf("contrats")}" data-go="contrats">Contrats</a>.</p>` : ""}
+     ${ok ? `<p class="small muted">Le document reprend la fiche contractuelle${a.type === "contrat" ? " et demande ce qui lui manque" : ""}. Pour modifier ces données, passez par <a href="${pathOf("contrats")}" data-go="contrats">Contrats</a>.</p>` : ""}
      <div class="row"><button type="button" class="btn" id="aGenK" ${ok ? "" : "disabled"}>Produire</button><span class="small" id="aMsg"></span></div></div>`;
     return h + orgForm() + `<div id="docOut"></div>`;
   }
@@ -128,23 +137,29 @@ function readAtt() {
 export function bindAtt() {
   const ty = $("#aType");
   if (!ty) return;
+  const ge = $("#aGenE");
+  if (ge) ge.onclick = () => showContrat("contrat", "entreprise");
   const isK = (v) => KTYPES.some((x) => x[0] === v);
   ty.onchange = () => {
     const v = ty.value,
       cid = $("#aCid") ? $("#aCid").value : "";
-    S.att = isK(v)
-      ? { type: v, cid }
-      : cid
-        ? attDefaults(cid, v)
-        : { ...(isK(S.att.type) ? { civ: "M." } : readAtt()), type: v };
+    S.att =
+      v === "entreprise"
+        ? { type: v }
+        : isK(v)
+          ? { type: v, cid }
+          : cid
+            ? attDefaults(cid, v)
+            : { ...(isK(S.att.type) || S.att.type === "entreprise" ? { civ: "M." } : readAtt()), type: v };
     render();
   };
-  $("#aCid").onchange = () => {
-    const v = ty.value,
-      cid = $("#aCid").value;
-    S.att = isK(v) ? { type: v, cid } : cid ? attDefaults(cid, v) : { type: v, civ: $("#aCiv").value };
-    render();
-  };
+  if ($("#aCid"))
+    $("#aCid").onchange = () => {
+      const v = ty.value,
+        cid = $("#aCid").value;
+      S.att = isK(v) ? { type: v, cid } : cid ? attDefaults(cid, v) : { type: v, civ: $("#aCiv").value };
+      render();
+    };
   const gk = $("#aGenK");
   if (gk) gk.onclick = () => showDoc(S.att.type, S.att.cid);
   const gg = $("#aGen");

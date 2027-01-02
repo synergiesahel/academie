@@ -1,4 +1,4 @@
-/* Modèles suspendus : « Produire » renvoie au modèle validé, sans aperçu ni numéro ; les autres documents restent. */
+/* Contrat sans modèle en base : un message, ni aperçu ni numéro. Avec son modèle : formulaire, puis aperçu. */
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { register } from "node:module";
@@ -42,7 +42,7 @@ session.ROLE = "Gérante";
 init();
 markReady();
 await new Promise((r) => setTimeout(r, 80));
-const { MODELES_SUSPENDUS, showDoc } = await import("../src/modules/documents/generation.js");
+const { showDoc } = await import("../src/modules/documents/generation.js");
 
 /** Zone #docOut réduite au nécessaire ; #dFrame et les boutons de l'aperçu acceptent tout. */
 function zone() {
@@ -51,16 +51,32 @@ function zone() {
   return out;
 }
 
-test("contrat et avenant : un message, aucun document prêt à numéroter", () => {
-  assert.deepEqual(MODELES_SUSPENDUS, ["contrat", "avenant"]);
-  for (const kind of MODELES_SUSPENDUS) {
-    const out = zone();
-    S.lastDoc = { title: "document précédent" };
-    showDoc(kind, "C06");
-    assert.match(out.innerHTML, /en cours de mise à jour/);
-    assert.doesNotMatch(out.innerHTML, /dReg|<iframe/);
-    assert.equal(S.lastDoc, null);
-  }
+test("modèle absent de la base : un message, aucun document prêt à numéroter", async () => {
+  const garde = D["modeles/cdd"];
+  delete D["modeles/cdd"];
+  const out = zone();
+  S.lastDoc = { title: "document précédent" };
+  await showDoc("contrat", "C06");
+  assert.match(out.innerHTML, /pas encore installé/);
+  assert.doesNotMatch(out.innerHTML, /dReg|<iframe/);
+  assert.equal(S.lastDoc, null);
+  D["modeles/cdd"] = garde;
+});
+
+test("information manquante : formulaire ; tout est là : aperçu et contrôles avant signature", async () => {
+  S.settings.org = { forme: "Association fictive", adresse: "Rue fictive" };
+  const out = zone();
+  await showDoc("contrat", "C06");
+  assert.match(out.innerHTML, /id="ctOk"/);
+  assert.match(out.innerHTML, /Catégorie et échelon/);
+  assert.doesNotMatch(out.innerHTML, /dReg/);
+  const avant = S.rh.C06;
+  S.rh.C06 = { ...avant, essai: "5", contrat: { categorie: "Catégorie fictive", nationalite: "tchadienne" } };
+  await showDoc("contrat", "C06");
+  assert.match(out.innerHTML, /id="dReg"/);
+  assert.match(out.innerHTML, /Contrôles avant signature/);
+  assert.match(S.lastDoc.html, /Catégorie fictive/);
+  S.rh.C06 = avant;
 });
 
 test("lettre de fin de contrat et certificat : produits comme avant", () => {

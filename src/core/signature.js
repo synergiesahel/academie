@@ -82,7 +82,7 @@ export function contenuSignature(o, v, style) {
       return `Pour le Cabinet<br><br><i>« Lu et approuvé »</i><br>${mention}<br>${img || "<br><br>"}<span class="sl"></span><b>${esc(nom)}</b><br>${esc(fonction)}`;
     /* Zone de signature de hauteur fixe, la même que celle de l'autre partie : les deux lignes de signature
        s'alignent. Sans classe : la base n'admet que « pd » et « sl » dans un bloc (docShell met la zone en page). */
-    return `Pour le Cabinet<br><i>« Lu et approuvé »</i><span>${img}</span><span class="sl"></span><b>${esc(nom)}</b><br>${esc(fonction)}`;
+    return `Pour Synergie Sahel<br><i>« Lu et approuvé »</i><span>${img}</span><span class="sl"></span><b>${esc(nom)}</b><br>${esc(o.qualiteContrat || fonction)}`;
   }
   if (style === "lettre")
     return `${mention ? `${mention}<br>` : ""}${img ? `${img}<br>` : ""}${esc(nom)}<br>${esc(fonction)}${deleg ? "" : `, ${esc(o.nom)}`}`;

@@ -8,6 +8,7 @@
  * que la base renvoie à chaque rôle (tests/notes-manager.test.js s'en sert aussi).
  */
 import { readFileSync } from "node:fs";
+import { MODELES_FICTIFS } from "./modeles-fictifs.mjs";
 
 const PLAN = JSON.parse(
   readFileSync(new URL("../../src/modules/formation/data/plan-index.json", import.meta.url), "utf8"),
@@ -75,6 +76,7 @@ const mailDe = (nom) =>
 function construire() {
   const D = {};
   const put = (p, v) => (D[p] = v);
+  for (const [id, m] of Object.entries(MODELES_FICTIFS)) put("modeles/" + id, structuredClone(m));
   put("settings/main", {
     start: DEBUT,
     situation: "",
@@ -120,7 +122,7 @@ function construire() {
     const fin = { C06: jour(24), C11: jour(70) }[cid] || "2027-06-30";
     put("rh/" + cid, {
       cid,
-      type: cid === "C08" ? "Contrat de prestation de services" : "Contrat à durée déterminée",
+      type: cid === "C08" ? "Contrat de consultant" : "Contrat à durée déterminée",
       start: "2026-07-01",
       end: fin,
       preavis: "15",

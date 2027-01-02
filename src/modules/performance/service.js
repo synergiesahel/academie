@@ -12,7 +12,7 @@ import { S } from "../../core/state.js";
 import { dupLiv, kindOf, payables, pset } from "../documents/service.js";
 import { actionEnRetard } from "../quotidien/retards.js";
 import { lateRequest, permMax } from "../quotidien/service.js";
-import { candStages, org } from "../talents/service.js";
+import { candStages, enHonoraires, org } from "../talents/service.js";
 import { okUrl } from "../../ui/mail-links.js";
 import { peut } from "../../core/permissions.js";
 
@@ -321,10 +321,8 @@ export function qc() {
       "Contrats",
     );
     push(
-      "Contrats de prestation en régime hybride ou télétravail (risque de requalification)",
-      Object.values(S.rh).filter(
-        (k) => k.type === "Contrat de prestation de services" && k.regime && k.regime !== "Présentiel",
-      ).length,
+      "Consultants et prestataires en régime hybride ou télétravail (risque de requalification)",
+      Object.values(S.rh).filter((k) => enHonoraires(k.type) && k.regime && k.regime !== "Présentiel").length,
       "Contrats",
     );
     push(

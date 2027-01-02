@@ -241,7 +241,7 @@ export function init() {
         if (!peut("documents.valider")) {
           setSigImg(null);
           delete D["secure/signature"];
-          if (!peut("rh")) viderLot("edites");
+          if (!peut("rh")) ["edites", "modeles"].forEach(viderLot);
           if (!peut("rh")) S.edites = {};
         }
         rerender();

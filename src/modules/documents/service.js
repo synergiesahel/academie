@@ -5,6 +5,7 @@
 import { lastDay, todayIso } from "../../core/format.js";
 import { S } from "../../core/state.js";
 import { effEnd } from "../quotidien/service.js";
+import { enHonoraires } from "../talents/service.js";
 import { peut } from "../../core/permissions.js";
 
 export function paieDue() {
@@ -22,7 +23,7 @@ export function pset() {
   return { cotisations: [], tauxRetenue: "", versement: "", reclamation: 5, rappel: 25, ...(S.settings.paie || {}) };
 }
 export function kindOf(k) {
-  return k && k.type === "Contrat de prestation de services" ? "honoraires" : "bulletin";
+  return k && enHonoraires(k.type) ? "honoraires" : "bulletin";
 }
 export function payables(m) {
   const a = m + "-01",

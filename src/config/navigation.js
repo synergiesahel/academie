@@ -128,13 +128,13 @@ const MODULES = [
   {
     id: "talents",
     vues: "recrutement contrats fins renouvellement",
-    lot: ["edites"],
+    lot: ["edites", "modeles"],
     charger: () => import("../modules/talents/index.js"),
   },
   {
     id: "documents",
     vues: "attestations registre signature paie",
-    lot: ["edites"],
+    lot: ["edites", "modeles"],
     charger: () => import("../modules/documents/index.js"),
   },
   {

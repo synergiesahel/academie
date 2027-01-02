@@ -81,7 +81,7 @@ Droits : aucun, lecture, écriture, validation. « Soi » signifie les données 
 | Comptabilité : comptes, clôture                                 | écriture, règles d'achat, réouverture           | écriture, clôture                                            | aucun, lecture avec la section                     | comme RH et support             | comme RH et support             | comme RH et support                            |
 | Règlement intérieur, procédures, fiches de poste, mode d'emploi | lecture                                         | lecture                                                      | lecture                                            | lecture                         | lecture                         | lecture                                        |
 
-L'évaluation de la performance est aussi écrite par la personne désignée comme `reviewer` de l'évaluation. Le libellé « Contrat de prestation de services » reste proposé à côté du CDD et du CDI : il figure dans la liste `CTYPES` de l'interface, que ces migrations ne modifient pas, et aucune règle de la base ne limite les types de contrat.
+L'évaluation de la performance est aussi écrite par la personne désignée comme `reviewer` de l'évaluation. Les libellés « Contrat de consultant » et « Contrat de prestation de services » sont proposés à côté du CDD et du CDI : ils figurent dans la liste `CTYPES` de l'interface, que ces migrations ne modifient pas, et aucune règle de la base ne limite les types de contrat.
 
 ## Matrice par collection
 
@@ -96,6 +96,7 @@ C'est la traduction exacte de `academie_prive.lire_doc`, `ecrire_doc` et `suppri
 | `settings`                                                                       | paramètres, identité de l'employeur                          | toute personne qui a un rôle                                                                    | admin                                                                                                           | admin                                            |
 | `team`                                                                           | fiches équipe, adresses, manager                             | soi, son manager, ses encadrés, admin, sections tableau, actions, fiche, feux, livraison        | admin                                                                                                           | admin                                            |
 | `actions`                                                                        | actions partagées                                            | soi, encadrant, dirigeants, sections actions et tableau                                         | admin                                                                                                           | admin                                            |
+| `modeles`                                                                        | texte des contrats et de l'avenant, liste des contrôles      | admin                                                                                           | dirigeants                                                                                                      | personne                                         |
 | `projets`                                                                        | nom, partenaire, responsable, échéance, état                 | toute personne qui a un rôle                                                                    | création : voir « Projets » ; modification : responsable, auteur, dirigeants                                    | les mêmes, si le projet n'a aucune action        |
 | `livraison`                                                                      | priorités de livraison                                       | soi, encadrant, dirigeants, sections livraison et tableau                                       | admin                                                                                                           | admin                                            |
 | `progress`                                                                       | progression de formation                                     | soi, encadrant, admin, sections fiche, feux et tableau                                          | admin                                                                                                           | admin                                            |
@@ -222,6 +223,14 @@ Le déclencheur `academie_appuis` (migration `supabase/migrations/20261228090000
 
 Le délai de contestation et le relais des congés se comptent du lundi au vendredi. Le décompte des jours de congé ne change pas. `regles.menues` est vide au départ : la règle reste fermée tant que la gérante n'a rien fixé. Retour arrière : `supabase/retour_arriere/20261228_preuves_et_allegements.sql`. Scénarios X01 et suivants du banc (`supabase/tests/scenarios_appuis.sql`).
 
+## Modèles de contrat
+
+Migration `supabase/migrations/20270102150000_modeles_contrats.sql`. La collection `modeles` contient un document par contrat (`cdd`, `cdi`, `consultant`, `prestation`, `avenant`) : titre, version, texte, champs à saisir et contrôles avant signature. Le dépôt ne contient que des modèles fictifs pour les tests.
+
+- Lecture : la gérante, la direction, RH et support. Écriture : la gérante et la direction. Un modèle se remplace, il ne se supprime pas.
+- Les informations propres à un contrat (naissance, nationalité, adresse, pièce d'identité, annexe 1, contrôles cochés) sont dans la fiche `rh` de la personne, avec les droits de cette fiche.
+- Les scénarios MC01 à MC10 contrôlent ces règles.
+
 ## Projets
 
 Migration `supabase/migrations/20270102090000_projets.sql`. Chaque action porte le code de son projet (`projet`), dans `actions` comme dans l'espace personnel (`suivi`).
@@ -309,3 +318,5 @@ psql "$URL_BASE" -v ON_ERROR_STOP=1 -1 -f supabase/retour_arriere/20261219_droit
 ```
 
 `supabase/retour_arriere/20270102_projets.sql` retire les règles sur les projets. Les projets et le code porté par chaque action restent dans la base. À exécuter après avoir remis en ligne la version précédente du site.
+
+`supabase/retour_arriere/20270102_modeles_contrats.sql` retire les droits sur les modèles de contrat. Les modèles restent dans la base. À exécuter avant le retour arrière des projets.

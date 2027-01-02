@@ -5,6 +5,7 @@
  * Fins de contrat et Documents.
  */
 import { JOURS, ORGF } from "../../config/constants.js";
+import { CHAMPS_CONTRATS } from "../../core/cabinet.js";
 import { patchDoc, selfPatch } from "../../core/data.js";
 import { $ } from "../../core/dom.js";
 import { addDays, monday, nowIso, pluriel, todayIso, workDays } from "../../core/format.js";
@@ -212,7 +213,7 @@ async function saveContract() {
 }
 export async function saveOrg() {
   const o = {};
-  ORGF.forEach(([x]) => (o[x] = $("#o_" + x).value.trim()));
+  [...ORGF, ...CHAMPS_CONTRATS].forEach(([x]) => (o[x] = $("#o_" + x).value.trim()));
   const m = $("#oMsg");
   try {
     await S.db.doc("settings/main").update({ org: o });

@@ -57,22 +57,22 @@ export function vContrats() {
    <dt>Type de contrat</dt><dd><select id="kType" ${fige(k.type)}>${k.type ? "" : '<option value="">choisir</option>'}${CTYPES.map((t) => `<option value="${t}" ${k.type === t ? "selected" : ""}>${ctLabel(t)}</option>`).join("")}</select></dd>
    <dt>Intitulé du poste</dt><dd>${f("kPoste", k.poste || c.grade)}</dd>
    <dt>Début</dt><dd>${f("kStart", k.start, "date", fige(k.start))}</dd><dt>Fin</dt><dd>${f("kEnd", k.end, "date", fige(k.end || k.type))} <span class="small muted">vide pour un CDI</span></dd>
-   <dt>Période d'essai (jours)</dt><dd>${f("kEssai", k.essai, "number", 'min="0"')}</dd>
-   <dt>Lieu de travail</dt><dd>${f("kLieu", k.lieu || "N'Djaména")}</dd>
+   <dt>Période d'essai (jours ouvrables)</dt><dd>${f("kEssai", k.essai, "number", 'min="0"')} <span class="small muted">pour un CDD : un jour par semaine de contrat, quinze au plus</span></dd>
+   <dt>Lieu de travail</dt><dd>${f("kLieu", k.lieu || "N'Djaména")} <span class="small muted">ville et adresse du bureau</span></dd>
    <dt>Régime</dt><dd><select id="kReg">${REGIMES.map((t) => `<option ${k.regime === t ? "selected" : ""}>${t}</option>`).join("")}</select> jours de télétravail par semaine ${f("kTele", k.teleJours, "number", 'min="0" max="5" style="width:70px"')}</dd>
-   <dt>Rémunération</dt><dd>${f("kRem", k.remuneration, "number", `min="0" placeholder="montant" ${paie}`)} FCFA par ${`<select id="kPer" ${fige(k.periode)}>${["mois", "jour", "mission"].map((p) => `<option ${k.periode === p ? "selected" : ""}>${p}</option>`).join("")}</select>`} <span class="small muted">brut pour un contrat de travail, hors taxes pour une prestation</span></dd>
-   <dt>N° CNPS ou NIF</dt><dd>${f("kImm", k.immat)} <span class="small muted">CNPS pour un salarié, NIF pour un prestataire ; imprimé sur la paie</span></dd>
+   <dt>Rémunération</dt><dd>${f("kRem", k.remuneration, "number", `min="0" placeholder="montant" ${paie}`)} FCFA par ${`<select id="kPer" ${fige(k.periode)}>${["mois", "jour", "mission"].map((p) => `<option ${k.periode === p ? "selected" : ""}>${p}</option>`).join("")}</select>`} <span class="small muted">brut ; un consultant est payé par jour, par mission ou par livrable</span></dd>
+   <dt>N° CNPS ou NIF</dt><dd>${f("kImm", k.immat)} <span class="small muted">CNPS pour un salarié, NIF pour un consultant ; imprimé sur la paie</span></dd>
    <dt>Mode de paiement</dt><dd><select id="kMode" ${fige(k.modePaie)}>${["Mensuel", "Par livrable"].map((x) => `<option ${(k.modePaie || "Mensuel") === x ? "selected" : ""}>${x}</option>`).join("")}</select> <span class="small muted">mensuel : montant ci-dessus chaque mois ; par livrable : paiement à la validation de chaque livrable</span></dd>
    <dt>Livrables payables</dt><dd><textarea id="kLiv" ${paie} placeholder="Un livrable par ligne : intitulé ; montant ; échéance AAAA-MM-JJ">${esc((k.livrables || []).map((l) => [l.lib, l.montant, l.echeance || ""].join(" ; ")).join("\n"))}</textarea><div class="small muted">utilisé si le mode est « par livrable »${(k.livrables || []).length ? ` · ${k.livrables.length} livrables, total ${fcfa(k.livrables.reduce((s, l) => s + (Number(l.montant) || 0), 0))}` : ""}</div></dd>
-   <dt>Préavis (jours)</dt><dd>${f("kPrea", k.preavis ?? 30, "number", 'min="0"')}</dd>
+   <dt>Préavis (jours)</dt><dd>${f("kPrea", k.preavis ?? 30, "number", 'min="0"')} <span class="small muted">pour un CDD : délai d'annonce du renouvellement</span></dd>
    <dt>Règlement intérieur remis le</dt><dd>${f("kRI", k.riRemis, "date")} <span class="small muted">accusé de réception versé au dossier (RI, art. 3)</span></dd>
    <dt>Clauses particulières</dt><dd><textarea id="kClause">${esc(k.clauses || "")}</textarea></dd></dl>
-   <div class="row">${mien ? "" : `<button type="button" class="btn" id="kSave">Enregistrer</button>`}<button type="button" class="btn ghost" data-gen="contrat" title="Produire le contrat">Produire</button><span class="small" id="kMsg"></span></div></div>`;
+   <div class="row">${mien ? "" : `<button type="button" class="btn" id="kSave">Enregistrer</button>`}<button type="button" class="btn ghost" data-gen="contrat" title="Produire le contrat">Produire</button>${k.decision === "Renouveler" ? `<button type="button" class="btn ghost" data-gen="avenant" title="Produire l'avenant de renouvellement">Avenant</button>` : ""}<span class="small" id="kMsg"></span></div></div>`;
   if ((k.historique || []).length)
-    h += `<h2>Périodes précédentes</h2><div class="tw"><table><thead><tr><th>Type</th><th>Début</th><th>Fin</th><th>Décidé par</th><th></th></tr></thead><tbody>${k.historique
+    h += `<h2>Périodes précédentes</h2><div class="tw"><table><thead><tr><th>Type</th><th>Début</th><th>Fin</th><th>Décidé par</th></tr></thead><tbody>${k.historique
       .map(
-        (p, i) =>
-          `<tr><td>${esc(p.type)}</td><td>${fr(p.debut)}</td><td>${fr(p.fin)}</td><td class="small">${esc(p.decidePar || "–")}${p.decideLe ? ` · ${fr(p.decideLe)}` : ""}</td><td>${i === k.historique.length - 1 ? `<button type="button" class="btn ghost" data-gen="avenant">Avenant</button>` : ""}</td></tr>`,
+        (p) =>
+          `<tr><td>${esc(p.type)}</td><td>${fr(p.debut)}</td><td>${fr(p.fin)}</td><td class="small">${esc(p.decidePar || "–")}${p.decideLe ? ` · ${fr(p.decideLe)}` : ""}</td></tr>`,
       )
       .reverse()
       .join("")}</tbody></table></div>`;

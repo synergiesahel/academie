@@ -11,7 +11,7 @@ import { lireDocuments } from "../auth/chargement.js";
 import { D, oublier, prevenir, recevoir } from "./store.js";
 import { sb } from "./supabase.js";
 
-export const A_LA_DEMANDE = ["edites", "pieces", "ecritures", "immobilisations", "previsions"];
+export const A_LA_DEMANDE = ["edites", "modeles", "pieces", "ecritures", "immobilisations", "previsions"];
 /* Lecture demandée ou finie, par collection ; collections entièrement reçues. */
 const lectures = new Map();
 const complets = new Set();
