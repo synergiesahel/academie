@@ -19,6 +19,8 @@ test("la confidentialité et les conditions se lisent sans connexion, sans nomme
   assert.match(regles, /id="confidentialite"/);
   assert.match(regles, /id="conditions"/);
   assert.doesNotMatch(regles, /@[\w-]+\.\w|<script/);
+  assert.match(regles, /L'association Synergie Sahel/);
+  assert.doesNotMatch(regles, /cabinet|RCCM|\bNIF\b/i);
   assert.match(lire("src/auth/gate.js"), /lienRegles\(\)/);
   assert.match(lire("src/core/router.js"), /lienRegles\(\)/);
 });
