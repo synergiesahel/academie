@@ -1,5 +1,10 @@
 # Journal des modifications
 
+## Confidentialité : l'association est responsable des données (2 janvier 2027)
+
+- Page « Confidentialité et conditions d'utilisation » : le responsable des données est l'association Synergie Sahel, représentée par sa présidente. La page disait « le cabinet », représenté par sa gérante.
+- Sans changement : contrats et documents édités, base de données.
+
 ## Synergie Sahel, think tank (1er janvier 2027)
 
 - Écran de connexion, aperçu de partage et page Confidentialité : Synergie Sahel est présentée comme un think tank sahélien basé au Tchad.
